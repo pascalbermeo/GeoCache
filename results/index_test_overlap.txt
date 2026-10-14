@@ -1,0 +1,33 @@
+
+=== im2gps3k.csv: 2997 queries
+query's own photo id among its retrieved photos: 0 (0.00%)
+top-1 retrieved photo within: 1 m 0.00%, 10 m 0.27%, 100 m 3.77%
+  (after removing the query's own photo: 1 m 0.00%, 10 m 0.27%, 100 m 3.77%)
+within km                   1      25     200     750    2500
+retrieval as released           13.35   34.03   45.51   61.56   78.08
+retrieval, own photo removed    13.35   34.03   45.51   61.56   78.08
+VLM                             11.38   33.90   48.45   64.56   78.31
+box at 25 km, as released (VLM/retrieval): right/right 24.8%  right/wrong 9.1%  wrong/right 9.2%  wrong/wrong 56.9%
+box at 25 km, own photo removed (VLM/retrieval): right/right 24.8%  right/wrong 9.1%  wrong/right 9.2%  wrong/wrong 56.9%
+photographers (column 'AUTHOR'): 198 for 2997 queries; the 10 most frequent supply 32.6% of the queries, the single most frequent 235
+
+=== yfcc4k.csv: 4536 queries
+query's own photo id among its retrieved photos: 467 (10.30%)
+    query 2939073272.jpg  =  index photo 86_bc_2939073272.jpg  (rank 1, 0.0 m from the truth)
+    query 8253564394.jpg  =  index photo 4d_d2_8253564394.jpg  (rank 1, 0.0 m from the truth)
+    query 8676997957.jpg  =  index photo ca_1e_8676997957.jpg  (rank 1, 0.0 m from the truth)
+top-1 retrieved photo within: 1 m 18.61%, 10 m 19.14%, 100 m 21.83%
+  (after removing the query's own photo: 1 m 9.08%, 10 m 9.66%, 100 m 12.85%)
+within km                   1      25     200     750    2500
+retrieval as released           27.29   35.49   43.85   59.44   73.92
+retrieval, own photo removed    19.05   28.51   37.81   55.00   71.05
+VLM                              6.72   19.25   31.75   50.33   65.45
+box at 25 km, as released (VLM/retrieval): right/right 13.1%  right/wrong 6.2%  wrong/right 22.4%  wrong/wrong 58.4%
+box at 25 km, own photo removed (VLM/retrieval): right/right 12.3%  right/wrong 6.9%  wrong/right 16.2%  wrong/wrong 64.6%
+own photo in the index: 467 queries
+  retrieval as released        100.00  100.00  100.00  100.00  100.00
+  VLM                            7.92   23.55   34.69   52.25   68.95
+own photo not in the index: 4069 queries
+  retrieval as released         18.95   28.09   37.40   54.78   70.93
+  VLM                            6.59   18.75   31.41   50.11   65.05
+photographers (column '3'): 3481 for 4536 queries; the 10 most frequent supply 3.0% of the queries, the single most frequent 26

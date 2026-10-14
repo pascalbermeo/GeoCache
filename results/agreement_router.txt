@@ -1,0 +1,54 @@
+
+=== im2gps3k.csv: 2997 queries; own photo removed from the results of 0
+score = how many of results 2..10 lie within 25 km of result 1; 'wrong' = more than 25 km off
+within km               1      25     200     750    2500
+always index        13.35   34.03   45.51   61.56   78.08
+always VLM          11.38   33.90   48.45   64.56   78.31
+
+score  queries  index right  VLM right   (per score value)
+    9      374        96.5%      93.0%
+    8      152        92.8%      84.9%
+    7       95        86.3%      69.5%
+    6       85        78.8%      63.5%
+    5       84        75.0%      57.1%
+    4       90        62.2%      45.6%
+    3      128        46.9%      36.7%
+    2      171        43.3%      26.9%
+    1      357        18.8%      18.5%
+    0     1461         3.4%      11.7%
+
+cutoff chosen on all queries (in-sample):
+  alpha 0.05: cutoff 8, answered from index  17.6%, their error  4.6% | mixed accuracy  11.95  34.73  49.08  65.03  78.65
+  alpha 0.10: cutoff 5, answered from index  26.4%, their error  9.6% | mixed accuracy  12.55  36.20  50.22  65.87  79.05
+  alpha 0.20: cutoff 3, answered from index  33.6%, their error 17.7% | mixed accuracy  13.38  37.14  50.75  66.23  79.31
+split by photographer (198 photographers; halves of 1590 and 1407):
+  alpha 0.05: cutoff 9:  11.2% answered, error  2.5%  |  cutoff 8:  19.1% answered, error  5.3%
+  alpha 0.10: cutoff 5:  24.4% answered, error  9.3%  |  cutoff 5:  28.1% answered, error  9.8%
+  alpha 0.20: cutoff 3:  31.3% answered, error 18.1%  |  cutoff 3:  35.7% answered, error 17.3%
+
+=== yfcc4k.csv: 4536 queries; own photo removed from the results of 467
+score = how many of results 2..10 lie within 25 km of result 1; 'wrong' = more than 25 km off
+within km               1      25     200     750    2500
+always index        19.05   28.51   37.81   55.00   71.05
+always VLM           6.72   19.25   31.75   50.33   65.45
+
+score  queries  index right  VLM right   (per score value)
+    9      270        98.5%      80.0%
+    8      124        92.7%      69.4%
+    7       96        92.7%      47.9%
+    6      116        79.3%      40.5%
+    5      109        74.3%      37.6%
+    4      120        59.2%      32.5%
+    3      188        60.1%      25.0%
+    2      267        39.0%      16.5%
+    1      543        27.1%      12.3%
+    0     2703         8.0%       8.9%
+
+cutoff chosen on all queries (in-sample):
+  alpha 0.05: cutoff 7, answered from index  10.8%, their error  4.1% | mixed accuracy   9.52  21.94  33.71  51.81  66.27
+  alpha 0.10: cutoff 6, answered from index  13.4%, their error  7.3% | mixed accuracy  10.41  22.93  34.52  52.34  66.60
+  alpha 0.20: cutoff 3, answered from index  22.6%, their error 19.2% | mixed accuracy  13.14  25.97  37.30  54.12  67.68
+split by photographer (3481 photographers; halves of 2277 and 2259):
+  alpha 0.05: cutoff 8:   8.4% answered, error  2.1%  |  cutoff 7:  10.9% answered, error  5.2%
+  alpha 0.10: cutoff 5:  15.6% answered, error 10.2%  |  cutoff 6:  13.6% answered, error  8.1%
+  alpha 0.20: cutoff 3:  22.1% answered, error 19.2%  |  cutoff 3:  23.0% answered, error 19.1%

@@ -1,0 +1,1258 @@
+# AI-use log: Joseph Townsend
+
+One entry per working session, newest last. Format: `README.md` in this folder.
+
+Three entries (Oct 12; Oct 13; Oct 13, late evening) were written before that format existed.
+They are copied unchanged from Joseph's personal progress log and keep its references:
+
+- `group11_project_proposal.pdf#p3` means page 3 of `docs/proposal/group11_project_proposal.pdf`.
+- `course.md` is Joseph's course-notes file for CS 6220, and `Proposal_AI_Documentation.tex` is the
+  proposal's AI documentation. Neither is in this repository.
+- `GeoCache-overview.html` and `GeoCache-dataset-fit.html` are explainer pages that stayed in
+  Joseph's personal notes.
+- `analysis/` and its scripts are this repository's `analysis/`.
+
+---
+
+# 2026-10-12: choosing a dataset
+
+Written by Claude (Opus 5.5, Claude Code) on Mon Oct 12, 2026, about 22:55 EDT, at the end of the
+session it describes. **This entry is AI output.** Nothing in it is from the course materials
+except where a file in this vault is cited. Everything else comes from the related papers, their
+code repositories and two data files, and §9 says how each source was read.
+
+**Status.** The dataset step is researched and has a recommendation. The team has not decided.
+Nothing is built. One measurement was made, from released files.
+
+## 1. What the session was for
+
+The student started project work with the first step, finding a dataset, and brought notes from
+the instructor meeting (Oct 8, `course.md` milestones). The questions, in order:
+
+1. Is looking for a dataset shared by our related works the right approach?
+2. What is MP16-Pro, how hard is it to use across the related works, and does the professor's
+   point about pre-trained, zero-shot testing still hold?
+3. Can it test the router and the whole pipeline against leading research?
+4. What are Im2GPS3k and YFCC4k, and what do they test?
+
+## 2. The professor's advice
+
+The student's own notes from the meeting, as pasted into the session:
+
+```
+suggestions
+- data set (good one to possibly use)
+    - google dataset (gcore/ccore)
+
+    - look at one set of related work, and try to find a common dataset
+    - look for accuracy dump on negative parts to point on failures
+        - ex. this paper failed in blank and blank
+        - our project is going to look at these challenges and figure out how to optimize them.
+        - look to make progress in at least one of the related works, that’s why we focus on the same dataset
+- people that open source their code usually have a positive & negative result for reproducibility
+    - look for good star and good fork
+    - use the most difficult dataset, look specifically for pre-trained data
+
+look at right wrong box for VLM & router
+- right, wrong - need fixing (below average)
+- right right - average
+- wrong right - above average
+- wrong wrong - welp
+```
+
+The student added in a later message that the professor "mentioned something about using a
+pretrained data set in geolocation to avoid addiitonal work since things like router testing can
+be zero-shot."
+
+Two parts of the notes are not settled:
+
+- **"gcore/ccore"** was not matched to any dataset. The Google dataset in the proposal is Google
+  Landmarks v2.
+- **The order of the box.** This entry reads it as VLM first, router second. The student has not
+  confirmed that.
+
+## 3. Findings
+
+### 3.1 The approach
+
+The student's plan was right once narrowed. The proposal's related work has four clusters:
+geolocation, routing and caching, retrieval at scale, and trust and calibration
+(`group11_project_proposal.pdf#p1`–`p2`). They share no dataset. Only the geolocation cluster has
+a common one.
+
+### 3.2 What the geolocation papers use
+
+| Paper | Index or training data | Test sets |
+|---|---|---|
+| Img2Loc [6] | MP-16, 4.72M Flickr images, flat FAISS index over CLIP embeddings | Im2GPS3k, YFCC4k |
+| G3 [7] | MP16-Pro | Im2GPS3k, YFCC4k |
+| GeoRouter [26] | MP16-Pro | Im2GPS3k, YFCC4k |
+| GeoCLIP [3] | MP-16 | Im2GPS3k, YFCC26k, GWS15k |
+| PIGEON [4] | About 4.2M Flickr-derived images | IM2GPS, Im2GPS3k, YFCC4k, YFCC26k, GWS15k |
+
+Bracketed numbers are the proposal's bibliography (`#p4`–`p5`). StreetCLIP [2] was not checked.
+OSV-5M [5] is its own benchmark.
+
+**The common setup is MP-16 or MP16-Pro as the index, with Im2GPS3k and YFCC4k as the tests.**
+
+### 3.3 Where the proposal differs
+
+§4 lists Google Landmarks v2 as index data, and the GLDv2 test split, an OSV-5M street-level
+subset and Im2GPS3k as test data (`#p3`). None of the five papers above uses GLDv2 as an index or
+a test set (PIGEON adds 340,579 GLDv2 photos to its training data, p8; corrected Oct 13, Round 14). Only Im2GPS3k
+overlaps, and searched against a different index its numbers would not be comparable to theirs.
+
+### 3.4 The related work to target: GeoRouter
+
+GeoRouter (arXiv 2603.24376, March 2026) routes each query to a retrieval answer or a generated
+answer.
+
+- **Parts.** Retrieval is GeoRanker. Generation is Gemini-2.5-Flash. The router is
+  Qwen2-VL-7B-Instruct with LoRA. It trains on 100K queries sampled from MP16-Pro.
+- **Where it falls short.** It needs both predictions before it routes, so it pays for the VLM
+  on every image. The proposal already names this (`#p1`). It reports no cost for that, only the
+  router's own overhead (Appendix J, p22; corrected Oct 13, Round 14). It also
+  trails its own oracle.
+- **Release.** No code or routing dataset was found.
+
+Its published results, as read through a page summary. **Check these against the PDF before
+quoting them.** The summary noted that the paper's Table 1 and Table 3 disagree in the second
+decimal.
+
+| Share within | 1 km | 25 km | 200 km | 750 km | 2,500 km | Average |
+|---|---|---|---|---|---|---|
+| **Im2GPS3k** retrieval only | 18.42 | 43.14 | 59.29 | 75.31 | 88.36 | 56.90 |
+| Im2GPS3k generation only | 17.55 | 47.91 | 63.30 | 78.85 | 88.59 | 59.24 |
+| Im2GPS3k GeoRouter | 20.82 | 50.48 | 65.73 | 80.35 | 90.66 | 61.61 |
+| Im2GPS3k oracle | 24.29 | 54.55 | 71.37 | 85.09 | 93.89 | 65.84 |
+| **YFCC4k** retrieval only | 32.47 | 42.70 | 53.13 | 69.95 | 82.67 | 56.18 |
+| YFCC4k generation only | 10.43 | 26.85 | 41.93 | 59.30 | 73.28 | 42.36 |
+| YFCC4k GeoRouter | 32.89 | 46.01 | 57.52 | 72.02 | 83.02 | 58.29 |
+| YFCC4k oracle | 35.67 | 49.78 | 62.43 | 77.89 | 89.09 | 62.97 |
+
+The same summary gives the share of queries where retrieval is the closer answer as 50.03% on
+Im2GPS3k and 71.20% on YFCC4k.
+
+### 3.5 What each related work releases
+
+Star and fork counts are from the GitHub API on Oct 12, 2026.
+
+| Paper | Released | Stars / forks | Effort to run |
+|---|---|---|---|
+| GeoRouter [26] | Nothing found. GeoRanker, its retrieval half, ships per-query results for both test sets | 23 / 1 (GeoRanker) | Lowest: the files are enough for §4 below |
+| G3 [7] | Checkpoint (1.8 GB) and a ready-built index (38 GB) | 46 / 3 | Low |
+| GeoCLIP [3] | `pip install geoclip`, pre-trained on MP-16, needs no images | 407 / 51 | Low |
+| Img2Loc [6] | Code only. Embeddings on request from the authors | 13 / 3 | High: embed all of MP-16 yourself |
+| PIGEON [4] | Code only. The README says weights and datasets are not provided | 283 / 27 | Cannot run. Cite its numbers |
+
+### 3.6 MP16-Pro
+
+- **MP-16** is the MediaEval Placing Tasks 2016 set: 4.72M geotagged Flickr photos.
+- **MP16-Pro** is the G3 authors' release of it, with a text description of each location added
+  (place names at several levels, from the Nominatim geocoder).
+- **On Hugging Face** (`Jia-py/MP16-Pro`): 19 image archives of about 395 GB, and four metadata
+  files under 1 GB each. The repository is 398 GB in all.
+- **Access is gated**, set to approve automatically. It needs a Hugging Face login and a request.
+  The file list is visible without one. The contents are not.
+- **For GeoCache** it would be the index data. Coordinates are native, so the Wikidata join in
+  §3 item 2 of the proposal goes away (`#p2`).
+
+**The ready-built index** (`Jia-py/G3-checkpoint`, not gated):
+
+- It is an exact flat FAISS index with 2,304 dimensions, three 768-dimension embeddings joined
+  (`IndexSearch.py` in the G3 repo).
+- The file is 37,989,448,749 bytes. At 9,216 bytes per vector that is 4,122,119 vectors and a
+  45-byte header. This is arithmetic on the file size, not a count read from the file.
+- It needs about 38 GB of memory to load.
+- It returns row numbers. The row to latitude and longitude mapping is in MP16-Pro's
+  `metadata/MP16_Pro_filtered.csv` (0.75 GB), which is gated. **The index is not usable without
+  that access.**
+
+**Two ways to use it:**
+
+| Path | Download | When it is needed |
+|---|---|---|
+| Small | Index, checkpoint and one metadata file: about 40 GB | A working retrieval tier with no training |
+| Large | The images, about 395 GB | Building your own SigLIP or DINOv2 indexes (§3 item 2, `#p2`) |
+
+The PACE ICE storage quota was not found online. It decides whether the large path is possible.
+
+### 3.7 Im2GPS3k and YFCC4k
+
+Both are small sets of geotagged Flickr photos, used only as test queries. Their construction is
+described here from later papers that use them. The original 2017 paper was not read.
+
+| | Im2GPS3k | YFCC4k |
+|---|---|---|
+| Queries in the released files | 2,997 | 4,536 |
+| Drawn from | The Im2GPS Flickr collection | A random sample of YFCC100M |
+| Character | Not hand-picked for being recognisable | Everyday uploads |
+
+Other papers quote 4,000 or 4,368 for YFCC4k.
+
+**What they test.** One photo in, one latitude and longitude out. The score is the share of
+predictions within 1, 25, 200, 750 and 2,500 km of the true location, conventionally read as
+street, city, region, country and continent.
+
+**What they do not test, for GeoCache:**
+
+- **Landmark-heavy load.** They are general photos. See the scene split in §4.
+- **Cost or scale.** A few thousand queries say nothing about index build time or memory.
+- **Street-level images.** The street-level workload (`#p4`) still needs its own set.
+
+### 3.8 Is zero-shot testing still possible?
+
+Yes. This reads the professor's remark second-hand, from the student's notes.
+
+| Part | Needs training? |
+|---|---|
+| Retrieval tier | No. Pre-trained checkpoint and ready-built index |
+| VLM tier | No. It is prompted |
+| Router trust signals (top-1 similarity, ratio test, geographic agreement) | No. They are computed |
+| Learned router and conformal cutoff (`#p2`) | Yes, a calibration split |
+
+The calibration labels are free on this data. The truth is each photo's GPS tag, so "label 2,000
+calibration queries" (`#p3`) becomes holding images out, not labelling by hand. GeoRanker also
+releases 100,000 training queries with their retrieved candidates (`GeoRanking.parquet`, 93 MB,
+not opened, so which images they come from is not confirmed).
+
+### 3.9 What can be compared with published work
+
+| Part of GeoCache | Comparable? |
+|---|---|
+| End-to-end accuracy at the distance thresholds | Yes, directly |
+| Router quality | Loosely. GeoRouter picks the closer of two finished answers. GeoCache decides before calling the VLM. The oracle row is a fair upper bound |
+| Risk-coverage, error at α (`#p4`) | No published counterpart |
+| Cost | No published counterpart |
+
+**The VLM has to be accounted for.** GeoRouter generates with Gemini-2.5-Flash. The proposal
+names an open-weight 7B model (`#p3`). Img2Loc's results, read through a page summary, fall from
+17.10% to 7.98% within 1 km on Im2GPS3k when GPT-4V is swapped for LLaVA. So the project's own
+always-VLM baseline (`#p4`) is the first reference, and published numbers are the second.
+
+## 4. First measurement: the right/wrong box
+
+GeoRanker's repository holds one file per test set. Each row has the true location, the top 20
+retrieved locations and 10 zero-shot VLM guesses. That is enough to fill the professor's box
+without a GPU, images or an index.
+
+**Method.** "Retrieval" is the first retrieved location. "VLM" is the first guess. An answer is
+right when it lies within the distance of the true location.
+
+**Accuracy, share of queries within each distance:**
+
+| | 1 km | 25 km | 200 km | 750 km | 2,500 km |
+|---|---|---|---|---|---|
+| **Im2GPS3k** retrieval | 13.35 | 34.03 | 45.51 | 61.56 | 78.08 |
+| Im2GPS3k VLM | 11.38 | 33.90 | 48.45 | 64.56 | 78.31 |
+| Im2GPS3k better of the two | 18.62 | 43.14 | 58.59 | 74.74 | 88.22 |
+| **YFCC4k** retrieval | 27.29 | 35.49 | 43.85 | 59.44 | 73.92 |
+| YFCC4k VLM | 6.72 | 19.25 | 31.75 | 50.33 | 65.45 |
+| YFCC4k better of the two | 29.89 | 41.64 | 53.79 | 70.02 | 83.40 |
+
+**The box, VLM then retrieval:**
+
+| | Im2GPS3k, 25 km | YFCC4k, 25 km | Im2GPS3k, 200 km | YFCC4k, 200 km |
+|---|---|---|---|---|
+| right / right | 24.8% | 13.1% | 35.4% | 21.8% |
+| right / wrong | 9.1% | 6.2% | 13.1% | 9.9% |
+| wrong / right | 9.2% | 22.4% | 10.1% | 22.0% |
+| wrong / wrong | 56.9% | 58.4% | 41.4% | 46.2% |
+
+**What it says:**
+
+- **Hit-rate ceiling.** Retrieval is right within 25 km on 34.0% of Im2GPS3k queries and 35.5%
+  of YFCC4k queries. A router that never errs could answer at most that share from the index.
+  This is the number the break-even rate h* will be set against (`#p3`).
+- **Neither path helps on more than half.** Both are wrong within 25 km on 56.9% and 58.4%.
+- **Which is closer.** Retrieval is closer on 49.8% of Im2GPS3k and 59.5% of YFCC4k.
+
+**Scene split, Im2GPS3k only** (the YFCC4k file has no scene columns), within 25 km:
+
+| Scene | Share of queries | Retrieval right | VLM right | Both wrong |
+|---|---|---|---|---|
+| Urban | 53.6% | 45.4% | 45.4% | 45.1% |
+| Natural | 28.2% | 20.9% | 18.7% | 72.7% |
+| Indoor | 18.2% | 20.9% | 23.7% | 67.2% |
+
+The hypothesis rests on well-known places being cheap to retrieve (`#p1`). On this set that
+applies mostly to the urban half.
+
+**Where the queries are**, by four coarse boxes on raw coordinates: Im2GPS3k is 37% Europe, 35%
+Americas, 23% Asia and Oceania, 5% Africa and Middle East. YFCC4k is 43% Americas, 40% Europe,
+15% Asia and Oceania, 3% Africa and Middle East.
+
+**Limits of this measurement:**
+
+- These are computed here. They are not published numbers.
+- Retrieval is the raw nearest neighbour, with no re-ranking. A better retrieval tier would
+  raise the ceiling.
+- The VLM is not named in the GeoRanker README. That the first guess is its best guess is assumed.
+- The files carry no similarity scores. Score-based trust signals need the index.
+- YFCC4k was not checked for overlap with the index. Both come from Flickr.
+
+**To reproduce:**
+
+```
+cd courses/CS-6220/project/analysis
+BASE=https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/GeoRanker/2100e9e7c4b95000e16434c7d1fd4e6a4b8424d6/dataset
+curl -sLO $BASE/im2gps3k/im2gps3k.csv
+curl -sLO $BASE/yfcc4k/yfcc4k.csv
+python3 -I retrieval_vs_vlm.py im2gps3k.csv yfcc4k.csv
+```
+
+The two files are not kept in the vault (40 MB, third-party). Delete them after the run, or keep
+them out of git. Their SHA-256 on Oct 12, 2026:
+
+- `im2gps3k.csv`: `ebe94f6e61c21bb14760a697e860e38720e959272236ad3936223771e4a8faa3`
+- `yfcc4k.csv`: `3064409a4e77c9a76972a338c71b80e7057c99f5dd0767fa5b63a7d3e6aaa094`
+
+`analysis/retrieval_vs_vlm.py` was run from the vault against those files and gave every number
+in this section.
+
+## 5. Recommendation
+
+Make MP16-Pro with Im2GPS3k and YFCC4k the primary setup. Keep Google Landmarks v2 only as the
+landmark-heavy workload (`#p4`), if time allows. This is Claude's recommendation, not a team
+decision.
+
+It changes §4 of the proposal. The presentation is Oct 15 and the revision is due Oct 16
+(`#p3`, `course.md` milestones).
+
+## 6. Against the proposal's schedule
+
+| Plan (`#p3`) | Status on Oct 12 |
+|---|---|
+| Week of Oct 5: environment, GLDv2 subset, always-VLM baseline on 500 images | Not seen in this session. Teammates' work is not visible from this vault |
+| Week of Oct 12: first index of 100k images, oracle-gap test, go/no-go on the agent | Not started. The ready-built index would cover "first index" |
+| Oct 15 presentation, Oct 16 revision | The dataset change belongs in both |
+
+The box in §4 is not the proposal's oracle-gap test. That test is about choosing an encoder per
+image (`#p4`). The box is closer to the oracle-router baseline in the same section.
+
+## 7. Open items
+
+- **Decide** whether MP16-Pro replaces Google Landmarks v2 or sits beside it.
+- **Request access** to `Jia-py/MP16-Pro` on Hugging Face.
+- **Check the PACE ICE storage quota** before planning the 395 GB image download.
+- **Confirm "gcore/ccore"** with teammates.
+- **Confirm the order of the box** in the notes.
+- **Verify GeoRouter's Table 3** and Img2Loc's Table 1 against the PDFs.
+- **Find which VLM** made the released guesses (GeoRanker paper, arXiv 2505.13731).
+- **Check YFCC4k for overlap** with the index. It needs the gated metadata.
+- **Check StreetCLIP's** datasets.
+- **Rewrite §4 Resources** for the Oct 16 revision if the team adopts the change.
+
+## 8. Corrections and limits in this session
+
+For the critique part of the AI documentation. Each is something the AI got wrong, could not do,
+or left unverified.
+
+1. **Index without images.** The first answer said the ready-built index lets the team start
+   without the raw images. The second round found that the index's coordinates sit in a gated
+   metadata file. The claim holds only after access is granted.
+2. **Gating was missed at first.** The file list for MP16-Pro came back without a login, so it
+   looked public. A download attempt showed it is gated.
+3. **A failed check.** A test for whether retrieved images come from the same Flickr account as
+   the query could not run. The retrieved file names carry no account id.
+4. **A script error.** The first scene-split script stopped on the YFCC4k file, which has no
+   scene columns. The split exists for Im2GPS3k only.
+5. **Paper numbers at one remove.** GeoRouter's and Img2Loc's tables were read through an
+   automatic page summariser, not from the PDFs.
+6. **A gap between two numbers.** GeoRouter reports retrieval closer on 71.20% of YFCC4k. The
+   released files give 59.5%. The likely reason is that its retrieval is re-ranked and its VLM
+   is different. That explanation was not tested.
+7. **Unresolved note.** "gcore/ccore" was not matched to a dataset.
+8. **A loose figure.** The answers in the session called the raw images 398 GB. That is the
+   whole repository. The images are about 395 GB.
+9. **Not read.** The original paper for the two test sets, the G3, GeoCLIP, PIGEON and GeoRanker
+   papers themselves, and the PACE documentation.
+
+## 9. Session record
+
+**Tool.** Claude Code (command-line), model Opus 5.5 (`claude-opus-5-5`), in a worktree of this
+vault.
+
+**Context.** `CLAUDE.md` and Claude's memory index loaded automatically. In the session Claude
+opened `group11_project_proposal.pdf` (all five pages) and `course.md`. It did not open the
+lecture decks or `Proposal_AI_Documentation.tex` beyond its section headings.
+
+**Also written.** A memory entry, `cs6220-geocache-project-dataset`, outside the vault. It gives
+later sessions the professor's advice and the dataset pointers.
+
+**Not drafted here.** The strategy and critique items of the rubric must be in the student's own
+words (`course.md`, `ai_documentation_rubric`). §8 is raw material for them, not a draft.
+
+### Round 1
+
+> review the CS6220 project proposal, I am here to now start on the project. The first step is to find a data set. Here are some notes I took in our meeting with the professor.
+>
+> *(the notes in §2, pasted)*
+>
+> Given the advice above, my thought porcess is to look into the related works to see if there is a common dataset used between the related works we have cited. is this a correct path to go down?
+
+Claude read the proposal and `course.md`, then looked up the datasets of five geolocation papers,
+GeoRouter's method and results, and repository stars and forks. Answer: §3.1–§3.5 and §5.
+
+### Round 2
+
+> what is MP16-pro, and how hard would it be to use it as a dataset on our other related works? In the talk with the professor she mentioned something about using a pretrained data set in geolocation to avoid addiitonal work since things like router testing can be zero-shot. Is this still the case?
+
+Claude checked what each repository releases, found the gating, read G3's index script,
+downloaded GeoRanker's two files and computed the box. Answer: §3.5, §3.6, §3.8 and §4.
+
+### Round 3
+
+> so MP16-pro is a dataset that we can use to test the different performances in our pipeline, specifically the router accuracy as well as the entire pipeline, against current leading research?
+
+No new lookups. Answer: MP16-Pro is the index side and the two test sets are the query side;
+§3.9.
+
+### Round 4
+
+> Summarize the findings made in this session, and help me understand the progress I have made in the project.
+
+No new lookups. Answer: the findings so far, §6 and §7.
+
+### Round 5
+
+> What are Im2GPS3k and YFCC4k, and what speicifcally do they test for?
+
+Claude searched for how the two sets were built and computed the scene and region splits.
+Answer: §3.7 and the scene table in §4.
+
+### Round 6
+
+> understood. Now given this session document the progress made for the project.
+
+Claude wrote this entry and `analysis/retrieval_vs_vlm.py`, and re-ran the script from the vault
+to confirm the numbers.
+
+### Round 7
+
+> using the progress made in this session, help me create a brief project overview guide so I have an better understanding of what we are doing and how to do it.
+
+Claude wrote `GeoCache-overview.html` in this folder: the pipeline in one figure, the
+hypothesis and break-even rule, the right/wrong box, the data, and nine steps mapped to the
+proposal's schedule. It uses only the proposal and this entry. No new lookups. The page was
+rendered in light, dark and narrow layouts before it was opened for review.
+
+## 10. Sources
+
+| Source | How it was read | Used for |
+|---|---|---|
+| `group11_project_proposal.pdf` p1–p5 | Opened | The plan this entry is measured against |
+| `course.md` | Opened | Milestone dates, the AI documentation rubric |
+| The student's meeting notes | Pasted by the student | §2 |
+| GeoRouter, arXiv 2603.24376 (HTML v1) | Page summary | §3.2, §3.4 |
+| Img2Loc, arXiv 2403.19584 (HTML v1) | Page summary | §3.2, §3.9 |
+| G3, arXiv 2405.14702 | Search snippets | §3.2, §3.6 |
+| GeoCLIP, arXiv 2309.16020 | Search snippets | §3.2 |
+| PIGEON, CVPR 2024 | Search snippets | §3.2 |
+| GeoRanker, arXiv 2505.13731 | Search snippets | §3.4 |
+| `Applied-Machine-Learning-Lab/G3` on GitHub | README by page summary; `IndexSearch.py` opened (first 150 lines); issue titles | §3.5, §3.6 |
+| `Applied-Machine-Learning-Lab/GeoRanker` on GitHub, commit `2100e9e` | README lines and file tree opened; both test-set files opened and computed on | §3.5, §4 |
+| `VicenteVivan/geo-clip` on GitHub | README lines opened | §3.5 |
+| `zhangjielu321/Img2Loc` on GitHub | README opened | §3.5 |
+| `LukasHaas/PIGEON` on GitHub | README lines opened | §3.5 |
+| `Jia-py/MP16-Pro` on Hugging Face | File list, sizes and gated flag from the API. Contents not opened | §3.6 |
+| `Jia-py/G3-checkpoint` on Hugging Face | File list and sizes from the API; README opened | §3.6 |
+| GitHub star and fork counts | GitHub API, Oct 12, 2026 | §3.5 |
+| Vo, Jacobs and Hays, *Revisiting IM2GPS in the Deep Learning Era*, arXiv 1705.04838 | Abstract page only. It does not describe the test sets | Named as the original source, §3.7 |
+| Later papers describing the test sets (arXiv 2601.00388, 2105.07645, 2412.08907) | Search snippets | §3.7 |
+| PACE ICE storage | Searched. No quota found | §3.6 |
+
+---
+
+# 2026-10-13: does MP16-Pro cover all four sectors?
+
+Written by Claude (Opus 5.5, Claude Code) on Tue Oct 13, 2026, about 12:15 EDT. **This entry is
+AI output.** Nothing in it is from the course materials except where a file in this vault is
+cited. `pN` after a paper means a page of the PDF version listed in §8. The readable version of
+this entry is `GeoCache-dataset-fit.html` in this folder.
+
+**Status.** The Oct 12 recommendation was challenged by the student and re-checked against all
+four related-work sectors. It holds for the index and for Im2GPS3k. It changes for YFCC4k and for
+how the router is tuned. The team has still not decided. Nothing is built.
+
+## 1. What the session was for
+
+The student reviewed the overview guide and did not accept the MP16-Pro conclusion. The request:
+read the related work in all four sectors of the proposal (`group11_project_proposal.pdf#p1`–`p2`)
+and say whether MP16-Pro lets the project address all four. The student stated that the Oct 15
+presentation must identify points of failure in all four sectors and hypothesise why GeoCache can
+do better. That requirement is the student's statement; no vault document was found that
+spells it out.
+
+## 2. The answer
+
+Yes, each sector's claim can be tested on MP16-Pro, but not as a drop-in.
+
+| Sector | Can MP16-Pro carry it? | What it takes |
+|---|---|---|
+| Geolocation | Yes | It is the index Img2Loc, G3 and GeoRouter use, with Im2GPS3k as the test |
+| Routing and caching | Yes, with conditions | The five text papers share no data with any image set. GeoRouter is the only image router and it uses MP16-Pro. The hit rate must be measured without the overlap in §3 |
+| Retrieval at scale | Yes for systems measurements. No for landmark matching | 4.12M vectors is GLDv2's scale. Encoder comparison needs the photos or a subset |
+| Trust and calibration | Yes, with conditions | Run the search yourselves to get scores. Tune and test on photos from one pool, split by photographer |
+
+No dataset covers all four by sharing data with the cited papers. In three of the four sectors
+most of the cited work uses no geolocation data at all.
+
+## 3. New measurement: YFCC4k overlaps the index
+
+Computed from GeoRanker's released files (same files and commit as the Oct 12 entry, §4) with
+`analysis/index_test_overlap.py`. A test photo and an index photo count as the same photo when
+their file names carry the same Flickr photo id.
+
+| | Im2GPS3k | YFCC4k |
+|---|---|---|
+| Test photos | 2,997 | 4,536 |
+| Test photo is itself in the index and is retrieved first | 0 | 467 (10.30%) |
+| First result within 1 m of the truth | 0.00% | 18.61% |
+| Same, own photo removed | 0.00% | 9.08% |
+| Retrieval within 1 / 25 / 200 / 750 / 2500 km, as released | 13.35 / 34.03 / 45.51 / 61.56 / 78.08 | 27.29 / 35.49 / 43.85 / 59.44 / 73.92 |
+| Same, own photo removed | unchanged | 19.05 / 28.51 / 37.81 / 55.00 / 71.05 |
+| Box at 25 km, own photo removed (VLM/retrieval): RR / RW / WR / WW | unchanged | 12.3 / 6.9 / 16.2 / 64.6 |
+
+Example: query `2939073272.jpg` is index photo `86_bc_2939073272.jpg`, rank 1, 0.0 m from the
+truth. The 9.08% that remain within a metre fit other photos by the same person at the same
+spot; the YFCC4k file gives the photographer of each test photo (an unnamed column of Flickr user
+ids) but not of the index photos, so that is not confirmed. Im2GPS3k's 2,997 photos come from 198
+photographers, and the ten most frequent supply 32.6%. YFCC4k's 4,536 come from 3,481, and the
+ten most frequent supply 3.0%.
+
+Img2Loc, G3, GeoRanker and GeoRouter all test on YFCC4k with an MP-16 index. None of their
+texts mentions removing test photos from it (searched for overlap, dedup, duplicate, leak,
+exclude). IM2GPS (2008) removed the test photos and all photos by the same photographers (p3).
+The proposal already commits to deduplicating (`#p4`).
+
+### 3.1 What the overlap is, and what it is not
+
+Added about 13:20 EDT, after the student asked whether the finding meant the VLM was recognising
+photos it had been trained on (Round 9).
+
+It does not. The overlap is between the test photos and the **index**, the photos the search step
+reads while it answers. For 467 test photos the search finds the photo itself and returns its
+saved location. No model is fitted to anything; this is test-set leakage into the index, and it
+inflates the search step, not the VLM.
+
+The check: split YFCC4k by whether the test photo is in the index and score both methods on each
+group. Share within 1 / 25 / 200 / 750 / 2500 km:
+
+| | 467 photos in the index | 4,069 photos not in it |
+|---|---|---|
+| Search, first result | 100 / 100 / 100 / 100 / 100 | 18.95 / 28.09 / 37.40 / 54.78 / 70.93 |
+| VLM, first guess | 7.92 / 23.55 / 34.69 / 52.25 / 68.95 | 6.59 / 18.75 / 31.41 / 50.11 / 65.05 |
+
+The VLM guesses are the file's `zs_gps_lis` column, which Claude reads as zero-shot. GeoRanker's
+paper says its generated candidates come from GPT-4V (p6) and that the prompt holds only the
+query photo (Appendix A, p15). The VLM is about 5 points higher at 25 km on the overlapping
+photos. These files cannot say why.
+
+Whether any model was **trained** on the test photos is a separate question and was not
+measured. G3 uses MP16-Pro "for database construction and model training" (p6). GeoRouter samples
+100K MP16-Pro photos to train its router (p6). So some of the 467 may sit in those training
+sets. The lookup does not depend on it.
+
+## 4. Points of failure found, by sector
+
+### 4.1 Geolocation
+
+| Paper | Where it falls short |
+|---|---|
+| IM2GPS [1] | Precise only where the index is dense; "some ordinary streets or even whole cities might be entirely missing" (p2) |
+| StreetCLIP [2] | Training sets "geographically sparse … biased towards urban or rural scenes" (p1); "strong domain shift" to the benchmarks (p9). Trained on 1.1M Street View images, tests on IM2GPS and Im2GPS3k (p2) |
+| GeoCLIP [3] | Drops the photo index: "not feasible to construct a large gallery of images covering the entire world" (p1). MP-16 for training; Im2GPS3k, GWS15k, YFCC26k for testing (p6) |
+| PIGEON [4] | Weights not released (p11). Earlier models depend on train and test data being alike (p2) |
+| OSV-5M [5] | Says 35% of Im2GPS3k is non-localizable by visual inspection (p2); lists MP-16, Im2GPS3k, YFCC4k as "biased" (p3). No training image within 1 km of a test image (p4) |
+| Img2Loc [6] | VLM on every query (p2, p4). Flat exact index on GPU (p4). 17.10% vs 7.98% within 1 km on Im2GPS3k, GPT-4V vs LLaVA (Table 1, p5) |
+| G3 [7] | "The limitation of G3 is mainly about its efficiency" (A.4, p17). Retrieval "only performs well for image queries with many nearby images stored in the database" (p2) |
+
+**The OSV-5M objection, checked (Round 10, about 13:35 EDT).** The student asked what supports
+"a third of Im2GPS3k may be unanswerable". The answer: one sentence, and Claude's wording was
+stronger than the source.
+
+- **The source.** "a visual inspection suggests that 35% of the images in Im2GPS3k … are
+  non-localizable" (OSV-5M p2). Non-localizable images "lack information that connects them to a
+  specific location or are of too low quality to properly analyze" (p2). The text searched gives
+  no number of photos inspected and no procedure. The authors are arguing for their own dataset.
+- **Compatible, not proof.** Search and the VLM are both wrong on 56.9% of Im2GPS3k at 25 km.
+- **Agrees in direction.** By the file's scene labels, both miss 67.2% of indoor and 72.7% of
+  natural photos at 25 km, against 45.1% of urban ones. Indoor and natural are 46.4% of the set.
+- **Cuts against a literal reading.** At 2,500 km both miss 11.8%, and GeoRouter reports 90.66%
+  (Table 3, p8).
+- **Why coarse scores are high.** One fixed guess, with no photo used, scores at 1 / 25 / 200 /
+  750 / 2,500 km: Paris 0.57 / 2.64 / 2.80 / 13.25 / 35.44; London 0.43 / 1.94 / 3.34 / 11.61 /
+  34.23; New York 0.37 / 3.70 / 5.17 / 9.78 / 16.98. OSV-5M warns that such photos "promote
+  methods that have memorized biases of the training distribution" (p2).
+
+Numbers from `analysis/retrieval_vs_vlm.py im2gps3k.csv --km 25 2500`. How large the share of
+photos that cannot be placed precisely really is has not been measured in anything read here.
+Labelling a random 100 by eye would settle it; not done.
+
+OSV-5M also states the point behind §3: "Without carefully enforcing the spatial separation
+between train and test images, geolocation can reduce to place-recognition" (p4).
+
+### 4.2 Routing and caching
+
+| Paper | Data | Where it falls short |
+|---|---|---|
+| FrugalGPT [8] | Text (HEADLINES, OVERRULING, COQA; p6) | Needs labelled examples "from the same or similar distribution as the test examples" (p10). Scores the cheap model's answer after generating it (p5) |
+| RouteLLM [9] | Text (80k Chatbot Arena battles; MMLU, MT Bench; p2, p4) | "real-world applications may have distributions that differ substantially from these benchmarks"; two models only (p10) |
+| GPTCache [10] | Own sentence pairs, 1,000 queries (p5) | Pays off only at a high hit rate (p4). Threshold 0.7 set by hand; 39 negative hits among 876 (Table 1, p5); "further investigation is required to balance cache hits versus false positives" (p5) |
+| Adaptive-RAG [11] | Six text QA sets (p6) | No data to train its classifier; automatic labels may be wrong (p9) |
+| Self-RAG [12] | Text QA and fact checking (p6) | The generator decides whether to retrieve and must be trained to (p1). A description, not a limit the paper states |
+| GeoRouter [26] | 100K MP16-Pro queries; Im2GPS3k, YFCC4k (p5, p6) | Figure 2 runs "Two Paradigm Inference" before the router (p4). Router is Qwen2-VL-7B with LoRA (p6). It reports the router's own overhead, 0.1054 s per photo and about 65 GiB of GPU memory on Im2GPS3k (Appendix J, p22; Table 8, p21), and not the cost of the two runs before it. 61.61 vs oracle 65.84 average on Im2GPS3k (Table 3, p8) |
+
+### 4.3 Retrieval at scale
+
+| Paper | Where it falls short |
+|---|---|
+| GLDv2 [13] | For landmark recognition and retrieval. The paper text never mentions coordinates (searched). 4.1M train, 762k index, 118k test, of which 99% are out-of-domain (p2, p3). README: about 595 GB (500 × ~1 GB, 100 × ~850 MB, 20 × ~500 MB) |
+| DELG [14] | Local-feature re-ranking: 439.4 GB for ROxf+1M against 7.7 GB for a global feature (table, p13) |
+| FAISS [15] | SIFT1B at 8 bytes per vector: R@10 = 0.376 (p9). Raw vector benchmarks, no downstream task |
+| HNSW [16] | "the loss of the possibility of distributed search" (p11); "excessive memory usage" at larger settings (p6) |
+| CLIP [17] | Nearest neighbour over 1M reference images on IM2GPS (237 photos): 13.9% within 1 km (Table 17, p47) |
+| SigLIP [18] | No geolocation or landmark test in the text (searched) |
+| DINOv2 [19] | Training data includes Google Landmarks v2 train (clean), 1,580,470 images (p4, Table 15) |
+| G3 [7], as an index user | Three concatenated vectors raise "storage demand and retrieval latency"; suggests product quantisation without testing it (A.4, p17). Released index is 38 GB, flat |
+
+### 4.4 Trust and calibration
+
+| Paper | Data | What it assumes or leaves open |
+|---|---|---|
+| Ratio test [22] | 40,000 keypoints (p20) | Threshold 0.8 set by hand: "eliminates 90% of the false matches while discarding less than 5% of the correct matches" (p20). Local keypoints, not whole-image vectors |
+| Meta-recognition [23] | Face, fingerprint, SIFT object recognition, image retrieval (p2) | Theory starts from i.i.d. scores (Theorem 2.1, p5) |
+| OpenMax [24] | 50K ImageNet + 15K open-set + 15K fooling images (p7) | One mean activation vector per known class (p3, p7); an index has no classes |
+| Selective classification [25] | CIFAR-10, CIFAR-100, ImageNet (p2) | Labelled sample drawn i.i.d. from the test distribution (p3) |
+| Conformal risk control [20] | Polyp segmentation with n = 1000, and others (p6) | Exchangeable calibration and test data (p2). "if the risk is non-monotone, then this algorithm does not control the risk" (p2; §2.4, p5) |
+
+**Flag, Claude's reading, unverified.** The proposal bounds the error of "answers given without
+a VLM" (`#p2`). That is a rate among accepted answers. "Wrong and answered from the index",
+counted over all queries, falls as the cutoff rises. The share wrong among index answers is a
+ratio and may not. [25] is the cited paper built for a guarantee of that kind. The owner of
+calibration should confirm which loss is used.
+
+## 5. Recommendation, revised
+
+- **Index:** MP16-Pro.
+- **Main test:** Im2GPS3k, split by photographer into tuning and test halves (about 1,500 each).
+  The proposal's 2,000 calibration queries (`#p3`) do not fit inside it.
+- **Second test:** YFCC4k, reported as released and with overlapping photos removed.
+- **Hard workload:** an OSV-5M test subset, already in the proposal (`#p3`).
+- **GLDv2:** the weakest fit on three of the four sectors. No geolocation paper read uses it as an index or a test set, it
+  ships no coordinates, it is larger, and DINOv2 was trained on part of it.
+
+This is Claude's recommendation, not a team decision.
+
+## 6. Open items, updated
+
+Closed since Oct 12:
+
+- GeoRouter's Table 3 and Img2Loc's Table 1 were read from the PDFs. The Oct 12 numbers match.
+- StreetCLIP's data: 1.1M Street View images for training; IM2GPS and Im2GPS3k for testing.
+- YFCC4k overlap: measured for identical photos (§3).
+
+Still open:
+
+- Whether other photos by the same photographers are in the index. Needs the gated metadata.
+- Whether Img2Loc's and G3's own runs had the overlap.
+- Which VLM made GeoRanker's released guesses. Narrowed in Round 9: the paper says GPT-4V
+  generates its candidates (p6) and Qwen2-VL-7B is the ranker's backbone. The released file does
+  not label `zs_gps_lis`, so the link to GPT-4V is the paper's statement plus the column name.
+- Whether any model was trained on the test photos (§3.1).
+- OSV-5M's download size and whether it ships an index.
+- Which index OSV-5M test photos are searched against, and how often an MP16-Pro index hits on
+  street-view photos (Round 11).
+- Whether the embedding agent and the two or three search models in the proposal (`#p2`) stay in
+  scope. G3's ready-built index serves G3's own search model only (Round 11).
+- The Oct 12 items on Hugging Face access, the PACE quota, "gcore/ccore" and the box order.
+
+## 7. Corrections and limits in this session
+
+1. **The Oct 12 recommendation was checked against one sector.** The student caught this.
+2. **YFCC4k was recommended as a main test without an overlap check.** The Oct 12 entry listed the
+   check as open and said it needed gated metadata. Identical photos could be found without it,
+   from photo ids in the file names.
+3. **The Oct 12 tuning plan was wrong.** It suggested tuning the router on MP16-Pro photos held
+   out of the index. [20] and [25] assume tuning and test data from one distribution.
+4. **The Oct 12 gap is better explained, still not tested.** GeoRouter's retrieval is GeoRanker
+   (p6), which scores 18.42 / 43.14 on Im2GPS3k at 1 / 25 km against 13.35 / 34.03 for the raw
+   first result. The YFCC4k overlap adds to it.
+5. **Papers were searched, not read end to end.** For each paper Claude read the abstract and
+   the passages on data, limits and assumptions that keyword searches returned. Quotes come
+   from text extracted from the PDFs and should be checked against the page before use.
+6. **Cut-off quote.** StreetCLIP's own limitation sentence (p9) was truncated by the search.
+7. **First version of a claim was too weak, then fixed.** The page first said DINOv2's training
+   data "contains Google Landmarks". Table 15 names GLDv2 train (clean), 1.58M images.
+8. **A script error.** The first overlap script assumed an `AUTHOR` column in both files. YFCC4k
+   has none.
+9. **Not checked.** OSV-5M's size and artefacts, a ready-made GLDv2 index, PACE storage.
+10. **The page did not say what the overlap was.** Section 3 of `GeoCache-dataset-fit.html` gave
+    the counts without stating the mechanism. The student read it as the VLM recalling training
+    photos. The section was rewritten in Round 9 to state the finding first (§3.1).
+11. **A wrong statement about YFCC4k.** Item 8 and the page said the YFCC4k file has no
+    photographer column. It has one without a header: Flickr user ids for all 4,536 rows. The
+    script now finds it. The index photos still carry no photographer in these files.
+12. **A claim stated more strongly than its source.** The page said a third of Im2GPS3k "may be
+    unanswerable by any method" and that this "matches" the Oct 12 box. The source is one
+    sentence in OSV-5M about photos that cannot be located precisely, and the box is only
+    compatible with it (§4.1). The page now says so.
+13. **"All four trust signals need scores" was wrong.** The proposal's four signals are top-1
+    similarity, a ratio test, geographic agreement of the top-k coordinates, and a GEV match
+    probability (`group11_project_proposal.pdf#p2`). Three need similarity scores. Geographic
+    agreement needs only the retrieved coordinates, which the released files hold. Found in
+    Round 11; the page is corrected. The signal has not been tried.
+14. **Two side-thread answers left out parts of the proposal.** Claude told the student that no
+    VLM had been confirmed from the proposal, and that GeoCache has three models of which the
+    team fits one. The proposal names an open-weight VLM, e.g. Qwen2.5-VL-7B (`#p3`), and has an
+    embedding agent and two or three search models, each with its own index (`#p2`). Claude had
+    answered from the session's notes without re-reading the proposal. Recorded under Round 11.
+15. **"GeoRouter reports no cost" was wrong.** The Round 8 search looked for latency, inference
+    time and API cost and found none. The paper has an "Inference Overhead Analysis" (Appendix J,
+    p22; Table 8, p21) for the router itself: 0.1054 s per photo and about 65 GiB of GPU memory
+    on Im2GPS3k. What it leaves out is the cost of running search and the VLM on every photo
+    first. Found in Round 14 with a wider search (cost, runtime, overhead). §4.2, the Oct 12
+    entry, the page and the team brief are corrected.
+16. **A wrong page number.** G3's limitations section (A.4) is on p17 of the v2 PDF, not p16.
+    Corrected in §4.1, §4.3, the page and the team brief (Round 14).
+17. **"No geolocation paper read uses GLDv2" was too broad.** PIGEON's second model, PIGEOTTO,
+    adds 340,579 GLDv2 photos to its training data (p8). None of the papers read uses GLDv2 as
+    an index or a test set. Corrected in §5, the Oct 12 entry, both pages and the team brief
+    (Round 14).
+18. **The team brief named the wrong index.** It said the 467 overlapping YFCC4k photos are in
+    "the MP-16 index". GeoRanker's database is MP16-Pro (p3). Corrected in the brief (Round 14).
+
+## 8. Session record
+
+**Tool.** Claude Code (command-line), model Opus 5.5 (`claude-opus-5-5`), same worktree. The
+session continued from Oct 12 after its context was compacted.
+
+**Context.** `CLAUDE.md`, Claude's memory index, a summary of the Oct 12 rounds, this file, and
+`analysis/retrieval_vs_vlm.py`. Claude re-read the proposal's text (all five pages).
+
+### Round 8
+
+> After reviewing your guideline, I do not believe the conclusion reached for MP16-pro was properly considered. Read through all of the related works in the 4 sections in the project proposal: geolocation, routing & caching, retrival at scale, and trust and calibaration. The presentation that will occur in 2 days requires our group to identify points of failure in all 4 sectors, and to hypothesis why our created pipeline can perform better. Will the MP16-pro database allow us to tackle all 4 of these sectors?
+
+*(The message contained this text twice.)*
+
+Claude confirmed 22 arXiv ids against the arXiv API, downloaded the 25 papers cited in the four
+sectors and the GeoRanker paper as PDFs, extracted their text, and searched each for its data, limits and
+assumptions. It then measured the YFCC4k overlap from the files already downloaded on Oct 12,
+wrote `analysis/index_test_overlap.py` and `GeoCache-dataset-fit.html`, corrected the data
+section of `GeoCache-overview.html`, and wrote this entry. The page was rendered at desktop and
+phone widths before it was opened for review.
+
+### Round 9
+
+Sent as a comment on the heading "3. The overlap in YFCC4k" of `GeoCache-dataset-fit.html`, about
+13:00 EDT:
+
+> I'm not sure I understand the finding you expressed in this section. Is it that YFCC4k tests are bloated because many accurate findings are just the vlm recognizing a past picture it used to train with, and as a result overfitting it to the exposed pictures?
+
+Claude answered no: the scores are inflated, but by the search step looking up a stored copy of
+the test photo, not by the VLM and not through training. It split YFCC4k by whether the test
+photo is in the index and scored search and the VLM on each group (§3.1), checked three passages
+in the G3, GeoRouter and GeoRanker PDFs, added the split to `analysis/index_test_overlap.py`,
+rewrote section 3 of the page, and corrected the photographer statement (§7, item 11).
+
+### Round 10
+
+Sent as a comment on the note "Expect the OSV-5M objection" in section 4 of the page, about
+13:25 EDT:
+
+> Elaborate on this point for me. What is Im2GPS3k, what is OSV-5M, and why might a third of Im2GPS3k be unanswerable? what supports your claim.
+
+Claude re-read the OSV-5M passages (p1, p2, p4), found that the figure rests on one sentence,
+and tested it against the released Im2GPS3k file: the scene split, the box at 2,500 km, and a
+fixed-guess baseline added to `analysis/retrieval_vs_vlm.py`. It replaced the note with a
+sub-section that defines both datasets, lists the evidence for and against, and corrects its own
+wording (§4.1 and §7, item 12).
+
+### Round 11
+
+Five questions asked in a side thread (`/btw`), 13:42 to 14:30 EDT. Answers were given in the
+terminal only; no page was written.
+
+> is both Im2GPS3k and OSV-5M a test that can be used to benchmark GeoCache?
+
+> Here then is my understanding. We use MP16-pro to train and test for Im2GPS3k for comparisons on other papers, but then separate we should train and test on OSV-5M since it may be a more fruitful dataset and can help us understand the performance of our router better?
+
+> I'm confused. so MP16-pro is not a dataset that the model trains on?
+
+> what is the difference between the search model and the VLM we will need to use.
+
+> is the search model then what we are using in combination to the accuracy signals in our router?
+
+A sixth message, about 14:33 EDT, asked for this record:
+
+> I understand the process now. Can you consolodate the progress made in this fork and add it to the main session's progress log.
+
+What Claude answered, in short:
+
+- **Both tests are usable and do different jobs.** Im2GPS3k is the comparison test (Img2Loc, G3
+  and GeoRouter report on it). An OSV-5M subset is the hard workload. OSV-5M has 4,894,685
+  training and 210,122 test images (p3) and reports its own nearest-neighbour baseline with
+  FAISS (Table 7, p8; values not read).
+- **Roles.** MP16-Pro is the index, and also what G3's authors trained their search model on
+  (p6); the team trains nothing on it. The VLM is only prompted. The router is the one part the
+  team fits, on the tuning half of Im2GPS3k.
+- **OSV-5M forces a choice of index:** keep the MP16-Pro index (hit rate on street-view photos
+  not checked) or build one from OSV-5M's training photos (none within 1 km of a test photo, p4).
+  A cutoff tuned on Im2GPS3k carries no guarantee over to OSV-5M.
+- **Search model against VLM.** The search model turns a photo into a vector and returns the
+  saved locations of the closest index photos. The VLM writes coordinates itself and needs no
+  index. On Im2GPS3k at 25 km, search alone is right on 9.2% of photos and the VLM alone on 9.1%.
+- **Router.** Its trust signals are computed from the search result, before any VLM call
+  (`group11_project_proposal.pdf#p2`). This is where §7, item 13 was found.
+
+**Two of those answers were incomplete.** Found about 14:40 EDT, when the side thread re-read the
+proposal to write this record (§7, item 14):
+
+- **The proposal does name a VLM.** The side thread said none had been confirmed. The resources
+  table lists "An open-weight VLM (e.g. Qwen2.5-VL-7B) served with vLLM" (`#p3`).
+- **The proposal has a fourth component, and more than one search model.** The side thread said
+  GeoCache has three models and the team fits only the router. The proposal also has an
+  embedding agent, "a small classifier over a cheap embedding" that "proposes the best index for
+  each image" (`#p2`), and a store with "One FAISS index per embedding (two or three of SigLIP,
+  DINOv2, and StreetCLIP)" (`#p2`). So the team would fit the agent as well as the router. G3's
+  ready-built index covers G3's own search model only, which is not one of those three. Each of
+  the proposal's search models needs its own index built from the photos, or from a subset.
+
+The one-line description of the GEV signal given in the side thread ("does the best score stand
+out from the rest of the scores") is Claude's gloss. The proposal only names the signal.
+
+**Pages after this round.** `GeoCache-overview.html` already covered the agent under the heading
+"Choosing an encoder per photo". The main session added the proposal's own name for it
+(embedding agent), the one-index-per-model requirement, and the proposal's example VLM to that
+page, about 14:45 EDT. `GeoCache-dataset-fit.html` got the trust-signal correction (§7, item 13).
+
+### Round 12
+
+> push everything and pull into local main
+
+Housekeeping, no project content. Claude committed this file, the two pages and the two scripts
+in `analysis/`, pushed the commit to `main` on GitHub, and moved the local `main` branch up to
+it. The working copies of the pages in `.lavish/` are ignored by git and were not committed.
+
+### Round 13
+
+About 16:10 EDT:
+
+> condense the information made in the progress file into valuable points that are nessecary for my teammates to know, include emphasis on topics in dataset selection, test selection (why we chose Im2GPS3k over YFCC4k), and what the next steps are.
+
+Claude wrote a team brief as a shared Claude Docs document, "GeoCache team brief: dataset and
+tests" (<https://claude.ai/artifact/JmroDMKHsQFeQKxcFYTpi9>). It is private until the student
+shares it, and it is not a file in this vault. Its six sections are the dataset, the tests, the
+first numbers, what changes in the build, next steps, and sources and caveats.
+
+Everything in it is condensed from the two entries above. No new measurement was made. Claude
+checked that the ten links it cites resolve, and re-checked three proposal page numbers with
+`bin/find.py`: the 2,000 calibration queries (`#p3`), deduplication (`#p4`) and the break-even
+rate (`#p3`).
+
+Where the brief's wording differs from the prompt:
+
+- **"Why we chose".** This file records Im2GPS3k as Claude's recommendation, with the team
+  undecided (§5). The brief says "proposed" and lists the decision first under next steps.
+- **YFCC4k is not dropped.** It stays as a second test, reported as released and with the 467
+  overlapping photos removed.
+
+One sentence was softened after a re-read: the brief first said the released VLM guesses come
+from a model that "is stronger than ours will be". That has not been measured. It now says
+"probably stronger".
+
+### Round 14
+
+About 22:15 EDT:
+
+> Generate a pdf for me that provides a summary of every single paper the team brief referenced. Ensure that the summary has enough information for me to properly understand the reason for a paper's reference in the team brief.
+
+Claude wrote `GeoCache-paper-summaries.pdf` (15 pages; its print source is
+`GeoCache-paper-summaries.html`, printed with headless Chrome). It has one card for each of the
+21 papers the brief cites, grouped by the proposal's four sectors: what the paper does, what the
+brief takes from it, why that matters for GeoCache, and what to keep in mind. GeoRanker is
+included although it is not in the proposal. The two papers behind the GEV signal ([23], [24])
+are included although the brief names only the signal.
+
+**How it was checked.** For each paper Claude re-read the abstract and re-ran keyword searches
+on the text extracted in Round 8, and checked every quote and number in the PDF against that
+text. Venues are copied from the proposal's bibliography (`group11_project_proposal.pdf#p4`–`p5`).
+The Google Landmarks v2 README was read for its metadata fields: photo ids, links, landmark ids,
+attribution and categories, and no coordinates. No paper was read end to end.
+
+**What the check found.** Four details in the team brief and in this file were wrong or loose
+(§7, items 15–18): GeoRouter does report its router's own overhead; G3's limitations are on p17;
+PIGEON trains on some GLDv2 photos; and the 467 overlapping photos are in the MP16-Pro index. The
+brief, both pages and this file are corrected.
+
+**A caveat added to the brief.** GeoRouter's ablation "w/o g_gen" leaves the VLM's prediction out
+of the router's prompt and averages 60.25 on Im2GPS3k, against 61.60 for the full router, 59.24
+for generation only and 56.90 for retrieval only (Table 2, p7). So routing before the VLM
+answers is not untested in that paper. What GeoCache adds is using the decision to skip the
+call, with a cost target and an error bound; that framing is Claude's. One sentence on this was
+added to the brief's build section.
+
+**New, and not in the brief.** GeoRanker's limitations section says its ranking stage adds
+inference cost and suggests that "if the top-k candidates are already geographically
+concentrated, the ranking step can be skipped" (K, p20). That is the idea behind the proposal's
+geographic-agreement signal (`#p2`), proposed by those authors and not tested by them. Reading it
+as support for that signal is Claude's.
+
+**Other facts first recorded here.** G3 reports 16.65 / 40.94 / 55.56 / 71.24 / 84.68 on Im2GPS3k
+(Table 7, p17) and says 4.12 million of MP-16's 4.72 million photos are still available (p6).
+GeoRanker reports 18.79 / 45.05 / 61.49 / 76.31 / 89.29 on Im2GPS3k (Table 1, p7) and uses 12
+retrieved and 3 generated candidates there (p6). GeoCLIP reports 14.11 / 34.47 / 50.65 / 69.67 /
+83.82 (p7). PIGEOTTO reports 11.3 / 36.7 / 53.8 / 72.4 / 85.3 (Table 3, p10) and trains on
+4,166,186 MP-16 photos plus 340,579 GLDv2 photos (p8). GeoRouter's prompt holds both
+predictions (p4). G3 gives its VLM token use for Im2GPS3k as 5.1M input ($51) and 2.16M output
+($64.80) (Table 6, p15); about 4 cents a photo is Claude's arithmetic on those figures.
+
+**From a separate session.** Claude's saved notes show that another session on Oct 13 read G3
+and GeoRouter end to end and tried the geographic-agreement signal on the released files. That
+session did not write to this file. The ablation and the two cost facts above were first noted
+there; Claude re-checked each against the PDF text before using it. The agreement-signal numbers
+from that session were not re-run here and are not recorded in this entry.
+
+**During this round** the review window of `GeoCache-overview.html` was closed or disconnected.
+Claude did not reopen it.
+
+### Round 15
+
+About 22:45 EDT:
+
+> push these changes and pull them into the local main
+
+Housekeeping, no project content. Claude committed this file, the two corrected pages, and the
+paper-summaries PDF with its print source, pushed the commit to `main` on GitHub, and moved the
+local `main` branch up to it.
+
+**Sources.** arXiv PDFs: 2302.00275v1, 2309.16020v2, 2307.05845v6, 2404.18873v1, 2403.19584v1,
+2405.14702v2, 2305.05176v1, 2406.18665v4, 2403.14403v2, 2310.11511v1, 2004.01804v2,
+2001.05027v4, 1702.08734v1, 1603.09320v4, 2103.00020v1, 2303.15343v4, 2304.07193v2,
+2208.02814v4, 1511.06233v1, 1705.08500v2, 2603.24376v1, 2505.13731v4. Others: IM2GPS from the
+CMU project page; GPTCache from the ACL Anthology (2023.nlposs-1.24); Lowe 2004 from the
+author's UBC page; meta-recognition as the author's preprint. GLDv2 archive sizes from the
+`cvdfoundation/google-landmark` README. Reference [21] is a baseline and belongs to no sector;
+it was not read.
+
+**Not drafted here.** Which failure points to present and how to word the hypothesis are the
+team's. §4 is evidence for them, not slide text.
+
+---
+
+# 2026-10-13, afternoon: G3 and GeoRouter read in full; agreement signal tried
+
+Backfilled late on Oct 13. **Prompts not recorded.** This session ran apart from the Oct 13 entry
+above and did not write to the log. Its prompts are in the Claude Code transcript of session
+`f0899141-48b5-40a8-9edb-764b5878578f`, which only Joseph can read out. Recover them before the
+AI documentation is assembled.
+
+What is known comes from Claude's saved notes, not the transcript. Joseph asked whether routing
+before the VLM is "that much" cheaper and whether the proposal is justified; that is a paraphrase,
+not the prompt. The session read G3 and GeoRouter end to end and tried the geographic-agreement
+signal. Its findings on the two papers were re-checked against the PDFs in Round 14. Its script,
+left in a temporary folder, was recovered and re-run in the next entry (§2).
+
+---
+
+# 2026-10-13, late evening: the decision record
+
+Written by Claude (Opus 5.5, Claude Code) on Tue Oct 13, 2026, about 23:00 EDT, in a new session
+and a different worktree from the two entries above. **This entry is AI output.**
+
+**Status.** The decisions so far are collected in one document. One measurement that an earlier
+session made and did not record is recorded here for the first time (§2). The team has still not
+decided on the data plan. No pipeline code is recorded in this vault or in the team repository.
+
+## 1. What was made
+
+A Claude Docs document, "GeoCache project progress: decision record"
+(<https://claude.ai/artifact/3LSTuthCtDuZobKpuszoMd>). It is private until the student shares
+it, and it is not a file in this vault. The student asked for a document without naming a
+format; Claude chose the same form as the team brief (Round 13). Its sections:
+
+- a decision log of 16 rows, each with a status the team can change;
+- how the design was decided (rows 1–8), from `Proposal_AI_Documentation.tex` and the proposal;
+- how the data plan, the tests and the router plan were reached (rows 9–16), from the two
+  entries above;
+- nine open decisions;
+- sources.
+
+**How a status was assigned.** "Decided" is used for what the submitted proposal states (rows
+1–8) and for two working rules the student set: choose data the related work shares (Round 1),
+and check a project-wide choice against all four sectors (Round 8). "Proposed" is used for the
+recommendations in §5 of the Oct 13 entry and §3.4 of the Oct 12 entry (rows 11–16). The prompt
+asked for "all major decisions made". This file records rows 11–16 as Claude's recommendations
+with the team undecided, so the document does not call them decided.
+
+## 2. The geographic-agreement signal, recorded
+
+Round 14 noted that a separate session on Oct 13 had tried the proposal's geographic-agreement
+signal (`group11_project_proposal.pdf#p2`) and had not written to this file. Its script was found
+in that session's temporary folder, copied to `analysis/agreement_router.py` unchanged, and
+re-run here. The numbers below are from this re-run.
+
+**Method.** The score of a photo is how many of the retrieved locations ranked 2 to 10 lie within
+25 km of the first one. The photo is answered from the index when its score is at or above a
+cutoff, and by the VLM's first guess otherwise. "Wrong" means more than 25 km from the truth. On
+YFCC4k the test photo's own copy is removed from its results first (467 photos). The data are
+GeoRanker's two released files, as in §4 of the Oct 12 entry.
+
+**The score separates right from wrong index answers:**
+
+| Score | Im2GPS3k photos | Index right | VLM right | YFCC4k photos | Index right | VLM right |
+|---|---|---|---|---|---|---|
+| 9 | 374 | 96.5% | 93.0% | 270 | 98.5% | 80.0% |
+| 8 | 152 | 92.8% | 84.9% | 124 | 92.7% | 69.4% |
+| 7 | 95 | 86.3% | 69.5% | 96 | 92.7% | 47.9% |
+| 6 | 85 | 78.8% | 63.5% | 116 | 79.3% | 40.5% |
+| 5 | 84 | 75.0% | 57.1% | 109 | 74.3% | 37.6% |
+| 4 | 90 | 62.2% | 45.6% | 120 | 59.2% | 32.5% |
+| 3 | 128 | 46.9% | 36.7% | 188 | 60.1% | 25.0% |
+| 2 | 171 | 43.3% | 26.9% | 267 | 39.0% | 16.5% |
+| 1 | 357 | 18.8% | 18.5% | 543 | 27.1% | 12.3% |
+| 0 | 1,461 | 3.4% | 11.7% | 2,703 | 8.0% | 8.9% |
+
+**Lowest cutoff whose index answers are wrong at most α of the time,** chosen on all photos of
+the set (in-sample):
+
+| | α = 5% | α = 10% | α = 20% |
+|---|---|---|---|
+| Im2GPS3k, answered from the index (their error) | 17.6% (4.6%) | 26.4% (9.6%) | 33.6% (17.7%) |
+| Im2GPS3k, mixed accuracy within 25 km | 34.73 | 36.20 | 37.14 |
+| YFCC4k, answered from the index (their error) | 10.8% (4.1%) | 13.4% (7.3%) | 22.6% (19.2%) |
+| YFCC4k, mixed accuracy within 25 km | 21.94 | 22.93 | 25.97 |
+
+Always-VLM is 33.90 within 25 km on Im2GPS3k and 19.25 on YFCC4k. Always-index is 34.03 and
+28.51 (own photo removed).
+
+**Cutoff chosen on half the photographers and applied to the other half,** both directions,
+share answered from the index (their error):
+
+| | α = 5% | α = 10% | α = 20% |
+|---|---|---|---|
+| Im2GPS3k, halves of 1,590 and 1,407 | 11.2% (2.5%), 19.1% (5.3%) | 24.4% (9.3%), 28.1% (9.8%) | 31.3% (18.1%), 35.7% (17.3%) |
+| YFCC4k, halves of 2,277 and 2,259 | 8.4% (2.1%), 10.9% (5.2%) | 15.6% (10.2%), 13.6% (8.1%) | 22.1% (19.2%), 23.0% (19.1%) |
+
+The error went above α in three of the twelve cases: 5.3% and 5.2% at α = 5%, and 10.2% at
+α = 10%.
+
+**Limits:**
+
+- The cutoff is a plain threshold on one signal. It is not conformal risk control and carries no
+  guarantee.
+- The search results and the VLM guesses are GeoRanker's, not the team's.
+- The break-even rate h* is not measured, so this says nothing yet about cost.
+- Claude's saved notes from the other session also give a result at 1 km and a split by scene.
+  The saved script does not print them and they were not re-run, so they are not recorded here.
+
+**To reproduce,** with the two files from §4 of the Oct 12 entry:
+
+```
+python3 -I agreement_router.py im2gps3k.csv yfcc4k.csv
+```
+
+## 3. Checks made for the document
+
+- `analysis/retrieval_vs_vlm.py` and `analysis/index_test_overlap.py` were re-run against the two
+  data files. Every number in §4 of the Oct 12 entry and §3 of the Oct 13 entry matched. The
+  files' SHA-256 values match those in the Oct 12 entry.
+- The team repository, `pascalbermeo/GeoCache` on GitHub (private), was read through the GitHub
+  API: one commit, `2031694`, 2026-10-08, "Initial commit".
+- The AI draft `Group11_Proposal_GeoCache.docx` was searched for the data it names: Google
+  Landmarks v2 as index data; the GLDv2 test split, an OSV-5M street-level subset, Im2GPS3k and
+  team photos as test data.
+
+## 4. Corrections and limits in this session
+
+1. **Papers were not reopened.** Every paper claim and page number in the document is carried
+   over from the two entries above.
+2. **Not reopened either:** the team brief, `GeoCache-overview.html`,
+   `GeoCache-dataset-fit.html` and `GeoCache-paper-summaries.pdf`.
+3. **A reading, not a quote.** The document says the AI documentation "records no check of which
+   data the geolocation papers use". `Proposal_AI_Documentation.tex` says the AI used no web
+   search in any round and named papers from memory. That no such check happened is Claude's
+   reading of it.
+4. **Who asked is not recorded.** The AI documentation's Appendix B says Round 7 of the proposal
+   session moved the tool-using VLM agent to a stretch goal. It does not say who asked for that.
+5. **The name in the document.** "Joseph" is taken from the student name in
+   `Proposal_AI_Documentation.tex`.
+6. **A fact from another session.** That the team repository exists came from a note Claude
+   saved in a parallel session the same evening. It was checked against GitHub before use (§3).
+7. **A loose statement.** In Round 16 Claude told the student that "nothing is built". The vault
+   and the team repository show no pipeline code; teammates' work kept elsewhere is not visible
+   from here. The document says "no pipeline code is recorded".
+
+## 5. Session record
+
+**Tool.** Claude Code (command-line), model Opus 5.5 (`claude-opus-5-5`), in a worktree of this
+vault; the Claude Docs connector for the document.
+
+**Context.** `CLAUDE.md` and Claude's memory index loaded automatically. Claude opened this file
+(all of it), its saved note on the project, `group11_project_proposal.pdf` (all five pages),
+`Proposal_AI_Documentation.tex` (all of it), and the project milestones in `course.md`.
+
+### Round 16
+
+> update yourself on the current progress made on GeoCache, the CS6220 project,
+
+Claude read this file, its saved note and the milestones, checked that the worktree matched
+`main`, and gave a summary in the terminal: the recommendation, the findings behind it, what is
+in the vault, and loose ends. It found the agreement-signal script still on disk in another
+session's temporary folder.
+
+### Round 17
+
+> Using the materials at hand, let's create an official project progress document. This document should hold all major decisions made, and a summary of how the decisions were made.
+
+Claude wrote the document in §1, section by section, re-ran the three scripts (§2, §3), copied
+`agreement_router.py` into `analysis/`, and wrote this entry. Nothing was committed or pushed.
+
+### Round 18
+
+> remove individual citations in the project progress record. There is no need to say Joseph did this or that. Be objective about the actions and progress made instead.
+
+Claude edited the document only; this file keeps its attributions because it is the project's
+AI-use record. In the document:
+
+- The decision log's "By" column (Team, Joseph, Claude) was removed. The note under the table
+  now gives each group of rows its basis: the proposal (rows 1–8), the instructor's Oct 8 advice
+  and the presentation's four-sector scope (rows 9–10), and the Oct 12 and Oct 13 dataset
+  reviews (rows 11–16). The status dropdowns were left as they were.
+- Sentences naming who asked, proposed, found or recommended something were reworded in the
+  passive or as plain statements of what happened, in the lead and in the design, data, router,
+  open-decision and source sections.
+- Statements marked "Claude's reading" are now marked "Interpretation", so judgments are still
+  told apart from sourced facts.
+- One line still names the AI tool, the "AI use" note under Sources, because the project must
+  document its AI use (`group11_project_proposal.pdf#p3`). That is a disclosure, not credit for
+  an action.
+
+A search of the document for "Joseph" finds nothing, and "Claude" appears only in the "AI use"
+note. Item 5 of §4 above no longer applies to the document: it no longer uses the name.
+
+**Not drafted here.** Whether rows 11–16 are adopted is the team's decision. The document lists
+them as proposed until a teammate changes the status.
+
+---
+
+# 2026-10-13, late evening, second session: the team repository
+
+Written by Claude (Opus 5.5, Claude Code) on Tue Oct 13, 2026, about 23:30 EDT. **This entry is
+AI output.** This session ran at the same time as the one above, from a different worktree, and
+opened with the same prompt. Its rounds are numbered 19–22 to follow on from Round 18.
+
+- **Task:** organising the team repository.
+- **Tool:** Claude Code (command line), model Opus 5.5 (`claude-opus-5-5`), from
+  <https://claude.com/claude-code>. It used the Claude Docs connector to export the team brief,
+  and the GitHub CLI (`gh`) to find and clone this repository.
+- **Context:** Claude Code's instructions and saved notes for Joseph's notes folder, which load
+  automatically; the Oct 12 and Oct 13 entries above; `course.md`; proposal p1–p3 and syllabus
+  slides 16–25 (text extracted); the course's AI documentation template; this repository.
+
+### Round 19
+
+> update yourself on the current progress made on GeoCache, the CS6220 project,
+
+Claude read the progress log, the course milestones and its saved notes, and checked the other
+copies of Joseph's notes folder for unrecorded work. It found the agreement-signal script still
+in a temporary folder. Answer: a status summary. Nothing was written.
+
+### Round 20
+
+> Let's begin actually making progress for the project. I have a project github shared with my teammates, how should I organize the work done from here on out?
+
+Claude found this repository (`pascalbermeo/GeoCache`: one commit, a two-line README), read
+proposal p1–p3 and syllabus slides 16–23, and recommended:
+
+- the repository holds code, results, findings and AI logs; personal notes stay outside it;
+- a clone beside the notes folder, not inside it;
+- a layout with one package per component of the proposal;
+- a routine of one GitHub issue per task, branches merged by pull request, and one AI log per
+  member.
+
+### Round 21
+
+> remove the issues routine from your actionable items, that is not something we as a team as discussed yet.
+
+Claude dropped the issues routine. For the same reason it also narrowed the branch-and-pull-request
+rule and the AI log to Joseph's own work, and asked whether to restore either.
+
+### Round 22
+
+> extend the AI log for all team members, keep the branches and pr rule to just me.
+
+Claude cloned the repository and, on the branch `project-layout`, wrote:
+
+- the layout: `geocache/` with one package per component, `.gitignore`, the README;
+- `data/README.md`, with sources, sizes and checksums;
+- the three analysis scripts in `analysis/`, re-run, with their outputs in `results/`;
+- the team brief, exported from Claude Docs at revision 18, and the paper-summaries PDF, in
+  `docs/findings/`;
+- the proposal PDF in `docs/proposal/`;
+- this folder: the format, and one file per member.
+
+Midway, Claude found that the parallel session had added the late-evening entry above to the
+progress log in its own worktree, uncommitted. This file copies the progress log as it stood at
+23:06 on Oct 13, that entry included, so the entries above it are unchanged copies. Claude also
+updated its saved notes outside the repository.
+
+### Round 23
+
+> I believe the team brief and the new document generated, which is the official project progress sheet, tracks the same things. Retract the team brief and the use project progress sheet instead.
+
+Claude retracted the team brief and put the decision record in its place:
+
+- **Repository:** the brief's export was removed from `docs/findings/`. The decision record,
+  exported at revision 48, is now `docs/findings/decision-record-2026-10-13.md`, and the README
+  and `data/README.md` point to it.
+- **The brief in Claude Docs:** a notice at the top says it was retracted on Oct 13 and replaced
+  by the decision record. It was not deleted.
+- **The decision record in Claude Docs:** its last line linked to the brief. The link was
+  removed.
+
+### Round 24
+
+> update the framing around the paper summaries, then push the changes to project-layout.
+
+Claude rewrote the framing of the paper summaries around the decision record, in their print
+source (`GeoCache-paper-summaries.html`, in Joseph's notes), and reprinted the PDF:
+
+- The title, subtitle and "Companion to" line name the decision record. On every card, "What
+  the brief takes from it" is now "What the project takes from it".
+- Each sentence that cited the brief now points to the decision record, with a row number,
+  where the record states the point; to the Oct 13 review of failure points where only that
+  has it; or states the point directly. Phrases quoted from the brief were removed.
+- The authorship line and the "My reading" labels are neutral, as in the decision record: one
+  AI-use line, and "Interpretation" for inferences.
+
+The new PDF replaced `docs/findings/paper-summaries.pdf`, and Claude pushed the branch
+`project-layout` to the team repository. No pull request was opened.
+
+### Checked and corrected
+
+- **A team rule proposed without asking.** Round 20 recommended a GitHub-issue routine for the
+  whole team. Joseph removed it because the team had not discussed it.
+- **The repository was missed at first.** Listing Joseph's own repositories did not show it,
+  because a teammate owns it. Listing the repositories Joseph collaborates on found it.
+- **Numbers reproduced.** The three scripts were re-run on files whose SHA-256 matched the Oct 12
+  record. Every number matched the Oct 12 and Oct 13 entries and §2 of the late-evening entry.
+- **A summary stated too broadly.** Claude's saved notes said the split by photographer "held at
+  10%". One YFCC4k half reached 10.2%, as §2 of the late-evening entry also records.
+- **Two sessions on one task.** Both sessions re-ran the same scripts and recorded the agreement
+  signal; only the late-evening entry keeps the tables.
+- **A tool failure.** Claude's PDF viewer could not open the proposal because a system library is
+  missing. The text was extracted with `pypdf` instead.
+- **An edit kept a stale link.** The first edit to the decision record's last line left the words
+  ". It was not" linked to the brief. A second edit replaced the paragraph and removed the link.
+- **A reprint overflowed.** The first reprint ran to 17 pages, against 15: the new "Topic"
+  column was narrower than the old one, and the Google Landmarks v2 card was longer. The column
+  was widened and two labels shortened; the PDF is back to 15 pages with the old page breaks.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
