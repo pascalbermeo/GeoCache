@@ -1,42 +1,45 @@
 # GeoCache project progress: decision record
 
-Oct 13, 2026 · @Jay
+Nov 3, 2026 · @Jay
 
-> **Snapshot.** Exported on 2026-10-13 from the decision record in Claude Docs (revision 48). AI use:
+> **Snapshot.** Exported on 2026-10-13 from the decision record in Claude Docs (revision 48), then
+> updated by hand on 2026-11-03 with the same edits made to that document. AI use:
 > drafted with Claude (Opus 5.5). It cites files in the course-notes folder `courses/CS-6220/project/`.
 > In this repository, `PROGRESS.md` is `docs/ai-log/joseph-townsend.md`, the three scripts are in
 > `analysis/`, the proposal is in `docs/proposal/`, and `GeoCache-paper-summaries.pdf` is
 > `docs/findings/paper-summaries.pdf`. `Proposal_AI_Documentation.pdf` and
 > `Group11_Proposal_GeoCache.docx` are not in this repository.
 
-GeoCache has a submitted proposal and a researched data plan, and no pipeline code is recorded yet. The Oct 2 proposal settled the design. Its data and test plan is under revision: the recommendation is to replace Google Landmarks v2 with MP16-Pro, and the team has not ruled on it. The proposal presentation is on Oct 15, 2026 and the revised proposal is due Oct 16, 2026.
+GeoCache has a submitted proposal and a researched data plan, and no pipeline code is recorded yet. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Pascal's and Zixuan's agreement is not recorded, and the test plan is still open. The proposal presentation was set for Oct 15, 2026 and the revised proposal was due Oct 16, 2026.
 
 Each row of the decision log carries a status the team can change when it rules.
 
 ## Decision log
 
-Ten decisions are settled and six are proposed and waiting for the team.
+Thirteen decisions are settled and five are proposed and waiting for the team.
 
 | # | Decision | Status | Date |
 | --- | --- | --- | --- |
 | 1 | Answer from a retrieval index and call the VLM only when the match is not trusted | Decided | Oct 2 |
 | 2 | Judge a match with several trust signals, not the distance to the nearest image alone | Decided | Oct 2 |
-| 3 | Keep an embedding agent in front, as a small classifier, checked first by an oracle-gap test | Decided | Oct 2 |
+| 3 | Keep an embedding agent in front, as a small classifier, checked first by an oracle-gap test. Row 18 defers this | Decided | Oct 2 |
 | 4 | Build the router as a learned score, calibrated per index, plus a cutoff set by conformal risk control | Decided | Oct 2 |
 | 5 | Test one hypothesis: GeoCache costs less than always-VLM once the hit rate passes the break-even rate h\* | Decided | Oct 2 |
 | 6 | Treat the tool-using VLM agent as a stretch goal | Decided | Oct 2 |
 | 7 | Claim novelty against GeoRouter: GeoCache skips the VLM call, GeoRouter runs both paths first | Decided | Oct 2 |
-| 8 | Use Google Landmarks v2 as the index, with its test split, an OSV-5M subset and Im2GPS3k as tests. Rows 11 to 14 would replace this | Decided | Oct 2 |
+| 8 | Use Google Landmarks v2 as the index, with its test split, an OSV-5M subset and Im2GPS3k as tests. Row 11 replaces the index. Rows 12 to 14 would replace the tests | Decided | Oct 2 |
 | 9 | Choose data that the related work shares, so results compare with at least one paper | Decided | Oct 12 |
 | 10 | Check any project-wide choice against all four related-work sectors | Decided | Oct 13 |
-| 11 | Index: MP16-Pro in place of Google Landmarks v2 | Proposed | Oct 13 |
+| 11 | Index: MP16-Pro in place of Google Landmarks v2 | Decided | Nov 3 |
 | 12 | Main test: Im2GPS3k, split by photographer into a tuning half and a test half | Proposed | Oct 13 |
 | 13 | Second test: YFCC4k, reported as released and with its 467 overlapping photos removed | Proposed | Oct 13 |
 | 14 | Hard workload: keep the OSV-5M subset and drop the Google Landmarks v2 test split | Proposed | Oct 13 |
 | 15 | Tune the router's cutoff on Im2GPS3k photos, not on MP16-Pro photos held out of the index | Proposed | Oct 13 |
 | 16 | Target GeoRouter as the paper to improve on | Proposed | Oct 12 |
+| 17 | Use G3's ready-built index and G3's own search model as the only encoder | Decided | Nov 3 |
+| 18 | Defer the embedding agent and the encoder comparison, and add them back only if time allows | Decided | Nov 3 |
 
-Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews and have not been ruled on.
+Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18; Pascal's and Zixuan's agreement is not recorded. Rows 12 to 16 have not been ruled on.
 
 ## How the design was decided (rows 1 to 8)
 
@@ -59,7 +62,7 @@ Two caveats were recorded with these decisions and are still open. The proposal 
 
 ## How the data plan was reached (rows 9 to 11)
 
-MP16-Pro is recommended as the index because it is the only data the geolocation papers share. Google Landmarks v2 is the index or test set of none of them.
+MP16-Pro was adopted as the index on Nov 3 because it is the only data the geolocation papers share. Google Landmarks v2 is the index or test set of none of them.
 
 1. **Oct 2.** The proposal names Google Landmarks v2 as the index, joined to coordinates through Wikidata (p3).
 2. **Oct 8, instructor meeting.** Advice: pick one set of related work and use the dataset it shares, so the project shows progress over at least one paper. Prefer open code and pre-trained parts, and use the hardest dataset.
@@ -129,12 +132,34 @@ With the cutoff set for at most 10% error among index answers, the index answers
 
 Interpretation: the signal separates right from wrong index answers, so the hypothesis is worth testing. The saving is capped by the index's 34% hit rate, and h\* is not yet measured.
 
+## Scope decision, Nov 3 (rows 11, 17 and 18)
+
+Jay chose MP16-Pro with G3's ready-built index and deferred the embedding agent and the encoder comparison. The aim is a measured h\* before the demo slides are due on Nov 30.
+
+| Area | Effect |
+| --- | --- |
+| Index | One exact index, `g3.index`, replaces the proposal's two or three indexes. The 395 GB of photos is not needed unless the encoder comparison returns |
+| Search model | G3's `g3.pth` embeds every query. It is not one of the proposal's three encoders |
+| Left out for now | Objective 3 (p1), the oracle gap, the best-fixed-encoder and rank-fusion baselines (p4), and the novelty claim on per-image embedding selection (p3) |
+| Break-even | With no agent, h\* = (C_embed + C_search + C_router) ÷ C_vlm |
+| Systems measurements | Build time can be measured only for approximate indexes. `g3.index` stores raw vectors, so those can be built from it without the photos. This has not been tried |
+| Adding them back | The agent needs a second index to choose between, so it depends on the encoder comparison. That needs a new index, built from the photos or a subset |
+
+Checked on Nov 3, without running the search:
+
+- **Index.** The header of `g3.index` shows a flat inner-product FAISS index with 2,304 dimensions and 4,122,119 vectors. It needs about 38 GB of memory.
+- **Scores.** `I_g3_im2gps3k.npy` holds the top 20 row numbers for 2,997 photos and no scores. The team must still embed the test photos and run the search to get similarity scores.
+- **Coordinates.** The gated metadata file still returns 401 without a login, so row numbers cannot yet become coordinates.
+- **Test photos.** G3's README links the Im2GPS3k and YFCC4k photos on MediaFire. The links respond, but the files were not downloaded.
+
+Sources: [Jia-py/G3-checkpoint](https://huggingface.co/Jia-py/G3-checkpoint), [Jia-py/MP16-Pro](https://huggingface.co/datasets/Jia-py/MP16-Pro) and [G3's code](https://github.com/Applied-Machine-Learning-Lab/G3).
+
 ## Open decisions
 
-Nine questions are open, and the first shapes both the Oct 15 presentation and the Oct 16 revision.
+Nine questions are open. The first two decide the team's scope and the test plan.
 
-- [ ] Adopt rows 11 to 16, or keep Google Landmarks v2 beside MP16-Pro. Adopting them changes the proposal's Resources table (p3).
-- [ ] Keep or cut the embedding agent and its two or three encoders. G3's ready-built index serves G3's own search model only. Each of the proposal's encoders needs its own index, built from the 395 GB of photos or from a subset.
+- [ ] Confirm rows 11, 17 and 18 with Pascal and Zixuan, and tell the instructor. Together they change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim.
+- [ ] Rule on rows 12 to 16, which set the tests, the tuning data and the paper to improve on.
 - [ ] Say which error the cutoff bounds. The proposal bounds the share of index answers that are wrong. Conformal risk control needs a loss that only falls as the cutoff rises. This concern has not been verified.
 - [ ] Choose the index for the OSV-5M subset: MP16-Pro, whose hit rate on street-view photos is unmeasured, or one built from OSV-5M's training photos.
 - [ ] Confirm the VLM and the compute. The proposal's example is Qwen2.5-VL-7B on PACE ICE, and the AI documentation says the team had confirmed neither. The PACE storage quota was not found.
@@ -143,7 +168,7 @@ Nine questions are open, and the first shapes both the Oct 15 presentation and t
 - [ ] Settle two points in the Oct 8 meeting notes: the dataset written as "gcore/ccore", and which of VLM and router comes first in the right/wrong box.
 - [ ] Agree how work is split between the team repository and the project notes folder.
 
-The proposal's tasks for the weeks of Oct 5 and Oct 12 are not recorded as done: the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, holds one commit, a README from Oct 8. Work kept elsewhere by teammates is not visible in these files.
+The proposal's tasks for the weeks of Oct 5 to Oct 26 are not recorded as done, including the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, has one commit on main, a README from Oct 8, and PR #1 open without review since Oct 14. Work kept elsewhere by teammates is not visible in these files.
 
 ## Sources
 
@@ -157,7 +182,8 @@ Every statement here comes from the files below, unless it is marked as an inter
 | `PROGRESS.md`, entries for Oct 12 and Oct 13 | Rows 9 to 16, the Oct 8 meeting notes, and every paper claim with its page number |
 | `analysis/retrieval_vs_vlm.py`, `analysis/index_test_overlap.py`, `analysis/agreement_router.py` | Every measured number in this record |
 | [GeoRanker's released results](https://github.com/Applied-Machine-Learning-Lab/GeoRanker), commit `2100e9e` | The data those three scripts read |
-| [pascalbermeo/GeoCache](https://github.com/pascalbermeo/GeoCache) | State of the team repository, read on Oct 13 |
+| [pascalbermeo/GeoCache](https://github.com/pascalbermeo/GeoCache) | State of the team repository, read on Nov 3 |
+| G3's checkpoint repository and code repository, linked in the scope decision section | Rows 17 and 18, read on Nov 3 |
 
 - **Measurements.** The three scripts were re-run on Oct 13 against GeoRanker's two files, whose checksums match those in `PROGRESS.md`. Every measured number above matched.
 - **Paper claims.** These are carried over from `PROGRESS.md`. The papers were not reopened for this record, and most were searched, not read end to end.

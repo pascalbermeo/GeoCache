@@ -1256,3 +1256,70 @@ The new PDF replaced `docs/findings/paper-summaries.pdf`, and Claude pushed the 
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+---
+
+# 2026-11-03: project status, and the scope decision
+
+- **Task:** where the project stands, and choosing the index and scope for the remaining weeks
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>,
+  with the Claude Docs connector
+- **Context:** this repository; the course notes in `courses/CS-6220/` (`course.md`, the syllabus
+  deck, saved Canvas pages); the decision record in Claude Docs; the G3 repositories on Hugging Face
+  and GitHub
+
+### Round 1
+
+> look through the code base, what was the most recent change, where is this project at currently, what are the deliverables that still need to be done.
+
+Claude read the repository, the remote, the proposal and the course notes, and reported:
+
+- **Most recent change:** commit `3c05718`. PR #1 is open with no reviews, and `main` has only the
+  initial README.
+- **State:** no pipeline code. Nothing is recorded as done for the proposal's weeks of Oct 5 to
+  Oct 26.
+- **Deliverables:** the course deliverables with dates, the build work and the team decisions that
+  block it. It could not find a revised proposal or a workshop and demo signup, and said to confirm
+  both.
+- **Recommendation:** adopt MP16-Pro with G3's ready-built index, and cut the embedding agent and
+  encoder comparison.
+
+### Round 2
+
+> let's adopt MP16-pro with G3's ready built index and ignore the embedding agent and the encoder comparision at the moment, and add in that aspect if there is more time.
+
+Claude checked the G3 files, then recorded the decision:
+
+- **Decision record, Claude Docs:** row 11 marked decided, rows 17 and 18 added, a section added on
+  the scope decision, and the open decisions and status lines updated.
+- **Repository:** the same edits in the exported record, renamed
+  `docs/findings/decision-record-2026-11-03.md`. `README.md`, `data/README.md` and the docstrings in
+  `geocache/agent/` and `geocache/index/` were updated.
+
+### Round 3
+
+> commit it now
+
+Claude committed these changes and pushed them to the branch `project-layout`, which adds them to
+PR #1.
+
+### Checked and corrected
+
+- **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
+  4,122,119 vectors. The vector count had been arithmetic on the file size until now.
+- **Scores still need a search.** `I_g3_im2gps3k.npy` has shape (2997, 20) and holds row numbers
+  only. So the checkpoint repository does not remove the need to embed the test photos.
+- **Row order.** G3's `im2gps3k_places365.csv` and `data/im2gps3k.csv` have the same `IMG_ID` in all
+  2,997 rows. That the `.npy` rows follow this order is assumed, not checked.
+- **Access.** The gated metadata file returned 401 without a login, and no Hugging Face token is
+  saved on this machine.
+- **Not checked.** The MediaFire links for the test photos respond, but the files were not
+  downloaded. The search was not run, and approximate indexes were not built from `g3.index`.
+- **Who decided.** Round 2 is Joseph's decision. The record says Pascal's and Zixuan's agreement is
+  not recorded, and it leaves rows 12 to 16 proposed.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

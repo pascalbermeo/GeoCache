@@ -21,13 +21,27 @@ pinned to commit `2100e9e`. The download commands are in the top-level README.
 Caveat: 467 of the 4,536 YFCC4k test photos are themselves in the index these files were made
 with, so YFCC4k retrieval scores are inflated (`results/index_test_overlap.txt`).
 
+## Index, chosen 2026-11-03
+
+About 40 GB in all. The photos themselves, about 395 GB, are not needed unless the encoder
+comparison returns.
+
+| File | Role | Size | Access |
+|---|---|---|---|
+| [`g3.index`](https://huggingface.co/Jia-py/G3-checkpoint) | Exact FAISS index over MP16-Pro: `IndexFlatIP`, 2,304 dimensions, 4,122,119 vectors (read from the file header) | 38 GB, and about 38 GB of memory to search | Open |
+| [`g3.pth`](https://huggingface.co/Jia-py/G3-checkpoint) | G3's model, which embeds the query photos | 1.8 GB | Open |
+| [`metadata/MP16_Pro_filtered.csv`](https://huggingface.co/datasets/Jia-py/MP16-Pro) | Index row number to coordinates | 0.75 GB | Gated on Hugging Face: automatic approval, needs a login |
+
+The same checkpoint repository has `I_g3_im2gps3k.npy` and `I_g3_yfcc4k.npy`: the top 20 index rows
+for each test photo, with no similarity scores. Scores need the test photos, which
+[G3's README](https://github.com/Applied-Machine-Learning-Lab/G3) links on MediaFire. Those files
+have not been downloaded or checked.
+
 ## Candidates, not yet decided
 
 | Dataset | Role | Size | Access |
 |---|---|---|---|
-| [MP16-Pro](https://huggingface.co/datasets/Jia-py/MP16-Pro) | Index photos with coordinates | About 395 GB of photos; metadata under 1 GB per file | Gated on Hugging Face: automatic approval, needs a login |
-| [G3 checkpoint and index](https://huggingface.co/Jia-py/G3-checkpoint) | Ready-built exact FAISS index over MP16-Pro, 4.12M vectors | 38 GB index, 1.8 GB checkpoint | Open; coordinates need MP16-Pro's gated `metadata/MP16_Pro_filtered.csv` |
 | OSV-5M test subset | Hard, street-level workload | Not checked | Not checked |
-| [Google Landmarks v2](https://github.com/cvdfoundation/google-landmark) | Index in the proposal | About 595 GB | Public; ships no coordinates |
 
-The reasons for and against each are in `docs/findings/decision-record-2026-10-13.md`.
+Google Landmarks v2, the index in the proposal, was dropped on Nov 3. The reasons are in
+`docs/findings/decision-record-2026-11-03.md`.

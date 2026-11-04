@@ -8,10 +8,13 @@ GeoCache answers "where was this photo taken" from an index of geotagged photos 
 router trusts the match, and sends the photo to a vision-language model (VLM) otherwise. The
 hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_proposal.pdf`.
 
-## Status, 2026-10-13
+## Status, 2026-11-03
 
-- **Dataset:** researched, not yet decided by the team. Every decision so far, with how it was
-  reached and what is still open, is in `docs/findings/decision-record-2026-10-13.md`.
+- **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
+  this on Nov 3; Pascal's and Zixuan's agreement is not recorded. The tests are still undecided.
+- **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
+  allows. Every decision so far, with how it was reached and what is still open, is in
+  `docs/findings/decision-record-2026-11-03.md`.
 - **Pipeline:** no code yet. `geocache/` has one empty package per component.
 - **Measurements:** three, all computed from released result files with no GPU, photos or index.
   See `results/`.
@@ -21,8 +24,8 @@ hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_
 | Path | What goes there |
 |---|---|
 | `geocache/` | The pipeline, one package per component in the proposal (section 3, p2–p3) |
-| `geocache/agent/` | Embedding agent: picks the encoder and index for each photo |
-| `geocache/index/` | Building and searching the vector indexes |
+| `geocache/agent/` | Embedding agent: picks the encoder and index for each photo. Deferred |
+| `geocache/index/` | Searching G3's ready-built index and building approximate indexes from it |
 | `geocache/router/` | Trust signals, calibration and the cutoff |
 | `geocache/vlm/` | VLM escalation |
 | `geocache/telemetry/` | Per-query route, latency, cost and outcome |
