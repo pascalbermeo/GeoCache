@@ -54,6 +54,9 @@ python3 -I ../analysis/index_test_overlap.py im2gps3k.csv yfcc4k.csv
 python3 -I ../analysis/agreement_router.py   im2gps3k.csv yfcc4k.csv
 ```
 
+`analysis/g3_row_alignment.py` also needs numpy, pandas and the files in `data/README.md`, one of
+which needs Hugging Face access to MP16-Pro. Its command is at the top of the script.
+
 ## AI use
 
 The course requires every deliverable that used AI, the project included, to document how. Each

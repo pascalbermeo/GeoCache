@@ -10,6 +10,7 @@ released zero-shot guesses.
 | `retrieval_vs_vlm.txt` | `analysis/retrieval_vs_vlm.py` | Accuracy at 1 / 25 / 200 / 750 / 2,500 km, the right/wrong box, a scene split for Im2GPS3k, and a fixed-guess baseline |
 | `index_test_overlap.txt` | `analysis/index_test_overlap.py` | YFCC4k test photos that are themselves in the index (467 of 4,536), and the scores with them removed |
 | `agreement_router.txt` | `analysis/agreement_router.py` | How much a router could answer from the index using only geographic agreement of the top 10 results |
+| `g3_row_alignment.txt` | `analysis/g3_row_alignment.py` | Run on 2026-11-03. Whether G3's precomputed search results line up with MP16-Pro's coordinates, and whether they match GeoRanker's files |
 
 ## Headline numbers
 
@@ -22,3 +23,6 @@ released zero-shot guesses.
   10% of index answers to be wrong, the index answers 26.4% of Im2GPS3k, and the mix of index
   and VLM is right within 25 km on 36.20%, against 33.90% for the VLM alone. The cutoff was
   chosen on the same photos; split by photographer, the held-out error was 9.3% and 9.8%.
+- **Same index.** G3's precomputed results and GeoRanker's files name the same top 20 index photos
+  for every test photo, so the numbers above apply to G3's index, the one the project adopted.
+  They were computed from released results; the team has not yet run the search itself.

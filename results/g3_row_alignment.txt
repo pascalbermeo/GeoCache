@@ -1,0 +1,26 @@
+MP16_Pro_filtered.csv: 4122119 rows; vectors in g3.index: 4122119; match: True
+missing coordinates: 0
+
+=== im2gps3k: results (2997, 20), G3 test file 2997 rows, GeoRanker file 2997 rows
+result rows: min 8, max 4122109, in range: True
+same photo at the same row, G3 file vs GeoRanker file: 2997 of 2997
+within km                          1      25     200     750    2500
+G3 first result, as released   13.35   34.03   45.51   61.56   78.08
+control, rows shifted           0.00    0.23    0.97    5.97   20.45
+own photo among the top 20: 0 (0.00%)
+G3 first result, own removed   13.35   34.03   45.51   61.56   78.08
+first result names the same index photo as GeoRanker: 2997 of 2997 (100.00%)
+top-20 overlap with GeoRanker: 100.00%
+GeoRanker first result         13.35   34.03   45.51   61.56   78.08
+
+=== yfcc4k: results (4536, 20), G3 test file 4536 rows, GeoRanker file 4536 rows
+result rows: min 59, max 4122079, in range: True
+same photo at the same row, G3 file vs GeoRanker file: 4536 of 4536
+within km                          1      25     200     750    2500
+G3 first result, as released   27.29   35.49   43.85   59.44   73.92
+control, rows shifted           0.00    0.22    1.28    8.09   25.00
+own photo among the top 20: 467 (10.30%)
+G3 first result, own removed   19.05   28.51   37.81   55.00   71.05
+first result names the same index photo as GeoRanker: 4536 of 4536 (100.00%)
+top-20 overlap with GeoRanker: 100.00%
+GeoRanker first result         27.29   35.49   43.85   59.44   73.92

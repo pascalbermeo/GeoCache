@@ -1303,6 +1303,30 @@ Claude checked the G3 files, then recorded the decision:
 Claude committed these changes and pushed them to the branch `project-layout`, which adds them to
 PR #1.
 
+### Round 4
+
+> I now have MP16-pro access, what should I do?
+
+Claude found no Hugging Face token on this machine and the coordinates file still returning 401. It
+gave the steps to log in, described the check it would run, and said PACE access and storage would
+be the next blocker.
+
+### Round 5
+
+> hugging face is logged into this machine
+
+Claude downloaded the coordinates file and G3's precomputed results to `data/`, wrote
+`analysis/g3_row_alignment.py`, and saved its output to `results/g3_row_alignment.txt`. It updated
+the decision record, in Claude Docs and in the repository, plus `README.md`, `data/README.md` and
+`results/README.md`.
+
+### Round 6
+
+> commit and push this into PR #1. I do have PACE access, but I'm not sure how to actually use PACE, would you be able to provide any guidance?
+
+Claude committed these changes and pushed them to `project-layout`, then looked up how to use PACE
+ICE in the official documentation.
+
 ### Checked and corrected
 
 - **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
@@ -1315,6 +1339,14 @@ PR #1.
   saved on this machine.
 - **Not checked.** The MediaFire links for the test photos respond, but the files were not
   downloaded. The search was not run, and approximate indexes were not built from `g3.index`.
+- **Rows line up (Round 5).** `MP16_Pro_filtered.csv` has 4,122,119 rows and no missing coordinates.
+  G3's first result is right within 25 km on 34.03% of Im2GPS3k; with the coordinates shifted by
+  1,000,003 rows as a control, 0.23%. G3's `.npy` rows follow the test files' order, the point Round
+  2 had assumed.
+- **A finding Claude had not predicted (Round 5).** G3's results and GeoRanker's name the same top 20
+  index photos for all 2,997 Im2GPS3k and 4,536 YFCC4k photos. Round 4 had said only that accuracy
+  should be "in the same range". So the earlier measurements apply to the adopted index.
+- **Still not checked.** Nobody has reproduced the precomputed results from `g3.index` and `g3.pth`.
 - **Who decided.** Round 2 is Joseph's decision. The record says Pascal's and Zixuan's agreement is
   not recorded, and it leaves rows 12 to 16 proposed.
 

@@ -105,7 +105,7 @@ The overlap was found on Oct 13 by matching Flickr photo ids in the file names o
 
 On Im2GPS3k the first search result is within 25 km on 34.03% of photos, and the VLM's first guess on 33.90%. Both are wrong on 56.9%. So the index can answer about a third of this test at most, and the break-even rate h\* will be set against that ceiling.
 
-- These figures use GeoRanker's search and its VLM guesses, not the team's own models.
+- These figures use G3's search, as released in GeoRanker's files, and GeoRanker's VLM guesses. The team has run neither model.
 - The proposal's 2,000 calibration queries (p3) do not fit in a tuning half of about 1,500 photos.
 - OSV-5M says 35% of Im2GPS3k cannot be located by eye. The source is one sentence, with no procedure given.
 
@@ -149,8 +149,10 @@ Checked on Nov 3, without running the search:
 
 - **Index.** The header of `g3.index` shows a flat inner-product FAISS index with 2,304 dimensions and 4,122,119 vectors. It needs about 38 GB of memory.
 - **Scores.** `I_g3_im2gps3k.npy` holds the top 20 row numbers for 2,997 photos and no scores. The team must still embed the test photos and run the search to get similarity scores.
-- **Coordinates.** The gated metadata file still returns 401 without a login, so row numbers cannot yet become coordinates.
+- **Coordinates.** The gated metadata file has 4,122,119 rows, one per index vector, and turns G3's row numbers into coordinates. No row has missing coordinates.
 - **Test photos.** G3's README links the Im2GPS3k and YFCC4k photos on MediaFire. The links respond, but the files were not downloaded.
+- **Same search as the earlier measurements.** G3's precomputed results name the same top 20 index photos as GeoRanker's files, on all 2,997 Im2GPS3k and 4,536 YFCC4k photos. So the 34.03% ceiling, the agreement-signal figures and the 467 overlapping photos all apply to this index. With coordinates shifted out of line as a control, Im2GPS3k accuracy within 25 km falls to 0.23%.
+- **Not yet checked.** The precomputed results have not been reproduced from `g3.index` and `g3.pth`. That needs the test photos and a GPU.
 
 Sources: [Jia-py/G3-checkpoint](https://huggingface.co/Jia-py/G3-checkpoint), [Jia-py/MP16-Pro](https://huggingface.co/datasets/Jia-py/MP16-Pro) and [G3's code](https://github.com/Applied-Machine-Learning-Lab/G3).
 
@@ -163,7 +165,7 @@ Nine questions are open. The first two decide the team's scope and the test plan
 - [ ] Say which error the cutoff bounds. The proposal bounds the share of index answers that are wrong. Conformal risk control needs a loss that only falls as the cutoff rises. This concern has not been verified.
 - [ ] Choose the index for the OSV-5M subset: MP16-Pro, whose hit rate on street-view photos is unmeasured, or one built from OSV-5M's training photos.
 - [ ] Confirm the VLM and the compute. The proposal's example is Qwen2.5-VL-7B on PACE ICE, and the AI documentation says the team had confirmed neither. The PACE storage quota was not found.
-- [ ] Request access to `Jia-py/MP16-Pro` on Hugging Face. It is gated with automatic approval, and the ready-built index is unusable without its metadata file.
+- [ ] Get Pascal and Zixuan access to `Jia-py/MP16-Pro` on Hugging Face. Jay has access. It is gated with automatic approval, and the ready-built index is unusable without its metadata file.
 - [ ] Name an owner for each role. The proposal lists four roles (p3) for three members, and no file records who holds which.
 - [ ] Settle two points in the Oct 8 meeting notes: the dataset written as "gcore/ccore", and which of VLM and router comes first in the right/wrong box.
 - [ ] Agree how work is split between the team repository and the project notes folder.

@@ -37,6 +37,22 @@ for each test photo, with no similarity scores. Scores need the test photos, whi
 [G3's README](https://github.com/Applied-Machine-Learning-Lab/G3) links on MediaFire. Those files
 have not been downloaded or checked.
 
+Downloaded so far, to `data/mp16pro/` and `data/g3/`. The coordinates file needs a Hugging Face login
+with access to MP16-Pro.
+
+```
+hf download Jia-py/MP16-Pro metadata/MP16_Pro_filtered.csv --repo-type dataset --local-dir data/mp16pro
+hf download Jia-py/G3-checkpoint I_g3_im2gps3k.npy I_g3_yfcc4k.npy im2gps3k_places365.csv yfcc4k_places365.csv --local-dir data/g3
+```
+
+| File | SHA-256 |
+|---|---|
+| `metadata/MP16_Pro_filtered.csv` | `9c53a91992f7d2d25dd079d36e0317d310b51cb475b52e77ad842c30090ea3cb` |
+| `I_g3_im2gps3k.npy` | `12ee1bba2552c16d017384e43bcce78a5b740936894094f067e25720633de750` |
+| `I_g3_yfcc4k.npy` | `21860e151131d42bfdb7175ae8628c44f13df52915eb0a872435e1032a9e18b0` |
+| `im2gps3k_places365.csv` | `0f243d1e23cbb4ab8f0a83fa045ebae642dac2458fb94a1540db6f5f5588031d` |
+| `yfcc4k_places365.csv` | `7de78c5d013d99eefa2a970707942166d08f96b4f9da403b8c3c5cab33228d32` |
+
 ## Candidates, not yet decided
 
 | Dataset | Role | Size | Access |
