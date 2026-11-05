@@ -1,0 +1,11 @@
+run: 2026-11-05 19:47 UTC on atl1-1-01-005-7-0.pace.gatech.edu
+GPU: Quadro RTX 6000; CPU threads for search: 16
+torch 2.1.1+cu121, transformers 4.42.0, faiss 1.13.0
+test set: im2gps3k, 2997 photos
+load model: 43.3 s
+embed, batches of 64 with 8 loaders, including reading photos: 72.2 s, 24.1 ms per photo
+load index: 47.8 s; 4122119 vectors, 2304 dimensions, metric 0 (0 is inner product)
+search, all photos at once: 408.8 s, 136.4 ms per photo
+search, one photo at a time, first 20 photos: median 3040.5 ms, slowest 3055.4 ms
+first-result score: min 1.8893, median 2.6104, max 2.9581
+compared with G3's released results: same top 20 in the same order 40.64%; same first result 99.13%; top-20 overlap 99.44%

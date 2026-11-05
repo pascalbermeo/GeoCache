@@ -12,6 +12,7 @@ released zero-shot guesses.
 | `agreement_router.txt` | `analysis/agreement_router.py` | How much a router could answer from the index using only geographic agreement of the top 10 results |
 | `g3_row_alignment.txt` | `analysis/g3_row_alignment.py` | Run on 2026-11-03. Whether G3's precomputed search results line up with MP16-Pro's coordinates, and whether they match GeoRanker's files |
 | `g3_sample_check.txt` | `geocache/index/g3_search.py`, `analysis/g3_sample_index.py` | Run on 2026-11-05 on a Mac. Whether the search script finds what G3 released, for 32 photos of each test set against real index rows |
+| `g3_search_im2gps3k.txt`, `g3_search_yfcc4k.txt` | `geocache/index/g3_search.py`, through `scripts/pace/search.sbatch` | Run on 2026-11-05 on PACE. The search of the whole index for every test photo: time taken, and agreement with G3's released results |
 
 ## Headline numbers
 
@@ -26,4 +27,11 @@ released zero-shot guesses.
   chosen on the same photos; split by photographer, the held-out error was 9.3% and 9.8%.
 - **Same index.** G3's precomputed results and GeoRanker's files name the same top 20 index photos
   for every test photo, so the numbers above apply to G3's index, the one the project adopted.
-  They were computed from released results; the team has not yet run the search itself.
+  They were computed from released results.
+- **Reproduced.** The team's own search of the whole index finds the same first result as G3 for
+  99.13% of Im2GPS3k (2,971 of 2,997) and 99.47% of YFCC4k (4,512 of 4,536), and 99.4% of the top
+  20 overlap. The same 20 in the same order: 40.64% and 38.34%, close to the 32-photo check; the
+  cause of the order difference has not been found.
+- **Search speed.** One photo at a time, the search takes a median of about 3.0 seconds on 16 CPU
+  threads, because it compares the photo with all 4,122,119 index vectors. All test photos at once:
+  about 136 ms per photo.

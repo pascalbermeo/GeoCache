@@ -1,0 +1,11 @@
+run: 2026-11-05 21:29 UTC on atl1-1-02-009-33-0.pace.gatech.edu
+GPU: Tesla V100-PCIE-16GB; CPU threads for search: 16
+torch 2.1.1+cu121, transformers 4.42.0, faiss 1.13.0
+test set: yfcc4k, 4536 photos
+load model: 45.2 s
+embed, batches of 64 with 8 loaders, including reading photos: 90.2 s, 19.9 ms per photo
+load index: 84.9 s; 4122119 vectors, 2304 dimensions, metric 0 (0 is inner product)
+search, all photos at once: 613.6 s, 135.3 ms per photo
+search, one photo at a time, first 20 photos: median 3027.2 ms, slowest 3142.0 ms
+first-result score: min 1.4243, median 2.5925, max 2.9992
+compared with G3's released results: same top 20 in the same order 38.34%; same first result 99.47%; top-20 overlap 99.41%

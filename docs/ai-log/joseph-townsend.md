@@ -1501,6 +1501,75 @@ and gave a command to confirm the new version arrived.
 
 Claude committed the `download.sbatch` fix and this log, and pushed them to `main`.
 
+### Round 24
+
+> rsync has been performed, and the grep returns 1
+
+Claude gave the commands to clear the stuck search job and submit the download and search jobs
+again.
+
+### Round 25
+
+> both jobs are queued, i am waiting for completion
+
+Claude listed what to check when each job finishes.
+
+### Round 26
+
+> where are the pace and coc servers located
+
+Claude searched the web and answered that PACE's ICE cluster, including the College of Computing's
+nodes, is in the Coda building's data center in Midtown Atlanta. Its most direct source was a 2020
+news article, so it suggested confirming the current location with PACE.
+
+### Round 27
+
+> both sbatch has been run, what is my next step
+
+Claude gave the commands to confirm that both jobs finished, find the `DONE` lines in their logs,
+read the search report and copy it to the Mac.
+
+### Round 28
+
+> both jobs completed, here is the report
+>
+> [pasted `results/g3_search_im2gps3k.txt` from PACE: a Quadro RTX 6000 node, 2,997 photos, search
+> 408.8 s for all photos at once and a median 3,040.5 ms for one photo at a time; compared with G3's
+> released results, same top 20 in the same order 40.64%, same first result 99.13%, top-20 overlap
+> 99.44%]
+
+Claude compared the report with the 32-photo check from Round 10 and judged that the search
+reproduces G3's released results, with the same unexplained difference in order. It pointed out that
+searching for one photo takes about 3 seconds, and gave the next steps: copy the report to the Mac
+and search YFCC4k.
+
+### Round 29
+
+> [pasted output of `squeue -u $USER`: the YFCC4k search job 6828448 waiting, partitions
+> `coc-gpu,i…`, reason `BadConstraints`]
+
+Claude explained that the job asks for the same resources as the Im2GPS3k search that ran, so the
+reason most likely comes from one of the two partitions PACE offered it, not from the request
+itself. It said not to cancel the job yet and gave commands to see which GPUs match the request
+and whether any are available.
+
+### Round 30
+
+> [pasted `SEARCH DONE` in both search logs and `results/g3_search_yfcc4k.txt` from PACE: a Tesla
+> V100 node, 4,536 photos; compared with G3's released results, same top 20 in the same order
+> 38.34%, same first result 99.47%, top-20 overlap 99.41%]
+
+Claude saved the pasted report as `results/g3_search_yfcc4k.txt`, added both reports to
+`results/README.md`, and replaced the 32-photo figures in `scripts/pace/README.md` with the full
+runs. It added a note that a search job showing `BadConstraints` can still start.
+
+### Round 31
+
+> push results to main
+
+Claude committed both search reports, the two README updates and this log, and pushed them to
+`main`.
+
 ### Checked and corrected
 
 - **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
@@ -1559,11 +1628,28 @@ Claude committed the `download.sbatch` fix and this log, and pushed them to `mai
 - **Hugging Face from a compute node (Round 20).** The download job, on a `coc-cpu` node, fetched
   every Hugging Face file, including the gated MP16-Pro metadata. So the login carries into jobs, and
   Joseph's account has access.
-- **Still not checked.** Nobody has reproduced the precomputed results from `g3.index` and `g3.pth` on
-  the whole index. The setup job has run once and stopped at its last check. The download job has
-  run once and stopped after the Hugging Face files, at the photo step (Rounds 19 and 20). Its fix
-  has been tested on a Mac, not on PACE, and the search job has not started. The packages install and import on PACE's login node; whether
-  PyTorch works on the GPU, and the CUDA 12 request, have not been tried.
+- **The download fix works on PACE (Round 28).** The second download job finished, so the photo step
+  that failed in Round 20 now runs, and both MediaFire archives passed their checksums on PACE.
+- **G3's results reproduced on the whole index (Round 28).** On PACE, the search over all 4,122,119
+  vectors found the same first result as G3 for 99.13% of the 2,997 Im2GPS3k photos (2,971), and
+  99.44% of the top-20 rows overlap. The same 20 in the same order: 40.64%, inside the 34–50% range
+  of the 32-photo check. So the ordering difference from Round 10 holds across the whole test set,
+  and its cause is still not found. The figures were not checked against another run.
+- **GPU (Round 28).** G3's pinned PyTorch (2.1.1, CUDA 12.1) ran on a Quadro RTX 6000 that the CUDA 12
+  request selected. This settles Round 10's question for that GPU only.
+- **Search speed, not predicted (Round 28).** Searching for one photo at a time took a median 3.0
+  seconds on 16 CPU threads, against 136 ms per photo when all 2,997 are searched together. The
+  index is searched on the CPU and compares a photo against every vector.
+- **YFCC4k reproduced too (Round 30).** Same first result for 99.47% of 4,536 photos (4,512), 99.41%
+  top-20 overlap, and the same order for 38.34%. It ran on a Tesla V100, so G3's PyTorch also works
+  on that GPU, and single-photo search again took a median 3.0 seconds.
+- **`BadConstraints` (Rounds 29 and 30).** The YFCC4k job showed this reason and then ran without any
+  change. Claude's explanation, a reason from one of two partitions, was never checked: the commands
+  it gave were not needed.
+- **Still not checked.** The ordering difference is still unexplained. It is about the same on a Mac
+  CPU, a Quadro RTX 6000 and a V100, which suggests the hardware is not the cause. But the three
+  runs did not search the same photos against the same index, so this is not a test. Only Joseph has run the jobs, so the README steps are untested
+  for teammates' accounts.
 - **Who decided.** Round 2 is Joseph's decision. The record says Pascal's and Zixuan's agreement is
   not recorded, and it leaves rows 12 to 16 proposed.
 

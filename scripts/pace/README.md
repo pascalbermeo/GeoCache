@@ -42,14 +42,15 @@ access to [`Jia-py/MP16-Pro`](https://huggingface.co/datasets/Jia-py/MP16-Pro).
 The output is in `~/scratch/geocache/results/`. Scratch has no backups, and files untouched for 120
 days are deleted at the end of a semester, so copy `g3_search_<test>.txt` into `results/` in git.
 
-The last line of that report compares the search with G3's released results. Expect overlap and the
-first result to be close to 100%. Exact order may be lower: on a 32-photo sample it was 34–50%, for a
-reason not yet found (`results/g3_sample_check.txt`).
+The last line of that report compares the search with G3's released results. The first runs, in
+`results/`, found the same first result for 99.13% (Im2GPS3k) and 99.47% (YFCC4k) of photos, and
+99.4% top-20 overlap. Exact order is lower, 40.64% and 38.34%, for a reason not yet found.
 
 ## If a job stops
 
 - **Each job says why:** read its `.out` log, just above PACE's summary. In `search.sbatch`, the message "You are
   offline and the cache for model files..." is harmless: the same run on a Mac printed it and finished.
 - **`search.sbatch` waits a long time:** it asks for CUDA 12 nodes, and `squeue -u $USER --start`
-  may show an estimate. Removing the `-C cuda12` line allows more GPUs, but a newer GPU can reject
-  the PyTorch that G3 pins. The job would then stop early with a CUDA error, before loading the index.
+  may show an estimate. A waiting search job once showed the reason `BadConstraints` and still ran
+  later, on a different GPU from the run before, so that reason alone is not a cause to cancel.
+  Removing the `-C cuda12` line allows more GPUs, but a newer GPU can reject the PyTorch that G3 pins. The job would then stop early with a CUDA error, before loading the index.
