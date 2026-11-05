@@ -8,14 +8,16 @@ GeoCache answers "where was this photo taken" from an index of geotagged photos 
 router trusts the match, and sends the photo to a vision-language model (VLM) otherwise. The
 hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_proposal.pdf`.
 
-## Status, 2026-11-03
+## Status, 2026-11-05
 
 - **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
   this on Nov 3; Pascal's and Zixuan's agreement is not recorded. The tests are still undecided.
 - **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
   allows. Every decision so far, with how it was reached and what is still open, is in
   `docs/findings/decision-record-2026-11-03.md`.
-- **Pipeline:** no code yet. `geocache/` has one empty package per component.
+- **Pipeline:** `geocache/index/g3_search.py` embeds test photos and searches G3's index, and
+  `scripts/pace/` runs it on PACE ICE. It has been tried on 32 photos of each test set, not yet on
+  the whole index. The other packages in `geocache/` are empty.
 - **Measurements:** three, all computed from released result files with no GPU, photos or index.
   See `results/`.
 
@@ -30,14 +32,14 @@ hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_
 | `geocache/vlm/` | VLM escalation |
 | `geocache/telemetry/` | Per-query route, latency, cost and outcome |
 | `analysis/` | One-off measurement scripts |
+| `scripts/pace/` | PACE ICE job scripts. Its README has the steps |
 | `results/` | Small outputs and performance measurements, kept in git |
 | `data/` | Datasets, kept out of git. `data/README.md` lists sources and checksums |
 | `docs/findings/` | What the team has found, and summaries of the related papers |
 | `docs/proposal/` | The submitted proposal |
 | `docs/ai-log/` | One AI-use log per member, for the course's AI documentation |
 
-Add `eval/` (metrics and baselines) and `scripts/` (downloads, PACE job scripts) when the first
-file for each exists.
+Add `eval/` (metrics and baselines) when its first file exists.
 
 ## Reproduce the first measurements
 

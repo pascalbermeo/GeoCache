@@ -1,0 +1,25 @@
+Does geocache/index/g3_search.py find what G3 released? Run on 2026-11-05, on a Mac CPU.
+
+The first 32 photos of each test set, searched against a small index of the real g3.index rows that
+G3 released as their top 20 (analysis/g3_sample_index.py). G3's model and code at commit b4e3acf,
+torch 2.1.1, transformers 4.42.0, faiss 1.13.0. This tests the embedding, not the speed of search,
+and does not replace a search of the whole index.
+
+                                   im2gps3k   yfcc4k
+vectors in the small index              632      640
+same 20 rows, any order             100.00%  100.00%
+same first result                    96.88%   96.88%   (31 of 32 each)
+same 20 rows in the same order       50.00%   34.38%
+largest score disagreement         0.006930 0.006105   (scores run from -3 to 3)
+
+The released order breaks these scores by up to about 0.007. Median gap between neighbouring
+results: 0.0034 and 0.0029. That is too large for rounding: batch size 8 against 1 moved no
+embedding value by more than 3.87e-07. Pillow is not the cause either: 10.3.0 and 11.3.0 gave
+identical embeddings. The cause was not found.
+
+Test photos whose own copy is in the index, among the 32 from yfcc4k:
+  photo 16: own copy ranked first, score 2.83533 of 3
+  photo 28: own copy ranked first, score 2.99109 of 3
+
+Every vector read from g3.index has length 1.7321, the square root of 3, as expected for three
+unit-length embeddings joined together.

@@ -11,6 +11,7 @@ released zero-shot guesses.
 | `index_test_overlap.txt` | `analysis/index_test_overlap.py` | YFCC4k test photos that are themselves in the index (467 of 4,536), and the scores with them removed |
 | `agreement_router.txt` | `analysis/agreement_router.py` | How much a router could answer from the index using only geographic agreement of the top 10 results |
 | `g3_row_alignment.txt` | `analysis/g3_row_alignment.py` | Run on 2026-11-03. Whether G3's precomputed search results line up with MP16-Pro's coordinates, and whether they match GeoRanker's files |
+| `g3_sample_check.txt` | `geocache/index/g3_search.py`, `analysis/g3_sample_index.py` | Run on 2026-11-05 on a Mac. Whether the search script finds what G3 released, for 32 photos of each test set against real index rows |
 
 ## Headline numbers
 

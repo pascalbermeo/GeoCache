@@ -1,7 +1,8 @@
 # Data
 
 Nothing in this folder except this file is kept in git. Large files belong on PACE ICE scratch
-storage; the team's quota there has not been found yet.
+storage: 300 GB and 1,000,000 files per person, against 30 GB for home (`pace-quota`, Nov 4). Scratch
+is per person and has no backups. `scripts/pace/` fetches everything below onto it.
 
 ## In use now
 
@@ -34,8 +35,14 @@ comparison returns.
 
 The same checkpoint repository has `I_g3_im2gps3k.npy` and `I_g3_yfcc4k.npy`: the top 20 index rows
 for each test photo, with no similarity scores. Scores need the test photos, which
-[G3's README](https://github.com/Applied-Machine-Learning-Lab/G3) links on MediaFire. Those files
-have not been downloaded or checked.
+[G3's README](https://github.com/Applied-Machine-Learning-Lab/G3) links on MediaFire:
+
+| File | Holds | Size | SHA-256 |
+|---|---|---|---|
+| `im2gps3ktest.zip` | All 2,997 Im2GPS3k test photos, plus 3 the test table does not list | 477 MB | `c3c069a7632983998efcfed52f77687bf6375984fcfb02ec0c5d21fc78ff1892` |
+| `yfcc4k.zip` | All 4,536 YFCC4k test photos, plus a text file | 567 MB | `2c9da12d81a75ccf269cfaeb01a4217adb089d7b4fd84c8dc22b983ba7e2c415` |
+
+MediaFire publishes no checksums, so these record the copies downloaded on Nov 5.
 
 Downloaded so far, to `data/mp16pro/` and `data/g3/`. The coordinates file needs a Hugging Face login
 with access to MP16-Pro.

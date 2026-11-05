@@ -164,7 +164,7 @@ Nine questions are open. The first two decide the team's scope and the test plan
 - [ ] Rule on rows 12 to 16, which set the tests, the tuning data and the paper to improve on.
 - [ ] Say which error the cutoff bounds. The proposal bounds the share of index answers that are wrong. Conformal risk control needs a loss that only falls as the cutoff rises. This concern has not been verified.
 - [ ] Choose the index for the OSV-5M subset: MP16-Pro, whose hit rate on street-view photos is unmeasured, or one built from OSV-5M's training photos.
-- [ ] Confirm the VLM and the compute. The proposal's example is Qwen2.5-VL-7B on PACE ICE, and the AI documentation says the team had confirmed neither. The PACE storage quota was not found.
+- [ ] Confirm the VLM and the compute. The proposal's example is Qwen2.5-VL-7B on PACE ICE, and the AI documentation says the team had confirmed neither. PACE ICE gives each person 30 GB of home and 300 GB of scratch storage (checked with pace-quota on Nov 4), and a GPU compute node reached Hugging Face in a test on Nov 5. The 40 GB index fits; scratch is not shared between members.
 - [ ] Get Pascal and Zixuan access to `Jia-py/MP16-Pro` on Hugging Face. Jay has access. It is gated with automatic approval, and the ready-built index is unusable without its metadata file.
 - [ ] Name an owner for each role. The proposal lists four roles (p3) for three members, and no file records who holds which.
 - [ ] Settle two points in the Oct 8 meeting notes: the dataset written as "gcore/ccore", and which of VLM and router comes first in the right/wrong box.

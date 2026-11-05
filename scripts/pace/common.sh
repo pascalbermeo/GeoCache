@@ -1,0 +1,11 @@
+# Paths shared by the PACE jobs. Everything large goes in scratch, which is per person and has no backups.
+export GEOCACHE="$HOME/scratch/geocache"
+export CODE="$GEOCACHE/code"
+export ENV_DIR="$GEOCACHE/env"
+export G3_CODE="$GEOCACHE/g3-code"
+export DATA="$GEOCACHE/data"
+export OUT="$GEOCACHE/results"
+export HF_HOME="$GEOCACHE/hf"
+export PIP_CACHE_DIR="$GEOCACHE/cache/pip"
+export CONDA_PKGS_DIRS="$GEOCACHE/cache/conda"
+export PATH="$ENV_DIR/bin:$PATH"

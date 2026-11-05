@@ -1327,6 +1327,105 @@ the decision record, in Claude Docs and in the repository, plus `README.md`, `da
 Claude committed these changes and pushed them to `project-layout`, then looked up how to use PACE
 ICE in the official documentation.
 
+### Round 7
+
+> [pasted terminal output from `pace-quota`, `ls -la ~`, `salloc` and `nvidia-smi`, cut off partway through the `nvidia-smi` table]
+>
+> I don't understand what any of this means, can you explain it to me?
+
+> retry the query above
+
+Claude explained the output line by line, and noted that the paste stopped before the result of the
+`curl` test.
+
+### Round 8
+
+> I've already scrolled away. what commands should I run
+
+Claude gave the commands to repeat the test.
+
+### Round 9
+
+> start from the opening of my terminal
+
+Claude rewrote them as a sequence starting from the VPN and login.
+
+### Round 10
+
+> HTTP/2 200
+
+Claude wrote `geocache/index/g3_search.py`, `analysis/g3_sample_index.py` and the job scripts in
+`scripts/pace/`, tried them on a Mac, saved `results/g3_sample_check.txt`, and updated the READMEs and
+the decision record, in Claude Docs and in the repository.
+
+### Round 11
+
+> [pasted terminal output: `tail` failing to open the setup log, `sbatch` submitting the setup job, `ls`, and `tail` failing again]
+
+> what is this job that is currently being run?
+
+> what is the scratch space?
+
+> what is different between the job ran for sbatch and the job I will run after requesting a gpu?
+
+> check my understanding, two scripts have been created for the project that needs to be run. One of the set up, that allows for G3's model to be run, and one is the actual model. These scripts are stored in scratch, and upon being called will request the resources nessecary from pace to complete their tasks.
+
+> would i be notiified in the terminal when my job goes from PD to R?
+
+> what is squeue and sbatch?
+
+Claude explained the setup job, scratch storage, and the difference between the CPU setup job and the
+GPU search job. It answered the check of understanding, and explained the two Slurm commands.
+
+### Round 12
+
+> [pasted terminal output from running `squeue` several times, each showing the one waiting setup job]
+>
+> why are there so many queue's with my name?
+
+> [pasted terminal output from `squeue -u $USER --start`, with the setup job waiting]
+>
+> what does this mean
+
+> [pasted terminal output from `pace-check-queue ice-cpu`]
+>
+> help me make sense of this
+
+> what is the difference between ice-cpu and coc-cpu
+
+Claude explained the queue output and the state of the `ice-cpu` nodes, and the difference between
+the two partitions.
+
+### Round 13
+
+> you mentioned gpu's not having load because they are reserved. what is the reservation process?
+
+> would it be wise to preemptively reserve cores on ice or coc? should I queue the second adn third scripts as well right now?
+
+> [pasted terminal output from `squeue -u $USER`, with the setup job waiting]
+>
+> what is Nodes(nodelist(reason))?
+
+> what specifcially did my script ask for? I know its less than the compute of a full node
+
+> does there exist an queue estimate?
+
+> [pasted terminal output from `squeue -u $USER --start`, with the setup job waiting]
+>
+> why does slurm have N/A for the start time?
+
+Claude explained how Slurm reserves what a job requests, advised against cancelling the waiting job,
+and gave the order for the later jobs. It listed what `setup.sbatch` asks for, and explained that
+`N/A` means Slurm has not yet planned a start time, without being able to see PACE's settings to say
+why.
+
+### Round 14
+
+> push the changes made in this session to main
+
+Claude added these rounds to the log, committed the changes to `project-layout`, and pushed that
+branch to `main`. The push also carries the earlier commits on the branch, which `main` did not have.
+
 ### Checked and corrected
 
 - **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
@@ -1346,7 +1445,23 @@ ICE in the official documentation.
 - **A finding Claude had not predicted (Round 5).** G3's results and GeoRanker's name the same top 20
   index photos for all 2,997 Im2GPS3k and 4,536 YFCC4k photos. Round 4 had said only that accuracy
   should be "in the same range". So the earlier measurements apply to the adopted index.
-- **Still not checked.** Nobody has reproduced the precomputed results from `g3.index` and `g3.pth`.
+- **PACE (Rounds 7 and 10).** `pace-quota` shows 30 GB of home and 300 GB of scratch, matching the
+  documentation. A GPU compute node reached Hugging Face (`HTTP/2 200`). Round 6's "not checked" about
+  compute-node internet access is settled for that one GPU node, not for CPU nodes.
+- **G3's search script (Round 10).** Claude's reading of `IndexSearch.py` is that it would fail on a
+  GPU, because it never moves the model there. That was read from the code, not run. Claude wrote a
+  replacement rather than patching it.
+- **A bug the test caught (Round 10).** `hf auth whoami` exits 0 even when logged out, so Claude's
+  first login check would have passed without a login. The script now reads the command's output.
+- **Partial reproduction (Round 10).** For 32 photos of each test set, against real `g3.index` rows, the
+  script found the same 20 rows for all of them and the same first result for 31 of 32. Exact order
+  matched for only 50% and 34%, and Claude's first guess at the cause, Pillow's version, was wrong
+  (identical embeddings). The cause was not found.
+- **Test photos (Round 10).** Both MediaFire archives were downloaded and hold every photo in their test
+  tables. MediaFire publishes no checksums, so `data/README.md` records this copy's.
+- **Still not checked.** Nobody has reproduced the precomputed results from `g3.index` and `g3.pth` on
+  the whole index. None of the PACE jobs has been run. The Linux packages were resolved but not
+  installed on Linux, and the CUDA 12 request has not been tried.
 - **Who decided.** Round 2 is Joseph's decision. The record says Pascal's and Zixuan's agreement is
   not recorded, and it leaves rows 12 to 16 proposed.
 
