@@ -1570,6 +1570,27 @@ runs. It added a note that a search job showing `BadConstraints` can still start
 Claude committed both search reports, the two README updates and this log, and pushed them to
 `main`.
 
+### Round 32
+
+> delete the project-layout branch
+
+Claude checked that every commit on the branch, on the Mac and on GitHub, was already in `main` and
+that no pull request was open from it. It then switched the Mac to `main` and deleted the branch in
+both places.
+
+### Round 33
+
+> commit the changes
+
+Claude committed this log on the Mac, without pushing it.
+
+### Round 34
+
+> push to main
+
+Claude added this round to the commit from Round 33, which had not left the Mac, and pushed it to
+`main`.
+
 ### Checked and corrected
 
 - **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
