@@ -22,18 +22,19 @@ access to [`Jia-py/MP16-Pro`](https://huggingface.co/datasets/Jia-py/MP16-Pro).
    cd ~/scratch/geocache
    sbatch code/scripts/pace/setup.sbatch
    ```
-   Wait until `squeue -u $USER` no longer lists the job and the log ends with `SETUP DONE`.
+   Wait until `squeue -u $USER` no longer lists the job, then check that the log has `SETUP DONE`
+   just above the job summary PACE adds at the very end.
 3. Log in to Hugging Face, using a read token from <https://huggingface.co/settings/tokens>. Nothing
    appears as you paste it. Answer `n` if it asks about a git credential.
    ```
    source code/scripts/pace/common.sh
    hf auth login
    ```
-4. Download. The log ends with `DOWNLOAD DONE`.
+4. Download. The log has `DOWNLOAD DONE` above PACE's summary.
    ```
    sbatch code/scripts/pace/download.sbatch
    ```
-5. Search one test set. The log ends with `SEARCH DONE`.
+5. Search one test set. The log has `SEARCH DONE` above PACE's summary.
    ```
    sbatch code/scripts/pace/search.sbatch im2gps3k
    ```
@@ -47,7 +48,7 @@ reason not yet found (`results/g3_sample_check.txt`).
 
 ## If a job stops
 
-- **Each job says why:** read the end of its `.out` log. In `search.sbatch`, the message "You are
+- **Each job says why:** read its `.out` log, just above PACE's summary. In `search.sbatch`, the message "You are
   offline and the cache for model files..." is harmless: the same run on a Mac printed it and finished.
 - **`search.sbatch` waits a long time:** it asks for CUDA 12 nodes, and `squeue -u $USER --start`
   may show an estimate. Removing the `-C cuda12` line allows more GPUs, but a newer GPU can reject

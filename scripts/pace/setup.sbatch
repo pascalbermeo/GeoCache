@@ -5,8 +5,10 @@
 #SBATCH -t1:00:00
 #SBATCH -o %x-%j.out
 # Installs Python 3.9, the pinned packages and G3's code into scratch. Safe to run again.
-source "$HOME/scratch/geocache/code/scripts/pace/common.sh"
+# Load anaconda first: common.sh puts the new environment first on PATH, and loading anaconda after
+# it would make `python` below mean anaconda's own, which has none of these packages.
 module load anaconda3
+source "$HOME/scratch/geocache/code/scripts/pace/common.sh"
 set -eo pipefail
 
 G3_COMMIT=b4e3acf7c0ac51221f21b7877fefb4826715c9e2

@@ -1426,6 +1426,43 @@ why.
 Claude added these rounds to the log, committed the changes to `project-layout`, and pushed that
 branch to `main`. The push also carries the earlier commits on the branch, which `main` did not have.
 
+### Round 15
+
+> it looks like the task has been run already. How do I check that the task is complete?
+
+> [pasted terminal output from `squeue -u $USER` and `tail -5` of the setup log, showing no job and PACE's job summary]
+
+> [pasted terminal output: the same `grep` for memory errors, run twice, with no matches]
+
+> [pasted terminal output from `tail -25` of the setup log, ending in `ModuleNotFoundError: No module named 'faiss'`]
+
+Claude gave the commands to check the job and read the log. It traced the error to the order of two
+lines in `setup.sbatch`, swapped them, and corrected `scripts/pace/README.md`.
+
+### Round 16
+
+> everything looks right, what are my next steps?
+
+Claude gave the steps for the Hugging Face login and for submitting the download and search jobs.
+
+### Round 17
+
+> how do I log out?
+
+> what is source line that I wrote previously?
+
+> why is it not nessecary before sbatch?
+
+Claude explained how to leave PACE without stopping the jobs, what `common.sh` sets, and that each
+job script runs it itself.
+
+### Round 18
+
+> push the setup fix to main
+
+Claude committed the `setup.sbatch` fix, the README correction and this log, and pushed them to
+`main`.
+
 ### Checked and corrected
 
 - **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
@@ -1459,9 +1496,22 @@ branch to `main`. The push also carries the earlier commits on the branch, which
   (identical embeddings). The cause was not found.
 - **Test photos (Round 10).** Both MediaFire archives were downloaded and hold every photo in their test
   tables. MediaFire publishes no checksums, so `data/README.md` records this copy's.
+- **A bug the first PACE run caught (Round 15).** The setup job installed every package and then
+  stopped at its last check, with `No module named 'faiss'`. Claude's script loaded anaconda after
+  putting the new environment first on `PATH`, so the check most likely ran on anaconda's Python.
+  Swapping the two lines gave the right Python in a simulation with stub programs on a Mac, not on PACE.
+  Joseph then ran the same check with the environment's Python on PACE, and it passed (Round 16), so
+  setup did not need to be run again.
+- **CPU nodes reach the internet (Round 15).** The setup job ran on an `ice-cpu` node and downloaded
+  its packages from PyPI and G3's code from GitHub, which settles Round 10's open question for CPU
+  nodes. Hugging Face from a CPU node is checked at the start of the download job.
+- **Two wrong statements about the log (Round 15).** Claude said `SETUP DONE` would be the last line,
+  and its README said the same; PACE adds a job summary after it. Claude also raised memory use, 99.7%
+  of the 8 GB requested, as a possible cause. The log showed no sign of that.
 - **Still not checked.** Nobody has reproduced the precomputed results from `g3.index` and `g3.pth` on
-  the whole index. None of the PACE jobs has been run. The Linux packages were resolved but not
-  installed on Linux, and the CUDA 12 request has not been tried.
+  the whole index. The setup job has run once and stopped at its last check, and the download and
+  search jobs have not been run. The packages install and import on PACE's login node; whether
+  PyTorch works on the GPU, and the CUDA 12 request, have not been tried.
 - **Who decided.** Round 2 is Joseph's decision. The record says Pascal's and Zixuan's agreement is
   not recorded, and it leaves rows 12 to 16 proposed.
 
