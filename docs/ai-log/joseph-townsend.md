@@ -1463,6 +1463,44 @@ job script runs it itself.
 Claude committed the `setup.sbatch` fix, the README correction and this log, and pushed them to
 `main`.
 
+### Round 19
+
+> [pasted terminal output from `squeue -u $USER` and two `grep -c` checks: the search job waiting
+> with `DependencyNeverSatisfied`, no `DOWNLOAD DONE` in the download log, and no search log]
+
+Claude explained that the download job had ended without finishing, so the search job could never
+start. It gave the commands to cancel the search job and to find why the download job stopped.
+
+### Round 20
+
+> [pasted terminal output from `sacct`, showing the download job `FAILED` with exit code 23 after
+> 36 minutes, and the last 40 lines of its log: every Hugging Face file downloaded, then
+> `curl: (23) Failure writing output to destination`]
+
+Claude traced the error to its own code in `download.sbatch`, reproduced it on a Mac, fixed it and
+tested the fix against both MediaFire pages.
+
+### Round 21
+
+> [pasted terminal output: the `rsync` command run as two separate lines, so it listed the local files
+> and then zsh reported `no such file or directory` for the destination]
+
+Claude explained that nothing had been copied or changed, and gave the command in a form that cannot
+be split.
+
+### Round 22
+
+> if the script was updated in a terminal not signed into pace, would the one previously signed into pace have the updated changes?
+
+Claude explained that `rsync` writes the files onto PACE's storage, which every PACE session reads,
+and gave a command to confirm the new version arrived.
+
+### Round 23
+
+> push the download fix to main
+
+Claude committed the `download.sbatch` fix and this log, and pushed them to `main`.
+
 ### Checked and corrected
 
 - **Index file.** The first 256 bytes of `g3.index` give `IndexFlatIP`, 2,304 dimensions and
@@ -1508,9 +1546,23 @@ Claude committed the `setup.sbatch` fix, the README correction and this log, and
 - **Two wrong statements about the log (Round 15).** Claude said `SETUP DONE` would be the last line,
   and its README said the same; PACE adds a job summary after it. Claude also raised memory use, 99.7%
   of the 8 GB requested, as a possible cause. The log showed no sign of that.
+- **The job dependency works on PACE (Round 19).** The search job, submitted with
+  `--dependency=afterok`, did not start when the download job ended without finishing. Slurm marked
+  it `DependencyNeverSatisfied` and left it in the queue.
+- **A bug in the download job (Round 20).** Claude's script read MediaFire's page with
+  `curl | grep -m1`. The page is about 330 KB and the link sits about 138 KB in, so grep stopped
+  reading while curl was still writing, curl failed, and the job's error settings stopped it. On a Mac
+  this failed 5 times out of 5. The fix reads the whole page first; it found both links 3 times out
+  of 3 under the job's settings, without downloading the archives. The same change makes the "no
+  download link" message reachable, which the old version would have skipped. No earlier test had
+  caught either problem.
+- **Hugging Face from a compute node (Round 20).** The download job, on a `coc-cpu` node, fetched
+  every Hugging Face file, including the gated MP16-Pro metadata. So the login carries into jobs, and
+  Joseph's account has access.
 - **Still not checked.** Nobody has reproduced the precomputed results from `g3.index` and `g3.pth` on
-  the whole index. The setup job has run once and stopped at its last check, and the download and
-  search jobs have not been run. The packages install and import on PACE's login node; whether
+  the whole index. The setup job has run once and stopped at its last check. The download job has
+  run once and stopped after the Hugging Face files, at the photo step (Rounds 19 and 20). Its fix
+  has been tested on a Mac, not on PACE, and the search job has not started. The packages install and import on PACE's login node; whether
   PyTorch works on the GPU, and the CUDA 12 request, have not been tried.
 - **Who decided.** Round 2 is Joseph's decision. The record says Pascal's and Zixuan's agreement is
   not recorded, and it leaves rows 12 to 16 proposed.

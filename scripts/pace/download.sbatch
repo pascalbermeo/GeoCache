@@ -29,11 +29,14 @@ hf download Jia-py/MP16-Pro metadata/MP16_Pro_filtered.csv --repo-type dataset -
 hf download openai/clip-vit-large-patch14 model.safetensors config.json preprocessor_config.json \
   tokenizer_config.json tokenizer.json vocab.json merges.txt special_tokens_map.json
 
-# MediaFire's direct link changes, so it has to be read from the file's page each time.
+# MediaFire's direct link changes, so it has to be read from the file's page each time. The page is
+# read in full before searching it: grep stops at the first match, and a curl still writing into a
+# pipe then fails, which stops the job.
 fetch_photos() {
-  local page="https://www.mediafire.com/file/$1/file" archive="photos/$2" url
+  local page="https://www.mediafire.com/file/$1/file" archive="photos/$2" html url
   if ! (cd "$DATA" && grep -F "$archive" "$CHECKSUMS" | sha256sum -c --status 2>/dev/null); then
-    url=$(curl -fsSL "$page" | grep -m1 -o 'href="https\?://download[^"]*"' | cut -d'"' -f2)
+    html=$(curl -fsSL "$page")
+    url=$(grep -m1 -o 'href="https\?://download[^"]*"' <<<"$html" | cut -d'"' -f2) || true
     [ -n "$url" ] || { echo "STOP: no download link on $page"; exit 1; }
     curl -fsSL -o "$DATA/$archive" "$url"
   fi
