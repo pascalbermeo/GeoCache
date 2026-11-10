@@ -138,3 +138,13 @@ append; the exact follow-up commit is available from the branch/file history.
 - **Attribution:** earlier implementation and teammate work are not new contributions here.
 - **Draft helpfulness:** T1 4/5, T2 provisional 3/5, T3 4/5; individual strengths/limits in
   [interactions](../pascal-bermeo.md). Pascal's own-word assessment remains blank.
+
+
+### Verified publication / remaining blocker for PB-2026-11-09-05
+
+The three documentation appends are published in
+[f3c3de8](https://github.com/pascalbermeo/GeoCache/commit/f3c3de8d43d40511a0b0b681ee945d37be68731b),
+verified on main after reuse of the existing setup-record branch. No new implementation,
+branch or PR was created. All other remote blobs remained unchanged.
+Branch deletion is incomplete: the browser's passkey sign-in failed, and no branch was deleted.
+This subsequent append records that outcome; revision R9 contains the checks.

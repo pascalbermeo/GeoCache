@@ -302,3 +302,27 @@ history for its ID. Final ref/tree/PR checks are included in this same access en
 
 Actual publication/deletion results are appended after verification; this initial entry records
 the observed state and plan, not a completed cleanup.
+
+
+## 2026-11-10 — R9: verify closeout-record publication; record deletion blocker
+
+- **Session/tasks:** PB-2026-11-09-05 / T2–T3, same tool/model as R8.
+- **Published commit:** [f3c3de8d43d40511a0b0b681ee945d37be68731b](https://github.com/pascalbermeo/GeoCache/commit/f3c3de8d43d40511a0b0b681ee945d37be68731b).
+  Tree `22773486b938a61f975b6c5578324cb16f0ef73e`.
+- **Operations verified:** created Git tree/commit objects; advanced the existing setup-record
+  branch from `e04f506`, then main from `cf95cf8`, with expected-SHA guards and no force.
+  Read main back at `f3c3de8`. Publication used the connector, not a local shell Git push.
+- **Scope/content checks:** complete before/after blob comparison showed only the three intended
+  records changed, with hashes matching prepared content and no deletions. Local original
+  prefixes were preserved and Markdown fences balanced. No runtime tests run.
+- **Authentication result:** secure prompt submitted the user's chosen passkey method;
+  GitHub then showed partial passkey support and "Authentication failed." No signed-in session
+  or successful deletion was observed, and no automated retry was attempted.
+- **Remaining:** all three branch deletions. Existing work is preserved in main; manual browser
+  authentication is required to continue through the available deletion interface.
+- **Follow-up:** append this outcome to the three personal records using the same existing
+  branch/main fast-forward process, with no new branch or PR. Final content/ref checks and
+  authentication handoff belong to this request. The follow-up commit's ID is in file history;
+  this entry's concrete publication claim refers to already-verified `f3c3de8`.
+- **Draft helpfulness:** T2 provisional 3/5 (safe ancestry check; cleanup remains blocked);
+  T3 4/5 (verified saved records; final cleanup cannot yet be claimed).

@@ -786,3 +786,30 @@ Drafted November 10 UTC with the tool/model above; these are not Pascal's own-wo
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### Publication and authentication follow-up — same request PB-2026-11-09-05
+
+- Published the three record appends as [f3c3de8](https://github.com/pascalbermeo/GeoCache/commit/f3c3de8d43d40511a0b0b681ee945d37be68731b).
+  Reused the existing setup-record branch, then fast-forwarded main from `cf95cf8` using
+  an expected-head guard and no force. Main was read back at `f3c3de8`.
+- Verified the entire remote tree: exactly three Pascal documentation blobs changed and matched
+  the prepared hashes; every other blob was unchanged and no path was removed. Local checks
+  confirmed append-only preservation and balanced Markdown fences. No new branch or PR created.
+- GitHub's sign-in page was opened. The secure authentication prompt offered the methods shown
+  on that page; the user selected passkey. The tool reported submission, but the next page
+  explicitly said "This browser or device is reporting partial passkey support." and
+  "Authentication failed." Submission did not establish a signed-in session.
+- **Deletion status: not performed.** The same three branches still need removal. No automated
+  authentication retry or credential inspection was performed. Manual authentication is the
+  remaining blocker; any later successful deletion must be separately verified and recorded.
+- Draft T2 rating remains provisional 3/5; this request is not represented as completed cleanup.
+
+Additional visible progress replies (verbatim):
+1. The cleanup is ready: all three branches can be removed without losing work. I’m saving the conversation record first. To perform the deletions, I’ll need GitHub signed in through the browser; the existing connection’s missing delete action is the limitation, not your permission.
+2. Your conversation and cleanup checks are now recorded on `main`, with no new branch or pull request. GitHub requires browser sign-in for the remaining deletions; use the secure sign-in prompt to let me finish.
+3. GitHub’s passkey sign-in failed in this browser. Your AI records are saved, but the three branches have not been deleted. I’ll record that result and leave the sign-in page available for you to complete authentication.
+
+This follow-up is documentation only. Its publication/ref/tree checks and the authentication
+handoff belong to this same request; preparing this paragraph does not establish authentication
+or deletion success. The eventual final chat response is not reproduced verbatim here.
