@@ -354,3 +354,20 @@ the observed state and plan, not a completed cleanup.
   verified publication is recorded in the following append. Log maintenance and final checks
   are part of this same request.
 - **Draft helpfulness:** T1–T4 each 4/5; per-task strengths and limits are in interactions.
+
+
+## 2026-11-10 — R11: verify orientation-record publication
+
+- **Session/tasks/tool:** PB-2026-11-10-01 / T4; same date, tool/model and rating as R10.
+- **Verified publication:** [e55789c](https://github.com/pascalbermeo/GeoCache/commit/e55789c9cc17af43cd5202ea7d4422d36f47d05c) on main; tree `43dd827f0eb7f0d863897074ac820c529136b2d9`.
+  Parent is R10's inspected baseline. The expected-head ref update succeeded without force.
+- **Remote checks:** read main back at the new commit; exact-content equality for all three
+  records; complete before/after tree comparison confirmed exactly those three changed paths,
+  zero deletions, and all other blobs unchanged.
+- **Local record checks:** original bytes preserved as prefixes; added Markdown fences
+  balanced and relative record links resolved. No implementation or experiment was rerun
+  merely for log publication.
+- **Status:** review recorded; no new branch/PR, no implementation edit, no GPU run.
+- **This append:** records verified results after they occurred. The confirmation commit is
+  available in file history; its ref/tree/content verification belongs to this same request,
+  without creating another log entry. The concrete commit above is the verified first append.

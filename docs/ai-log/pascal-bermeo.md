@@ -1028,3 +1028,22 @@ All tasks: 2026-11-10, ChatGPT Work / Codex, tool/model details above.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### Verified publication for PB-2026-11-10-01
+
+The three record appends are published on main in [e55789c](https://github.com/pascalbermeo/GeoCache/commit/e55789c9cc17af43cd5202ea7d4422d36f47d05c). A read-back confirmed the
+branch head; all three remote file contents exactly match the prepared text. Complete
+before/after tree comparison found only those three paths changed, no deleted files, and all
+other blobs unchanged. No new branch or PR was created. Publication used GitHub tree/commit/ref
+operations with an expected-head check and no force; no shell Git push or implementation
+change is claimed. Added relative links and Markdown fences were checked locally and the
+original log prefixes were preserved.
+
+**Subsequent visible progress reply (verbatim):**
+
+> The review is saved on `main`. I verified that only your three AI-record files changed; no new branch or pull request was created. The code links below point to the exact version inspected so we can use them consistently in the walkthrough.
+
+This confirmation is appended in a following documentation-only commit. Its own commit is
+identified by file history; the concrete publication claim above refers to verified [e55789c](https://github.com/pascalbermeo/GeoCache/commit/e55789c9cc17af43cd5202ea7d4422d36f47d05c).
+Final ref, tree and exact-content checks for this confirmation remain part of the same request.

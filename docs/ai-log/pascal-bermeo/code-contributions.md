@@ -168,3 +168,12 @@ This subsequent append records that outcome; revision R9 contains the checks.
   preparation; verified outcome follows in the linked revision record.
 - **Draft helpfulness:** T1 4/5, T2 4/5, T3 4/5, T4 4/5; strengths/limits and Pascal's blank
   own-word sections are in [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-10-01
+
+Documentation only is incorporated on main in [e55789c](https://github.com/pascalbermeo/GeoCache/commit/e55789c9cc17af43cd5202ea7d4422d36f47d05c); all three prepared contents and the
+main ref were read back successfully. Only the three Pascal records changed, with all
+implementation and other blobs preserved. No new branch, PR or implementation contribution.
+This subsequent status append is tracked by file history; its final verification belongs to
+this same request.
