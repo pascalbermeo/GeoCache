@@ -71,3 +71,13 @@ selection, not conformal calibration.
 
 **Draft helpfulness:** individual T1–T4 ratings are 4/5; strengths/limitations are in the
 interactions table. Pascal's personal critique remains for him to write.
+
+### Verified incorporation/publication for PB-2026-11-09-03
+
+The fix and tests are incorporated in remote commit
+[`c9908f9900ff4acf4954c4f8073b86271c3f5b88`](https://github.com/pascalbermeo/GeoCache/commit/c9908f9900ff4acf4954c4f8073b86271c3f5b88).
+The remote blobs match the local source/tests that passed validation. The branch comparison
+contains exactly the 11 intended paths. [PR #3](https://github.com/pascalbermeo/GeoCache/pull/3)
+was verified open, unmerged and clean/mergeable. This status supersedes the preparation-time
+status above; no implementation change is added by this confirmation. No local shell
+`git push` or merge to `main` is claimed.

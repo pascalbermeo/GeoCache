@@ -148,3 +148,37 @@ No main-branch change or merge has been performed by this session.
 
 **Draft helpfulness:** T1–T4 each 4/5; individual strengths/limits are in the interactions record,
 and Pascal's own-word assessment remains blank.
+
+## 2026-11-09 — R5: verify fix publication and pull request
+
+- **Session/tasks:** PB-2026-11-09-03; T4 (same tool/model as R4).
+- **Change:** append verified publication status and the final visible progress reply to the
+  three personal records. The code, tests and validation result remain unchanged.
+- **Implementation commit:** [`c9908f9900ff4acf4954c4f8073b86271c3f5b88`](https://github.com/pascalbermeo/GeoCache/commit/c9908f9900ff4acf4954c4f8073b86271c3f5b88).
+  Created via GitHub's tree/commit API; the branch ref advanced from `b6251ab` with an
+  expected-SHA guard, without force.
+- **Branch:** `pascal/fix-cutoff-and-record-approval`.
+- **PR:** [#3](https://github.com/pascalbermeo/GeoCache/pull/3),
+  “Fix cutoff selection and record Pascal's scope approval”. Created successfully and read back
+  as open, unmerged, clean/mergeable. No reviewer or team responsibility was assigned.
+- **Remote checks:** baseline-to-head comparison showed exactly 11 intended changed paths,
+  one commit ahead and none behind. The complete remote tree matched local Git blob hashes for
+  every changed file, including the source and regression tests. Every other blob was unchanged.
+- **Main checked:** still `b6251ab613b72f821ca4cf9827c4cd90c13be9a0`; this request did not merge.
+- **Access accounting:** the same request includes remote metadata/tree/file reads, open-PR
+  search, the two upstream CSV downloads, branch/tree/commit/ref writes, comparison/ref/tree
+  verification, PR creation and PR metadata verification. The source paths and exact prompt
+  are listed in interactions. Publishing/verifying this confirmation is log maintenance within
+  that same recorded access request.
+- **Authoring correction:** a documentation formatting patch initially failed to match its
+  context; it was corrected before publication. It did not alter the tested implementation.
+- **Validation:** all 10 regression methods passed, and both checksum-verified complete dataset
+  replays matched the unchanged historical report. No new source/test edit followed those
+  checks, so they were not rerun just for documentation publication.
+- **Draft helpfulness:** T4 remains 4/5: independently verified publication and regression
+  evidence; no end-to-end inference or formal calibration guarantee was tested.
+
+This confirmation is saved in the following documentation-only commit; its own hash is not
+embedded in its content. The concrete facts above refer to verified commit `c9908f9`.
+Final verification of that follow-up commit's scope, refs, content and PR belongs to this same
+request; the commit history supplies its exact ID.

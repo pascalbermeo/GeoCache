@@ -490,3 +490,26 @@ Task date/tool details are given above. These are drafts, not Pascal's own-word 
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+### Publication follow-up — same request PB-2026-11-09-03
+
+Additional visible progress reply (verbatim):
+
+> The approval wording and logging rule are updated. The fix and validation are ready; I’m publishing them on the separate branch and opening a pull request so the changes and test results are easy to review together.
+
+Verified summary:
+- The fix, tests, approval correction, logging rule and records were committed and published as
+  [`c9908f9900ff4acf4954c4f8073b86271c3f5b88`](https://github.com/pascalbermeo/GeoCache/commit/c9908f9900ff4acf4954c4f8073b86271c3f5b88)
+  on `pascal/fix-cutoff-and-record-approval`.
+- [PR #3](https://github.com/pascalbermeo/GeoCache/pull/3) was created, then read back:
+  open, unmerged, clean/mergeable, with that head and `main` at `b6251ab`.
+- The remote comparison/tree and local blob hashes match all 11 intended changed files.
+  Every other repository blob is unchanged, including teammate logs and historical outputs.
+- Additional GitHub accesses in this follow-up: create tree/commit, advance branch with the
+  expected old SHA, read comparison/main ref/branch ref/tree, create PR and read its metadata.
+- Appending this confirmation, publishing its documentation-only commit and checking the final
+  refs/tree/PR are included in this same repository-access request. They do not require a new
+  recursive log entry. The concrete published-state facts above were verified at `c9908f9`;
+  this confirmation's own commit is discoverable in the branch history.
+- No merge to `main` was performed by this request. The instructions and code are available on
+  the branch/PR; they will enter the default branch when the PR is merged.
