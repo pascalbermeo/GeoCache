@@ -55,3 +55,32 @@ their individual 4/5 drafts and limits in the interactions record.
 **Remaining limitations:** unknown teammate work outside this inspected version; unresolved team
 approval and search ordering; no live end-to-end validation. Historical shared AI sessions
 are not backfilled.
+
+## 2026-11-09 — R2: record verified publication
+
+- **Session/task:** PB-2026-11-09-01; T3.
+- **Tool/model:** same ChatGPT Work / Codex session as R1.
+- **Change:** append the actual publication/check outcome to this file. R1's preparation-time
+  status is preserved as historical context.
+- **Published record commit:** [`a5cc03998e33c54d361e4373ea4df38a34597a79`](https://github.com/pascalbermeo/GeoCache/commit/a5cc03998e33c54d361e4373ea4df38a34597a79).
+  GitHub's commit/tree API created it and the separate branch ref was advanced successfully.
+  This is verified remote publication, not a claim that a local `git push` was executed.
+- **Remote branch verified:** `pascal/ai-records-2026-11-09` pointed to that commit.
+- **Remote scope verified:** comparison with the inspected baseline showed exactly three paths:
+  the existing Pascal log modified and its two companion Markdown records added; one commit
+  ahead, zero behind. No implementation, configuration, saved experiment result, teammate
+  record or historical submission was changed.
+- **Content verified:** all three files were fetched at the published commit and matched the
+  prepared UTF-8 content exactly.
+- **Main verified:** still `e923f31ed55af0529c3e8093025701e9d885973b` after publication.
+  No merge or pull request was performed.
+- **Local checks:** the 36 original inspection copies matched GitHub blob SHAs; the 35
+  non-edited originals remained unchanged; relative file links resolved. See R1 for the
+  validation correction and diagnostic.
+- **Draft helpfulness:** T3 remains 4/5; concrete publication verification is a strength,
+  while the log still needs Pascal's final critique in his own words.
+
+This confirmation is appended in a subsequent documentation-only commit. Its own hash is not
+embedded in its content; inspect this file's history on the branch for that commit. The verified
+publication claims above refer specifically to `a5cc039`, so they do not depend on assuming that
+this follow-up write succeeds. No implementation fix or new benchmark result is claimed.
