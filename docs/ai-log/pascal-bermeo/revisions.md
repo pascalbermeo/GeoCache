@@ -231,3 +231,42 @@ as part of this recording request.
 duplicate check; limitation: manual partial transcript, with early messages unavailable.
 Pascal's own-word course assessment remains blank.
 
+
+## 2026-11-09 — R7: verify setup-archive publication
+
+- **Session/task:** PB-2026-11-09-04 / T6; same current tool/model as R6.
+- **Initial published commit:**
+  [`840745863f953eea3be1996f1fed1523fe89f1bc`](https://github.com/pascalbermeo/GeoCache/commit/840745863f953eea3be1996f1fed1523fe89f1bc).
+  Tree `ede7af1d2a62fdb9d453010e65e43b7151e7301f`.
+- **Branch:** `pascal/log-setup-conversation-2026-11-09`. Created Git tree/commit objects, then
+  advanced the branch from `5769ce6` using an expected-SHA guard and no force.
+- **PR:** [#4](https://github.com/pascalbermeo/GeoCache/pull/4), "Record Pascal's GeoCache setup
+  conversation", created and read back as open and unmerged with the initial published head.
+- **Remote checks completed:** comparison was one commit ahead and zero behind, with exactly
+  the four intended documentation paths; all prepared blob hashes matched the remote tree;
+  every other blob remained unchanged and no path was deleted.
+- **Local checks completed:** seven pinned files initially matched GitHub hashes; the three
+  prior personal records remain exact prefixes of their appended versions, and the four other
+  pinned documentation files remain byte-identical. All 17 archived round labels occur in
+  order, all 17 user prompts are labeled, Markdown fences balance, and relative Markdown file
+  links resolve against the full repository tree plus the new archive. Literal archived
+  transcript blocks were excluded from current-document link checks.
+- **Main checked:** still `5769ce6a9b9eac056f30ceb934faf7abb64d4b71` after publication.
+  This request did not merge the PR.
+- **Follow-up changes:** append this verified outcome to the three records and append the
+  latest visible progress reply to the transcript. No implementation or archived earlier
+  messages changed. Publishing and checking this follow-up belong to the same request.
+- **Authoring correction:** the first confirmation patch matched an earlier repeated end-of-entry
+  heading in the interactions file. The append-only prefix check caught it before publication.
+  The files were regenerated as verified initial content plus the confirmation append and
+  rechecked; earlier entries were preserved.
+- **Tests:** none run; this is a documentation-only change, with content/scope verification.
+- **Limitations:** the conversation's early beginning is unavailable; this is partial manual
+  capture. The historical GitHub-access turn's detailed trace/model/commit cannot be recovered
+  from its visible reply. External product and paper claims were not revalidated here.
+- **Draft helpfulness:** T6 remains 4/5 (verified publication and preservation; incomplete
+  historical coverage). Pascal's own-word critique remains blank.
+
+The concrete publication claims above refer to the verified initial commit `8407458`.
+This confirmation is saved in a following documentation-only commit; inspect this file's Git
+history for its ID. Final ref/tree/PR checks are included in this same access entry.

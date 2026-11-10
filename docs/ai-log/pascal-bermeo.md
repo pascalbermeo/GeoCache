@@ -667,3 +667,26 @@ provisional AI assessments, not Pascal's own-word strategy, critique or learning
 - **Critique:**
 - **Learning rating, 1–5:**
 
+
+### Publication follow-up — same request PB-2026-11-09-04
+
+Visible progress reply (verbatim):
+
+> The records are published on a separate branch, and [pull request #4](https://github.com/pascalbermeo/GeoCache/pull/4) is open. I verified that only four documentation files changed. I’m adding that publication confirmation to your log.
+
+Verified summary:
+- The archive and three linked records were committed through the GitHub API and published as
+  [`840745863f953eea3be1996f1fed1523fe89f1bc`](https://github.com/pascalbermeo/GeoCache/commit/840745863f953eea3be1996f1fed1523fe89f1bc)
+  on `pascal/log-setup-conversation-2026-11-09`.
+- [PR #4](https://github.com/pascalbermeo/GeoCache/pull/4) was created and read back as open
+  and unmerged with that head and the inspected base.
+- The remote comparison showed exactly four documentation paths; all four prepared blob hashes
+  matched the remote tree and every other repository blob was unchanged.
+- Local checks confirmed all pre-existing personal-log bytes were preserved, all 17 transcript
+  round headings were present in order, 17 Pascal prompts were labeled, Markdown fences balanced,
+  and relative record links resolved (archived literal transcript text excluded from link checks).
+- The main ref still pointed to `5769ce6a9b9eac056f30ceb934faf7abb64d4b71` after publication.
+  No merge to main was performed by this request.
+- Appending this confirmation and verifying its subsequent documentation-only commit/ref/tree/PR
+  are part of this same request. The facts above refer to the already-verified initial commit;
+  this confirmation's own commit is recorded by Git history, not self-referential text.

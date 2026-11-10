@@ -735,3 +735,14 @@ I’m Pascal. Help me get started with hands-on work on GeoCache. Follow this Pr
 
 Keep the explanation short and teach me as we proceed. For this first step, leave implementation code unchanged. If access is missing, tell me precisely what you need. Finish with the location of my AI records and the recommended first coding task.
 ````
+
+## Recording-request publication follow-up (same Round 17)
+
+**Assistant progress reply — verbatim**
+
+````text
+The records are published on a separate branch, and [pull request #4](https://github.com/pascalbermeo/GeoCache/pull/4) is open. I verified that only four documentation files changed. I’m adding that publication confirmation to your log.
+````
+
+See revision R7 for verified publication and documentation checks. The final chat reply follows
+the save and is not represented here as already captured.

@@ -110,3 +110,13 @@ or shell `git push` claimed. See the linked revision record for actual GitHub AP
 T1–T5 ratings, dates and limitations are in the interactions table. Pascal's own-word assessment
 remains for him.
 
+
+### Verified publication for PB-2026-11-09-04
+
+The four documentation files are incorporated in remote commit
+[`840745863f953eea3be1996f1fed1523fe89f1bc`](https://github.com/pascalbermeo/GeoCache/commit/840745863f953eea3be1996f1fed1523fe89f1bc)
+on `pascal/log-setup-conversation-2026-11-09`, with
+[PR #4](https://github.com/pascalbermeo/GeoCache/pull/4) verified open and unmerged.
+Every prepared blob matched GitHub; all other repository blobs were unchanged. No implementation
+contribution, runtime test or merge is claimed. This confirmation is a subsequent documentation
+append; the exact follow-up commit is available from the branch/file history.
