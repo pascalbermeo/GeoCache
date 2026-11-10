@@ -2,6 +2,13 @@
 
 Nov 3, 2026 · @Jay
 
+**Update recorded Nov 9, 2026:** Pascal confirmed his agreement with the current scope
+(rows 11, 17 and 18: MP16-Pro, G3's ready-built index and deferred embedding agent / encoder
+comparison). He stated that he had already given agreement; its original date was not supplied.
+Zixuan's agreement and notification of the instructor remain unrecorded. This update corrects
+Pascal's current approval status; earlier AI-log entries retain the evidence available at their
+respective snapshots. Source: [Pascal's Nov 9 working session](../ai-log/pascal-bermeo.md).
+
 > **Snapshot.** Exported on 2026-10-13 from the decision record in Claude Docs (revision 48), then
 > updated by hand on 2026-11-03 with the same edits made to that document. AI use:
 > drafted with Claude (Opus 5.5). It cites files in the course-notes folder `courses/CS-6220/project/`.
@@ -10,7 +17,8 @@ Nov 3, 2026 · @Jay
 > `docs/findings/paper-summaries.pdf`. `Proposal_AI_Documentation.pdf` and
 > `Group11_Proposal_GeoCache.docx` are not in this repository.
 
-GeoCache has a submitted proposal and a researched data plan, and no pipeline code is recorded yet. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Pascal's and Zixuan's agreement is not recorded, and the test plan is still open. The proposal presentation was set for Oct 15, 2026 and the revised proposal was due Oct 16, 2026.
+GeoCache has a submitted proposal, a researched data plan and a working G3 retrieval stage,
+with full-index runs recorded on Nov 5. The calibrated end-to-end pipeline remains unfinished. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Pascal's agreement is confirmed (recorded Nov 9); Zixuan's agreement is not recorded, and the test plan is still open. The proposal presentation was set for Oct 15, 2026 and the revised proposal was due Oct 16, 2026.
 
 Each row of the decision log carries a status the team can change when it rules.
 
@@ -39,7 +47,7 @@ Thirteen decisions are settled and five are proposed and waiting for the team.
 | 17 | Use G3's ready-built index and G3's own search model as the only encoder | Decided | Nov 3 |
 | 18 | Defer the embedding agent and the encoder comparison, and add them back only if time allows | Decided | Nov 3 |
 
-Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18; Pascal's and Zixuan's agreement is not recorded. Rows 12 to 16 have not been ruled on.
+Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18; Pascal's agreement is confirmed (recorded Nov 9); Zixuan's agreement is not recorded. Rows 12 to 16 have not been ruled on.
 
 ## How the design was decided (rows 1 to 8)
 
@@ -160,7 +168,7 @@ Sources: [Jia-py/G3-checkpoint](https://huggingface.co/Jia-py/G3-checkpoint), [J
 
 Nine questions are open. The first two decide the team's scope and the test plan.
 
-- [ ] Confirm rows 11, 17 and 18 with Pascal and Zixuan, and tell the instructor. Together they change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim.
+- [ ] Confirm rows 11, 17 and 18 with Zixuan, and tell the instructor. Pascal has confirmed his agreement (recorded Nov 9). Together these choices change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim.
 - [ ] Rule on rows 12 to 16, which set the tests, the tuning data and the paper to improve on.
 - [ ] Say which error the cutoff bounds. The proposal bounds the share of index answers that are wrong. Conformal risk control needs a loss that only falls as the cutoff rises. This concern has not been verified.
 - [ ] Choose the index for the OSV-5M subset: MP16-Pro, whose hit rate on street-view photos is unmeasured, or one built from OSV-5M's training photos.
@@ -170,7 +178,8 @@ Nine questions are open. The first two decide the team's scope and the test plan
 - [ ] Settle two points in the Oct 8 meeting notes: the dataset written as "gcore/ccore", and which of VLM and router comes first in the right/wrong box.
 - [ ] Agree how work is split between the team repository and the project notes folder.
 
-The proposal's tasks for the weeks of Oct 5 to Oct 26 are not recorded as done, including the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, has one commit on main, a README from Oct 8, and PR #1 open without review since Oct 14. Work kept elsewhere by teammates is not visible in these files.
+**Historical status captured Nov 3 (superseded for repository/search status by the Nov 5 reports and current README):**
+The proposal's tasks for the weeks of Oct 5 to Oct 26 were not recorded as done, including the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, has one commit on main, a README from Oct 8, and PR #1 open without review since Oct 14. Work kept elsewhere by teammates is not visible in these files.
 
 ## Sources
 
@@ -193,3 +202,17 @@ Every statement here comes from the files below, unless it is marked as an inter
 - **AI use.** This record was drafted with an AI tool, Claude (Opus 5.5, in Claude Code). The prompts are logged word for word in `PROGRESS.md`, because the project must document its AI use (p3).
 
 For what each cited paper says, see `GeoCache-paper-summaries.pdf`. It was not reopened for this record.
+
+## Implementation correction, Nov 9: empirical cutoff selection
+
+`analysis/agreement_router.py::cutoff_for()` previously stopped at the first candidate cutoff
+whose accepted-set error exceeded alpha. That error fraction can decrease again when lower-score
+correct queries join, so the early exit could miss a qualifying cutoff. It now evaluates every
+observed cutoff and keeps the lowest qualifying one, as the original function contract intended.
+
+This changes the empirical analysis helper, not the intended conformal method or the dataset
+split. Ten regression tests pass. Both checksum-verified released datasets produce reports
+identical to the baseline code and to `results/agreement_router.txt`; no benchmark improvement
+is claimed. See [validation record](../../results/cutoff_fix_validation_2026-11-09.txt) and
+[Pascal's AI log](../ai-log/pascal-bermeo.md). The reason for the original early exit is not
+documented in the inspected sources.

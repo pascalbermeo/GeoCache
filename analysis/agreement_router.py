@@ -47,14 +47,14 @@ def score(q, k, radius):
     return sum(km(top, c) <= radius for c in q["cands"][1:k])
 
 def cutoff_for(qs, scores, d, alpha):
-    """Lowest cutoff whose accepted set has error <= alpha. None if no cutoff qualifies."""
+    """Lowest observed cutoff with empirical accepted-set error <= alpha, or None."""
     best = None
+    # Accepted-set error can rise or fall as lower-score queries join. A failing
+    # cutoff does not rule out a lower one, so check every observed cutoff.
     for c in sorted(set(scores), reverse=True):
         acc = [q for q, s in zip(qs, scores) if s >= c]
         if sum(q["er"] > d for q in acc) / len(acc) <= alpha:
             best = c
-        else:
-            break
     return best
 
 def apply(qs, scores, cutoff, d):

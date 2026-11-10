@@ -31,6 +31,29 @@ One per member. Add to your own file only, newest entry last.
 - `pascal-bermeo.md`
 - `zixuan-weng.md`
 
+## Pascal: record every repository-access request
+
+Pascal's instruction, recorded Nov 9, 2026, applies across Work conversations and other AI
+sessions for this project: **every request that involves accessing this repository must be
+recorded in his AI log, including read-only reviews, status checks and workflow questions.**
+
+Keep one dated entry per request or clearly identified round within a session. List the repository
+reads, searches, writes and verification performed, with the inspected branch/commit and result.
+Include the log-maintenance operations in that same entry; they do not require a recursive new
+entry. Preserve exact prompts and visible replies when available; label summaries and
+retrospective entries. Record failures and access limitations rather than claiming completion.
+
+Pascal's linked records are:
+- [Interactions](pascal-bermeo.md)
+- [Code contributions](pascal-bermeo/code-contributions.md)
+- [Revisions](pascal-bermeo/revisions.md)
+
+Update the appropriate records as part of the request. A read-only request has no implementation
+contribution; say so. Keep draft helpfulness ratings separate from Pascal's own-word critique.
+If a request was missed, append a labeled retrospective entry from the available conversation
+evidence. Do not invent missing transcripts or backfill historical shared sessions without his
+request. This rule records assistance to Pascal; teammates' work stays in their own logs.
+
 ## One entry per working session
 
 Copy this block for each session:
