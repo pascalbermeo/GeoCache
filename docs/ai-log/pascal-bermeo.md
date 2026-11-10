@@ -813,3 +813,218 @@ Additional visible progress replies (verbatim):
 This follow-up is documentation only. Its publication/ref/tree checks and the authentication
 handoff belong to this same request; preparing this paragraph does not establish authentication
 or deletion success. The eventual final chat response is not reproduced verbatim here.
+
+
+## 2026-11-10: code-reading path and debugger orientation
+
+- **Session:** PB-2026-11-10-01. Date: November 10, America/New_York.
+- **Tasks:** T1 inspect and explain the code in dependency/learning order; T2 distinguish implementation, evidence, gaps and scope decisions; T3 run lightweight verification; T4 maintain Pascal's linked AI-use records.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model identifier/version not exposed. <https://chatgpt.com/>. GitHub connector and local Python/shell.
+- **Inspected version:** `main` at [`2f5397de348a756605a42e502076eab4f053bf38`](https://github.com/pascalbermeo/GeoCache/commit/2f5397de348a756605a42e502076eab4f053bf38). The branch inventory contained only `main`.
+- **Scope:** orientation/review. Pascal wants to discuss, understand and challenge code before making necessary edits. No implementation changes are authorized by inference from this request. AI-record maintenance is covered by his standing instruction.
+- **Related records:** [code contributions](pascal-bermeo/code-contributions.md), [revisions R10](pascal-bermeo/revisions.md).
+
+### Supplied context (summary, not a transcript)
+
+Pascal supplied the eight-part GeoCache project instructions: separate plans, decisions,
+implementation and executed evidence; inspect the code, configuration, progress and each
+member's AI records; avoid inferring ownership or responsibility from commits; preserve
+historical sources; log every repository-access request in his three linked records; run
+appropriate checks and record exact prompts/replies where available; keep his own-word
+assessments for him. The source list contained 39 locally available project PDFs.
+
+Continuity retrieval identified this repository, Pascal's confirmed agreement with the
+MP16-Pro / G3 / deferred-agent scope, and his preference to avoid new branches for each change.
+The repository's older AGENTS.md still says to use a separate branch. For this documentation-only
+append the user's expressed preference is followed on existing main; no new branch or PR, no
+implementation merge, and no edit establishing a new permanent workflow is included.
+The earlier log also says that its cleanup did not itself establish a permanent direct-main
+policy; that historical statement is preserved.
+
+### Round 1: Pascal's prompt (verbatim)
+
+> I will now take the role of a edgubber, but for that matter I need to understand what our current project contains, as well as what is missing and still needs implementation. Please provide the code files that build organically the whole project (framework) from the bases for me to have a clear path to follow when inspecting the code. We will use this conversation to go over it, discuss the code to understand it better, challenge it, and provide edits IF necessary.
+
+### Visible progress replies (verbatim, in order)
+
+**Reply 1**
+
+> I’ll inspect the current repository and project records, then map the code into a reading order from data preparation through retrieval, routing, and evaluation. I’ll distinguish what is implemented, what has evidence of testing, and what remains unfinished, and record this review in your AI log.
+
+**Reply 2**
+
+> The repository currently has a working G3 image-embedding and index-search component, plus analysis scripts and saved PACE results. The router, VLM, and telemetry packages are still placeholders. I’m tracing the dependencies so the reading path clearly separates working code, offline experiments, and planned components.
+
+**Reply 3**
+
+> The main gap is the connection between the pieces: the search saves embeddings, similarity scores, and index row IDs, while the router experiment reads GeoRanker’s previously released predictions. There is no end-to-end runner connecting fresh search results to a calibrated decision and VLM call.
+> 
+> The existing ten cutoff tests pass. I also confirmed that the search-order discrepancy remains unresolved, so I’ll mark it as an investigation point rather than a proven bug.
+
+**Reply 4**
+
+> I’ve organized the reading path from data formats and distance calculations through embeddings, search, routing, and evaluation. It includes specific functions to inspect and questions to challenge as we go. I’m saving the review and verification results in your three linked AI records, using the existing `main` branch.
+
+### Repository access and source inspection (summary)
+
+- Read repository metadata, root listing, branches, the complete recursive tree, the latest
+  20 commit metadata entries, and the baseline Git commit/tree. No nested AGENTS.md or CI
+  workflow appears in that complete tree.
+- Fetched 40 non-binary text files at the pinned version: root instructions/README; all
+  pipeline, analysis, test and PACE source/configuration; data/results guides and every saved
+  text result; decision record; AI-log instructions; each member's main AI log; Pascal's
+  code-contribution and revision records. The separate historical setup-conversation archive
+  was not reopened; it is not needed for this code map.
+- Read the full relevant code and configuration. Focused log review used Joseph's scope,
+  implementation, PACE and ranking-difference rounds and Pascal's cutoff and publication
+  history. Zixuan's log contains only its introductory placeholder. Their documented work
+  was evidence, not copied into Pascal's contribution record or attributed to him.
+- Read G3's external `utils/G3.py` at the exact commit pinned by `setup.sbatch`,
+  `b4e3acf7c0ac51221f21b7877fefb4826715c9e2`. It defines the external CLIP-based model
+  and projection layers called by our `embed_batch()`; its training `forward()` is not
+  called by this retrieval path.
+- Extracted text from the locally supplied original proposal (pp. 1–5), presentation,
+  final-report instructions (p. 1), and code-package instructions (p. 1) for context.
+  These were local provided copies, not retrieved through Library. No new paper results
+  were inferred or experiments run from these documents.
+- Initial broad reads produced truncated output; the missing relevant sections were
+  inspected separately. Temporary local snapshots were corrected for a copy-added final
+  newline and all 40 were then verified against their remote Git blob hashes.
+- This request also includes the record appends, branch-head recheck, Git tree/commit/ref
+  publication and final comparison/content verification. These maintenance accesses belong
+  to this entry and do not create recursively separate request entries.
+
+### T1/T2: findings and code-reading path (summary)
+
+The recommended sequence is:
+`analysis/retrieval_vs_vlm.py` (distance and baseline definitions),
+`analysis/index_test_overlap.py` (photo identity/leakage),
+`analysis/g3_row_alignment.py` (index rows to GPS),
+upstream `utils/G3.py` (encoder),
+`geocache/index/g3_search.py` (actual retrieval),
+`analysis/agreement_router.py` (offline routing),
+`tests/test_agreement_router.py` (existing regression contract),
+then `analysis/g3_sample_index.py` (optional smaller reproduction diagnostic).
+The PACE environment, download/extraction and search scripts form a separate execution path.
+
+Working retrieval uses a single G3 model, joining three normalized 768-value components into
+2,304-value query vectors. Embedding uses the requested GPU and exact FAISS search uses the CPU.
+It saves E (embeddings), D (top-20 similarities) and I (top-20 index rows).
+The own-search arrays are not connected to the offline agreement analysis: that analysis
+reads released GeoRanker candidates and VLM guesses. Coordinate mapping and self-filtering
+exist in diagnostics, but not as a connected end-to-end inference runner.
+
+Router, VLM and telemetry packages contain descriptive docstrings only. Missing work includes
+live integration, additional trust signals / learned router / justified calibration, a chosen
+and invoked VLM with parsed coordinates and failure handling, per-query telemetry, integrated
+evaluation and measured break-even costs. Approximate indexes and ANN sweeps remain planned.
+Final evaluation partitions and workloads are not settled in the inspected decision record.
+The encoder-selection agent is explicitly deferred, not an accidental omission.
+Pascal's scope agreement is confirmed; the review makes no new team decision or role assignment.
+
+Historical Nov 5 PACE reports cover 4,122,119 index vectors and both complete benchmark query
+sets. High top-1/set overlap does not resolve their substantially lower exact ranking-order
+agreement. The cause remains unexplained. Those are historical reported runs, not new runs here.
+Current self-photo checks match IDs and cannot establish absence of all visual duplicates.
+The cutoff helper is empirical and does not establish a conformal accepted-set-error guarantee.
+
+### T3: checks actually performed
+
+Commands run from an exact local snapshot of the inspected commit:
+
+```text
+python3 -B -m unittest discover -s tests -v
+# 10 tests run; all passed.
+# ast.parse over all 14 tracked Python sources: all passed.
+# bash -n over common.sh and three .sbatch files: all 4 passed.
+```
+
+These checks were first run on the downloaded copies, then repeated after their final-newline
+normalization so the final results apply to byte-identical remote source. The source did not
+otherwise change. AST and shell parsing prove syntax only. The ten existing tests exercise
+cutoff selection; they do not validate image loading, G3 inference, FAISS/GPS integration,
+calibration, VLM invocation, or the whole pipeline.
+
+No GPU/PACE job, new model inference, large asset download, benchmark CSV replay, cost experiment
+or measured improvement was performed or claimed. The prior cutoff fix is present in main;
+it was not implemented again. No new test was added.
+
+### Final explanation prepared for this turn (exact authored response)
+
+The text below was staged before publication of this log; it is the intended final response,
+not evidence of user acknowledgement. Its final log-publication sentence is to be used only
+after the repository update has succeeded.
+
+```markdown
+I inspected `main` at [`2f5397d`](https://github.com/pascalbermeo/GeoCache/commit/2f5397de348a756605a42e502076eab4f053bf38). **GeoCache currently has a working retrieval stage and offline routing experiments. The complete retrieval → router → VLM pipeline still needs to be connected and implemented.**
+
+The current scope uses **one G3 model and its ready-built MP16-Pro index**. The embedding-selection agent and comparison between encoders are deferred, as recorded in the [decision record](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/docs/findings/decision-record-2026-11-03.md). Your agreement is recorded.
+
+Start with the [README](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/README.md) and [data definitions](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/data/README.md), then follow this code-reading order:
+
+| Order | File | What to understand and challenge |
+|---|---|---|
+| **1. Geographic foundations** | [analysis/retrieval_vs_vlm.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/analysis/retrieval_vs_vlm.py) | Start with `km()`, `first()`, then `report()`. How do coordinates become distance errors and accuracy? This script compares **previously released predictions**; it does not run either model. |
+| **2. Data leakage** | [analysis/index_test_overlap.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/analysis/index_test_overlap.py) | Follow `photo_id()` and `report()`. How are test photos found among retrieved candidates and removed? The check uses photo IDs, so it does not establish that all visual duplicates are absent. |
+| **3. Index-to-location mapping** | [analysis/g3_row_alignment.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/analysis/g3_row_alignment.py) | Follow `main()` → `check()`. FAISS returns row numbers; MP16-Pro metadata supplies their coordinates. Inspect ordering, valid row ranges, and the deliberately shifted-coordinate control. |
+| **4. The underlying encoder** | [G3’s utils/G3.py](https://github.com/Applied-Machine-Learning-Lab/G3/blob/b4e3acf7c0ac51221f21b7877fefb4826715c9e2/utils/G3.py) | External code downloaded by setup. Begin with `G3.__init__()`: the CLIP vision model and projection layers used by our search. The training-oriented `forward()` is not the entry point our search calls. |
+| **5. Actual image retrieval** | [geocache/index/g3_search.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/geocache/index/g3_search.py) | The central implemented component. Read `Photos` → `unit()` / `embed_batch()` → `load_model()` → `embed()` → `main()` → `compare()`. Trace image preprocessing, the 2,304-dimensional vector, exact FAISS search, saved outputs, and comparison with released rankings. |
+| **6. Routing experiment** | [analysis/agreement_router.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/analysis/agreement_router.py) | Read `load()` → `score()` → `cutoff_for()` → `apply()` / `policy_acc()` → `report()`. Understand geographic agreement, accepted-query coverage, error, and photographer splits. This is an **empirical offline prototype**, with no conformal guarantee. |
+| **7. Existing automated tests** | [tests/test_agreement_router.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/tests/test_agreement_router.py) | Read each example alongside `cutoff_for()`. These ten tests cover cutoff selection, including non-monotone error rates and boundary cases. They cover a small part of the project. |
+| **8. Smaller retrieval diagnostic** | [analysis/g3_sample_index.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/analysis/g3_sample_index.py) | Builds a small index from selected real G3 vectors. Useful for inspecting embedding reproduction without the full index; its results are not a full-index speed or generalization benchmark. |
+
+For **step 5**, the actual output contract is especially useful:
+
+| Output | Meaning |
+|---|---|
+| `E_g3_<test>.npy` | One 2,304-value embedding per query image. |
+| `D_g3_<test>.npy` | Similarity scores for the top 20 retrieved images. |
+| `I_g3_<test>.npy` | Corresponding index row IDs, which require metadata to obtain GPS coordinates. |
+
+The PACE support files explain how that component is installed and executed:
+
+| Read together | Purpose |
+|---|---|
+| [common.sh](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/common.sh), [requirements.txt](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/requirements.txt), [setup.sbatch](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/setup.sbatch) | Paths, pinned dependencies, and external G3 code installation. |
+| [download.sbatch](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/download.sbatch), [checksums.sha256](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/checksums.sha256), [extract_photos.py](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/extract_photos.py) | Download assets, verify file contents, extract photos, and check required filenames. |
+| [search.sbatch](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/scripts/pace/search.sbatch) | Launch retrieval on PACE. **Embedding uses the GPU; the current FAISS search runs on the CPU.** |
+
+Several pieces still need implementation or integration:
+
+- **End-to-end orchestration:** connect fresh search outputs to coordinate lookup, filtering, routing, and a final answer. The current agreement experiment reads GeoRanker CSVs rather than these fresh arrays.
+- **Operational router and calibration:** [geocache/router/](https://github.com/pascalbermeo/GeoCache/tree/2f5397de348a756605a42e502076eab4f053bf38/geocache/router) contains only a descriptive placeholder. The additional trust signals, learned combination, and justified calibration procedure remain unfinished.
+- **VLM fallback:** [geocache/vlm/](https://github.com/pascalbermeo/GeoCache/tree/2f5397de348a756605a42e502076eab4f053bf38/geocache/vlm) is a placeholder. Model selection, invocation, coordinate parsing, failure handling, and the measured always-VLM baseline remain outstanding.
+- **Telemetry and evaluation:** [geocache/telemetry/](https://github.com/pascalbermeo/GeoCache/tree/2f5397de348a756605a42e502076eab4f053bf38/geocache/telemetry) is a placeholder. Search timings exist, but per-query routing/cost records, an integrated evaluation runner, and measured break-even savings do not.
+- **ANN experiments:** current search uses the full exact index. Approximate-index construction and recall–latency–memory comparisons remain planned.
+- **Evaluation decisions:** final development/calibration/test partitions and additional workloads still need to be settled. The encoder-selection agent remains deferred.
+
+For our debugging discussions, I would prioritize **data/row alignment and leakage**, then **embedding/search reproduction**, then **routing and calibration**. Saved PACE runs cover the full 4,122,119-vector index, but their ranking-order differences remain unexplained; see the [results guide](https://github.com/pascalbermeo/GeoCache/blob/2f5397de348a756605a42e502076eab4f053bf38/results/README.md).
+
+I reran all **10 existing tests successfully**, checked Python and shell syntax, and recorded this review in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md). I did not rerun the GPU experiments or change implementation code.
+
+**Our first code walkthrough should be `retrieval_vs_vlm.py`, beginning with `km()`: it establishes what “correct geolocation” means throughout the project.**
+```
+
+### T4: changes, status and limits
+
+Only the three Pascal records are appended. Existing entries, teammate records, implementation,
+configuration, tests, results and submitted materials are preserved. At initial preparation the
+appends are local, not yet published; the verified publication note is appended after success.
+No standalone code or review artifact is added to the project, and no new branch/PR is required.
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+All tasks: 2026-11-10, ChatGPT Work / Codex, tool/model details above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: code-reading path | 4/5 | Links the pinned files and functions in a foundation-to-integration learning sequence. | This is an orientation, not a line-by-line walkthrough of every dependency. |
+| T2: scope and evidence reconciliation | 4/5 | Separates working retrieval, offline prototype, placeholders, deferred agent and historical results. | Cannot settle team decisions, diagnose ranking differences, or inspect unshared work. |
+| T3: verification | 4/5 | Existing regression tests and source/shell syntax pass on hash-verified source. | No current GPU or end-to-end execution, data replay, or proof of calibration. |
+| T4: AI-use records | 4/5 | Exact prompt/progress replies, labeled summaries, attribution and test limits are preserved. | Publication is pending in the preparation entry; Pascal still supplies his personal assessment. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

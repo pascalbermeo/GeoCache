@@ -148,3 +148,23 @@ verified on main after reuse of the existing setup-record branch. No new impleme
 branch or PR was created. All other remote blobs remained unchanged.
 Branch deletion is incomplete: the browser's passkey sign-in failed, and no branch was deleted.
 This subsequent append records that outcome; revision R9 contains the checks.
+
+
+## 2026-11-10 — PB-2026-11-10-01: debugger orientation
+
+- **Tasks/date/tool:** T1–T4, November 10 America/New_York; ChatGPT Work / Codex, GPT-6-based
+  assistant, exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected version:** main at `2f5397de348a756605a42e502076eab4f053bf38`.
+- **Implementation contribution:** none. No changes to pipeline, analysis, tests, PACE scripts,
+  dependencies, saved experiments or external G3. Existing teammate work and the earlier
+  cutoff fix are not new Pascal contributions.
+- **AI-produced work:** a linked reading path, function-level inspection targets, a description
+  of current/missing components, and three personal record appends. Transient local file
+  snapshots/checks are inspection material, not incorporated project source.
+- **Verification:** hash-verified 40 snapshot files; 10 existing unit tests pass; 14 Python
+  files parse; 4 shell/job files pass bash syntax checks. No GPU/PACE execution or data replay.
+- **Publication:** prepared for a documentation-only update to existing main, honoring the
+  preference to avoid creating branches for each change. No publication is claimed at
+  preparation; verified outcome follows in the linked revision record.
+- **Draft helpfulness:** T1 4/5, T2 4/5, T3 4/5, T4 4/5; strengths/limits and Pascal's blank
+  own-word sections are in [interactions](../pascal-bermeo.md).

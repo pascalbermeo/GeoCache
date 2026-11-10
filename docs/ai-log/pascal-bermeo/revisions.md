@@ -326,3 +326,31 @@ the observed state and plan, not a completed cleanup.
   this entry's concrete publication claim refers to already-verified `f3c3de8`.
 - **Draft helpfulness:** T2 provisional 3/5 (safe ancestry check; cleanup remains blocked);
   T3 4/5 (verified saved records; final cleanup cannot yet be claimed).
+
+
+## 2026-11-10 — R10: record debugger orientation and source verification
+
+- **Session/tasks:** PB-2026-11-10-01 / T1–T4.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based; exact deployed version not exposed.
+- **Baseline:** main at `2f5397de348a756605a42e502076eab4f053bf38`, tree `24f53bd89bc7b364e8dbd5725849d6c5090a755d`.
+- **Previous state:** no entry for this request to understand the current code and missing pieces.
+- **New records:** append `docs/ai-log/pascal-bermeo.md`,
+  `docs/ai-log/pascal-bermeo/code-contributions.md`, and this file. Exact user task and visible
+  progress replies are preserved; supplied context and findings are labeled summaries; the
+  authored final response is explicitly staged pending publication.
+- **Reason:** Pascal's standing requirement to log every repository-access request, including
+  this review-only orientation.
+- **Behavior/design impact:** none. No implementation, config, tests, result, teammate log,
+  historical submission or operational documentation is changed.
+- **Checks completed:** complete tree/history/source inspection; 40 snapshot blob hashes
+  verified after correcting a copying newline; 10 existing cutoff tests pass; 14 Python AST
+  parses and four bash syntax checks pass. No PACE/model run or data replay.
+- **Remaining limits:** ranking differences unresolved; empirical cutoff is not conformal
+  calibration; live integration, VLM, telemetry and evaluation are unfinished; external assets
+  and teammates' unshared work were not tested.
+- **Publication plan/status:** direct documentation append on the sole existing main branch,
+  with an expected-head guard and no force, following Pascal's preference to avoid additional
+  branches. No new branch/PR and no implementation merge. Not yet published at preparation;
+  verified publication is recorded in the following append. Log maintenance and final checks
+  are part of this same request.
+- **Draft helpfulness:** T1–T4 each 4/5; per-task strengths and limits are in interactions.
