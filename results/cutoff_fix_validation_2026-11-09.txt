@@ -1,0 +1,65 @@
+Empirical cutoff-selection fix: validation
+Session date: 2026-11-09 (America/New_York; execution host 2026-11-10 UTC)
+Task: Pascal's request; implementation and checks performed with ChatGPT Work / Codex.
+Baseline: main at b6251ab613b72f821ca4cf9827c4cd90c13be9a0
+Working branch: pascal/fix-cutoff-and-record-approval
+
+Change
+------
+cutoff_for() previously stopped when the first candidate exceeded alpha.
+It now examines every observed cutoff and returns the lowest qualifying cutoff.
+Empirical error among accepted queries need not be monotone in the cutoff.
+No changes to scores, distance metrics, alpha values, splits or leakage filtering.
+
+Regression checks
+-----------------
+Command from the repository root:
+  python3 -B -m unittest discover -s tests -v
+
+Before changing the function: 10 test methods run; 4 failure entries across
+3 methods (the query-order method has two failing subtests).
+After the fix: all 10 test methods passed.
+Coverage: highest cutoff failing while a lower one qualifies; risk recovering
+after an intermediate failure; excluding lower-score errors; no valid cutoff;
+all-correct data; exact alpha and distance boundaries; ties; empty inputs;
+query-order independence.
+
+A concrete regression:
+  scores = [9] + [8] * 9
+  retrieval errors (km) = [100] + [0] * 9
+  D = 25 km; alpha = 0.10
+  Previous result: None
+  Correct result: 8 (ten accepted, one error)
+This is a synthetic correctness check, not a benchmark accuracy improvement.
+
+Released-data replay
+--------------------
+Source repository: Applied-Machine-Learning-Lab/GeoRanker
+Pinned commit: 2100e9e7c4b95000e16434c7d1fd4e6a4b8424d6
+Files downloaded directly over HTTPS; SHA-256 verified against data/README.md:
+  im2gps3k.csv (15,326,159 bytes)
+    ebe94f6e61c21bb14760a697e860e38720e959272236ad3936223771e4a8faa3
+  yfcc4k.csv (25,130,978 bytes)
+    3064409a4e77c9a76972a338c71b80e7057c99f5dd0767fa5b63a7d3e6aaa094
+
+Reproduction command for the corrected script:
+  python3 -B -I analysis/agreement_router.py data/im2gps3k.csv data/yfcc4k.csv
+
+The identical arguments were also run against an unmodified copy of the
+baseline script saved before editing. Both processes completed successfully.
+Full stdout comparisons:
+  baseline versus historical results/agreement_router.txt: byte-identical
+  corrected versus historical results/agreement_router.txt: byte-identical
+  baseline versus corrected: byte-identical
+SHA-256 of each report:
+  018afebe29e7d4d1bff1fbd80df63b31dee1aef37be8f1754a4c464c1f0beb8e
+
+The historical report was preserved unchanged. Data CSVs remain outside version
+control under the existing data/ ignore rule. No GPU, PACE job, model inference
+or end-to-end pipeline run was performed. This fixes empirical selection only;
+it does not establish a conformal guarantee or improved real-data performance.
+
+Implementation/commit/publication provenance:
+  docs/ai-log/pascal-bermeo.md
+  docs/ai-log/pascal-bermeo/code-contributions.md
+  docs/ai-log/pascal-bermeo/revisions.md

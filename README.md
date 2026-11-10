@@ -8,18 +8,24 @@ GeoCache answers "where was this photo taken" from an index of geotagged photos 
 router trusts the match, and sends the photo to a vision-language model (VLM) otherwise. The
 hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_proposal.pdf`.
 
-## Status, 2026-11-05
+## Status, 2026-11-09
 
 - **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
-  this on Nov 3; Pascal's and Zixuan's agreement is not recorded. The tests are still undecided.
+  this on Nov 3; Pascal confirmed his agreement in the Nov 9 working session (the earlier
+  approval date was not supplied). Zixuan's agreement is not recorded. The tests are still undecided.
 - **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
   allows. Every decision so far, with how it was reached and what is still open, is in
   `docs/findings/decision-record-2026-11-03.md`.
 - **Pipeline:** `geocache/index/g3_search.py` embeds test photos and searches G3's index, and
-  `scripts/pace/` runs it on PACE ICE. It has been tried on 32 photos of each test set, not yet on
-  the whole index. The other packages in `geocache/` are empty.
-- **Measurements:** three, all computed from released result files with no GPU, photos or index.
-  See `results/`.
+  `scripts/pace/` runs it on PACE ICE. Saved Nov 5 reports cover the full 4,122,119-vector index
+  on Im2GPS3k and YFCC4k. The router, VLM and telemetry packages remain placeholders.
+- **Measurements:** offline analyses of released predictions, coordinate-alignment checks,
+  sample-index checks and the full PACE search reports are in `results/`. Search-order differences
+  remain unexplained; no end-to-end cost saving or conformal guarantee has been established.
+- **Cutoff analysis:** `cutoff_for()` now checks every observed cutoff; empirical accepted-set
+  error can fall again after a failing cutoff. Ten regression tests pass, and checksum-verified
+  replays of both released datasets match the historical report exactly. See
+  `results/cutoff_fix_validation_2026-11-09.txt`.
 
 ## Layout
 
@@ -32,6 +38,7 @@ hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_
 | `geocache/vlm/` | VLM escalation |
 | `geocache/telemetry/` | Per-query route, latency, cost and outcome |
 | `analysis/` | One-off measurement scripts |
+| `tests/` | Standard-library regression tests for the analysis code |
 | `scripts/pace/` | PACE ICE job scripts. Its README has the steps |
 | `results/` | Small outputs and performance measurements, kept in git |
 | `data/` | Datasets, kept out of git. `data/README.md` lists sources and checksums |
@@ -59,7 +66,21 @@ python3 -I ../analysis/agreement_router.py   im2gps3k.csv yfcc4k.csv
 `analysis/g3_row_alignment.py` also needs numpy, pandas and the files in `data/README.md`, one of
 which needs Hugging Face access to MP16-Pro. Its command is at the top of the script.
 
+
+## Run regression tests
+
+From the repository root, with Python 3 and no third-party packages:
+
+```
+python3 -m unittest discover -s tests -v
+```
+
+These tests cover empirical cutoff selection, including non-monotone error rates, ties,
+empty input and boundary cases. They do not validate a conformal guarantee or the GPU pipeline.
+
 ## AI use
 
 The course requires every deliverable that used AI, the project included, to document how. Each
 member keeps a log in `docs/ai-log/`; the format is in `docs/ai-log/README.md`.
+When assisting Pascal, record every request involving repository access, including read-only
+questions, in his linked records. `AGENTS.md` preserves that instruction for future sessions.

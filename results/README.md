@@ -13,6 +13,7 @@ released zero-shot guesses.
 | `g3_row_alignment.txt` | `analysis/g3_row_alignment.py` | Run on 2026-11-03. Whether G3's precomputed search results line up with MP16-Pro's coordinates, and whether they match GeoRanker's files |
 | `g3_sample_check.txt` | `geocache/index/g3_search.py`, `analysis/g3_sample_index.py` | Run on 2026-11-05 on a Mac. Whether the search script finds what G3 released, for 32 photos of each test set against real index rows |
 | `g3_search_im2gps3k.txt`, `g3_search_yfcc4k.txt` | `geocache/index/g3_search.py`, through `scripts/pace/search.sbatch` | Run on 2026-11-05 on PACE. The search of the whole index for every test photo: time taken, and agreement with G3's released results |
+| `cutoff_fix_validation_2026-11-09.txt` | `tests/test_agreement_router.py`; before/after runs of `analysis/agreement_router.py` | Regression validation of the cutoff fix. Ten tests pass; checksum-verified replays of both released datasets match the historical report exactly. No new geolocation-performance claim. |
 
 ## Headline numbers
 

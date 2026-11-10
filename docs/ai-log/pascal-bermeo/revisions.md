@@ -84,3 +84,101 @@ This confirmation is appended in a subsequent documentation-only commit. Its own
 embedded in its content; inspect this file's history on the branch for that commit. The verified
 publication claims above refer specifically to `a5cc039`, so they do not depend on assuming that
 this follow-up write succeeds. No implementation fix or new benchmark result is claimed.
+
+## 2026-11-09 — R3: document the read-only GitHub clarification retrospectively
+
+- **Session/task:** PB-2026-11-09-02 / T1.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact model/version not exposed.
+- **Previous/new state:** the branch/PR explanation involved repository reads but no entry.
+  This request appends the available exact prompt and reply plus a labeled access summary.
+- **Reason:** Pascal explicitly requires every repository-access request to be logged.
+- **Evidence:** visible preceding conversation and successful remote reads showed documentation
+  branch head `ded76de` and PR #2 merged at `b6251ab`. No files changed and no implementation
+  check was performed in that earlier turn. The assistant did not perform the merge.
+- **Assessment:** draft 3/5: useful explanation and status verification, but logging was delayed.
+
+## 2026-11-09 — R4: approval correction, cutoff fix and access-logging rule
+
+- **Session/tasks:** PB-2026-11-09-03 / T1–T4.
+- **Tool/model:** ChatGPT Work / Codex; GPT-6-based assistant; exact model/version not exposed.
+- **Inspected base:** `main` at `b6251ab613b72f821ca4cf9827c4cd90c13be9a0`.
+- **Branch:** `pascal/fix-cutoff-and-record-approval`, created before edits.
+
+| Changed file | Previous behavior / wording | New behavior / reason |
+|---|---|---|
+| `AGENTS.md` | No repository instruction file existed. | Preserve Pascal's all-access logging rule for future sessions. |
+| `docs/ai-log/README.md` | General session format only. | Explicit Pascal-specific requirement covering every access request, including read-only work and retrospective corrections. |
+| `README.md` | Pascal approval unrecorded; stale small-sample search status; no test command. | Pascal confirmation recorded, Nov 5 full runs reflected, fix/test guidance linked. |
+| `docs/findings/decision-record-2026-11-03.md` | Pascal approval unrecorded and included in an open confirmation task. | Record his confirmation and remove him from that outstanding approval; preserve other unresolved statuses. Add fix rationale; label stale repository paragraph historical. |
+| `analysis/agreement_router.py` | First failing cutoff ended the search. | Evaluate every observed cutoff, returning the lowest meeting the empirical error target. |
+| `tests/test_agreement_router.py` | Absent. | Ten regression test methods for the behavior contract and boundaries. |
+| `results/README.md` and `results/cutoff_fix_validation_2026-11-09.txt` | No record of this validation. | Commands, source checksums, red/green test outcomes and unchanged real-data reports. |
+| Three Pascal AI records | Initial orientation only. | Current confirmation note, retrospective workflow exchange, current prompt/assistance, incorporation/status and checks. |
+
+**Approval chronology:** Pascal says he had already agreed. Nov 9 is the date this confirmation
+was recorded, not an invented original approval date. This covers the current scope under
+discussion (decision-record rows 11, 17 and 18). Zixuan's agreement and notifying the instructor
+remain unrecorded; test choices remain open. Joseph's and Zixuan's logs and historical submissions
+are preserved unchanged.
+
+**Checks actually performed:**
+- Current branch/tree and open PRs checked (none open at inspection); affected code, documentation
+  and all three personal records fetched at the pinned base.
+- Before edits, local documentation/source blob hashes matched the corresponding GitHub files.
+- New tests run on the original helper: ten methods, four failure entries across three methods.
+  After the fix: all ten methods passed with `python3 -B -m unittest discover -s tests -v`.
+- Both upstream CSVs downloaded and verified against the recorded SHA-256 values.
+- Original and corrected scripts run on both complete released datasets; their output matched
+  each other and the historical report exactly. Validation details are in the new result record.
+- No GPU, PACE job, VLM call, live pipeline test or conformal guarantee check was performed.
+- Local changed-path, relative-file-link and whitespace checks passed: exactly 11 intended
+  files changed/added, with datasets excluded. Raw-byte report comparisons also passed.
+  Teammate logs and historical results/submissions remained unchanged.
+- Remote publication outcomes are appended after they occur; preparing this entry is not
+  evidence of a successful push.
+
+**Design/evaluation implications:** this restores the original helper's documented selection
+contract without changing scores, accepted-set definitions, splits or the intended learned /
+conformal router. Existing benchmark results are unchanged. The cause of the earlier early-exit
+choice is undocumented. Tests use only Python's standard library.
+
+**Publication status at preparation:** branch created; changes local and tested, not yet committed
+or published. The subsequent publication entry supplies verified commit and PR references.
+No main-branch change or merge has been performed by this session.
+
+**Draft helpfulness:** T1–T4 each 4/5; individual strengths/limits are in the interactions record,
+and Pascal's own-word assessment remains blank.
+
+## 2026-11-09 — R5: verify fix publication and pull request
+
+- **Session/tasks:** PB-2026-11-09-03; T4 (same tool/model as R4).
+- **Change:** append verified publication status and the final visible progress reply to the
+  three personal records. The code, tests and validation result remain unchanged.
+- **Implementation commit:** [`c9908f9900ff4acf4954c4f8073b86271c3f5b88`](https://github.com/pascalbermeo/GeoCache/commit/c9908f9900ff4acf4954c4f8073b86271c3f5b88).
+  Created via GitHub's tree/commit API; the branch ref advanced from `b6251ab` with an
+  expected-SHA guard, without force.
+- **Branch:** `pascal/fix-cutoff-and-record-approval`.
+- **PR:** [#3](https://github.com/pascalbermeo/GeoCache/pull/3),
+  “Fix cutoff selection and record Pascal's scope approval”. Created successfully and read back
+  as open, unmerged, clean/mergeable. No reviewer or team responsibility was assigned.
+- **Remote checks:** baseline-to-head comparison showed exactly 11 intended changed paths,
+  one commit ahead and none behind. The complete remote tree matched local Git blob hashes for
+  every changed file, including the source and regression tests. Every other blob was unchanged.
+- **Main checked:** still `b6251ab613b72f821ca4cf9827c4cd90c13be9a0`; this request did not merge.
+- **Access accounting:** the same request includes remote metadata/tree/file reads, open-PR
+  search, the two upstream CSV downloads, branch/tree/commit/ref writes, comparison/ref/tree
+  verification, PR creation and PR metadata verification. The source paths and exact prompt
+  are listed in interactions. Publishing/verifying this confirmation is log maintenance within
+  that same recorded access request.
+- **Authoring correction:** a documentation formatting patch initially failed to match its
+  context; it was corrected before publication. It did not alter the tested implementation.
+- **Validation:** all 10 regression methods passed, and both checksum-verified complete dataset
+  replays matched the unchanged historical report. No new source/test edit followed those
+  checks, so they were not rerun just for documentation publication.
+- **Draft helpfulness:** T4 remains 4/5: independently verified publication and regression
+  evidence; no end-to-end inference or formal calibration guarantee was tested.
+
+This confirmation is saved in the following documentation-only commit; its own hash is not
+embedded in its content. The concrete facts above refer to verified commit `c9908f9`.
+Final verification of that follow-up commit's scope, refs, content and PR belongs to this same
+request; the commit history supplies its exact ID.
