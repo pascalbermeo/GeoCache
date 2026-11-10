@@ -513,3 +513,157 @@ Verified summary:
   this confirmation's own commit is discoverable in the branch history.
 - No merge to `main` was performed by this request. The instructions and code are available on
   the branch/PR; they will enter the default branch when the PR is merged.
+
+## 2026-11-09: archive the GeoCache setup conversation
+
+- **Session:** PB-2026-11-09-04. Recorded November 9, 2026, America/New_York.
+- **Tasks:** T1 organize source materials; T2 draft project instructions; T3 explain Work,
+  Codex, memory and AI documentation and prepare the first task; T4 verify GitHub access;
+  T5 explain starting a Work chat; T6 archive the conversation and this repository access.
+- **Record type:** retrospective for the earlier setup exchanges; contemporaneous for the
+  current recording request. This is distinct from the later repository-working conversation
+  recorded as PB-2026-11-09-01 through -03. Session numbering follows recording order.
+- **Tool/model:** ChatGPT Work, <https://chatgpt.com/>. For the current recording and preceding
+  navigation turn: GPT-6-based Codex assistant; exact model identifier/version not exposed.
+  Earlier turns' exact models/versions are not established. Supporting tools for this request:
+  GitHub connector, prior-context retrieval, local shell/Python and text editing.
+- **Inspected baseline:** `main` at
+  [`5769ce6a9b9eac056f30ceb934faf7abb64d4b71`](https://github.com/pascalbermeo/GeoCache/commit/5769ce6a9b9eac056f30ceb934faf7abb64d4b71).
+- **Documentation branch:** `pascal/log-setup-conversation-2026-11-09`, created from that base
+  before edits. See [revisions](pascal-bermeo/revisions.md) for verified publication.
+- **Available transcript:** [setup-conversation-2026-11-09.md](pascal-bermeo/setup-conversation-2026-11-09.md),
+  17 numbered rounds plus the latest edited starter prompt. It preserves complete available
+  messages beginning at source message 38, including visible assistant progress/final replies.
+  The supplied history cuts off the earlier beginning; that portion was not recovered or
+  reconstructed. This is not a complete machine-exported chat transcript.
+- **Context:** visible setup-chat history; Pascal's project instructions; latest edited writing
+  block 75136; the current project source manifest; repository instructions and personal records.
+  Uploaded PDFs and historical shared proposal sessions were not reread or newly transcribed
+  for this archival task.
+
+### Current request (verbatim)
+
+> Great! I have got the hang of it a bit now. I am still experimenting. Anyways, please record this conversation (if not done yet) in the repository (you will find how to do this in AGENTS.md).
+
+### Earlier assistance (summary, not a transcript)
+
+**T1 — Source organization (archive rounds 1–5).** Supplied filenames for six selected lecture
+decks, course requirements, the proposal disclosure and presentation. Inventoried 27 paper
+references and supplied PDF URLs and consistent names; identified G3, Img2Loc, GeoRouter and
+GeoRanker as core related work. Clarified that adding all papers was acceptable and did not
+make every technique mandatory. Pascal requested name suggestions and said he would rename
+files himself; this record does not claim the assistant renamed the uploads. Counts, paper
+claims and the historical product file-limit advice are archived statements, not newly checked
+findings.
+
+**T2 — Project instructions (round 6).** Drafted instructions requiring source hierarchy,
+inspection of code and Jay's documentation, reconciliation of plans and implementation,
+accurate attribution and three linked personal AI-use records. Jay's quoted warning was supplied
+by Pascal; it is not a Jay-to-AI interaction. This session does not reattribute Jay's code or
+import the earlier shared proposal-generation session.
+
+**T3 — Work, Codex, memory and logging (rounds 7–14).** Discussed moving this chat, the reported
+project-only-memory error, privacy versus memory, overlapping Work/Codex capabilities, repository
+access, and automatic AI documentation. The assistant first recommended keeping project-only
+memory with separate Codex use, then revised its recommendation to a private default-memory
+Project after Pascal emphasized an integrated workflow. It corrected the impression that
+Work required Codex setup, clarified that both could write records, and distinguished
+available-message logging from a guaranteed full transcript. Pascal then said, "Okay I changed
+it." That is a user report of a setting change, not an independently inspected UI state.
+The starter prompt requested review and record setup on a separate branch, without implementation
+edits. Its latest edited version includes the repository URL; it was prepared here and executed
+in the separately logged working conversation.
+
+**T4 — GitHub connection (round 15; retrospective access entry).** The available reply states
+that the assistant checked the connection and found `pascalbermeo/GeoCache` with read/push
+permissions. It acknowledged it should have checked earlier. The original tool-call trace and
+inspected branch/commit for that historical check are not available in this context, so its
+access account is limited to the exact visible reply. Current metadata independently confirms
+read/push permission, but does not recover the earlier trace. No earlier commit, code inspection
+or push is claimed for that setup check.
+
+**T5 — Opening Work (round 16).** Pascal asked how to start a new Work conversation inside the
+Project. The assistant consulted official documentation and gave four browser steps: open
+GeoCache, start a new chat, choose Work, and send the prepared prompt. It offered screenshot
+guidance if the selector was absent; no screenshot was supplied and the assistant did not
+operate Pascal's UI. The visible tool trace shows official web searches/page reads, local
+`pwd` and tool discovery. Three attempts to fetch documentation's `.md` pages failed with an
+unsupported content type; HTML pages were then read successfully. No GitHub access occurred
+in that navigation turn.
+
+**T6 — Archive and verify (round 17).** Checked `AGENTS.md`, existing records and current
+repository state; found no setup-conversation entry; appended this session and its companion
+entries, and created the transcript appendix. The earlier repository review and cutoff fix
+are already recorded and were not duplicated as new work. No implementation was changed and
+no regression, data replay, GPU/PACE or VLM experiment was run for this documentation task.
+
+### Repository access and duplicate check (current request)
+
+All logging/publication/final-verification operations belong to this request, as `AGENTS.md`
+requires; they do not recursively create new access entries.
+
+| Access | Evidence / result |
+|---|---|
+| Repository metadata and refs | Read metadata, all three listed branches and open PR search (none returned at initial inspection). `main` was `5769ce6`. |
+| Applicable instructions | Read root `AGENTS.md` at default branch; its blob matched the pinned tree. Read `docs/ai-log/README.md` at the pinned commit. The complete tree contains no nested `AGENTS.md`. |
+| Context / progress | Read root `README.md` and `docs/findings/decision-record-2026-11-03.md`. This is a documentation task; implementation and experiment files were not reopened or rerun. |
+| Existing personal records | Read all three Pascal records. Inspected session headings and searched complete interactions text for "I am still learning.", "How do I open a new Work conversation", "Great! I have got the hang", "project-only", "default memory" and "First GeoCache working session"; no matches. Existing sessions are -01 through -03. |
+| Commit / chronology | Read the base Git commit object. It identifies the already-completed merge of PR #3, with tree `087856c1e995f703304f60d064289a15b7aaca78`. That merge was not performed by this request; the prior logs' open-PR status remains historical. |
+| Prior-context retrieval | One targeted lookup sought the missing beginning and prior logging evidence. It supplied summaries and a few timestamps, not the missing transcript. Unrelated retrieved material was not included. |
+| Local preparation | Materialized seven pinned documentation files and verified their Git blob hashes. Added one transcript file and appended the three Pascal records. These are editing snapshots, not a claim of a local Git clone/commit. |
+| Remote writes | Created a separate branch from the pinned base. Tree/commit creation and branch-ref updates publish only the prepared documentation. Actual outcome is recorded after verification in the revisions file. |
+| Publication/final verification | The same request includes comparisons, ref/tree/content reads, a reviewable pull request and its metadata check, plus publication/verification of the confirmation entry. Pending operations are not claimed completed by this row. |
+
+### Checked and corrected
+
+- The archive explicitly marks unavailable early messages and unknown historical model/timestamp
+  details. It preserves historical advice and later corrections instead of silently rewriting it.
+- The initial large tool output was truncated; stored responses were then inspected in smaller
+  selections. The raw Git commit object supplies the actual root tree SHA.
+- All prior personal entries are preserved byte for byte. Current-date recording does not
+  invent earlier dates, attribute shared proposal work to Pascal alone or change team decisions.
+- Historical UI/product guidance and external links are preserved for provenance, not freshly
+  certified. Durable references below complement chat-local citation markers.
+- The final response to this recording request is sent after saving; this entry does not claim
+  to contain a future reply verbatim. Subsequent visible progress replies are appended before
+  publication where available.
+- Documentation verification and remote publication details are in
+  [revisions](pascal-bermeo/revisions.md); no new performance or test-pass claim is made.
+
+### References used in the setup conversation
+
+These URLs appear in the available replies or in the visible Work-navigation tool trace.
+They were not all fetched again while archiving.
+
+- [Projects and chats](https://learn.chatgpt.com/docs/projects)
+- [Use ChatGPT](https://learn.chatgpt.com/docs/use-chatgpt)
+- [Get started with ChatGPT Work](https://learn.chatgpt.com/docs/get-started-with-work)
+- [ChatGPT on the web](https://learn.chatgpt.com/docs/web)
+- [Projects in ChatGPT](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+- [ChatGPT release notes](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
+- [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+- [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments)
+- The proposal, presentation, course requirements and 27 paper links are identified in archive
+  rounds 1–6. Availability in the project manifest is not a claim of a new PDF review.
+
+### AI-drafted helpfulness assessments — Pascal to review
+
+All assessments were drafted on 2026-11-09 with the tool/model qualifications above. Earlier
+tasks' exact dates/model variants are unavailable; T5/T6 occurred on November 9. These are
+provisional AI assessments, not Pascal's own-word strategy, critique or learning ratings.
+
+| Task | Draft rating | Strength | Weakness / limit |
+|---|---|---|---|
+| T1: source organization | 4/5 | Consistent names and a core/supporting literature distinction made sources easier to organize. | Earlier selection history is missing; the historical inventory and URLs were not revalidated in this archive. |
+| T2: project instructions | 4/5 | Clear separation of plans, implementation, evidence and personal attribution. | The long draft could not itself establish the repository's current state or enforce future compliance. |
+| T3: Work/Codex/memory explanation | 2/5 | Eventually clarified privacy, access, capabilities and logging, and supplied an actionable first prompt. | Repeated long explanations blurred dependencies and changed recommendations, visibly prolonging Pascal's confusion. |
+| T4: GitHub access | 3/5 | Checked access and removed uncertainty about starting repository work. | The check came late; its original detailed trace/commit is unavailable here and was not logged at the time. |
+| T5: starting a Work chat | 4/5 | Gave concise, project-specific browser steps backed by documentation. | No direct UI inspection; unnecessary retrieval attempts preceded the simple answer. |
+| T6: archive and publication | 4/5 | Checked for duplication, preserved exact available text, linked all three records and identified missing evidence. | Manual partial capture cannot recover the missing beginning or guarantee a complete machine-exported transcript. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
