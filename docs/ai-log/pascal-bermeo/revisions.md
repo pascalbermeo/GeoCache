@@ -270,3 +270,35 @@ Pascal's own-word course assessment remains blank.
 The concrete publication claims above refer to the verified initial commit `8407458`.
 This confirmation is saved in a following documentation-only commit; inspect this file's Git
 history for its ID. Final ref/tree/PR checks are included in this same access entry.
+
+
+## 2026-11-09 — R8: familiarization closeout and merged-branch cleanup
+
+- **Session/tasks:** PB-2026-11-09-05 / T1–T3. Recorded November 10 UTC.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact model/version not exposed.
+- **Baseline:** main at `cf95cf8ad608d88308985c18c5879f30129b367e`;
+  tree `bfa873d97da150b81df87e0e309a0e49dbb0524a`.
+- **Reason:** Pascal requested logging this testing/familiarization conversation and cleaning
+  the excess branches. His earlier explanation-only turn used no repository access or tools.
+- **Files:** append `docs/ai-log/pascal-bermeo.md`,
+  `docs/ai-log/pascal-bermeo/code-contributions.md` and this revision record.
+  Previous entries remain intact; exact available prompts and summaries are distinguished.
+- **Before:** main plus three finished Pascal branches; the remaining branch-workflow exchange
+  and cleanup request had no log entry. **Intended after:** records included in main and the
+  three merged branch references removed, with every existing commit preserved in main.
+- **Checks completed:** PRs #2/#3/#4 are merged; every non-main tip is its comparison merge base
+  and zero commits ahead of main. Six local baseline documentation copies match remote Git
+  blob hashes. The complete tree has only the root AGENTS.md.
+- **Capability limitation:** GitHub connector has no delete-branch operation; CLI/Git access
+  lacks authentication; one environment Git route returned an invalid-namespace error; browser
+  is logged out. No deletion is claimed at this preparation stage.
+- **Publication plan:** reuse the existing setup-record branch; publish documentation there
+  and fast-forward main with an expected-head check as part of this authorized cleanup.
+  This creates no new branch or PR and does not establish a permanent direct-to-main policy.
+- **Scope:** no implementation/evaluation change, no new regression tests or dataset replay.
+  Teammate logs, historical submissions and saved results remain untouched.
+- **Assessment:** T1 4/5; T2 provisional 3/5 (ancestry verified, deletion blocked);
+  T3 4/5. Detailed strengths/limits and Pascal's blank own-word assessment are in interactions.
+
+Actual publication/deletion results are appended after verification; this initial entry records
+the observed state and plan, not a completed cleanup.

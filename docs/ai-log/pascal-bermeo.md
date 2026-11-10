@@ -690,3 +690,99 @@ Verified summary:
 - Appending this confirmation and verifying its subsequent documentation-only commit/ref/tree/PR
   are part of this same request. The facts above refer to the already-verified initial commit;
   this confirmation's own commit is recorded by Git history, not self-referential text.
+
+
+## 2026-11-09: finish the familiarization conversation and clean merged branches
+
+- **Session:** PB-2026-11-09-05. Session-start date: November 9, America/New_York;
+  recording continued on November 10 UTC.
+- **Tasks:** T1 explain branches/pull requests; T2 verify and clean the finished branches;
+  T3 record this conversation and the cleanup.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact model identifier/version
+  not exposed. <https://chatgpt.com/>. GitHub connector, local shell/Python and cloud browser.
+- **Record type:** T1 is retrospective; T2/T3 are recorded during the request. Exact available
+  user prompts and the progress replies below are quoted; other descriptions are summaries,
+  not exact transcripts. The preceding explanation is available here only as a summary.
+- **Context:** Pascal identifies this Work conversation as testing/getting familiar. Its initial
+  orientation, record setup, banner question and cutoff fix are already recorded in sessions
+  -01 through -03. Session -04 archives a different setup conversation. This entry completes
+  the remaining explanation/cleanup rounds without attributing new implementation work.
+- **Inspected baseline:** main at [cf95cf8](https://github.com/pascalbermeo/GeoCache/commit/cf95cf8ad608d88308985c18c5879f30129b367e).
+  No new branch is needed: the existing `pascal/log-setup-conversation-2026-11-09` branch
+  can carry these records before they are brought into main as part of the cleanup.
+
+### Round 1: branch-workflow question (verbatim)
+
+```text
+Before we got forward I want to understand a couple more things: why is it that everytime you do a change I get a "compare & pull request"? I am the owner of the repository and I still need to do that for the changes that you make through my GitHub access, and this I don't understand because I did not need to do this for Jay's code.
+In relation to my previous question: There are now 4 branches in the repository (before we started working on it there was only one). I would really like not having to create a new branh every time code/edits are pushed.
+Please explain this to me.
+```
+
+**AI reply (summary, not a transcript):** explained that pushing to another branch saves changes
+separately, while merging puts them into main. Repository ownership does not remove that
+distinction. The original task requested a separate branch; creating a fresh branch per task
+was the assistant's choice, not a GitHub requirement. One branch can receive many pushes.
+The reply cited Jay's previously inspected log of direct pushes to main, explained why merged
+branches can accumulate, and presented direct-to-main or one reusable working branch as options.
+No repository access, tool call or edit occurred in that explanatory turn. It did not select a
+new permanent workflow on Pascal's behalf or delete any branches.
+
+### Round 2: final cleanup request (verbatim)
+
+> I see, given this was a testing/getting familiar Work conversation (which still needs to be logged in my use of AI appropriately), let's do this final task: clean the excess branches created.
+
+### Visible AI progress replies (verbatim, before this entry was prepared)
+
+1. I’ll check which branches are already merged, preserve any outstanding work, and remove the finished branches. I’ll also log this familiarization conversation and the cleanup in your AI records.
+2. All three extra branches are already merged into `main`, including the cutoff fix and both AI-log updates. None contains outstanding commits. I’ll remove them and reuse an existing branch to record this final cleanup, so no additional branch is created.
+3. The GitHub connection can read and update the repository, but it has no branch-delete action. I’m checking another available access route before asking you to do anything; the branches’ contents are safely preserved in `main`.
+
+### Access, checks and current outcome (summary)
+
+- Read repository metadata, the four branches, all four PR records, the complete recursive tree,
+  the baseline Git commit, root instructions/README, log instructions, the three Pascal records,
+  and current decision/progress documentation. There is no nested AGENTS.md.
+- Compared every non-main branch tip with main. All three have zero commits ahead, and each
+  comparison's merge base equals the branch tip: their histories are already contained in main.
+
+| Finished branch | Tip inspected | Already merged PR | Behind main |
+|---|---|---|---|
+| `pascal/ai-records-2026-11-09` | `ded76de56f8627b69a027fa894bc2b7bc796789b` | [#2](https://github.com/pascalbermeo/GeoCache/pull/2) | 7 commits |
+| `pascal/fix-cutoff-and-record-approval` | `b0a10e5524f6952040aba5768d036a3e81807e18` | [#3](https://github.com/pascalbermeo/GeoCache/pull/3) | 4 commits |
+| `pascal/log-setup-conversation-2026-11-09` | `e04f5060a576c2d966d766ea0220e104e4f2eebf` | [#4](https://github.com/pascalbermeo/GeoCache/pull/4) | 1 commit |
+
+- PR #3 merged at `5769ce6`; PR #4 merged at `cf95cf8`. These merges predate this request
+  and were not performed by it. Historical entries saying the PRs were open retain their
+  original observation dates.
+- The connector exposes no branch-deletion operation. The local GitHub CLI is not signed in;
+  a noninteractive Git read also required authentication. One attempted environment Git route
+  returned "Invalid Git namespace." Neither attempt changed the repository.
+- The cloud browser showed GitHub's logged-out 404 for this private repository, with a sign-in
+  link. Browser authentication would be required for deletion there; no credentials were read,
+  no sign-in was completed and no branch was deleted at this entry's preparation.
+- Local capability checks and document inspection included an unnecessary attempt to read the
+  Git executable as text; its binary output was discarded. Some large log output was truncated
+  and the relevant stored sections were inspected separately.
+- Only the three Pascal records are being appended. Existing entries and teammate records are
+  preserved. No implementation, test, dependency, configuration or experimental result changes;
+  no runtime tests or data replay are needed or claimed for this documentation/branch task.
+- Publication/ref/tree verification and any authentication/deletion follow-up belong to this
+  same request. Pending operations are not represented as completed; verified status is appended
+  in [revisions](pascal-bermeo/revisions.md).
+
+### AI-drafted helpfulness assessments — Pascal to review
+
+Drafted November 10 UTC with the tool/model above; these are not Pascal's own-word course critique.
+
+| Task | Draft rating | Strength | Weakness / limit |
+|---|---|---|---|
+| T1: explain branches/PRs | 4/5 | Distinguished ownership, pushes, merges and optional branch reuse. | Workflow choices should have been explained before several branches accumulated. |
+| T2: clean finished branches | 3/5, provisional | Verified complete ancestry before any deletion. | Deletion is not yet completed; available authentication/tooling is a blocker. |
+| T3: close the familiarization record | 4/5 | Links existing sessions, preserves exact available prompts and separates summaries/status. | A manual record cannot reproduce unavailable exact replies; final outcomes need follow-up. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

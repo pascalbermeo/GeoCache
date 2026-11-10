@@ -120,3 +120,21 @@ on `pascal/log-setup-conversation-2026-11-09`, with
 Every prepared blob matched GitHub; all other repository blobs were unchanged. No implementation
 contribution, runtime test or merge is claimed. This confirmation is a subsequent documentation
 append; the exact follow-up commit is available from the branch/file history.
+
+
+## 2026-11-09 — PB-2026-11-09-05: familiarization closeout and branch cleanup
+
+- **Tasks/tool:** T1–T3; ChatGPT Work / GPT-6-based Codex assistant, <https://chatgpt.com/>.
+  Exact model/version not exposed. Recorded November 10 UTC.
+- **Implementation contribution:** none in this request. The cutoff fix/tests from session -03
+  are already incorporated in main through PR #3; the setup archive through PR #4.
+- **Documentation:** append the remaining branch explanation, exact cleanup prompt, repository
+  accesses, checked branch ancestry, capability limits and outcomes to the three linked records.
+- **Branch operations:** reuse `pascal/log-setup-conversation-2026-11-09` for these records;
+  no new branch is required. Deletion/publication remains pending at initial preparation.
+  [Revisions](revisions.md) records verified outcomes after they occur.
+- **Checks:** all three original branch tips are ancestors of main at `cf95cf8`;
+  no outstanding branch commits. No new runtime test or experiment claimed.
+- **Attribution:** earlier implementation and teammate work are not new contributions here.
+- **Draft helpfulness:** T1 4/5, T2 provisional 3/5, T3 4/5; individual strengths/limits in
+  [interactions](../pascal-bermeo.md). Pascal's own-word assessment remains blank.
