@@ -648,3 +648,50 @@ non-force GitHub API update on existing main, not a local Git push; no new branc
 This confirmation is appended after those checks to the three personal records only.
 Its own commit is identified by file history; final ref/tree/content verification remains
 part of this same request without a recursive interaction entry.
+
+
+## 2026-11-11 — PB-2026-11-11-05: additive framework draft
+
+- **Task/date/tool:** T1–T6; November 11, America/New_York; ChatGPT Work / Codex,
+  GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `c3ba9c321a7be2e86d945a3e057ccd74a4e0cb47`.
+- **Other branch inspected:** `test-plan-rulings` at
+  `da9ab0b8209ac2e486bab82759baa941a6178710`; Jay's newer search and rulings are
+  documented separately from main and are not attributed to Pascal.
+- **Authorization:** first draft, existing folders, separate review branch; no existing
+  code changes. Documentation/AI-record appends follow the standing instructions.
+- **Review branch:** `draft/framework-components-2026-11-11`, created from the baseline.
+- **Checks:** compilation; 50 passing tests (10 original, 40 new); full synthetic
+  HTTP/array/fold workflow; both ANN CLI sweeps; original blob comparisons; a clean
+  README merge preview against the newer branch. See the validation report.
+- **Limits:** no real G3 inference, real VLM calls, PACE experiments, measured real-data
+  savings or established dataset-level risk guarantee. VLM, confidence assumptions,
+  transfer cutoff, real split manifest and optional development dataset remain open.
+- **Publication at preparation:** local draft and a remote branch at baseline;
+  implementation commit/PR pending. Confirmation is appended after remote verification.
+- **Draft helpfulness:** T1 4/5, T2 3/5, T3 4/5, T4 4/5, T5 4/5, T6 4/5;
+  per-task strengths/limits and Pascal's empty own-word fields are in the transcript.
+
+### R21 — first implementation draft and review corrections
+
+Previous behavior: main had G3 search outputs and offline released-CSV agreement analysis;
+router/VLM/telemetry were descriptive modules, with no integrated evaluator or ANN runner.
+New behavior: additive modules supply those interfaces and commands while preserving
+existing source. Agreement-first two-fold evaluation follows the newer branch's guidance;
+learned scoring stays optional and independent of calibration/test data.
+
+Review corrections inside NEW files: convert inner products to distance ratios; reject
+ambiguous/duplicate coordinate fields; retain VLM usage on invalid responses; treat retry
+billing as unknown; exclude router cost from always-index; charge oracle both paths;
+record original array filter provenance; require matching metadata and optional live
+index/checkpoint hashes; preserve null costs/latencies for saved-array replay; seed HNSW
+construction. No correction to an existing code file was necessary or made.
+
+Checks evolved from 47 to 49 to 50 passing tests as coverage expanded. No failed result is
+omitted. Final compilation, synthetic workflow and ANN evidence are saved. The README
+addition merges cleanly in a local three-way preview with Jay's branch. This does not
+establish full real-model integration. Statistical assumptions and performance remain
+explicit limitations, not tested guarantees.
+
+[Exact prompt/context/replies and ratings](framework-draft-conversation-2026-11-11.md).
+Historical submissions, results and other members' AI logs are preserved.

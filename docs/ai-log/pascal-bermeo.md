@@ -2353,3 +2353,46 @@ part of this same request without a recursive interaction entry.
 **Final progress reply (verbatim)**
 
 > The published script matches the checked version, and the future validation work remains notes only. I’m finishing the publication record; only this script and your three AI records changed.
+
+
+## 2026-11-11 — PB-2026-11-11-05: additive framework draft
+
+- **Task/date/tool:** T1–T6; November 11, America/New_York; ChatGPT Work / Codex,
+  GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `c3ba9c321a7be2e86d945a3e057ccd74a4e0cb47`.
+- **Other branch inspected:** `test-plan-rulings` at
+  `da9ab0b8209ac2e486bab82759baa941a6178710`; Jay's newer search and rulings are
+  documented separately from main and are not attributed to Pascal.
+- **Authorization:** first draft, existing folders, separate review branch; no existing
+  code changes. Documentation/AI-record appends follow the standing instructions.
+- **Review branch:** `draft/framework-components-2026-11-11`, created from the baseline.
+- **Checks:** compilation; 50 passing tests (10 original, 40 new); full synthetic
+  HTTP/array/fold workflow; both ANN CLI sweeps; original blob comparisons; a clean
+  README merge preview against the newer branch. See the validation report.
+- **Limits:** no real G3 inference, real VLM calls, PACE experiments, measured real-data
+  savings or established dataset-level risk guarantee. VLM, confidence assumptions,
+  transfer cutoff, real split manifest and optional development dataset remain open.
+- **Publication at preparation:** local draft and a remote branch at baseline;
+  implementation commit/PR pending. Confirmation is appended after remote verification.
+- **Draft helpfulness:** T1 4/5, T2 3/5, T3 4/5, T4 4/5, T5 4/5, T6 4/5;
+  per-task strengths/limits and Pascal's empty own-word fields are in the transcript.
+
+### Request, context and visible output
+
+Exact task prompt, exact supplied project instructions, exact visible progress replies,
+itemized assessments, inspected-source summary and test chronology:
+[conversation record](pascal-bermeo/framework-draft-conversation-2026-11-11.md).
+
+Reads/searches: repository metadata, main tree/recent commits, README/AGENTS, relevant
+code/config/tests, progress record, all member log context and Pascal's record formats;
+comparison plus source/documentation/log reads on test-plan-rulings; supplied proposal
+pp. 2–4 and selective-classification section 3; primary FAISS and vLLM references.
+A full text snapshot was fetched; this is not a claim that every historical log line
+or every attached PDF was read. Reused original G3 functions remain prior team work.
+
+Writes: new implementation/test files, draft guide, validation evidence, this transcript;
+append README and Pascal's three linked records. Existing source/config is untouched.
+No subagents, new repository folder, merge or real model experiment.
+
+[Implementation guide](../findings/framework-draft-2026-11-11.md) and
+[validation evidence](../../results/framework_draft_validation_2026-11-11.txt).

@@ -1,0 +1,177 @@
+Framework draft validation — November 11, 2026 (America/New_York)
+Baseline: main c3ba9c321a7be2e86d945a3e057ccd74a4e0cb47
+Review branch: draft/framework-components-2026-11-11
+
+All measurements below concern synthetic fixtures or source/documentation checks.
+No G3 inference, real-image VLM, MP16-Pro benchmark, PACE job or cost-saving experiment ran.
+
+Commands executed:
+  python3 -m compileall -q geocache analysis tests
+  python3 -m unittest discover -s tests -v
+  python3 -m analysis.framework_draft --help
+  python3 -m analysis.ann_benchmark --help
+  python3 -m analysis.ann_benchmark [HNSW synthetic CLI sweep]
+  python3 -m analysis.ann_benchmark [IVF-PQ synthetic CLI sweep]
+
+Compiler and help commands exited 0. Final test output follows below.
+The model loader is substituted for the live-adapter setup check; no Torch/G3 model ran.
+The full 80-query integration fixture uses a local HTTP mock and verifies exactly one
+VLM invocation sequence per query, accepted calls skipped on the serving path,
+fallback reuse for the baseline, and null full costs/latencies in array replay.
+
+Environment: Python 3.12.14; numpy 2.3.5; pandas 2.2.3; scipy 1.17.0; FAISS 1.13.0.
+This differs from PACE (Python 3.9 / numpy 1.26.4 / pinned Torch); PACE execution remains unverified.
+
+HNSW CLI smoke (512 synthetic vectors, 16 dimensions, 12 queries, k=5, 1 thread):
+{
+  "build": {
+    "build_s": 0.05490606500006834,
+    "dimensions": 16,
+    "kind": "hnsw",
+    "seed": 0,
+    "selection": "full",
+    "train_s": 0.0,
+    "vectors": 512
+  },
+  "exact_timing": {
+    "batch_amortized_s_per_query": 4.112166683019798e-06,
+    "batch_median_s": 4.934600019623758e-05,
+    "repeats": 3,
+    "single_p50_s": 6.999000106588937e-06,
+    "single_p95_s": 1.3250200026959645e-05,
+    "single_query_count": 5
+  },
+  "sweep": [
+    {
+      "batch_amortized_s_per_query": 4.052250005770475e-06,
+      "batch_median_s": 4.8627000069245696e-05,
+      "recall_at_k": 0.9666666666666667,
+      "repeats": 3,
+      "search_value": 8,
+      "single_p50_s": 6.569000106537715e-06,
+      "single_p95_s": 9.59999997576233e-06,
+      "single_query_count": 5
+    },
+    {
+      "batch_amortized_s_per_query": 6.111708330536203e-05,
+      "batch_median_s": 0.0007334049996643444,
+      "recall_at_k": 1.0,
+      "repeats": 3,
+      "search_value": 32,
+      "single_p50_s": 1.4061000001674984e-05,
+      "single_p95_s": 2.1669800116796977e-05,
+      "single_query_count": 5
+    }
+  ],
+  "index_serialized_bytes": 107066,
+  "process_peak_rss_bytes": 39395328,
+  "faiss": "1.13.0",
+  "numpy": "2.3.5"
+}
+
+IVF-PQ CLI smoke (512 synthetic vectors, 16 dimensions, 12 queries, k=5, 1 thread):
+{
+  "build": {
+    "build_s": 0.01288913100006539,
+    "dimensions": 16,
+    "kind": "ivfpq",
+    "seed": 0,
+    "selection": "full",
+    "train_s": 0.0032572589998380863,
+    "vectors": 512
+  },
+  "exact_timing": {
+    "batch_amortized_s_per_query": 3.4851666441682028e-06,
+    "batch_median_s": 4.182199973001843e-05,
+    "repeats": 3,
+    "single_p50_s": 6.801999916206114e-06,
+    "single_p95_s": 1.194160004160949e-05,
+    "single_query_count": 5
+  },
+  "sweep": [
+    {
+      "batch_amortized_s_per_query": 2.955916632648344e-06,
+      "batch_median_s": 3.547099959178013e-05,
+      "recall_at_k": 0.21666666666666667,
+      "repeats": 3,
+      "search_value": 1,
+      "single_p50_s": 6.131999725766946e-06,
+      "single_p95_s": 9.353600034955889e-06,
+      "single_query_count": 5
+    },
+    {
+      "batch_amortized_s_per_query": 6.370666672713317e-06,
+      "batch_median_s": 7.644800007255981e-05,
+      "recall_at_k": 0.16666666666666666,
+      "repeats": 3,
+      "search_value": 4,
+      "single_p50_s": 1.0511999789741822e-05,
+      "single_p95_s": 1.110600014726515e-05,
+      "single_query_count": 5
+    }
+  ],
+  "index_serialized_bytes": 5332,
+  "process_peak_rss_bytes": 42020864,
+  "faiss": "1.13.0",
+  "numpy": "2.3.5"
+}
+
+RSS is process-wide, includes source/exact/training allocations. These toy timings/recalls are not project results.
+
+Scope checks: all 42 fetched baseline text blobs matched original GitHub blob SHAs before the documentation appends. All original code/configuration remains unchanged. The only preexisting files intended to change are README.md and the three Pascal records. No new repository directories. README three-way merge preview against test-plan-rulings has no conflict markers and retains the new guide link; this is not a full branch integration or GPU compatibility test.
+
+test_all_correct_returns_lowest_score_including_zero (test_agreement_router.CutoffForTests.test_all_correct_returns_lowest_score_including_zero) ... ok
+test_empty_input_returns_none (test_agreement_router.CutoffForTests.test_empty_input_returns_none) ... ok
+test_error_equal_to_distance_is_not_wrong (test_agreement_router.CutoffForTests.test_error_equal_to_distance_is_not_wrong) ... ok
+test_error_rate_equal_to_alpha_is_accepted (test_agreement_router.CutoffForTests.test_error_rate_equal_to_alpha_is_accepted) ... ok
+test_lower_cutoff_can_qualify_when_highest_fails (test_agreement_router.CutoffForTests.test_lower_cutoff_can_qualify_when_highest_fails) ... ok
+test_lowest_qualifying_cutoff_excludes_later_errors (test_agreement_router.CutoffForTests.test_lowest_qualifying_cutoff_excludes_later_errors) ... ok
+test_no_qualifying_cutoff_returns_none (test_agreement_router.CutoffForTests.test_no_qualifying_cutoff_returns_none) ... ok
+test_query_order_does_not_change_cutoff (test_agreement_router.CutoffForTests.test_query_order_does_not_change_cutoff) ... ok
+test_risk_can_recover_after_an_intermediate_failure (test_agreement_router.CutoffForTests.test_risk_can_recover_after_an_intermediate_failure) ... ok
+test_tied_scores_are_accepted_as_a_group (test_agreement_router.CutoffForTests.test_tied_scores_are_accepted_as_a_group) ... ok
+test_chunk_build_preserves_source_row_ids (test_ann_draft.ANNTests.test_chunk_build_preserves_source_row_ids) ... ok
+test_hnsw_matches_exact_with_large_search_budget (test_ann_draft.ANNTests.test_hnsw_matches_exact_with_large_search_budget) ... ok
+test_ivfpq_build_search_and_roundtrip (test_ann_draft.ANNTests.test_ivfpq_build_search_and_roundtrip) ... ok
+test_live_adapter_sizes_search_for_global_exclusions (test_ann_draft.ANNTests.test_live_adapter_sizes_search_for_global_exclusions) ... ok
+test_missing_and_duplicate_results_do_not_inflate_recall (test_ann_draft.ANNTests.test_missing_and_duplicate_results_do_not_inflate_recall) ... ok
+test_pq_parameter_and_training_checks (test_ann_draft.ANNTests.test_pq_parameter_and_training_checks) ... ok
+test_always_retrieval_excludes_router_cost (test_framework_draft.AccountingTests.test_always_retrieval_excludes_router_cost) ... ok
+test_output_files_are_not_overwritten (test_framework_draft.AccountingTests.test_output_files_are_not_overwritten) ... ok
+test_paired_savings_account_for_query_specific_vlm_cost (test_framework_draft.AccountingTests.test_paired_savings_account_for_query_specific_vlm_cost) ... ok
+test_token_and_time_costs (test_framework_draft.AccountingTests.test_token_and_time_costs) ... ok
+test_unknown_cost_is_not_zero (test_framework_draft.AccountingTests.test_unknown_cost_is_not_zero) ... ok
+test_binomial_closed_form_and_empty_risk (test_framework_draft.CalibrationTests.test_binomial_closed_form_and_empty_risk) ... ok
+test_binomial_matches_independent_beta_quantile (test_framework_draft.CalibrationTests.test_binomial_matches_independent_beta_quantile) ... ok
+test_development_photographer_cannot_calibrate (test_framework_draft.CalibrationTests.test_development_photographer_cannot_calibrate) ... ok
+test_leakage_guards_and_spec_identity (test_framework_draft.CalibrationTests.test_leakage_guards_and_spec_identity) ... ok
+test_nonmonotone_accepted_risk_does_not_stop_search (test_framework_draft.CalibrationTests.test_nonmonotone_accepted_risk_does_not_stop_search) ... ok
+test_small_samples_do_not_claim_zero_risk (test_framework_draft.CalibrationTests.test_small_samples_do_not_claim_zero_risk) ... ok
+test_split_is_reproducible_and_disjoint (test_framework_draft.CalibrationTests.test_split_is_reproducible_and_disjoint) ... ok
+test_ties_included_as_a_group_and_missing_scores_escalate (test_framework_draft.CalibrationTests.test_ties_included_as_a_group_and_missing_scores_escalate) ... ok
+test_accepted_query_does_not_invoke_vlm (test_framework_draft.PipelineTests.test_accepted_query_does_not_invoke_vlm) ... ok
+test_below_cutoff_invokes_vlm_once (test_framework_draft.PipelineTests.test_below_cutoff_invokes_vlm_once) ... ok
+test_insufficient_neighbors_fail_closed (test_framework_draft.PipelineTests.test_insufficient_neighbors_fail_closed) ... ok
+test_vlm_failure_is_unresolved_without_retrieval_substitution (test_framework_draft.PipelineTests.test_vlm_failure_is_unresolved_without_retrieval_substitution) ... ok
+test_coordinate_bounds_and_antimeridian (test_framework_draft.RetrievalTests.test_coordinate_bounds_and_antimeridian) ... ok
+test_faiss_missing_neighbor_never_indexes_last_row (test_framework_draft.RetrievalTests.test_faiss_missing_neighbor_never_indexes_last_row) ... ok
+test_filter_removes_own_and_photographer_before_lookup (test_framework_draft.RetrievalTests.test_filter_removes_own_and_photographer_before_lookup) ... ok
+test_invalid_arrays_rejected (test_framework_draft.RetrievalTests.test_invalid_arrays_rejected) ... ok
+test_out_of_norm_scores_and_incomplete_signals_rejected (test_framework_draft.RetrievalTests.test_out_of_norm_scores_and_incomplete_signals_rejected) ... ok
+test_similarity_ratio_is_converted_to_distance (test_framework_draft.RetrievalTests.test_similarity_ratio_is_converted_to_distance) ... ok
+test_tied_exact_matches_are_ambiguous (test_framework_draft.RetrievalTests.test_tied_exact_matches_are_ambiguous) ... ok
+test_gev_fit_is_finite_and_small_fit_rejected (test_framework_draft.ScoringTests.test_gev_fit_is_finite_and_small_fit_rejected) ... ok
+test_learned_score_orders_separable_development_cases (test_framework_draft.ScoringTests.test_learned_score_orders_separable_development_cases) ... ok
+test_single_class_training_rejected (test_framework_draft.ScoringTests.test_single_class_training_rejected) ... ok
+test_http_400_is_not_retried (test_framework_draft.VLMTests.test_http_400_is_not_retried) ... ok
+test_incomplete_output_is_failure_but_usage_is_retained (test_framework_draft.VLMTests.test_incomplete_output_is_failure_but_usage_is_retained) ... ok
+test_malformed_or_ambiguous_coordinates_rejected (test_framework_draft.VLMTests.test_malformed_or_ambiguous_coordinates_rejected) ... ok
+test_parser_and_abstention (test_framework_draft.VLMTests.test_parser_and_abstention) ... ok
+test_retry_makes_token_total_unknown (test_framework_draft.VLMTests.test_retry_makes_token_total_unknown) ... ok
+test_transport_payload_omits_query_metadata (test_framework_draft.VLMTests.test_transport_payload_omits_query_metadata) ... ok
+test_cli_fresh_arrays_crossfit_and_paired_http_evaluation (test_framework_draft.WorkflowTests.test_cli_fresh_arrays_crossfit_and_paired_http_evaluation) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 4.643s
+
+OK
