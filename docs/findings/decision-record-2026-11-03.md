@@ -1,6 +1,6 @@
 # GeoCache project progress: decision record
 
-Nov 3, 2026 · @Jay
+Nov 3, 2026, updated Nov 10 · @Jay
 
 > **Snapshot.** Exported on 2026-10-13 from the decision record in Claude Docs (revision 48), then
 > updated by hand on 2026-11-03 with the same edits made to that document. AI use:
@@ -8,38 +8,39 @@ Nov 3, 2026 · @Jay
 > In this repository, `PROGRESS.md` is `docs/ai-log/joseph-townsend.md`, the three scripts are in
 > `analysis/`, the proposal is in `docs/proposal/`, and `GeoCache-paper-summaries.pdf` is
 > `docs/findings/paper-summaries.pdf`. `Proposal_AI_Documentation.pdf` and
-> `Group11_Proposal_GeoCache.docx` are not in this repository.
+> `Group11_Proposal_GeoCache.docx` are not in this repository. On 2026-11-10 the rulings on rows 12
+> to 16 were added to this copy only; the Claude Docs document does not have them yet.
 
-GeoCache has a submitted proposal and a researched data plan, and no pipeline code is recorded yet. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Pascal's and Zixuan's agreement is not recorded, and the test plan is still open. The proposal presentation was set for Oct 15, 2026 and the revised proposal was due Oct 16, 2026.
+GeoCache has a submitted proposal, a settled data and test plan, and a search of G3's index that reproduces G3's released results. The router, the VLM step and telemetry are not built. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison; on Nov 7 Jay reported that the team had confirmed these. Jay ruled on the test plan, rows 12 to 16, between Nov 7 and Nov 10. The demo slides are due Nov 30, 2026.
 
 Each row of the decision log carries a status the team can change when it rules.
 
 ## Decision log
 
-Thirteen decisions are settled and five are proposed and waiting for the team.
+All eighteen decisions are settled.
 
 | # | Decision | Status | Date |
 | --- | --- | --- | --- |
 | 1 | Answer from a retrieval index and call the VLM only when the match is not trusted | Decided | Oct 2 |
 | 2 | Judge a match with several trust signals, not the distance to the nearest image alone | Decided | Oct 2 |
 | 3 | Keep an embedding agent in front, as a small classifier, checked first by an oracle-gap test. Row 18 defers this | Decided | Oct 2 |
-| 4 | Build the router as a learned score, calibrated per index, plus a cutoff set by conformal risk control | Decided | Oct 2 |
+| 4 | Build the router as a learned score, calibrated per index, plus a cutoff set by conformal risk control. Row 15 starts with an untrained score and sets the cutoff with reference \[25\]'s method | Decided | Oct 2 |
 | 5 | Test one hypothesis: GeoCache costs less than always-VLM once the hit rate passes the break-even rate h\* | Decided | Oct 2 |
 | 6 | Treat the tool-using VLM agent as a stretch goal | Decided | Oct 2 |
 | 7 | Claim novelty against GeoRouter: GeoCache skips the VLM call, GeoRouter runs both paths first | Decided | Oct 2 |
-| 8 | Use Google Landmarks v2 as the index, with its test split, an OSV-5M subset and Im2GPS3k as tests. Row 11 replaces the index. Rows 12 to 14 would replace the tests | Decided | Oct 2 |
+| 8 | Use Google Landmarks v2 as the index, with its test split, an OSV-5M subset and Im2GPS3k as tests. Row 11 replaces the index. Rows 12 to 14 replace the tests | Decided | Oct 2 |
 | 9 | Choose data that the related work shares, so results compare with at least one paper | Decided | Oct 12 |
 | 10 | Check any project-wide choice against all four related-work sectors | Decided | Oct 13 |
 | 11 | Index: MP16-Pro in place of Google Landmarks v2 | Decided | Nov 3 |
-| 12 | Main test: Im2GPS3k, split by photographer into a tuning half and a test half | Proposed | Oct 13 |
-| 13 | Second test: YFCC4k, reported as released and with its 467 overlapping photos removed | Proposed | Oct 13 |
-| 14 | Hard workload: keep the OSV-5M subset and drop the Google Landmarks v2 test split | Proposed | Oct 13 |
-| 15 | Tune the router's cutoff on Im2GPS3k photos, not on MP16-Pro photos held out of the index | Proposed | Oct 13 |
-| 16 | Target GeoRouter as the paper to improve on | Proposed | Oct 12 |
+| 12 | Main test: Im2GPS3k, split by photographer into two halves. Tune on each half, test on the other, and report over all 2,997 photos | Decided | Nov 7 |
+| 13 | Second test: YFCC4k, reported as released, with its 467 own photos removed, and with every photo by the same photographer removed, the headline. It uses the Im2GPS3k cutoff unchanged | Decided | Nov 9 |
+| 14 | Hard workload: an OSV-5M subset of 1,000 to 2,000 photos searched against `g3.index`, as a stretch goal. Drop the Google Landmarks v2 test split | Decided | Nov 10 |
+| 15 | Tune the router's cutoff on Im2GPS3k photos, not on MP16-Pro photos held out of the index. Start with the agreement score, and bound the share of index answers that are wrong with reference \[25\]'s method | Decided | Nov 10 |
+| 16 | Target GeoRouter as the paper to improve on, with the claim made on cost at matched accuracy | Decided | Nov 10 |
 | 17 | Use G3's ready-built index and G3's own search model as the only encoder | Decided | Nov 3 |
 | 18 | Defer the embedding agent and the encoder comparison, and add them back only if time allows | Decided | Nov 3 |
 
-Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18; Pascal's and Zixuan's agreement is not recorded. Rows 12 to 16 have not been ruled on.
+Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18, and on Nov 7 reported that the team had confirmed all three. Jay ruled on rows 12 to 16 between Nov 7 and Nov 10; Pascal's and Zixuan's agreement to those is not recorded. The rulings are in the last section before the open decisions.
 
 ## How the design was decided (rows 1 to 8)
 
@@ -92,9 +93,9 @@ No dataset covers all four sectors by sharing data with the cited papers. In thr
 
 ## How the tests were chosen (rows 12 to 14)
 
-Im2GPS3k is recommended as the main test because all three target papers report on it and none of its photos is in the index. YFCC4k moves to second place because 467 of its 4,536 photos are in the index.
+This section gives the reasoning of Oct 13. Im2GPS3k was recommended as the main test because all three target papers report on it and none of its photos is in the index. YFCC4k moved to second place because 467 of its 4,536 photos are in the index. The Nov 7 to 10 rulings changed rows 12 and 13; see the section on them.
 
-| Test | Proposed role | Why | Evidence |
+| Test | Proposed role, Oct 13 | Why | Evidence |
 | --- | --- | --- | --- |
 | Im2GPS3k, 2,997 photos | Main test, split by photographer into a tuning half and a test half | Img2Loc, G3 and GeoRouter all report on it. No test photo retrieves itself | 198 photographers took it and ten of them supply 32.6%. A random split would put one person's photos on both sides |
 | YFCC4k, 4,536 photos | Second test, reported two ways | 467 photos (10.3%) are in the index and retrieve themselves. The papers do not mention removing them | Search within 25 km is 35.49% as released and 28.51% with the photo's own copy removed |
@@ -152,18 +153,45 @@ Checked on Nov 3, without running the search:
 - **Coordinates.** The gated metadata file has 4,122,119 rows, one per index vector, and turns G3's row numbers into coordinates. No row has missing coordinates.
 - **Test photos.** G3's README links the Im2GPS3k and YFCC4k photos on MediaFire. The links respond, but the files were not downloaded.
 - **Same search as the earlier measurements.** G3's precomputed results name the same top 20 index photos as GeoRanker's files, on all 2,997 Im2GPS3k and 4,536 YFCC4k photos. So the 34.03% ceiling, the agreement-signal figures and the 467 overlapping photos all apply to this index. With coordinates shifted out of line as a control, Im2GPS3k accuracy within 25 km falls to 0.23%.
-- **Not yet checked.** The precomputed results have not been reproduced from `g3.index` and `g3.pth`. That needs the test photos and a GPU.
+- **Not yet checked on Nov 3.** The precomputed results had not been reproduced from `g3.index` and `g3.pth`. The Nov 5 runs on PACE did so: the same first result for 99.13% of Im2GPS3k and 99.47% of YFCC4k photos (`results/g3_search_*.txt`).
 
 Sources: [Jia-py/G3-checkpoint](https://huggingface.co/Jia-py/G3-checkpoint), [Jia-py/MP16-Pro](https://huggingface.co/datasets/Jia-py/MP16-Pro) and [G3's code](https://github.com/Applied-Machine-Learning-Lab/G3).
 
+## Test-plan rulings, Nov 7 to 10 (rows 12 to 16)
+
+Jay ruled on rows 12 to 16 between Nov 7 and Nov 10, after reporting on Nov 7 that the team had confirmed rows 11, 17 and 18.
+
+| # | Ruling | What it means for the build |
+| --- | --- | --- |
+| 12 | Split Im2GPS3k by photographer into halves A and B. Tune on A and test on B, then the reverse, and report over all 2,997 photos | Every photo is answered by a cutoff that never saw its photographer, and the results compare with the papers, which report on all 2,997. Each fold tunes on about 1,500 photos, not the proposal's 2,000 (p3). The list of photographers in each half is to be committed |
+| 13 | Report YFCC4k three ways: as released, with the photo's own copy removed, and with every photo by the same photographer removed. The last is the headline. YFCC4k uses the Im2GPS3k cutoff unchanged, as a transfer test | The exclusion happens in the search, not by filtering the released top 20. `g3_search.py` searches 220 deep and keeps the first 20 that survive. MP16-Pro has at most 199 photos per photographer, so this equals searching an index without them |
+| 14 | Search an OSV-5M subset of 1,000 to 2,000 photos against `g3.index`, after the Im2GPS3k pipeline works, as a stretch goal. Drop the Google Landmarks v2 test split | No new index, in line with row 17. It shows whether the router sends almost every photo to the VLM when the index rarely hits |
+| 15 | Tune the cutoff on Im2GPS3k photos. Start with the agreement score, which needs no training. Keep the proposal's limit, the share of index answers that are wrong, and set the cutoff with reference \[25\]'s method in place of conformal risk control \[20\] | The guarantee covers Im2GPS3k only; YFCC4k and OSV-5M results are transfer tests without one. A trained score, if added, is trained on MP16-Pro photos so the Im2GPS3k photos stay unseen |
+| 16 | Position against GeoRouter, with the claim made on cost at matched accuracy | Four setups, measured with the team's own parts: always-VLM, always-index, both run with the better answer kept for each photo (43.14% within 25 km on Im2GPS3k, the upper bound), and GeoCache. GeoRouter reaches 50.48% with Gemini-2.5-Flash and has no released code, so its numbers are cited as context only. G3 and always-VLM are the measured baselines |
+
+**Why row 13 gained a third way, Nov 7.** MP16-Pro's metadata names the photographer of each index photo. A check of G3's released top 20 against it found:
+
+- Im2GPS3k shares no photographers with the index (0 of 198), so its results do not change.
+- 2,437 of YFCC4k's 3,481 photographers also have index photos, and they took 68.6% of its test photos. For 23.8% of the test photos, the first result is by the same photographer.
+- Search within 25 km on YFCC4k is 35.49% as released, 28.51% with the photo's own copy removed, and 17.00% with the photographer's photos removed. The VLM alone gets 19.25%.
+- Among YFCC4k photos the agreement signal would trust (score 5 or more), 39% have a first result by the same photographer. Accuracy on that set falls from 90.5% to 68.0% once those photos are removed.
+
+The check filtered the released top 20, so 17.00% is slightly low: for 48 photos all 20 results were by the same photographer and count as wrong. Its script is not yet in `analysis/`. The search with the exclusion built in, `g3_search.py` as changed on Nov 9, gives the exact figures. It was tested on a Mac with synthetic data.
+
+**Exact figures, Nov 10.** That search, run on PACE over the whole index (`results/g3_search_yfcc4k.txt`), puts YFCC4k within 25 km at 35.52% as returned, 28.53% with the photo's own copy removed, and **17.13%** with the photographer's photos removed. The VLM alone gets 19.25%. A check of the saved top 20 against MP16-Pro's metadata found no result by the test photo's photographer in the last of the three, and 20 results for every photo.
+
+**Row 14, OSV-5M download, checked Nov 10.** The Hugging Face dataset `osv5m/osv5m` needs no access request and is licensed CC BY-SA 4.0. Its test set is 210,122 photos in five zip files (four of 50,000 and one of 10,122), 9.43 GB in all, plus a 116 MB table with coordinates, country, the drive each photo came from (`sequence`) and the photographer (`creator_username`). Suggested, not ruled: download all five zips and sample at random from the table, at most one photo per drive, because frames from one drive are near-duplicates and a single zip may not be a random sample. It is not yet in the download job.
+
+**Row 15, interpretation.** Conformal risk control needs a loss that only falls as the cutoff rises, and the share of index answers that are wrong need not. That \[25\]'s method bounds that share is a reading of the two papers, not yet checked by whoever owns calibration. `analysis/agreement_router.py` picks the cutoff from the plain error rate on the tuning photos, with no confidence margin. A cutoff set with a margin answers at most as many photos from the index as its 26.4%, and likely fewer.
+
 ## Open decisions
 
-Nine questions are open. The first two decide the team's scope and the test plan.
+Nine questions are open. The first four follow from the rulings.
 
-- [ ] Confirm rows 11, 17 and 18 with Pascal and Zixuan, and tell the instructor. Together they change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim.
-- [ ] Rule on rows 12 to 16, which set the tests, the tuning data and the paper to improve on.
-- [ ] Say which error the cutoff bounds. The proposal bounds the share of index answers that are wrong. Conformal risk control needs a loss that only falls as the cutoff rises. This concern has not been verified.
-- [ ] Choose the index for the OSV-5M subset: MP16-Pro, whose hit rate on street-view photos is unmeasured, or one built from OSV-5M's training photos.
+- [ ] Tell the instructor about rows 11, 17 and 18, if not done. Together they change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim. Whether the instructor has been told is not recorded.
+- [ ] Commit the list of photographers in each Im2GPS3k half (row 12).
+- [ ] Confirm which Im2GPS3k cutoff YFCC4k uses (row 13). It is taken to be one cutoff tuned on all 2,997 photos, not either fold's. Not yet confirmed.
+- [ ] Choose the confidence level for row 15's guarantee, and have whoever owns calibration check that \[25\]'s method gives the bound row 15 asks for.
 - [ ] Confirm the VLM and the compute. The proposal's example is Qwen2.5-VL-7B on PACE ICE, and the AI documentation says the team had confirmed neither. PACE ICE gives each person 30 GB of home and 300 GB of scratch storage (checked with pace-quota on Nov 4), and a GPU compute node reached Hugging Face in a test on Nov 5. The 40 GB index fits; scratch is not shared between members.
 - [ ] Get Pascal and Zixuan access to `Jia-py/MP16-Pro` on Hugging Face. Jay has access. It is gated with automatic approval, and the ready-built index is unusable without its metadata file.
 - [ ] Name an owner for each role. The proposal lists four roles (p3) for three members, and no file records who holds which.
@@ -182,7 +210,11 @@ Every statement here comes from the files below, unless it is marked as an inter
 | `Proposal_AI_Documentation.pdf` and its `.tex` source | How rows 1 to 8 were reached, and the team's hand revision |
 | `Group11_Proposal_GeoCache.docx` | The data the AI draft named (row 8) |
 | `PROGRESS.md`, entries for Oct 12 and Oct 13 | Rows 9 to 16, the Oct 8 meeting notes, and every paper claim with its page number |
-| `analysis/retrieval_vs_vlm.py`, `analysis/index_test_overlap.py`, `analysis/agreement_router.py` | Every measured number in this record |
+| `PROGRESS.md`, entry for Nov 7 to 10 | The rulings on rows 12 to 16, and the report that the team confirmed rows 11, 17 and 18 |
+| A check of Nov 7, run on G3's released top 20 and MP16-Pro's metadata; its script is not yet in `analysis/` | The photographer figures in the rulings section |
+| [`osv5m/osv5m` on Hugging Face](https://huggingface.co/datasets/osv5m/osv5m), read Nov 10 | The OSV-5M download figures |
+| `analysis/retrieval_vs_vlm.py`, `analysis/index_test_overlap.py`, `analysis/agreement_router.py` | Every measured number in this record, except the photographer, OSV-5M and PACE search figures |
+| `results/g3_search_im2gps3k.txt`, `results/g3_search_yfcc4k.txt` | The searches of `g3.index` on PACE: Im2GPS3k on Nov 5, YFCC4k on Nov 10 with the exclusions of row 13 |
 | [GeoRanker's released results](https://github.com/Applied-Machine-Learning-Lab/GeoRanker), commit `2100e9e` | The data those three scripts read |
 | [pascalbermeo/GeoCache](https://github.com/pascalbermeo/GeoCache) | State of the team repository, read on Nov 3 |
 | G3's checkpoint repository and code repository, linked in the scope decision section | Rows 17 and 18, read on Nov 3 |

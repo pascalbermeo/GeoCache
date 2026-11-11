@@ -1679,3 +1679,249 @@ Claude added this round to the commit from Round 33, which had not left the Mac,
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+# 2026-11-07 to 11-10: the test-plan rulings, and the same-photographer exclusion
+
+- **Task:** ruling on decision-record rows 12 to 16 (tests, tuning data, the paper to improve on),
+  and changing the search to remove the test photographer's own photos
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository; Claude's saved memory note on the rulings; G3's released results and
+  MP16-Pro's metadata in `data/`; the `osv5m/osv5m` dataset page and files on Hugging Face. The
+  conversation was compacted once, on Nov 10 before Round 6, and Claude carried on from its summary.
+
+### Round 1
+
+> brief me on the progress made in this project, and the next steps
+
+Claude read the repository, the decision record, `results/` and this log, and gave a summary in the
+terminal:
+
+- **Done:** the data plan; the measurements from released files; the Nov 5 PACE search, which finds
+  G3's first result for 99.13% and 99.47% of photos and saves the similarity scores.
+- **Not started:** the router, the VLM step and telemetry. No VLM has been run, so h\* cannot be
+  measured.
+- **Next steps, in order:** team sign-off on rows 11 to 18, run the VLM, build the router, build
+  approximate indexes. One-photo search takes a median 3 seconds, which could cancel the saving;
+  Claude marked that as its inference, not measured.
+
+### Round 2
+
+> the nov3 changes have been confirmed, give me the breakdown for the test plans so I can finalize our decisions (row 12-16)
+
+Claude first ran a new check: whether test photographers also have photos in the index, using G3's
+released top 20 and MP16-Pro's photographer column. Im2GPS3k shares none (0 of 198). YFCC4k shares
+2,437 of 3,481 photographers, who took 68.6% of its photos. With their photos removed, search within
+25 km falls from 35.49% to 17.00%, below the VLM's 19.25%.
+
+It then gave, for each of rows 12 to 16, what the row commits to, the catch, and a recommendation:
+
+- **Row 12:** a two-fold photographer split, with results over all 2,997 photos.
+- **Row 13:** report YFCC4k three ways, with same-photographer-removed as the headline. Exclude
+  inside the search, by searching deeper or with FAISS's ID selector. Use the Im2GPS3k cutoff
+  unchanged.
+- **Row 14:** search the OSV-5M subset against `g3.index`, as a stretch goal.
+- **Row 15:** adopt it. Start with the untrained agreement score; keep the proposal's limit, using
+  reference [25]'s method.
+- **Row 16:** adopt it, but claim cost at matched accuracy, not accuracy.
+
+### Round 3
+
+> in your mentioning of half A and B in row 12, what is A and B. Why is tuning nessecary?
+
+Asked as a side question (`/btw`), answered without tools. A and B are the two photographer halves
+of Im2GPS3k, 1,590 and 1,407 photos in `analysis/agreement_router.py`. Tuning picks the cutoff, the
+number of results 2 to 10 that must agree with result 1, on photos with known locations. A separate
+test half is needed because error measured on the tuning photos looks smaller than it is. The split
+is by photographer because one person's photos are near-copies.
+
+### Round 4
+
+> your recommendation for row 12 is approved. Allow me to review the rest of the rows.
+
+Claude saved the ruling to its memory note. No repository change.
+
+### Round 5
+
+> recommendation for row 13 approved. Apply the deeper search and filtering option for removing same photographer photos. Apply the Im2GPS3k cutoff for the sub decision.
+
+Claude changed three files, not committed:
+
+- **`geocache/index/g3_search.py`:** searches deep enough to keep 20 results after removing a test
+  photo's own copy and its photographer's photos. That is 220 for YFCC4k, because MP16-Pro has at
+  most 199 photos per photographer, and 20 for Im2GPS3k. It saves the top 20 three ways (as
+  returned, own photo removed, same photographer removed), each with its scores, and reports
+  accuracy within 1 to 2,500 km for each.
+- **`scripts/pace/search.sbatch`:** passes MP16-Pro's metadata file.
+- **`scripts/pace/README.md`:** describes the new files and how to rerun YFCC4k.
+
+It tested the change on a Mac, with G3's model replaced by a stand-in (see below), and noted the
+cutoff ruling in its memory.
+
+### Round 6
+
+> remind me the next decision i need to make, as well as your recommendation
+
+Claude restated row 14 and its recommendation, (a): search the OSV-5M subset against `g3.index`.
+It asked again which Im2GPS3k cutoff YFCC4k uses.
+
+### Round 7
+
+> recommendation a is approved.
+
+Claude read OSV-5M's file list, dataset card and test table header from Hugging Face. It counted
+the photos in each test zip from the zip's end record, without downloading the zips. It saved the
+ruling to memory, then laid out row 15 and its two open questions.
+
+### Round 8
+
+> approve row 15, start with the current score, kep the limit, and switch to the method in reference [25].
+
+Claude saved the ruling to memory. It noted that `analysis/agreement_router.py` sets the cutoff
+with no confidence margin, so [25]'s method will answer fewer photos from the index. It then laid
+out row 16.
+
+### Round 9
+
+> approve row 16
+
+Claude updated `docs/findings/decision-record-2026-11-03.md` (rows 12 to 16 decided, a section on
+the rulings, the open decisions and sources), the status section of `README.md`, and this log.
+Nothing was committed.
+
+### Checked and corrected
+
+- **Photographer check (Round 2).** It filtered the released top 20, so the 17.00% is slightly low:
+  for 48 YFCC4k photos all 20 results were by the same photographer and counted as wrong. Its script
+  is in a temporary folder, not in `analysis/`.
+- **The exclusion is exact (Round 5).** In a synthetic index where each photographer's photos
+  cluster together, the filtered top 20 matched a search of an index built without the excluded
+  photos for all 400 test photos. One near-tie came back in a different order, with scores equal to
+  within 0.000001. Some photos needed 204 of the 220 results to keep 20. A search too shallow for
+  the exclusion stops with an error.
+- **Real file names (Round 5).** MP16-Pro's file names give 467 own copies in YFCC4k and 0 in
+  Im2GPS3k, the counts `index_test_overlap.txt` found. `main()` ran end to end on synthetic data in
+  YFCC4k's file format. Loading the real metadata took 3.6 seconds and 1.08 GB of memory.
+- **A wrong number (Round 5).** Claude first said the search would be 219 deep. The script gives
+  220, because it counts a photo's own copy on top of its photographer's 199 photos.
+- **Not run on PACE in this session.** A separate session on Nov 10 checked the YFCC4k run and
+  copied its report into `results/`; see the next entry.
+- **OSV-5M (Round 7, rechecked in Round 9).** The smallest zip's directory lists one folder and
+  10,122 photos. The other four were assumed to have the same layout, giving 4 × 50,000 + 10,122 =
+  210,122 photos. Whether a single zip is a random sample was not checked.
+- **Not settled.** Which Im2GPS3k cutoff YFCC4k uses was asked twice and not answered; the record
+  takes it to be one cutoff tuned on all 2,997 photos. That [25]'s method gives the bound row 15
+  asks for is Claude's reading, not checked. Whether Pascal and Zixuan agree to rows 12 to 16, and
+  whether the instructor knows about rows 11, 17 and 18, is not recorded.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+# 2026-11-10: the YFCC4k search with the same-photographer exclusion, run on PACE
+
+- **Task:** checking the PACE run of the changed search on YFCC4k and recording its figures
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository; Claude's saved memory note on the rulings; the job log and the
+  result files from PACE; G3's released results and MP16-Pro's metadata in `data/`. Joseph ran
+  every PACE and copy command; Claude did not connect to PACE.
+
+### Round 1
+
+> I have completed running the new search script on pace. What is my next step in that action?
+
+Claude read `scripts/pace/README.md` and the uncommitted changes. It said to check the job log for
+`SEARCH DONE`, copy the report into `results/`, and check four figures against what was expected:
+search depth about 220, the same first result as G3 for about 99.47%, 467 own copies, and about
+35.5 / 28.5 / 17% within 25 km.
+
+### Round 2
+
+Joseph pasted three shell lines (the GT username is replaced here by `<gt-username>`):
+
+```
+[<gt-username>@login-ice-gnr-2 ~]$ cd scratch/geocache
+[<gt-username>@login-ice-gnr-2 geocache]$ ~/scratch/geocache/geocache-search-<jobid>.out
+-bash: jobid: No such file or directory
+```
+
+> what am i doing wrong here
+
+Claude said `<jobid>` was a placeholder that the shell read as input from a file, and that a path
+on its own is run, not shown. It gave `ls -t geocache-search-*.out` and `tail -n 30`.
+
+### Round 3
+
+Joseph pasted the end of the job log, with no other text.
+
+Claude found all four figures as expected (220; 99.47%; 467; 35.52 / 28.53 / 17.13%). It pointed out
+that top-20 overlap with G3 had fallen from 99.41% on Nov 5 to 99.04%. It gave the commands to copy
+the report into `results/` and the result files into `data/pace-2026-11-10/`, away from G3's
+released file of the same name.
+
+### Round 4
+
+> report is in results/
+
+Claude checked the copied report against the log, then checked the result files on the Mac. It
+updated `results/README.md`, `README.md`, the decision record and `scripts/pace/README.md`, and
+added this entry. Nothing was committed.
+
+### Checked and corrected
+
+- **The exclusion, checked apart from the job.** A separate script compared the three saved top-20
+  files with MP16-Pro's metadata and YFCC4k's photographer column. The photographer-removed file
+  has no result by the test photo's photographer and no copy of the photo itself. Every photo has
+  20 distinct results with scores in order. Within 25 km came out 35.52%, 28.53% and 17.13%, as in
+  the report. The script is in Claude's temporary folder, not in `analysis/`.
+- **The overlap change, partly explained.** Of the 871 entries of G3's top 20 that the new search
+  lacks, 857 are at G3's ranks 18 to 20 and none are in its first 8. The run differed from Nov 5 in
+  two ways, a 220-deep search and an RTX 6000 node instead of a V100; which one moved results at the
+  edge of the list is not known, because the job saved over the Nov 5 result files.
+- **A placeholder that misled (Round 1).** Claude wrote the log path with `<jobid>` in it and
+  without a command to show it, which led to the error in Round 2.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+# 2026-11-11: review and commit (continues the Nov 7 to 10 session)
+
+- **Task:** reviewing the uncommitted changes from both Nov 7 to 10 sessions, and committing them
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository's uncommitted changes, and the other session's transcript, to see
+  which files it had edited
+
+### Round 10
+
+> review the newest changes, and commit all the changes made to the project.
+
+Claude found that the Nov 10 PACE session had also edited `README.md`, the decision record,
+`scripts/pace/README.md`, `results/` and this log. It reviewed the whole diff:
+
+- **Search code:** the Im2GPS3k and YFCC4k test tables have no missing photographer or
+  coordinates (2,997 and 4,536 rows), so the changed search will not stop on Im2GPS3k, which has not
+  been rerun with it. The Mac tests still pass. The YFCC4k report shows the expected 220 depth and
+  467 own copies.
+- **Documents:** the two sessions' edits agree. One line in the Nov 7 to 10 entry still said the
+  report was not in `results/`; it now points to the Nov 10 entry.
+- **Privacy:** no GT username or email address in the diff.
+
+It found no defect to fix. On a new branch, `test-plan-rulings`, it made two commits, not pushed:
+the search change with the YFCC4k run, then the decision record, `README.md` and this log.
+
+### Round 11
+
+> push the branch instead
+
+Claude added this round to the second commit, which had not left the Mac, and pushed
+`test-plan-rulings` to GitHub. It did not open a pull request.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

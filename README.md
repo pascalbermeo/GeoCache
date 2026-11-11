@@ -8,18 +8,24 @@ GeoCache answers "where was this photo taken" from an index of geotagged photos 
 router trusts the match, and sends the photo to a vision-language model (VLM) otherwise. The
 hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_proposal.pdf`.
 
-## Status, 2026-11-05
+## Status, 2026-11-10
 
 - **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
-  this on Nov 3; Pascal's and Zixuan's agreement is not recorded. The tests are still undecided.
+  this on Nov 3 and reported on Nov 7 that the team had confirmed it.
+- **Tests:** Im2GPS3k is the main test, split by photographer into two halves that take turns at
+  tuning the router's cutoff. YFCC4k is second, reported with and without the photos taken by each
+  test photo's own photographer. An OSV-5M subset is a stretch goal. Joseph ruled on these between
+  Nov 7 and Nov 10.
 - **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
-  allows. Every decision so far, with how it was reached and what is still open, is in
+  allows. Every decision, with how it was reached and what is still open, is in
   `docs/findings/decision-record-2026-11-03.md`.
 - **Pipeline:** `geocache/index/g3_search.py` embeds test photos and searches G3's index, and
-  `scripts/pace/` runs it on PACE ICE. It has been tried on 32 photos of each test set, not yet on
-  the whole index. The other packages in `geocache/` are empty.
-- **Measurements:** three, all computed from released result files with no GPU, photos or index.
-  See `results/`.
+  `scripts/pace/` runs it on PACE ICE. The Nov 5 runs over the whole index found G3's first result
+  for 99.13% of Im2GPS3k and 99.47% of YFCC4k. On Nov 9 it gained the same-photographer exclusion.
+  Run on YFCC4k on Nov 10, it puts search within 25 km at 17.13% once the photographer's photos are
+  removed, below the VLM's 19.25%. The other packages in `geocache/` are empty.
+- **Measurements:** from released result files with no GPU, plus the searches on PACE (Nov 5, and
+  Nov 10 for YFCC4k). See `results/`.
 
 ## Layout
 
