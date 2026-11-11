@@ -227,3 +227,19 @@ only these records changed, no deletions, all other blobs unchanged. No branch o
 No implementation or runtime change. This confirmation is a subsequent documentation-only
 append; its own commit is identified by file history. Final ref/tree/content verification
 belongs to the same request without a recursive log entry.
+
+
+## 2026-11-10 — PB-2026-11-10-04: experimental purpose and evaluation role
+
+- **Date/tool:** November 10, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `8ed739af8bc12b6fce6dd7044ff41fc001d024f3`.
+- **Tasks:** T1–T2.
+- **Implementation contribution:** none. Explained baseline analysis and possible reuse in a
+  future evaluator; no evaluator or source modification is implemented.
+- **Documentation:** append interactions, this record and revisions. Existing code/results
+  and teammate work are not new Pascal contributions.
+- **Checks/status:** source/README/decision-record identities checked; no runtime tests or
+  experiments. Publication pending at preparation, with verified result appended afterward.
+  No new branch/PR or implementation merge.
+- **Draft helpfulness:** T1 4/5, T2 4/5; strengths/limits in
+  [interactions](../pascal-bermeo.md).

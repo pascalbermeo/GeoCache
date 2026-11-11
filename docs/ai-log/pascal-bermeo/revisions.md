@@ -437,3 +437,22 @@ only these records changed, no deletions, all other blobs unchanged. No branch o
 No implementation or runtime change. This confirmation is a subsequent documentation-only
 append; its own commit is identified by file history. Final ref/tree/content verification
 belongs to the same request without a recursive log entry.
+
+
+## 2026-11-10 — R15: record hypothesis/evaluation clarification
+
+- **Session/tasks:** PB-2026-11-10-04 / T1–T2.
+- **Date/tool:** November 10, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `8ed739af8bc12b6fce6dd7044ff41fc001d024f3`.
+- **Baseline tree:** `cb9ae40b52c3518979006a8507dacbfe06baad9f`.
+- **Before/after:** add this two-question exchange, exact available replies, source-based
+  explanation and draft assessments to the three personal records.
+- **Reason:** every project AI interaction must be documented, including conceptual follow-ups.
+- **Design/code effect:** none. The answer explains existing goals and unfinished evaluation;
+  it makes no team decision or code, test, result, configuration or operational-doc edit.
+- **Checks:** refreshed source/README/decision record and log versions; source identity
+  matches previous inspection. No runtime tests, benchmarks or model calls.
+- **Publication at preparation:** pending append on existing main, using expected-head check
+  without force, then exact-content and complete-tree verification. Earlier record prefixes
+  preserved. No new branch or PR.
+- **Draft helpfulness:** T1–T2 each 4/5; strengths and limits in interactions.

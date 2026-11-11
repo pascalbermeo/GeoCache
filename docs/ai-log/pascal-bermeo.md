@@ -1537,3 +1537,105 @@ only these records changed, no deletions, all other blobs unchanged. No branch o
 No implementation or runtime change. This confirmation is a subsequent documentation-only
 append; its own commit is identified by file history. Final ref/tree/content verification
 belongs to the same request without a recursive log entry.
+
+
+## 2026-11-10: hypothesis testing and the evaluation role of retrieval_vs_vlm.py
+
+- **Session:** PB-2026-11-10-04.
+- **Date/tool:** November 10, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `8ed739af8bc12b6fce6dd7044ff41fc001d024f3`.
+- **Tasks:** T1 explain why the hypothesis needs testing and how the script supports experimental evaluation; T2 record this conceptual exchange.
+- **Context (summary):** follows the clarification that retrieval_vs_vlm.py reads saved predictions and invokes neither model. Pascal asks why preliminary assessment is needed and whether this code will evaluate the project's experiments. New project instructions require logging every AI interaction.
+
+### Pascal's prompt (verbatim)
+
+> Okay, now please clarify two additional questions:
+> 
+> 1. Why do we need to assess whether the strategy we propose is promising?
+> 2. What is the intended use of this code in our project pipeline? Is this code going to be used to test the results of our experiment?
+
+### Visible progress replies (verbatim)
+
+**Reply 1**
+
+> I’ll clarify why this comparison matters to the hypothesis and where it fits in the final evaluation, then record the exchange in your AI log.
+
+**Reply 2**
+
+> The script can support final evaluation, but it currently compares baseline predictions and an oracle. Evaluating GeoCache itself will also require the router’s actual choices, final predictions, and measured costs.
+
+### Evidence, actions and explanation (summary)
+
+Refreshed main metadata, its complete tree, the target source, root README, decision record
+and the three Pascal records. The source remains blob
+`52482bc0c0dedc096dc40c7f371bf23a4e0b55cf`; README and decision-record blobs match the
+prior inspected versions. Relevant evidence is the script's released-prediction reader and
+oracle calculation, README's unfinished router/evaluation status, and decision-record
+hypothesis/break-even/evaluation passages. No new paper or benchmark was consulted.
+
+Explained that implementing an architecture does not establish the accuracy/cost hypothesis.
+The script measures opportunities in stored predictions, not whether a practical router can
+identify those opportunities cheaply or produce end-to-end savings. Negative results can
+also be informative. It currently provides offline baseline analysis; calculations can be
+reused with the project's own data if the input schema is matched or adapted. A final
+evaluator must include actual routed outputs, retrieval acceptance/error, latency and cost.
+Obtaining both baselines in a controlled experiment is compatible with selective VLM
+invocation in the GeoCache run. Oracle accuracy must not be claimed as actual router accuracy.
+
+No implementation change, experiment, runtime test, calibration, or performance improvement
+is claimed. Final evaluator adaptation is an explanation of needed work, not implemented
+or newly assigned team scope.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; its saved-status sentence is used after publication verification.
+
+~~~~markdown
+1. **Assessing the strategy is part of testing our research hypothesis.**
+
+   Our proposal predicts that retrieval can reduce VLM usage **while keeping accuracy within a specified margin of always-VLM**. Building the proposed architecture does not, by itself, establish that outcome.
+
+   We need to determine whether retrieval answers enough images correctly, whether a cheap router can recognize those cases, and whether the avoided VLM cost exceeds the added embedding/search/router cost.
+
+   This script addresses an early question: **what opportunity exists in the predictions?** It shows where retrieval succeeds, where the VLM helps, and where both fail. It does **not** establish that a practical router can make those choices or that the system saves computation. Those require later experiments.
+
+   “Promising” therefore means preliminary evidence supporting further implementation—not proof that the hypothesis holds. A negative result would also be useful if we can explain it with measurements.
+
+2. **This code belongs to the project’s offline analysis and evaluation work.**
+
+   Yes, its calculations can help test our experimental results, but **it is not a complete evaluator of the final GeoCache system**.
+
+   | Stage | Role of this script |
+   |---|---|
+   | **Currently** | Compare previously released retrieval and VLM predictions to establish baselines and understand their strengths and failures. |
+   | **During our experiments** | Compare predictions generated by our own runs, provided we supply the expected CSV format or adapt the reader. |
+   | **Final GeoCache evaluation** | Reuse its distance and accuracy calculations, while adding evaluation of the actual routed predictions, retrieval acceptance rate, error among accepted retrieval answers, latency, and cost. |
+
+   In a controlled experiment, we can obtain both methods’ predictions to establish comparison baselines. **The GeoCache run itself should call the VLM only when its router escalates.** Its measured accuracy and cost must reflect those actual decisions, rather than the script’s ground-truth-assisted “better of 2.”
+
+   The current [`retrieval_vs_vlm.py`](https://github.com/pascalbermeo/GeoCache/blob/8ed739af8bc12b6fce6dd7044ff41fc001d024f3/analysis/retrieval_vs_vlm.py) provides useful baseline analysis; connecting it to an end-to-end evaluation remains unfinished.
+
+*Recorded in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md); no code changed.*
+~~~~
+
+### Record changes and status
+
+Only the three Pascal records are appended on existing main. Prior entries and all source,
+test, configuration, results and teammate records are preserved. Publication is pending at
+preparation; expected-head publication and exact content/ref/tree checks are part of this
+same request. No new branch or pull request.
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+Both tasks: same date and tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: experimental purpose and evaluation role | 4/5 | Separates a research hypothesis, baseline opportunity, and measured router/cost performance; explains reuse concretely. | Does not design or implement the final evaluation interface or establish experimental outcomes. |
+| T2: interaction records | 4/5 | Preserves the two exact questions, replies, current-source provenance and no-change status. | User assessment remains blank; initial entry precedes publication verification. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
