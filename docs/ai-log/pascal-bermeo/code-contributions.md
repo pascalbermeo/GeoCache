@@ -350,3 +350,17 @@ GitHub API with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is available in file history.
 Final ref/tree/content verification is part of this same request, without a recursive log entry.
+
+
+## 2026-11-11 — PB-2026-11-11-03: overlap-report clarification
+
+- **Tasks/date/tool:** T1–T3; November 11 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `d3e3f17e5211d026d337e62e65264c9c14757d3e`; source blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Implementation contribution:** none. Explains existing code and recommends retaining
+  expected-input calculation/filtering logic, with a separate recommendation to correct
+  misleading absence wording. No wording, source comment, validation or runtime edit is made.
+- **Checks:** target source identity matches the prior review. No tests or experiments rerun;
+  prior controlled evidence is identified as historical.
+- **Records:** append the three personal files only, preserving prior entries and attribution.
+  Pending expected-head/non-force publication on existing main at preparation; no branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; strengths and limits in [interactions](../pascal-bermeo.md).

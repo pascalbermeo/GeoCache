@@ -576,3 +576,22 @@ GitHub API with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is available in file history.
 Final ref/tree/content verification is part of this same request, without a recursive log entry.
+
+
+## 2026-11-11 — R19: clarify overlap review and robustness findings
+
+- **Session/tasks/date/tool:** PB-2026-11-11-03 / T1–T3; November 11 America/New_York;
+  ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `d3e3f17e5211d026d337e62e65264c9c14757d3e`, tree `4ade0d1d9ca97189ae508021d6c11d9b5cc7a399`.
+- **Before/after:** append the exact follow-up questions, progress/final explanation, corrected
+  classification of findings and scoped no-change recommendation to the three linked records.
+- **Reason:** Pascal requested a more intuitive explanation and challenged the broad bug label.
+- **Behavior/design impact:** none. Source, output wording, tests, results, configuration,
+  operational documentation, teammate records and historical submissions remain unchanged.
+- **Checks:** current target blob matches the previous reviewed source. No runtime tests,
+  full-data replay or model/index execution in this exchange.
+- **Limitations:** previous controlled tests support only a scoped expected-input judgment.
+  Absence from top-20 results still does not establish absence from the full index.
+- **Publication at preparation:** pending on existing main with expected-head/non-force update
+  and final ref/tree/content verification. Preserve old log prefixes; no new branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; per-task strengths/limits in interactions.

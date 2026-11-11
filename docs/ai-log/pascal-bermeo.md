@@ -2085,3 +2085,105 @@ GitHub API with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is available in file history.
 Final ref/tree/content verification is part of this same request, without a recursive log entry.
+
+
+## 2026-11-11: intuitive overlap-report explanation and scoped no-change judgment
+
+- **Session:** PB-2026-11-11-03.
+- **Date/tool:** November 11, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Tasks:** T1 explain report() intuitively; T2 distinguish robustness weaknesses from defects and advise on changes; T3 record the exchange.
+- **Inspected baseline:** main `d3e3f17e5211d026d337e62e65264c9c14757d3e`, tree `4ade0d1d9ca97189ae508021d6c11d9b5cc7a399`; target source unchanged at `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Context (summary):** follows PB-2026-11-11-02's function walkthrough and controlled checks. Pascal asks for less technical explanation and questions whether edge-input findings justify modifying the existing exploratory script. Current supplied project instructions and the established logging/publication workflow apply. This is clarification and judgment, not an implementation request.
+
+### Pascal's prompt (verbatim)
+
+~~~~text
+I have a couple of follow-up questions:
+
+- Could you explain in a more intuitive manner, less so technical as the way you have presented it, what happens inside the report() function?
+- It seems to me that the bugs you found are not so much bugs but more robustness checks for input validation. Correct me if I am right or wrong. In case I am right, then given that we use the same input as used so far then there would be no need to change the code given that changing it could alter the way data is handled. What do you think?
+~~~~
+
+### Visible progress reply (verbatim)
+
+> I’ll explain `report()` as a before-and-after comparison and distinguish input-handling weaknesses from the misleading output label. I’ll also record this clarification in your AI log.
+
+**Additional progress reply (verbatim)**
+
+> Your distinction is sound for the main calculations: we have not shown that those input edge cases affect the files currently in use. The wording issue is separate—it overstates what the check proves. Validation could also reject malformed input without changing results for valid input.
+
+### Explanation and judgment (summary)
+
+Explain the script as checking saved geolocation answers, detecting photo-ID self matches,
+replacing the original retrieval answer with the first remaining candidate, and comparing
+both versions with the unchanged first saved VLM guess. All queries remain in the evaluation.
+A hypothetical 0 km versus 12 km example is illustrative, not a recorded experiment.
+The final summaries describe accuracy, joint outcomes, self-match subgroups and photographer
+concentration. No re-search or index mutation occurs.
+
+Qualify the previous broad use of 'bugs': empty inputs and unequal lists are robustness
+weaknesses; nonstandard numeric prefixes and a blank photographer header are conditional
+parsing/reporting issues. No evidence establishes these inputs occur in the unchanged
+released files. The absence-from-index label is a separate, real interpretation overstatement.
+Recommend keeping calculation/filtering logic for the same expected inputs while recommending
+a wording correction. No change is made. Validation can reject bad data without altering valid
+data calculations; automatic row repair/skipping would be a separate evaluation decision.
+This is a scoped recommendation, not proof of universal correctness or team sign-off.
+
+### Checks and scope
+
+Refreshed main metadata, complete recursive tree, target source and all three personal records.
+Source blob matches the preceding review. Runtime evidence comes from PB-2026-11-11-02;
+no synthetic diagnostics, benchmark replay, unit suite, model/PACE run or index audit is rerun.
+Only the three personal records are appended; previous bytes and all other files are preserved.
+Publication is pending at preparation on existing main, expected-head guarded and non-force;
+no new branch or PR. Final ref/content/tree checks belong to this same interaction.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; the saved-status sentence is delivered only after verification.
+
+~~~~markdown
+Think of **`report()` as checking a set of already completed geolocation answers**, asking: **“How much of retrieval’s success comes from finding the test photo itself?”**
+
+It goes through each test photo and does the following:
+
+1. **Checks the original answer.** It measures how far the first retrieved photo’s location is from the test photo’s true location.
+2. **Looks for the test photo among the retrieved matches.** It recognizes it by its photo ID.
+3. **Checks the answer without that shortcut.** It excludes matching copies of the test photo and uses the first remaining match. For example, if the original match was the photo itself and the next match is 12 km away, it compares a 0 km error with a 12 km error. **The test photo stays in the evaluation; its own copies are excluded from its matches.**
+4. **Adds the VLM comparison.** It checks the VLM’s saved first answer against the same true location. That answer stays unchanged when retrieval matches are removed.
+
+After doing this for every photo, it prints a summary: how often self-matches occurred, accuracy before and after removing them, and where retrieval and the VLM succeeded or failed. It also compares photos with and without detected self-matches, and checks whether a few photographers contributed a large share of the test set.
+
+It reads saved results and prints this comparison; it does not search again or modify the index.
+
+**On your second question: you are largely right. I grouped different kinds of findings too broadly under “bugs.”**
+
+- **Empty inputs and mismatched candidate lists:** these are input-validation weaknesses. We have not established that they affect the unchanged released files.
+- **Unusual filenames and a blank photographer header:** these are conditional parsing/reporting problems. The documented filename examples and the existing `'3'` photographer-column header work.
+- **“Not in the index”:** this is a misleading interpretation regardless of input quality. The script establishes only **“not found among the retrieved matches.”**
+
+**For continued use with the same unchanged inputs, I would leave the calculation and filtering logic as it is.** We have not identified a calculation error for the expected input format. The previous review used controlled examples; it was not a fresh replay of both full datasets.
+
+I would still recommend correcting that output label, because changing its wording would not change any calculations or data handling.
+
+One qualification to your reasoning: **adding validation does not inherently change how valid data is processed.** A check can simply stop with a clear explanation when something is malformed. Automatically repairing inputs or skipping rows could change the evaluation, and would require a separate decision. Validation is optional hardening for the present narrow use, rather than a reason to redesign this script.
+
+*Code unchanged; this clarification is recorded in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md).*
+~~~~
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+All tasks: November 11, 2026 America/New_York; tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: intuitive explanation | 4/5 | Uses a concrete before/after example and makes clear that test queries are retained. | Simplifies mechanics; the earlier walkthrough remains the detailed reference. |
+| T2: review judgment | 4/5 | Corrects the broad bug label and distinguishes validation from changed evaluation behavior. | No full-data replay or new evidence beyond the preceding review and unchanged-source check. |
+| T3: records | 4/5 | Preserves exact prompts/replies and distinguishes historical tests from current checks. | Pascal must provide his own critique; publication pending when prepared. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
