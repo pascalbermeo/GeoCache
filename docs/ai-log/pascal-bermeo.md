@@ -1442,3 +1442,88 @@ and no force; no shell Git push is claimed.
 This confirmation is a subsequent documentation-only append. Its own commit can be found
 in file history; the concrete publication claim above concerns the already-verified commit.
 Final ref/tree/content checks belong to this same interaction rather than a recursive new entry.
+
+
+## 2026-11-10: distinguish offline comparison from selective VLM execution
+
+- **Session:** PB-2026-11-10-03. Date: November 10, America/New_York.
+- **Tasks:** T1 clarify the analysis/runtime distinction; T2 record this small conceptual exchange.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>. GitHub connector.
+- **Inspected version:** main at `6a459e1a7db5ffa279288c76204ff545320871a3`.
+- **Context (summary):** Pascal is reviewing retrieval_vs_vlm.py and asks why it appears to
+  implement both methods if the goal is to use retrieval or a VLM. The preceding full walkthrough
+  is visible in this conversation. Updated instructions require ALL project AI interactions to
+  be logged, including this conceptual question.
+
+### Pascal's prompt (verbatim)
+
+> I am a bit confused because I am pretty sure that the main objective of our project is to use either embedding or VLM to determine the geolocation of an image. What I get from your summary of this code is that it implements both, why? I am not saying the code is incorrectly implemented, I am just trying to understand.
+
+### Visible progress reply (verbatim)
+
+> I’ll separate what this analysis script measures from what GeoCache is intended to do for a new image, and record the clarification in your AI log.
+
+### Explanation and checks (summary)
+
+Explained that the script reads existing retrieval/VLM guesses from released CSVs and compares
+them with ground truth; it invokes neither model. This comparison can reveal where either
+method succeeds and the potential benefit of routing. The intended runtime first embeds and
+retrieves for every image, then either returns a retrieval location or calls the VLM.
+Therefore escalated images incur both stages, while trusted retrieval avoids the VLM.
+Embedding produces a representation; reference metadata supplies coordinates. No new design
+decision or implementation change is made. The prior explanation could have separated
+offline evaluation from inference more clearly.
+
+Refreshed main's branch metadata, target source, root README and the three personal records.
+The source blob `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf` and README blob
+`6061881a89c37ccfc50b700a78851abce3fa62b6` match the previous inspected versions.
+Read the source's module description and CSV-to-error code and the README's purpose paragraph.
+An initial comparison with an unavailable tool-cache value produced false equality flags;
+explicit comparison with the previously recorded blob IDs confirmed no source change.
+No runtime test, model execution or benchmark replay was needed or performed.
+
+Only the three Pascal records are appended on existing main. Publication and final
+ref/tree/content verification belong to this same request. Earlier entries, teammate work
+and implementation are preserved; no new branch or PR.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; use its saved-status sentence only after verification succeeds.
+
+~~~~markdown
+**This file compares saved answers from both approaches; it does not run either model.** My earlier explanation should have made that distinction clearer.
+
+`retrieval_vs_vlm.py` reads two predictions already supplied in each CSV row:
+
+- `candidate_gps_lis`: locations from an earlier retrieval run.
+- `zs_gps_lis`: locations from an earlier VLM run.
+
+It compares them against the true location to understand **when retrieval succeeds, when the VLM succeeds, and how much a router could potentially help**. These are offline experiments used to design and evaluate GeoCache.
+
+For a **new image**, the intended GeoCache process is:
+
+1. **Embed the image and search the index.** The embedding is a numerical representation; the retrieved images supply candidate coordinates.
+2. **If the router trusts retrieval, return its location.** No VLM call is needed.
+3. **Otherwise, call the VLM and return its prediction.** These harder images incur both the initial retrieval work and the VLM work.
+
+So the final answer comes from **retrieval or the VLM**, but embedding and retrieval happen first in both cases. **The intended saving comes from skipping the VLM for images that retrieval can answer confidently.**
+
+The script we are reviewing helps assess whether that strategy is promising. It does not yet implement the decision to skip or call the VLM.
+
+*Clarification recorded in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md); no code changed.*
+~~~~
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+Date/tool/model for both tasks: November 10, 2026; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: conceptual clarification | 4/5 | Separates stored comparisons, numerical embeddings and selective VLM calls; acknowledges earlier ambiguity. | Explains intended behavior without implementing or validating the missing live router. |
+| T2: record maintenance | 4/5 | Preserves the exact small prompt and reply with source provenance and no-code-change attribution. | Publication is pending in this preparation entry; Pascal provides his own assessment. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

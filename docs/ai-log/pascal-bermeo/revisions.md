@@ -411,3 +411,19 @@ the observed state and plan, not a completed cleanup.
   changes; no branch or PR created. No benchmark or model execution added.
 - **This confirmation:** follows the observed publication; its own commit is tracked in file
   history. Final read-back checks remain part of this same request, without another log entry.
+
+
+## 2026-11-10 — R14: record analysis/runtime clarification
+
+- **Session/tasks/tool:** PB-2026-11-10-03 / T1–T2; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `6a459e1a7db5ffa279288c76204ff545320871a3`, tree `0ccc3e43fc1b8d309b6e354929f128ff7ac62da1`.
+- **Before/after:** append the newly asked conceptual question, exact available replies,
+  clarified data flow and draft ratings to the three personal records.
+- **Reason:** Pascal's requirement to document every interaction, including small prompts.
+- **Implementation effect:** none. Distinguish offline comparisons from intended selective
+  VLM invocation; no project design change, code edit, test or experiment.
+- **Checks:** refreshed relevant source/README and records; source/README blobs match the
+  preceding inspection. Original record prefixes preserved. No benchmark/model rerun.
+- **Publication:** prepared for expected-head, non-force update on existing main; not yet
+  published at preparation. No new branch or PR. Outcome follows after verification.
+- **Draft helpfulness:** T1–T2 each 4/5; strengths/limits in interactions.

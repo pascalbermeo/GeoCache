@@ -205,3 +205,15 @@ The documentation appends are incorporated on main in [`cf830a8`](https://github
 Exact content and main ref were verified. Only the three personal records changed; no
 implementation contribution, new branch, PR or benchmark run. This status confirmation
 is saved by a following documentation-only commit identified in file history.
+
+
+## 2026-11-10 — PB-2026-11-10-03: offline comparison versus runtime
+
+- **Tasks/tool:** T1–T2; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `6a459e1a7db5ffa279288c76204ff545320871a3`.
+- **Code contribution:** none. Conceptual clarification only; no implementation, test,
+  dependency, configuration or result edits, and no runtime execution.
+- **Documentation:** append this record, interactions and revisions. Publication is pending
+  at preparation and verified below after it occurs. No branch/PR or implementation merge.
+- **Draft helpfulness:** T1 4/5, T2 4/5; strengths/limits in
+  [interactions](../pascal-bermeo.md). Existing work is not reattributed to Pascal.
