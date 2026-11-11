@@ -1729,3 +1729,146 @@ only the three personal records changed, with no deletions and every other blob 
 No new branch, PR, source edit or test run. This confirmation is appended afterward; its own
 commit is available in file history. Final ref/tree/content checks remain part of this same
 interaction without a recursive log entry.
+
+
+## 2026-11-11: record source review status and reusable debugging cues
+
+- **Session:** PB-2026-11-11-01.
+- **Date/tool:** November 11, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Tasks:** T1 mark the reviewed script and add two diagnostic cues; T2 establish a portable
+  format for future reviewing agents; T3 verify behavior-preserving edits and update records.
+- **Inspected baseline:** main at `d0028f7bc384ce7ea8245e88df114fe50421856f`; source blob
+  `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf`.
+- **Context (summary):** the preceding review recommended no behavior change for the
+  script's expected-input exploratory use, with input robustness and evaluation-validity
+  caveats. Pascal now requests explicit source annotations and a consistent format.
+  This authorizes documentation/comment edits, not fixes to those limitations.
+
+### Pascal's prompt (verbatim)
+
+> Please mark it as you mentioned; however, include in the docstring or a separate comment section the two arguments you mentioned in case we review the code later due to a bug we would maybe have a cue where to start (make sure you know hoe you format adding these cues to the script somewhere so that later debugging agents know how to do this consistently as well).
+
+### Visible progress replies (verbatim)
+
+**Reply 1**
+
+> I’ll add a dated review note to the script with those two caveats, document a consistent format for future debugging notes, and update your AI records. The script’s behavior will stay unchanged.
+
+**Reply 2**
+
+> I put the notes in a separate comment block because the script uses its docstring as command-line help. The two cues have stable IDs, point to the relevant functions, and suggest checks. I also added the format to `AGENTS.md` for future reviewers.
+
+**Reply 3**
+
+> The checks confirm that the executable code and CLI-help docstring are unchanged. Both cues include their evidence dates and diagnostic starting points. I’m now saving the changes and verifying the published files.
+
+### Reads and scope (summary)
+
+Refreshed current main, root AGENTS.md and README, target script, AI-log README, decision
+record, three Pascal records, and analysis/index_test_overlap.py (to verify the diagnostic
+cross-reference). The complete recursive tree contains no nested AGENTS.md and only the
+previous cutoff test file. Previously inspected component/test conventions remain applicable.
+Local target and AGENTS copies were verified against the freshly read remote blob hashes
+before editing. No paper or dataset was reopened and no team responsibilities were assigned.
+
+### T1: script review notes (actual edits)
+
+Inserted one bounded `REVIEW NOTES` / `END REVIEW NOTES` comment block immediately after
+the module docstring, before imports. Status: "reviewed; no changes required for current use."
+The block records November 11, the inspected baseline, the narrow offline-analysis scope,
+and references to the November 10 walkthrough/synthetic checks and no-change judgment.
+It does not imply those runtime checks were rerun on November 11.
+
+- `RVV-001` is an input-robustness limitation. It points to report()/rows[0] and
+  first()/literal parsing, indexing and numeric conversion; suggests inspecting the actual
+  CSV schema and offending row/candidate; names the previously observed header-only
+  IndexError as a starting reproduction.
+- `RVV-002` is an evaluation caveat. It flags unverified first-VLM-guess ordering and
+  possible query-photo self-retrieval; points to first(), report()/er/ev and the separate
+  overlap script; recommends checking upstream ordering and comparing clearly labeled
+  raw and own-photo-removed results.
+
+These cues identify diagnostic starting points, not newly fixed defects. Neither invalid-input
+handling nor experimental assumptions were changed.
+
+### T2: format for future agents (actual edits)
+
+Appended "Source review notes" to root AGENTS.md. It specifies placement, searchable markers,
+date/baseline/status/scope/evidence/record fields, stable file-specific cue IDs, and
+Concern / Start here / Check fields. It distinguishes confirmed defects from assumptions
+and limitations, references functions rather than moving line numbers, and requires
+reassessment after relevant changes with preserved historical evidence.
+
+The block is outside the Python docstring because main() uses `sys.exit(__doc__)`; adding
+it to that string would change CLI help. Existing AGENTS text was preserved; unrelated
+workflow/log-policy wording was not edited. The user's current project instructions and
+established no-new-branch preference continue to govern this task.
+
+### T3: checks actually performed
+
+- Before edits, both local files' Git blob hashes matched the inspected remote source.
+- Complete before/after Python ASTs are identical with source-position attributes excluded;
+  this comparison includes the module docstring. Both parse, and modified source compiles.
+- The docstring is separately identical, preserving its CLI-help text.
+- Removing only the inserted comment block and its surrounding spacing exactly reproduces
+  the original source bytes (UTF-8 text); no pre-existing code text was changed.
+- Checked a single bounded source block, unique RVV-001/RVV-002 IDs, all common metadata
+  fields and both sets of Concern/Start here/Check fields.
+- Confirmed that the cited PB-2026-11-10-02 and -05 sessions exist in the fetched interaction
+  log; the referenced overlap script exists and does perform own-photo filtering.
+- AGENTS.md retains its original prefix and has balanced Markdown code fences.
+- Inspected the diffs: only source comments/spacing and the AGENTS section were added.
+
+**Diagnostic correction:** the first verification command passed AST/docstring/format checks
+but failed its final source-restoration assertion because the checker removed the comment
+text while leaving one inserted blank line. The checker was corrected to remove the block
+and its exact added spacing; all checks then passed. This was a verification-snippet error,
+not a defect or behavioral change in the project script.
+
+No new tests were added. Existing runtime tests, benchmark replay and model/PACE runs were
+not repeated for this comment-only change. The earlier synthetic evidence remains historical.
+
+Prepared source blob: `96a871f44154180184bedce8fa1ac2779a3452aa`.
+Prepared AGENTS blob: `1369b3cfd66b2679314970e0af646f315ae4f9e0`.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; delivered only after the writes and verification succeed.
+
+~~~~markdown
+Marked [`retrieval_vs_vlm.py`](https://github.com/pascalbermeo/GeoCache/blob/main/analysis/retrieval_vs_vlm.py#L23) **“reviewed; no changes required for current use.”**
+
+Added two debugging cues:
+
+- **RVV-001:** assumptions about valid, nonempty inputs.
+- **RVV-002:** first-VLM-guess ordering and possible test/index overlap.
+
+Each cue states the concern, where to investigate, and what to check. The reusable format is documented in [`AGENTS.md`](https://github.com/pascalbermeo/GeoCache/blob/main/AGENTS.md#source-review-notes).
+
+Verified that executable code and the docstring used for CLI help are unchanged. Your AI records are updated.
+~~~~
+
+### Files and publication status
+
+Five files are intended to change: analysis/retrieval_vs_vlm.py, AGENTS.md and the three
+Pascal records. Preserve every prior log entry, teammate record, test, configuration, result
+and other project file. At preparation, source/AGENTS edits are local and record appends
+prepared; none is yet claimed published. Publication on existing main uses an expected-head,
+non-force update; no new branch or PR. Final ref/tree/content verification is part of this
+same request and its outcome is appended after it occurs.
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+All tasks: November 11, 2026; tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: source review cues | 4/5 | Two stable, actionable cues capture the requested caveats and scoped status. | The notes intentionally do not fix input handling or resolve benchmark assumptions. |
+| T2: future-agent convention | 4/5 | A repository-level template makes placement, fields and updates consistent across tools. | Future reviewers must still follow and maintain the convention. |
+| T3: verification and records | 4/5 | Confirms unchanged AST/docstring and preserves the exact prompt, actual checks and diagnostic correction. | No new benchmark/runtime validation; the first temporary assertion mishandled blank-line removal. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

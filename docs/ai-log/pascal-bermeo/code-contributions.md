@@ -278,3 +278,24 @@ only the three personal records changed, with no deletions and every other blob 
 No new branch, PR, source edit or test run. This confirmation is appended afterward; its own
 commit is available in file history. Final ref/tree/content checks remain part of this same
 interaction without a recursive log entry.
+
+
+## 2026-11-11 — PB-2026-11-11-01: reviewed status and source cues
+
+- **Tasks/date/tool:** T1–T3; November 11 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected baseline:** main `d0028f7bc384ce7ea8245e88df114fe50421856f`.
+- **AI-modified source:** analysis/retrieval_vs_vlm.py gains only a dated review-comment block
+  with scoped status and cues RVV-001/RVV-002. No executable code or module-docstring change.
+  The earlier implementation remains existing work, not newly attributed to Pascal.
+- **AI-modified instructions:** AGENTS.md gains the reusable source-review-note format.
+- **Other documentation:** append interactions, this contribution record and revisions.
+- **Verification:** before/after ASTs and module docstrings identical; syntax compiles;
+  removal of the exact inserted block/spacing restores original source; markers, IDs,
+  metadata, evidence references and AGENTS prefix/fences checked. A temporary checker
+  initially mishandled blank-line removal, then passed after correction.
+- **Limits:** no runtime tests/benchmark/model runs repeated; no input-validation fix or
+  assumption verification claimed.
+- **Publication:** prepared locally / in memory at this entry's preparation; pending
+  expected-head update of existing main and remote verification. No new branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; strengths and limits in
+  [interactions](../pascal-bermeo.md).

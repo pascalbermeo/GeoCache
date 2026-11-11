@@ -494,3 +494,32 @@ only the three personal records changed, with no deletions and every other blob 
 No new branch, PR, source edit or test run. This confirmation is appended afterward; its own
 commit is available in file history. Final ref/tree/content checks remain part of this same
 interaction without a recursive log entry.
+
+
+## 2026-11-11 — R17: add reviewed status and consistent debugging cues
+
+- **Session/tasks/tool:** PB-2026-11-11-01 / T1–T3; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `d0028f7bc384ce7ea8245e88df114fe50421856f`, tree `2bfb1b09e9fb1407e0861e32019c0e842e10c864`.
+- **Before:** the reviewed script had no explicit review-status/cue block, and AGENTS.md
+  had no source-review-note convention.
+- **After:** insert a source comment block recording the scoped no-change judgment,
+  evidence dates, input-robustness cue RVV-001, and evaluation-validity cue RVV-002.
+  Append the matching format, classification and maintenance rules to AGENTS.md.
+- **Reason:** Pascal requested persistent debugging starting points and consistency for
+  future agents. Keep the block outside __doc__ to preserve existing CLI-help output.
+- **Affected files:** analysis/retrieval_vs_vlm.py, AGENTS.md and all three Pascal records.
+  No other source, test, configuration, saved result, historical submission or teammate record.
+- **Behavior/design implications:** executable logic and docstring unchanged. No defect
+  fixed, assumption resolved or performance result changed. Review status is limited to
+  expected-input offline analysis.
+- **Checks/results:** identical complete ASTs excluding positions; identical docstring;
+  syntax compile; exact original-source recovery after removing comment block/spacing;
+  unique marker/IDs and required fields; referenced evidence sessions and code paths present;
+  original AGENTS prefix preserved and fences balanced. First temporary restoration assertion
+  failed because its own removal rule left a blank line; corrected check passed with no
+  further edit to the project file.
+- **Runtime limits:** no new or repeated unit/benchmark/model/PACE execution for these
+  documentation-only source edits.
+- **Publication at preparation:** pending on existing main with expected-head guard, no
+  force, no new branch/PR. Verify the five-file scope and exact remote contents afterward.
+- **Draft helpfulness:** T1–T3 each 4/5; per-task strengths/limits in interactions.
