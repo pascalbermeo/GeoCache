@@ -2187,3 +2187,16 @@ All tasks: November 11, 2026 America/New_York; tool/model as above.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### Verified publication for PB-2026-11-11-03
+
+Published the three record appends on main in [`7d214da`](https://github.com/pascalbermeo/GeoCache/commit/7d214dae824b5a568754574ad98dacbfc1f02dfe).
+Read-back verified main, exact contents of all three records and a complete tree comparison:
+only the personal records changed, no deletions and all other blobs unchanged. Target source
+remains `2fb8ef4cfba759f2c2999a6cdde173204792044b`. Earlier record prefixes are preserved.
+No branch/PR, implementation edit, test rerun or experiment. Publication used the GitHub API
+with an expected-head, non-force ref update, not a local Git push.
+
+This confirmation is appended after those checks; its own commit is identified by file history.
+Final ref/tree/content verification belongs to the same request without a recursive entry.
