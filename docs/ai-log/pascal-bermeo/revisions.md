@@ -562,3 +562,17 @@ request without a recursive new interaction entry.
 - **Publication at preparation:** pending, existing main only, expected-head and no force;
   no new branch/PR. Preserve original log prefixes and verify exact contents and changed paths.
 - **Draft helpfulness:** T1–T3 each 4/5; strengths and limitations in interactions.
+
+
+### Verified publication for PB-2026-11-11-02
+
+Published the three record appends on main in [`596b764`](https://github.com/pascalbermeo/GeoCache/commit/596b76448f57c40e6b9b143998e73f4c90d78747).
+Read-back verified the main ref and exact contents of all three prepared records. Complete
+tree comparison found only those three changed paths, no deletions and every other blob
+unchanged, including analysis/index_test_overlap.py at
+`2fb8ef4cfba759f2c2999a6cdde173204792044b`. Earlier log prefixes are preserved.
+No new branch or PR, source edit, test addition or benchmark/model run. Publication used the
+GitHub API with an expected-head, non-force ref update, not a local Git push.
+
+This confirmation is appended after those checks; its own commit is available in file history.
+Final ref/tree/content verification is part of this same request, without a recursive log entry.
