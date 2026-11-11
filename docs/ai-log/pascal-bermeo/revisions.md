@@ -540,3 +540,25 @@ Git push. Runtime behavior and the CLI-help docstring remain unchanged.
 This confirmation is appended afterward to the three personal records only. Its own commit
 is available in file history; final ref/tree/content verification belongs to this same
 request without a recursive new interaction entry.
+
+
+## 2026-11-11 — R18: record overlap-script walkthrough and bug checks
+
+- **Session/tasks/tool:** PB-2026-11-11-02 / T1–T3; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Date/baseline:** November 11, 2026 UTC; main `23a5b145110c252974e7d067620054764695936f`, tree `a7b7248c22119947f0e8054be3ce2968b6e02ab8`.
+- **Previous/new state:** append the new review prompt, visible replies, function walkthrough,
+  reproducible diagnostics, interpretation limits and draft ratings to the three Pascal records.
+- **Reason:** Pascal requested the next file review and requires all AI interactions recorded.
+- **Implementation/design impact:** none. Source, tests, results, configuration, operational
+  documentation, historical submissions and teammate records remain unchanged. Findings are
+  recorded for discussion; no defect is claimed fixed or team decision made.
+- **Checks/results:** target Git blob matches; compile succeeds; seven valid-input groups pass;
+  six edge conditions reproduce; source bytes unchanged. No full benchmark/model/PACE run.
+- **Important finding:** 'not in the index' exceeds what absence from retrieved candidates
+  establishes. Recommended wording is 'not found among retrieved candidates'. Other findings
+  concern empty/misaligned inputs, nonstandard numeric filename prefixes and blank author headers.
+- **Remaining limits:** valid-input checks do not prove all-data correctness or index/test
+  disjointness; this is per-query self-ID filtering, not global or pixel-level deduplication.
+- **Publication at preparation:** pending, existing main only, expected-head and no force;
+  no new branch/PR. Preserve original log prefixes and verify exact contents and changed paths.
+- **Draft helpfulness:** T1–T3 each 4/5; strengths and limitations in interactions.

@@ -316,3 +316,23 @@ Git push. Runtime behavior and the CLI-help docstring remain unchanged.
 This confirmation is appended afterward to the three personal records only. Its own commit
 is available in file history; final ref/tree/content verification belongs to this same
 request without a recursive new interaction entry.
+
+
+## 2026-11-11 — PB-2026-11-11-02: overlap-script review
+
+- **Tasks/date/tool:** T1–T3; November 11, 2026 UTC; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Inspected main:** `23a5b145110c252974e7d067620054764695936f`; source blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Implementation contribution:** none. Existing analysis/index_test_overlap.py is reviewed
+  and remains unchanged. No source-review block or bug fix is added; existing work is not
+  newly attributed to Pascal. Temporary AI-written diagnostic code was executed but not
+  incorporated into the repository.
+- **Checks:** source hash identity and compile; seven controlled check groups pass; six
+  edge observations reproduced. These include empty-input IndexErrors, silent zip truncation,
+  filename-prefix sensitivity and blank photographer-header handling. The absence-from-index
+  label is an evidence overstatement. Exact evidence and limits are in [interactions](../pascal-bermeo.md).
+- **Limits:** no benchmark replay, full-index audit or model/PACE run; no inference that the
+  released datasets contain the malformed/nonstandard inputs used in edge probes.
+- **Documentation:** append only the three personal records, preserving previous content.
+  Publication pending at preparation on existing main with expected-head/non-force checks;
+  no new branch or PR. Verified status follows after read-back.
+- **Draft helpfulness:** T1–T3 each 4/5; per-task strengths/limits in the linked interaction.

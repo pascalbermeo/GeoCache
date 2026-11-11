@@ -1889,3 +1889,185 @@ Git push. Runtime behavior and the CLI-help docstring remain unchanged.
 This confirmation is appended afterward to the three personal records only. Its own commit
 is available in file history; final ref/tree/content verification belongs to this same
 request without a recursive new interaction entry.
+
+
+## 2026-11-11: walkthrough and bug review of index_test_overlap.py
+
+- **Session:** PB-2026-11-11-02.
+- **Date/tool:** November 11, 2026 (UTC, current environment); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Tasks:** T1 explain all functions and the script's pipeline role; T2 check calculations and edge conditions; T3 preserve the interaction and verified scope in Pascal's records.
+- **Inspected version:** main at `23a5b145110c252974e7d067620054764695936f`, tree `a7b7248c22119947f0e8054be3ce2968b6e02ab8`; target blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Supplied context (summary):** follows the retrieval_vs_vlm.py walkthrough and its separately requested source review notes. Pascal requests a walkthrough, bug checks and an efficient purpose explanation for the overlap script. Current project instructions require every interaction and its actual checks to be recorded in three linked records. This task is treated as a review, not authorization to fix runtime behavior or mark the file unconditionally correct.
+
+### Pascal's prompt (verbatim)
+
+> Let's now do the same for the file regarding data leakage: analysis/index_test_overlap.py. Walk me through it like you did for the earlier file, check for bugs, and explain to me its purpose efficiently.
+
+### Visible progress replies (verbatim)
+
+**Reply 1**
+
+> I’ll inspect the current leakage script, walk through its functions and purpose, and check its assumptions with focused examples. I’ll record the review and any findings in your AI log.
+
+**Reply 2**
+
+> The main distinction is that this script checks the saved top-20 retrieval results, not the entire index. That makes the label “own photo not in the index” too strong: it only establishes that the photo was not retrieved. I’m checking the filtering and percentage calculations with controlled examples next.
+
+**Reply 3**
+
+> The controlled checks passed for self-match removal, ranking order, percentages, and the retrieval/VLM comparison. I also reproduced input-handling problems: empty inputs crash, mismatched candidate lists can silently lose entries, and a truly blank photographer-column header is overlooked. These are separate from the misleading index-membership label; I haven’t changed the script.
+
+### Reads, searches and provenance (summary)
+
+Read current main metadata and complete recursive tree; AGENTS.md; README.md; target source;
+data/README.md; results/index_test_overlap.txt; results/README.md; docs/ai-log/README.md;
+docs/findings/decision-record-2026-11-03.md; Joseph's existing log (relevant historical overlap
+and photographer passages); and the three Pascal records. Inspected local paths and searched
+relevant findings/log/test text. The tree has only root AGENTS.md and the existing cutoff test
+file. No overlap-specific repository test exists. Local target bytes match the current remote
+Git blob. There are no benchmark CSVs in the local snapshot.
+
+Joseph's historical results and AI interactions remain attributed to his record. This review
+does not reattribute the script to Pascal or copy Joseph's sessions into his personal transcript.
+Decision rows 12–15 remain proposed; no team design decision is made here. The historical
+overlap results are recorded as October 13 in results/README.md, not newly executed benchmarks.
+
+### T1: explanation and review findings (summary)
+
+Explain km, photo_id, gps, pct, report and main, the CSV field limit and distance thresholds.
+The report computes original top-1, first surviving non-self candidate and first saved VLM
+guess errors. Filtering preserves rank; all test queries remain; an exhausted candidate list
+gets infinite filtered error. It reports self matches, proximity, threshold accuracies, 2x2
+outcomes, detected-self subgroups and photographer concentration.
+
+The substantive reporting issue is that absence in a saved top-20 candidate list is labelled
+absence from the entire index. The decision record also says no Im2GPS3k photo is in the index
+on evidence that no query retrieves itself. This script cannot establish that stronger claim.
+Presence is detected by filename ID under the stated naming assumption. No full-index audit,
+pixel/near-duplicate check, global index exclusion, calibration/test split, or model-training
+contamination test is performed. The code's per-query filtering should not be conflated with
+dropping overlapping queries or removing all benchmark photos from the index.
+
+Historical YFCC4k results: 467/4,536 detected self matches (10.30%); accuracy within 25 km
+changes from 35.49% to 28.51% after query-specific candidate exclusion. No new experiment
+or cost-saving claim. Recommend accurate subgroup wording and input validation before broader
+reuse. No source comment block, runtime fix or operational-document edit is made in this review.
+
+### T2: checks actually executed
+
+Ran an inline standard-library Python diagnostic against the verified source, using temporary
+CSVs removed afterward. Syntax compilation succeeded. Seven valid-input check groups passed:
+
+1. Geographic distances: identical points, one equatorial degree, antipodes and symmetry.
+2. photo_id: documented query/index filename example and basename fallback.
+3. All GPS pairs parsed with float conversion; percentages including denominator zero.
+4. Four-query report covering self at rank 1, self at rank 2, no self, repeated all-self candidates.
+   A rank-1 self followed by a far candidate then a closer candidate confirms the first surviving
+   retrieval rank is kept, not the ground-truth-nearest candidate.
+5. Original/filtered 2x2 outcomes and subgroup denominators.
+6. AUTHOR and automatically inferred column '3' photographer counts.
+7. CLI processing of two files and no-argument docstring/help exit.
+
+Four-query fixture (all truths (0,0), long-digit IDs with normal two-part prefixes):
+
+| Query case | Candidate locations in retrieval order | First VLM location |
+|---|---|---|
+| self, other, other | (0,0), (0,1), (0,0) | (0,0) |
+| other, self | (0,1), (0,0) | (0,1) |
+| other, other | (0,0), (0,0) | (0,1) |
+| self, self | (0,0), (0,0) | (0,0) |
+
+Observed accuracy at 1/25/200/750/2500 km: raw 75/75/100/100/100;
+filtered 25/25/75/75/75; VLM 50/50/100/100/100. Detected-self fraction 3/4.
+At 25 km, RR/RW/WR/WW (VLM/retrieval) is 50/0/25/25 before, 0/50/25/25 after.
+
+Six edge-condition observations were reproduced; these are findings, not failed fixes:
+
+- Header-only CSV raises IndexError at rows[0].
+- Empty candidate-coordinate list raises IndexError at dist[0].
+- Empty VLM list raises IndexError when selecting its first coordinate.
+- One self filename with two coordinate pairs is accepted; zip silently discards the extra
+  coordinate and reports filtered accuracy zero. No equality/alignment validation exists.
+- photo_id('123456_ab_2939073272.jpg') returns '123456', not the later intended Flickr ID.
+  This demonstrates sensitivity to nonstandard naming, not evidence of errors in the
+  documented released filenames.
+- A genuinely empty photographer-column header with otherwise valid Flickr user IDs is found
+  by next() but rejected by if author:, reporting no column. The historical YFCC4k column
+  is the nonempty string '3'; its detection passed.
+
+Source bytes remain identical after diagnostics. No test file was added or changed; no
+existing cutoff suite, full benchmark, model inference, GPU/PACE run or index scan was executed.
+Unseen malformed inputs and real-data identifier assumptions are not exhaustively tested.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; the saved-status sentence is delivered only after verification.
+
+~~~~markdown
+**This script checks whether retrieval accuracy is inflated because a test photo retrieves its own indexed copy.** It then measures what happens when that copy is excluded from the saved candidates. It is an offline evaluation diagnostic; it does not run the geolocation pipeline.
+
+I reviewed [`analysis/index_test_overlap.py`](https://github.com/pascalbermeo/GeoCache/blob/23a5b145110c252974e7d067620054764695936f/analysis/index_test_overlap.py) on `main` at `23a5b14`. The core calculations passed the controlled checks, but I found a misleading output label and several input-handling weaknesses.
+
+**The functions, in file order:**
+
+| Function | What it does |
+|---|---|
+| `km(a, b)` | Computes the great-circle distance in kilometres between two latitude/longitude pairs using the haversine formula—the same calculation as in the previous script. |
+| `photo_id(name)` | Removes the directory path and extracts the **first sequence of at least six digits**. For example, `2939073272.jpg` and `86_bc_2939073272.jpg` both produce `2939073272`. If there is no such sequence, it uses the filename itself. This is the basis for identifying self-matches. |
+| `gps(cell)` | Parses a CSV cell containing coordinate pairs using `ast.literal_eval`, then converts the coordinates to floats. Unlike the earlier script’s `first()`, it returns **all** coordinate pairs. |
+| `pct(k, n)` | Converts a count into a percentage: `100 × k / n`. Returns zero when `n` is zero. |
+| `report(path)` | Reads one dataset, identifies self-matches, calculates the original and filtered errors, and prints the comparisons. Detailed below. |
+| `main()` | Calls `report()` for each filename supplied on the command line. Without filenames, it exits with the module docstring as usage guidance. The final `__name__` guard runs this only when the file is executed directly. |
+
+The setup also raises the permitted CSV field size because candidate lists can be long, and defines accuracy thresholds of **1, 25, 200, 750 and 2,500 km**.
+
+**Inside `report()`, the work follows five steps.**
+
+1. **Read each query and its candidates.** `LAT` and `LON` supply the true location; `IMG_ID` identifies the query. `candidate_img_lis` supplies the retrieved filenames, and `candidate_gps_lis` supplies their corresponding coordinates. Those two lists must have the same length and order.
+
+2. **Build the error lists.** `raw` stores the distance from the first retrieved candidate to the truth. `own` records whether the query’s ID appears anywhere in its candidate list. The code removes every candidate with that ID and stores the first remaining candidate’s error in `dedup`. If none remains, it stores infinity, which counts as incorrect at every threshold. `vlm` stores the error of the first saved `zs_gps_lis` guess.
+
+   The filtering preserves retrieval order: it does **not** use the true location to choose the geographically closest remaining candidate. It also retains every test query; only that query’s matching candidates are excluded.
+
+3. **Print the overall comparison.** It reports the self-match count, up to three examples with rank and distance, and how often the original or filtered top result lies within **1, 10 or 100 metres**. It then prints retrieval, filtered retrieval and VLM accuracy at the five kilometre thresholds, followed by the four right/wrong combinations at 25 km. In that table, the order is **VLM/retrieval**.
+
+4. **Compare queries with and without detected self-matches.** For each nonempty subgroup, it reports original retrieval and VLM accuracy using that subgroup’s size as the denominator. It skips the split when every query belongs to the same group.
+
+5. **Summarize photographer concentration.** It uses `AUTHOR` if available; otherwise, it searches for a column whose values all resemble Flickr user IDs, such as `12345@N01`. It reports the number of photographers, the share contributed by the ten most frequent, and the largest individual count. This can inform a photographer-based calibration/test split, but the script does not create that split or check index photographers.
+
+**Why this matters for GeoCache:** the [saved historical report](https://github.com/pascalbermeo/GeoCache/blob/23a5b145110c252974e7d067620054764695936f/results/index_test_overlap.txt) detected self-matches for **467 of 4,536 YFCC4k queries (10.30%)**. After query-specific removal, retrieval accuracy within 25 km fell from **35.49% to 28.51%**. That illustrates how self-retrieval can make the retrieval route look more successful. These are existing recorded results, not a benchmark rerun in this review.
+
+**Findings from the bug checks:**
+
+- **Misleading absence claim:** the output says “own photo not in the index,” but the script only examines the saved candidates—20 per query in these datasets. The accurate label would be **“own photo not found among retrieved candidates.”** Absence from those results does not establish absence from the full index. The decision record also overstates the Im2GPS3k absence conclusion.
+- **Missing input validation:** a header-only CSV, an empty candidate-coordinate list, or an empty VLM list raises `IndexError`. Unequal filename/coordinate list lengths can silently discard entries through `zip()`, producing misleading filtered results. I reproduced these cases.
+- **Filename assumption:** a filename such as `123456_ab_2939073272.jpg` is assigned ID `123456`, so it would miss the intended match. The documented example naming works; I have not established that this problem affects the released datasets.
+- **Blank photographer header:** a genuinely empty header (`""`) can be detected, but `if author:` treats it as absent. I reproduced this minor reporting bug. The historical YFCC4k report uses column `'3'`, which does work.
+
+Finally, `dedup` means **self-ID filtering within each saved candidate list**. It neither cleans the full index nor detects copies with different IDs, near-duplicate images, or model-training contamination. Nearby coordinates alone do not prove duplication.
+
+Seven groups of controlled checks passed, including ranking preservation, percentages, the 2×2 comparison and CLI behavior. I would retain the core approach, correct the absence wording, and add input validation before reusing it more broadly. The source remains unchanged; the review and findings are recorded in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md).
+~~~~
+
+### T3: records and publication scope
+
+Append only the interactions, code-contributions and revisions records; preserve prior bytes.
+Existing main workflow and Pascal's no-new-branch preference apply. Publication is pending at
+preparation, using an expected-head update without force; no new branch or PR. Read-back checks
+of the ref, all three files and complete changed-path scope belong to this same request.
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+All tasks: November 11, 2026 UTC; tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: walkthrough and purpose | 4/5 | Covers every function and separates per-query filtering from full-index cleaning. | Explains released-file diagnostics rather than an implemented end-to-end evaluation. |
+| T2: bug checks | 4/5 | Verifies ranking and counts with hand-checkable cases and reproduces concrete edge failures. | No benchmark replay or full-index/name audit; some failures require inputs outside the documented data. |
+| T3: records | 4/5 | Preserves the exact prompt/replies, actual checks, attribution and unchanged-source scope. | Pascal must supply his own critique; publication was pending when this entry was prepared. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
