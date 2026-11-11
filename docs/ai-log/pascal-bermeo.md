@@ -1649,3 +1649,73 @@ only these records changed, with no deletions and every other blob unchanged. No
 PR, implementation change or experiment. This confirmation is appended after those checks;
 its own commit is identified by file history. Final ref/tree/content verification is included
 in this same request without a recursive new interaction entry.
+
+
+## 2026-11-10: judgment on whether retrieval_vs_vlm.py needs changes
+
+- **Session:** PB-2026-11-10-05.
+- **Date/tool:** November 10, America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Tasks:** T1 give a qualified correctness/review judgment; T2 log the exchange.
+- **Inspected version:** main at `f279f277146cf8bbd20ee9d438d233f5c16d0656`.
+- **Context (summary):** follows the function walkthrough, synthetic diagnostics and two
+  conceptual clarifications. Pascal asks whether the file is sound and needs no debugging
+  or further changes. This is a review question, not a request to edit implementation.
+
+### Pascal's prompt (verbatim)
+
+> I would say then that the code is sound and needs no debugging nor any further changes. Would you agree with this or not?
+
+### Visible progress reply (verbatim)
+
+> I’ll keep this as a review judgment and record it in your AI log. I’d leave the script unchanged for its current use, while keeping the known input-handling and evaluation limitations in view.
+
+### Review judgment and checks (summary)
+
+Recommend leaving the script unchanged for its current exploratory purpose with valid expected
+CSV inputs. No calculation bug was identified in the reviewed logic or targeted synthetic
+cases. Preserve the distinctions between that scoped judgment, robustness under malformed
+inputs, and validity of the experimental interpretation. Empty-input handling is known to
+fail; first VLM candidate selection and self-retrieval overlap remain interpretation caveats.
+Future end-to-end evaluator work is separate from a required correction to this script.
+Do not record Pascal's question as an unconditional team sign-off or proof of correctness.
+
+Refreshed main metadata, complete recursive tree, target source and the three personal records.
+Source blob `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf` is unchanged from the previously
+tested snapshot. The synthetic checks cited are those actually run in PB-2026-11-10-02,
+not newly executed here. No test rerun, benchmark replay, model/PACE run or code change.
+Only three personal record appends are prepared; earlier bytes and all other files preserved.
+Expected-head publication and final content/ref/tree checks belong to this same request.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; the saved-status line is used after successful verification.
+
+~~~~markdown
+**Yes—for its current purpose, I would leave it unchanged.** The logic we reviewed is consistent with comparing the first retrieval and VLM predictions, and the targeted synthetic checks passed. We have not identified a calculation bug requiring correction.
+
+I would retain two qualifications:
+
+- **It expects valid, nonempty input.** Empty files and malformed candidate lists are not handled gracefully.
+- **Correct calculations do not guarantee an unbiased experiment.** The first-VLM-guess assumption and possible test/index overlap still affect how we interpret the results.
+
+Neither qualification requires us to modify this exploratory script now. Its future adaptation for evaluating the complete pipeline is a separate task.
+
+I would mark it **“reviewed; no changes required for its current use”** and proceed to the next file.
+
+*Recorded in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md); code unchanged.*
+~~~~
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+Both tasks: November 10, 2026; tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: review judgment | 4/5 | Gives a clear no-change recommendation scoped to the actual script and available evidence. | This is not exhaustive testing or validation of the final experiment. |
+| T2: records | 4/5 | Preserves the exact short prompt/reply and distinguishes earlier tests from new checks. | Publication pending at preparation; Pascal supplies his own assessment. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
