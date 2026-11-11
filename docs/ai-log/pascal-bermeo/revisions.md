@@ -371,3 +371,27 @@ the observed state and plan, not a completed cleanup.
 - **This append:** records verified results after they occurred. The confirmation commit is
   available in file history; its ref/tree/content verification belongs to this same request,
   without creating another log entry. The concrete commit above is the verified first append.
+
+
+## 2026-11-10 — R12: record all-function retrieval analysis walkthrough
+
+- **Session/tasks/tool:** PB-2026-11-10-02 / T1–T4; ChatGPT Work / Codex,
+  GPT-6-based assistant, exact deployed identifier/version not exposed.
+- **Baseline:** main `d2dd41df3114c670509472d754e73d1b96d559df`, tree `d549f48ea9f39ab2aaff6f190271eb71e68c485f`.
+- **Before/after:** this exchange had no entry; append the replacement project instructions,
+  exact walkthrough prompt/progress replies, authored explanation, actual checks and limits
+  to the three Pascal records. Preserve all earlier bytes.
+- **Reason:** Pascal requested a detailed code walkthrough and replaced the recording
+  instruction to explicitly cover every project AI interaction, however small.
+- **Behavioral change:** none. No implementation, automated test, configuration, saved
+  experiment, operational document or teammate record is edited.
+- **Checks completed:** verified target blob identity; synthetic helper/report/CLI cases
+  passed; empty input's IndexError confirmed. Tests were inline and temporary, not added
+  to the repository. No benchmark replay or GPU/model/PACE run.
+- **Review notes:** first-candidate convention, oracle interpretation, tie behavior,
+  two distinct distance lists, approximate geographic buckets, empty-input handling and
+  unfiltered self-retrieval are stated explicitly. No unverified performance gain claimed.
+- **Publication status at preparation:** pending documentation-only append to existing main,
+  using expected-head check and no force, then content/tree verification. Only the three
+  linked personal records should differ. No new branch/PR.
+- **Draft helpfulness:** T1–T4 each 4/5; strengths and limits in interactions.

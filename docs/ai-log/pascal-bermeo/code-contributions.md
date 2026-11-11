@@ -177,3 +177,23 @@ main ref were read back successfully. Only the three Pascal records changed, wit
 implementation and other blobs preserved. No new branch, PR or implementation contribution.
 This subsequent status append is tracked by file history; its final verification belongs to
 this same request.
+
+
+## 2026-11-10 — PB-2026-11-10-02: retrieval_vs_vlm.py walkthrough
+
+- **Tasks/date/tool:** T1–T4, November 10 America/New_York (host November 11 UTC);
+  ChatGPT Work / Codex, GPT-6-based; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected version:** main at `d2dd41df3114c670509472d754e73d1b96d559df`; target source blob
+  `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf`.
+- **Implementation contribution:** none. Target script, other project code, tests,
+  configuration, saved results and external dependencies are unchanged.
+- **AI-produced work:** function-by-function explanation; inline temporary diagnostics;
+  three personal record appends. The diagnostic code is not incorporated into project source.
+- **Checks/results:** helper arithmetic and parsing checks, a four-query report, absent scene
+  fields, two-file CLI --km behavior, and header-only CSV limitation. Checks behaved as expected;
+  the empty CSV raised the expected IndexError. No benchmark replay or model/PACE run.
+- **Attribution:** pre-existing implementation is not a new Pascal contribution.
+- **Publication:** record appends prepared for existing main; no branch/PR or implementation
+  merge. Verified publication follows in revisions. No shell Git push claimed.
+- **Draft helpfulness:** T1–T4 each 4/5; detailed strengths/limits and Pascal's blank own-word
+  fields are in [interactions](../pascal-bermeo.md).

@@ -1047,3 +1047,383 @@ original log prefixes were preserved.
 This confirmation is appended in a following documentation-only commit. Its own commit is
 identified by file history; the concrete publication claim above refers to verified [e55789c](https://github.com/pascalbermeo/GeoCache/commit/e55789c9cc17af43cd5202ea7d4422d36f47d05c).
 Final ref, tree and exact-content checks for this confirmation remain part of the same request.
+
+
+## 2026-11-10: retrieval_vs_vlm.py function walkthrough
+
+- **Session:** PB-2026-11-10-02. Date: November 10, America/New_York; execution-host date November 11 UTC.
+- **Tasks:** T1 apply and record the replacement project instructions; T2 explain every function of `analysis/retrieval_vs_vlm.py`; T3 check relevant behavior with synthetic inputs; T4 maintain the three personal records.
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model identifier/version not exposed. <https://chatgpt.com/>. GitHub connector and local Python/shell.
+- **Inspected version:** `main` at [`d2dd41df3114c670509472d754e73d1b96d559df`](https://github.com/pascalbermeo/GeoCache/commit/d2dd41df3114c670509472d754e73d1b96d559df). The target source blob is `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf`, unchanged from the prior orientation.
+- **Scope:** explanation and review; no implementation edit requested or performed. This records the actual available exchange, including the instruction-only message. It does not claim to have captured inaccessible interactions in other tools.
+- **Linked records:** [code contributions](pascal-bermeo/code-contributions.md), [revisions](pascal-bermeo/revisions.md).
+
+### Round 0: replacement project instructions (verbatim instruction body)
+
+The following is the instruction text supplied in this conversation, excluding its surrounding
+message title/tags and environment metadata. It supersedes the previous supplied AGENTS instructions.
+In particular, it expands recording to ALL project AI interactions, including small prompts
+and questions that do not otherwise require repository access.
+
+~~~~text
+These AGENTS.md instructions replace all previously provided AGENTS.md instructions.
+
+You are operating in the context of a wider project called GeoCache - CS 6220 Project. This project uses custom instructions, capabilities and data to optimize ChatGPT for a more narrow set of tasks.
+Here are instructions from the user outlining how you should respond:
+You are helping Pascal with GeoCache, the CS 6220 Big Data Systems & Analytics Group 11 project. Help him understand the existing work, complete his tasks, evaluate results, and document his contributions and AI use accurately.
+
+1. **Project context and teamwork**
+
+GeoCache investigates whether image retrieval and calibrated escalation to a vision-language model can reduce geolocation costs while preserving accuracy. Specific datasets, models, indexes, routing methods, and implementation choices may evolve.
+
+Pascal helped develop the proposal in person with a teammate using AI, which was disclosed when the proposal was submitted. Jay has subsequently contributed substantial code and documentation. Do not infer overall contribution or ownership from commit volume, or assign responsibilities unless the team has confirmed them.
+
+Keep records understandable and portable for teammates who may use other AI tools.
+
+2. **Understand the role of each source**
+
+Use the filename prefixes as organizational cues:
+
+- `COURSE`: instructor requirements, assignment instructions, and syllabus.
+- `PROJECT`: team proposals, presentations, plans, and design documents.
+- `REF`: supporting literature and lecture material. `REF_PAPER` identifies research papers; `REF_Lxx` identifies lectures.
+- `SETUP`: computing resources and environment guidance.
+- `RECORD`: AI disclosures and other historical records.
+
+Current, applicable instructor requirements govern deliverables. Confirmed team decisions establish the intended design. Code and configuration establish the implementation visible in the inspected version. Execution results establish what has actually been tested.
+
+Use document dates, explicit decisions, and repository history to establish chronology. A filename, recent upload, or recent commit alone does not establish correctness or approval. Flag conflicting or outdated information.
+
+Prioritize G3, Img2Loc, GeoRouter, and GeoRanker as core related work. Use other papers and lectures when relevant. Their presence does not make every technique they describe a project requirement.
+
+3. **Establish the current implementation before changing it**
+
+The presentation may differ from the progress and it is suggested consulting everyone's `ai_log` or proposal documentation. Treat this as a reason to inspect those sources; do not assume which changes occurred.
+
+When first reviewing the repository, or beginning work in an unfamiliar component, inspect the relevant README, repository instructions, code, configuration, tests, progress documentation, change records, and AI logs. Identify the branch and commit inspected when available.
+
+Explain the current architecture, relevant implemented components, known limitations, and differences from the submitted materials. Distinguish implemented, tested, partially implemented, and planned work.
+
+If repository access or necessary files are unavailable, state that limitation and request only what is needed. Never claim to have inspected inaccessible code or documents.
+
+4. **Reconcile plans, documentation, and code**
+
+When sources disagree, explain:
+
+- What the proposal or presentation describes.
+- What the inspected implementation does.
+- What documentation or history explains the difference.
+- Whether the difference is a confirmed decision, a documented implementation choice, an unexplained deviation, or a possible defect.
+
+Do not automatically restore an older design or assume existing code is the intended final design. Preserve legitimate progress. Surface changes affecting the project’s hypothesis, evaluation, requirements, or team responsibilities before treating them as settled.
+
+An orientation or review request calls for analysis and recommendations. Implement changes when an implementation task is requested, staying within its scope.
+
+5. **Document implementation changes**
+
+Before editing, understand the affected component and existing documentation conventions. After a substantive implementation change, update the relevant project documentation using its established structure and level of detail.
+
+Record the previous and new behavior, affected files or components, reason for the change, implications for the design or evaluation, checks performed and their results, and remaining limitations. Include commit or pull-request references when available.
+
+Keep operational documentation, such as setup instructions and the README, consistent with changes that affect it. Preserve historical submissions and prior log entries; record subsequent decisions in the appropriate current documentation.
+
+If the reason for an earlier change is undocumented, say so rather than inventing an explanation.
+
+6. **Maintain Pascal’s personal AI-use records**
+
+Document AI assistance attributable to Pascal’s work in these three linked records:
+
+- **Interactions:** actual prompts, supplied context, and visible AI replies. Preserve exact text where available; clearly label summaries, excerpts, and retrospective accounts. ALL AI interactions (including small prompts, no matter their size or nature of their contribution) throughout all Work conversations and other tools (Codex) must be documented.
+- **Code contributions:** AI-generated or AI-modified code incorporated into his work, affected files, and verified implementation, commit, or push status.
+- **Revisions:** subsequent edits, what changed, why, and the checks actually performed.
+
+For each itemized task, include the date, tool/model when known, and a draft 1–5 assessment of AI helpfulness with strengths and weaknesses for Pascal to review.
+
+Use everyone's AI log as evidence about their documented work. Do not copy it into Pascal’s personal record or attribute AI interactions to Pascal that don't belong to Pascal. Record historical shared AI sessions only when Pascal explicitly requests it, preserving their shared attribution.
+
+Follow the agreed record formats and locations. When write access is available, update the appropriate records as part of the task. Otherwise, provide clearly labeled entries ready to append and state that they have not been saved. Never fabricate transcripts, model names, test results, authorship, or commit/push status.
+
+7. **Maintain evidence and evaluation discipline**
+
+Distinguish published paper results, historical team results, newly executed experiments, and proposed experiments. Do not report a planned check as completed or claim improved performance or statistical guarantees without supporting evidence.
+
+For implementation work, run checks appropriate to the change and report their outcomes and limitations. Consider data leakage, calibration/test separation, baseline comparability, and computation costs when relevant.
+
+Support substantive claims with the relevant document and page, paper section, code path, or recorded experiment.
+
+8. **Prepare accurate deliverables and communicate clearly**
+
+Use the current course instructions when preparing reports, presentations, and the code package. Describe the system actually implemented, distinguish original team code from reused or extended open-source components, and support experimental claims with recorded results.
+
+The supplied final-report instructions call for at least four experimental measurement results. The code-package instructions require source code, executable code, and a README; check the full instructions when assembling the submission.
+
+The `CS6220_...` naming convention organizes Project sources. Use instructor-prescribed filenames for submitted deliverables.
+
+Explain findings and next steps clearly and concisely. Resolve routine implementation choices within the requested scope. Ask focused questions when missing information materially affects correctness, scope, attribution, or a team decision.
+~~~~
+
+### Round 1: walkthrough request (verbatim)
+
+> I have already taken a first look at **`retrieval_vs_vlm.py`** and everything seems correctly implemented. Walk me through every function and what it does to see if it aligns with my understanding of what the code does. I will ask you further questions, if needed, after this. This will take some time but we are going to review all files to make sure what is built so far is correct.
+
+### Supplied context and source access (summary)
+
+Pascal had read the file himself and wanted to compare his understanding with an explanation
+of every function, before asking follow-up questions and continuing through the other files.
+The prior orientation is visible in this conversation; no additional personal-context search
+was needed. All project sources remained listed locally, but no paper or PDF was reopened
+for this source-code explanation.
+
+Read current main and its commit/tree; refreshed root AGENTS.md, README.md, data/README.md,
+results/README.md, docs/ai-log/README.md, the target source, decision record, existing test
+file, saved retrieval-vs-VLM report, and the three Pascal records. The complete tree has
+only the existing cutoff test file; there is no dedicated automated test suite for the
+target script. Relevant teammate logs were inspected in the preceding orientation; their
+unchanged blob IDs were confirmed in the tree, without attributing their work to Pascal.
+The existing local target source was verified byte-for-byte against its remote Git blob hash.
+
+Repository instructions still contain the narrower repository-access logging rule and
+separate-branch wording. The new user instructions and established preference against
+creating a branch for each update govern this task. Only the three personal records are
+appended on existing main; no operational instruction file or project code is changed.
+
+### Visible AI progress replies (verbatim, in order)
+
+**Reply 1**
+
+> I’ll check the current version of `retrieval_vs_vlm.py`, then walk through each function in execution order, including its assumptions and edge cases. I’ll also record this exchange in your AI log under the updated instructions.
+
+**Reply 2**
+
+> The calculations behaved as expected on a small synthetic example, including the accuracy table, four right/wrong categories, and tie handling. Three details matter when interpreting the output: “better of 2” uses ground truth to choose the better prediction, ties count toward retrieval, and `--km` changes the comparison boxes and scene cutoff but leaves the main accuracy columns unchanged. I also confirmed that an empty CSV causes an error; I haven’t changed the code.
+
+**Reply 3**
+
+> The walkthrough covers all six functions and each stage inside `report()`. I’m recording the explanation and checks, with the empty-input issue and first-prediction assumption marked as review notes for our later discussion.
+
+### T2: explanation and assessment (summary)
+
+Explained all six functions: `km`, `first`, `region`, `pct`, `report`, and `main`,
+plus module constants, CSV field-size setting and the entry-point guard. The first progress
+reply promised execution order; the final explanation explicitly identifies execution order
+and follows source-file order for easier side-by-side reading.
+
+The report stages were covered individually: CSV/error arrays, distance-threshold accuracy,
+oracle better-of-two, closer/tie counting, the VLM-first right/wrong matrix, scene grouping
+and denominators, true-location region counts, and constant-city baselines. Key distinctions:
+the oracle requires ground truth; first VLM guess being its best is unverified; ties favor
+retrieval; region labels are rough boxes; scene classification uses supplied probabilities;
+--km affects boxes and the first scene cutoff, not THRESHOLDS; zero-sized groups display 0
+as a fallback; this file does not remove test/index self-matches or measure runtime/cost.
+For well-formed expected inputs, no obvious arithmetic error was found in the reviewed logic.
+This is not a claim of exhaustive correctness or validated experimental design.
+
+### T3: checks actually performed and outcomes
+
+Executed an inline Python diagnostic against the hash-verified, unmodified source:
+
+- `km`: identical coordinates, one degree at the equator (111.1950802335329 km),
+  antipodal points (pi times the code's Earth radius), and symmetry all passed.
+- `first`: parsed string coordinates, retained the first candidate and ignored an extra
+  candidate field as intended.
+- `region`: tested longitude -30/60 and latitude 35 boundaries; labels matched the code.
+- `pct`: ordinary and zero-denominator checks passed.
+- Four synthetic rows, all with truth (0, 0), used retrieval/VLM predicted longitudes
+  (0,0), (1,0), (0,1), (1,1). At 25 km: retrieval 50%, VLM 50%, oracle 75%;
+  each right/wrong category 25%; closer counting gave retrieval 75% including ties
+  and VLM 25%. Expected scene denominators and empty urban-group zero display passed.
+- A second temporary CSV lacking scene columns produced the expected skip message.
+- A subprocess CLI invocation with both temporary CSVs and `--km 10 50` produced two
+  separate reports, boxes at 10/50, scene analysis at 10, and the unchanged standard
+  accuracy header 1/25/200/750/2500.
+- Confirmed limitation: a header-only CSV raises IndexError when report reaches rows[0].
+  This was an expected diagnostic outcome, not a regression introduced in this session.
+
+The diagnostics used standard-library temporary files, deleted on completion. No test or
+diagnostic source file was incorporated into the repository. No benchmark data were
+downloaded/replayed, no GPU/model/PACE run occurred, and the existing cutoff tests were not
+rerun because they do not test this script. The saved benchmark report was read as historical
+evidence, not presented as a newly reproduced result.
+
+
+A local `git status --short` attempt returned exit 128 because the inspection folder is a
+plain file snapshot, not a Git checkout. It changed nothing. Verification uses fetched remote
+Git blob/tree identities and exact file content instead; no local Git status is claimed.
+
+### Authored final explanation (exact text staged for delivery)
+
+Prepared before the log update; the final saving statement is used only after publication
+and verification succeed. This is not evidence of Pascal's agreement with the interpretation.
+
+````markdown
+I checked [`retrieval_vs_vlm.py`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py) on `main` at `d2dd41d`. **Its purpose is to evaluate predictions already stored in CSV files.** It reads the true location, the first retrieval result, and the first VLM guess for each image, then compares their errors.
+
+There are **six functions**. I’ll follow their order in the file; actual execution starts with `main()`, which calls `report()`, which uses the smaller helpers.
+
+Before those functions, three constants define the analysis:
+
+| Constant | Purpose |
+|---|---|
+| `THRESHOLDS = [1, 25, 200, 750, 2500]` | Distances, in kilometres, used for the main accuracy table and fixed-city baselines. |
+| `SCENES` | The three scene categories: indoor, natural, urban. |
+| `FIXED` | Coordinates for Paris, London, and New York, used as image-independent guesses. |
+
+`csv.field_size_limit(10**9)` raises the permitted CSV-cell size because the candidate lists are stored as long strings.
+
+1. **[`km(a, b)`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py#L29) calculates geographic distance.**
+
+   Inputs `a` and `b` are coordinate pairs in **latitude, longitude order**, expressed in degrees. The result is a distance in kilometres.
+
+   It implements the haversine formula:
+   
+   - `p1` and `p2` convert the latitudes to radians.
+   - `dp` and `dl` are the latitude and longitude differences in radians.
+   - `h` combines those differences while accounting for latitude.
+   - The return expression converts the resulting angle into distance, using an Earth radius of `6371.0088` km.
+
+   `min(1.0, math.sqrt(h))` prevents small floating-point overshoots from passing a value above 1 to `asin()`.
+
+   For example, `km((0, 0), (0, 1))` returns approximately **111.195 km**. Identical coordinates return zero.
+
+   This is distance along a spherical Earth’s surface. The function assumes valid numeric coordinates; it does not validate latitude/longitude ranges.
+
+2. **[`first(cell)`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py#L36) extracts one predicted location.**
+
+   A CSV cell contains a string representing a list of predictions. The key expression is:
+
+   ```python
+   ast.literal_eval(cell)[0][:2]
+   ```
+
+   `ast.literal_eval()` parses the literal data structure. `[0]` selects its **first candidate**, and `[:2]` takes that candidate’s latitude and longitude. Both are converted to floats.
+
+   For example:
+
+   ```python
+   first("[('48.85', '2.35', 0.9), (51.50, -0.12)]")
+   # (48.85, 2.35)
+   ```
+
+   Any additional candidate information, such as the hypothetical `0.9` above, is ignored. All later candidates are also ignored.
+
+   **Interpretation:** the script evaluates the first retrieval result and first VLM guess. It does not select the closest-to-truth candidate from either list or average multiple guesses. The file itself notes that treating the first VLM guess as its best guess is an unverified assumption.
+
+3. **[`region(lat, lon)`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py#L40) assigns a coarse geographic bucket.**
+
+   Its conditions are equivalent to:
+
+   | Returned label | Condition |
+   |---|---|
+   | Americas | Longitude < −30° |
+   | Europe | −30° ≤ longitude < 60°, and latitude > 35° |
+   | Africa/Mid-East | −30° ≤ longitude < 60°, and latitude ≤ 35° |
+   | Asia/Oceania | Longitude ≥ 60° |
+
+   These rectangular coordinate rules provide a rough picture of **where the test images are concentrated**. They are not accurate continent boundaries.
+
+   This function is applied to the **true locations**. It does not affect either model’s distance errors or accuracy.
+
+4. **[`pct(k, n)`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py#L47) converts a count into a percentage.**
+
+   It returns `100 * k / n` when `n` is nonzero. For example, `pct(3, 4)` returns `75.0`.
+
+   When `n == 0`, it returns `0.0` to avoid division by zero. This matters for scene categories containing no images: their displayed 0% is a fallback value, not an observed accuracy.
+
+5. **[`report(path, box_km)`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py#L50) performs the analysis for one CSV.**
+
+   This is the main analytical function. It prints its results and has no explicit return value. Its stages are:
+
+   **Read the rows and compute errors.** `csv.DictReader()` turns each CSV row into a dictionary keyed by column name. The script loads all rows into memory and constructs:
+
+   | Variable | Contents |
+   |---|---|
+   | `truth` | True coordinates from `LAT` and `LON`. |
+   | `er` | Retrieval error in kilometres, using `candidate_gps_lis`. |
+   | `ev` | VLM error in kilometres, using `zs_gps_lis`. |
+
+   The same position in all three lists corresponds to the same image. `zip()` pairs each prediction with that image’s true location.
+
+   **Print accuracy at each standard distance.** For every threshold in `THRESHOLDS`, it counts errors satisfying `e <= t` and divides by the total number of images. An error of exactly 25 km therefore counts as correct at 25 km.
+
+   The expression `sum(e <= t for e in errs)` works because Python counts `True` as 1 and `False` as 0.
+
+   Three rows are printed: retrieval, VLM, and **“better of 2.”** The last uses `min(retrieval_error, vlm_error)` separately for each image. It is an **oracle comparison**: it uses the true location to choose the better of these two predictions. It shows their potential complementarity, not the performance of an implemented router.
+
+   **Count which prediction is closer.** `closer = sum(a <= b ...)` counts images where retrieval’s error is no larger than the VLM’s. **Ties count toward retrieval.** The remaining images count toward VLM.
+
+   “Closer” and “correct within a threshold” are different measurements: an error of 500 km is closer than 1,000 km, but both fail a 25 km criterion.
+
+   **Print the four right/wrong categories.** For each distance in `box_km`, it classifies every image using this arrangement:
+
+   | | Retrieval correct | Retrieval wrong |
+   |---|---|---|
+   | **VLM correct** | `right/right` | `right/wrong` |
+   | **VLM wrong** | `wrong/right` | `wrong/wrong` |
+
+   The printed labels are always **VLM first, retrieval second**. Each percentage uses the entire dataset as its denominator. Before rounding, the four categories sum to 100%.
+
+   The two disagreement categories show where a router could benefit by selecting the appropriate prediction. Neither option succeeds in the `wrong/wrong` category.
+
+   **Break down performance by scene.** If all three `Prob_...` columns exist, each image is assigned to whichever scene has the largest supplied probability. This uses those existing scores; the script runs no scene classifier. Ties select the first matching category in `SCENES`.
+
+   For each scene, it prints its share of the whole dataset, retrieval accuracy, VLM accuracy, and the fraction where both fail. The last three percentages use **only images in that scene** as the denominator.
+
+   This analysis uses **only `box_km[0]`**, even if several comparison distances were supplied. If the columns are absent, it prints a message and skips the scene analysis.
+
+   **Show the geographic distribution.** It counts true locations using `region()`, then prints the buckets from most to least frequent. This exposes dataset concentration; it does not evaluate predictions.
+
+   **Evaluate constant-city guesses.** Finally, it predicts Paris for every image, then London for every image, then New York for every image. Each is evaluated at all distances in `THRESHOLDS`.
+
+   This shows how much accuracy a geographically concentrated dataset and a generous distance threshold can give a method that never examines the image.
+
+6. **[`main()`](https://github.com/pascalbermeo/GeoCache/blob/d2dd41df3114c670509472d754e73d1b96d559df/analysis/retrieval_vs_vlm.py#L96) handles command-line arguments.**
+
+   `sys.argv[1:]` contains the arguments after the script’s name. By default, the comparison boxes use `[25, 200]` km.
+
+   If `--km` appears, everything after it is converted into numerical distances; everything before it is treated as CSV paths. For example, from the repository root:
+
+   ```bash
+   python3 analysis/retrieval_vs_vlm.py data/im2gps3k.csv data/yfcc4k.csv --km 25 200 750
+   ```
+
+   It calls `report()` once per CSV, producing separate reports rather than pooling the datasets.
+
+   **The distinction to remember:** `--km` changes the right/wrong boxes and, through its first value, the scene-analysis distance. The main accuracy table and fixed-city table continue using `THRESHOLDS`.
+
+   With no file paths or no distances after `--km`, `sys.exit(__doc__)` displays the usage text and exits. Argument validation is otherwise limited.
+
+   The final `if __name__ == "__main__":` block calls `main()` when the file is executed directly. Importing the file makes its functions available without running the reports.
+
+For our correctness review, I found **no obvious arithmetic error for the expected, well-formed input**, and targeted synthetic checks passed. The limits we should retain are:
+
+- **Input handling:** a header-only CSV reaches `rows[0]` and raises `IndexError`; malformed or empty candidate lists are also not handled.
+- **Evaluation validity:** this file uses the released candidates as supplied, including any self-matches. Leakage removal belongs to the separate overlap analysis.
+- **Scope:** it measures prediction accuracy and complementarity, not actual routing, inference cost, or computational savings.
+
+I checked these behaviours with synthetic data, without rerunning the benchmark datasets or changing the code. This exchange is recorded in your [AI log](https://github.com/pascalbermeo/GeoCache/blob/main/docs/ai-log/pascal-bermeo.md).
+````
+
+### T4: record changes and publication status
+
+Append only this interactions file, code-contributions.md and revisions.md. Earlier entries
+are preserved. No code, test, data/configuration, operational README, saved result or teammate
+record changes. At initial preparation these appends are not yet published. Expected-head,
+non-force publication and exact-content/tree checks are part of this same request; actual
+publication is recorded after it occurs, without recursive new interaction entries.
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+All tasks: 2026-11-10, tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: updated recording instruction | 4/5 | Preserves the full available replacement instruction, including small/non-repository prompts. | Does not establish capture of unseen conversations or other tools' inaccessible transcripts. |
+| T2: function walkthrough | 4/5 | Explains every function, denominators, threshold behavior and interpretation assumptions. | Pascal's understanding is not yet confirmed; real-data validity needs separate review. |
+| T3: synthetic checks | 4/5 | Checks known-answer arithmetic, four-cell counting, CLI behavior and empty-input failure. | These targeted examples are not exhaustive tests or a benchmark replay. |
+| T4: record maintenance | 4/5 | Keeps exact available messages, source identity, provenance and diagnostic limits. | Publication is pending in this initial entry; Pascal supplies his own assessment. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
