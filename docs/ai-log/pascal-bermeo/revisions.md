@@ -695,3 +695,18 @@ explicit limitations, not tested guarantees.
 
 [Exact prompt/context/replies and ratings](framework-draft-conversation-2026-11-11.md).
 Historical submissions, results and other members' AI logs are preserved.
+
+
+### Verified publication for PB-2026-11-11-05
+
+Published implementation commit [`54645f5`](https://github.com/pascalbermeo/GeoCache/commit/54645f5cdd66002d4c21ca68141f32f4702c470d)
+on `draft/framework-components-2026-11-11`; opened [draft PR #6](https://github.com/pascalbermeo/GeoCache/pull/6) against main.
+GitHub read-back verified the exact content of all 21 changed files and the complete tree.
+Only README and Pascal's three existing records changed; every original code/configuration,
+historical result, submission and teammate-log blob was preserved. There are 17 new files
+and no new repository directories. Main remained at the inspected baseline when the PR opened.
+No merge, real-model run, PACE experiment or performance guarantee was made.
+Publication used an expected-head, non-force GitHub API ref update, not a local Git push.
+
+This confirmation is appended after those checks; its own commit is identified by file
+history. Final branch/PR/tree verification and record maintenance are part of the same request.

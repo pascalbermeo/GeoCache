@@ -212,3 +212,21 @@ All tasks below: November 11, 2026; ChatGPT Work / Codex, GPT-6-based assistant.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+## Prepared final response
+
+Prepared after verified implementation publication and PR creation, for delivery unchanged
+once the final record/tree/ref checks pass. This is a prepared response at record-write time;
+it is not a claim that a future message has already been sent.
+
+Created [draft PR #6](https://github.com/pascalbermeo/GeoCache/pull/6) on `draft/framework-components-2026-11-11`.
+
+The draft covers orchestration, routing/calibration, VLM fallback, telemetry/evaluation, and ANN experiments.
+
+- Existing code and configuration unchanged; no new folders.
+- **50 tests pass**, including a synthetic end-to-end workflow.
+- Your three AI-use records are updated.
+- [Run guide and design notes](https://github.com/pascalbermeo/GeoCache/blob/draft/framework-components-2026-11-11/docs/findings/framework-draft-2026-11-11.md).
+
+Real-model/PACE runs, VLM selection, and final evaluation decisions remain pending. No measured savings or dataset-level risk guarantee is claimed. Nothing was merged.
