@@ -5,13 +5,37 @@ For each query this looks at the retrieved index photos (candidate_img_lis, cand
 asks two things: is the query's own Flickr photo id among them, and does a retrieved photo sit on
 (almost) exactly the query's true coordinates. It then recomputes retrieval accuracy and the 2x2
 box with the query's own photo removed from its candidate list, and compares retrieval with the
-VLM separately on the queries that are in the index and on those that are not.
+VLM separately on queries with and without a detected self-match among the retrieved candidates.
+Absence from these candidates does not establish absence from the full index.
 
   python3 -I index_test_overlap.py im2gps3k.csv yfcc4k.csv
 
 Files and pinned commit: see retrieval_vs_vlm.py. "Same photo" means the same long digit run
 (the Flickr photo id) in the two file names; nothing is compared at the pixel level.
 """
+
+# REVIEW NOTES
+# Reviewed: 2026-11-11 (America/New_York); baseline 8fb5ad2 on main.
+# Status: reviewed; calculation and filtering logic retained for current use.
+# Scope: offline analysis of the expected released CSVs and their retrieved candidates.
+# Evidence: walkthrough and targeted synthetic checks on 2026-11-11; no benchmark replay.
+# Record: docs/ai-log/pascal-bermeo.md, PB-2026-11-11-02 through PB-2026-11-11-04.
+# Cue ITO-001 (known limitation): input validation
+#   Concern: nonempty rows, required fields, parseable nonempty retrieval/VLM lists and
+#     numeric coordinates are assumed. Unequal image/GPS list lengths can be truncated
+#     silently by zip(); empty rows or candidate lists can raise IndexError.
+#   Start here: report() at rows[0], dist[0], gps(...)[0] and zip(dist, ids); gps().
+#   Check: before broader reuse, validate the schema, list lengths and coordinates with
+#     clear row/field errors. Preserve valid-input metrics, candidate order and test rows;
+#     do not silently repair inputs or skip rows as part of validation.
+# Cue ITO-002 (known limitation): filename and photographer-column conventions
+#   Concern: photo_id() takes the first long digit run, which can be a numeric prefix;
+#     a genuinely blank photographer header is treated as absent by if author:.
+#   Start here: photo_id(); report() at author detection and if author:.
+#   Check: verify actual filename conventions before adapting ID parsing; probe long
+#     numeric prefixes and blank headers. The existing YFCC4k column '3' is supported.
+# END REVIEW NOTES
+
 import ast, collections, csv, math, os, re, sys
 
 csv.field_size_limit(10**9)
@@ -71,7 +95,8 @@ def report(path):
         print(f"box at 25 km, {label} (VLM/retrieval): right/right {pct(cells[0], n):.1f}%  right/wrong {pct(cells[1], n):.1f}%  "
               f"wrong/right {pct(cells[2], n):.1f}%  wrong/wrong {pct(cells[3], n):.1f}%")
 
-    for label, flag in (("own photo in the index", True), ("own photo not in the index", False)):
+    for label, flag in (("own photo found among retrieved candidates", True),
+                        ("own photo not found among retrieved candidates", False)):
         k = own.count(flag)
         if not k or k == n:
             continue

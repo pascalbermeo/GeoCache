@@ -608,3 +608,28 @@ with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is identified by file history.
 Final ref/tree/content verification belongs to the same request without a recursive entry.
+
+
+## 2026-11-11 — R20: annotate reviewed overlap script and correct subgroup wording
+
+- **Session/tasks/date/tool:** PB-2026-11-11-04 / T1–T3; November 11 America/New_York;
+  ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `8fb5ad2108f4bd1bbe343099f156d24fc42a9cf4`, tree `72048c768f18a247d536faaa883af4b00a436817`.
+- **Previous behavior:** subgroup labels and module description imply full-index membership
+  or absence; no explicit source reviewed-status/future-validation block.
+- **New behavior:** printed subgroup names accurately state found/not found among retrieved
+  candidates. Module description/CLI help explains the limit. A separate source-comment block
+  marks the scoped review and records input-validation and parsing-convention cues.
+- **Reason:** Pascal explicitly requested the note, corrected label and reviewed status after
+  accepting the expected-input logic. Preserve calculation/filtering/data-handling behavior.
+- **Files:** analysis/index_test_overlap.py plus the three Pascal records only; historical
+  result output, other code, tests/configuration, teammate logs and existing instructions preserved.
+- **Checks/results:** verified baseline hash; compile; AST identical except intended docstring
+  and two labels; complete controlled before/after report equality after label normalization;
+  CLI help and review-block fields/markers checked; diff inspected. All checks passed.
+- **Limits:** no input robustness fix, benchmark replay, full-index/pixel audit, model or
+  PACE run. Reviewed status is scoped to the expected released inputs, not a correctness guarantee.
+- **Prepared source:** `aa1b9c2138d0edacb86fe6616db76bbf26323c7f`.
+- **Publication at preparation:** pending on existing main with expected-head guard/no force
+  and final ref/tree/content verification; no new branch/PR. Original record prefixes retained.
+- **Draft helpfulness:** T1–T3 each 4/5; strengths and limits in interactions.

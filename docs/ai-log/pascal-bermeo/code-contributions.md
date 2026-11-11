@@ -377,3 +377,22 @@ with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is identified by file history.
 Final ref/tree/content verification belongs to the same request without a recursive entry.
+
+
+## 2026-11-11 — PB-2026-11-11-04: reviewed overlap script and accurate subgroup labels
+
+- **Tasks/date/tool:** T1–T3; November 11 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `8fb5ad2108f4bd1bbe343099f156d24fc42a9cf4`; old source blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **AI-modified source incorporated into Pascal's requested work:** analysis/index_test_overlap.py
+  gains the scoped reviewed status and ITO-001/ITO-002 future-validation cues; both subgroup
+  labels now refer to retrieved candidates; matching module/CLI description is corrected.
+  Existing calculations and filtering remain prior work, not newly attributed to Pascal.
+- **Validation behavior:** unchanged. No new input checks, row repair, skipping or parsing fix.
+- **Checks:** source compiles; AST matches after restoring only the docstring/two labels;
+  complete before/after synthetic report output differs only in labels; no-argument CLI help
+  and note-format checks pass. No full benchmark, existing cutoff suite or model/PACE run.
+- **Prepared source blob:** `aa1b9c2138d0edacb86fe6616db76bbf26323c7f`.
+- **Other documentation:** append all three personal records; historical results preserved.
+- **Publication at preparation:** local source edit and prepared record appends, pending
+  expected-head/non-force update on existing main and verification; no new branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; per-task strengths/limits in [interactions](../pascal-bermeo.md).

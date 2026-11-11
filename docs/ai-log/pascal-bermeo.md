@@ -2200,3 +2200,137 @@ with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is identified by file history.
 Final ref/tree/content verification belongs to the same request without a recursive entry.
+
+
+## 2026-11-11: mark overlap script reviewed and correct candidate-membership wording
+
+- **Session:** PB-2026-11-11-04.
+- **Date/tool:** November 11, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Tasks:** T1 add scoped review status and future validation cues; T2 correct subgroup labels and matching description; T3 verify the limited change and update records.
+- **Inspected baseline:** main `8fb5ad2108f4bd1bbe343099f156d24fc42a9cf4`, tree `72048c768f18a247d536faaa883af4b00a436817`; target blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Context (summary):** follows the overlap walkthrough and the distinction between expected-input logic, robustness weaknesses and an overstrong absence label. Pascal authorizes source notes, reviewed status and a wording correction. He does not request input-validation implementation. His statement of confidence is preserved below; the saved status remains scoped to the reviewed use and evidence.
+
+### Pascal's prompt (verbatim)
+
+> The logic is presented soundly in my perspective. Given there are no calculation errors or logic flaws let's simply put a note somewhere regarding the potential validation robustness implementations we could develop in the future (like we did last time). Correct the output label. Mark the file as reviewed.
+
+### Visible progress replies (verbatim)
+
+**Reply 1**
+
+> I’ll correct the subgroup labels, add a scoped “reviewed” note with future validation cues using our existing format, and update your AI records. I’ll verify that the calculations and filtering stay unchanged.
+
+**Reply 2**
+
+> The file now has a scoped reviewed status and two cues covering future input validation and parsing robustness. Both subgroup labels refer to retrieved candidates, and the description matches. Checks confirm that the calculations and filtering are unchanged; the controlled report differs only in those labels.
+
+### Reads and implementation scope
+
+Refreshed main metadata, the complete recursive tree, AGENTS.md, the target script,
+retrieval_vs_vlm.py as the existing review-note example, and all three Pascal records.
+The root instruction file and previous script's review convention are unchanged. The complete
+tree contains no nested AGENTS.md. Prior README, data/results documentation, decision record
+and test-context inspection remain applicable; their blobs are unchanged in this baseline.
+Verified that the local target matches the fetched Git blob before editing and retained a
+temporary baseline for comparison. No paper, full dataset or teammate AI session was reopened.
+
+### T1: source review notes (actual change)
+
+Inserted a bounded REVIEW NOTES / END REVIEW NOTES comment block immediately after the module
+docstring and before imports, following the existing AGENTS.md convention. No convention
+change was needed. The note records November 11 America/New_York, inspected main baseline,
+expected released-CSV scope, prior walkthrough/controlled evidence and the three linked sessions.
+Status: 'reviewed; calculation and filtering logic retained for current use.' This does not
+claim universal correctness, benchmark replay or team-wide approval.
+
+- ITO-001 records missing input validation: nonempty rows/required fields, parseable nonempty
+  retrieval/VLM lists, numeric coordinates, and equal filename/GPS lengths. It points to
+  report()/rows[0], dist[0], gps(...)[0], zip(dist, ids) and gps(). Future checks should report
+  invalid input with row/field context and preserve valid metrics, candidate order and test
+  rows; no silent repair or skipping is proposed as part of validation.
+- ITO-002 records filename/photographer conventions: a long numeric prefix can be mistaken
+  for the photo ID, and if author: rejects a genuinely blank header. It points to photo_id()
+  and the author-detection branch, asks future reviewers to inspect actual naming conventions
+  and probe those conditions, and notes that the current nonempty column '3' is supported.
+
+These cues preserve findings from PB-2026-11-11-02 and the scoped judgment in -03. They do not
+implement robustness changes, alter photo-ID extraction or change how invalid data is handled.
+
+### T2: wording correction (actual change)
+
+Change the positive subgroup label from 'own photo in the index' to
+'own photo found among retrieved candidates', and the negative label from
+'own photo not in the index' to 'own photo not found among retrieved candidates'.
+The same boolean groups and denominators are used. The module description now describes
+detected self matches among retrieved candidates and explicitly says their absence does not
+establish absence from the full index.
+
+The short description also serves as no-argument CLI help, so that explanatory wording
+intentionally changes. The review block stays outside the docstring and is not displayed
+as help. This differs from the earlier comment-only retrieval_vs_vlm.py edit, whose help
+was unchanged. Historical result files and past log statements are preserved as records;
+no new benchmark output is generated or substituted for them.
+
+### T3: checks actually executed
+
+- Local baseline Git blob matches the fetched source.
+- Modified source compiles. After restoring only the module docstring and the two intended
+  label-string constants in the parsed AST, the complete AST matches the original exactly
+  with source-position attributes excluded. No calculation, selection, filtering, parsing
+  or other executable expression differs.
+- Exactly one bounded review block occurs before imports, with ITO-001/ITO-002, all metadata
+  fields and both sets of Concern/Start here/Check fields. The block is outside __doc__.
+- Ran before/after report() on one temporary four-query fixture: self at rank 1 followed by
+  farther then closer candidates, self at rank 2, no self, and repeated all-self candidates.
+  The entire stdout matches exactly after mapping only the two new labels back to the old.
+  Both new group labels are present (3 detected-self queries, 1 without a detected self).
+- The fixture's accuracy at 1/25/200/750/2500 km remains: raw 75/75/100/100/100, filtered
+  25/25/75/75/75, VLM 50/50/100/100/100. These are synthetic checks, not benchmark results.
+- Invoked the modified CLI with no arguments: expected exit 1, empty stdout and stderr
+  exactly equal to its corrected docstring plus a newline, with no review-comment text.
+- Inspected the unified diff: only review comments/spacing, module description and the
+  paired subgroup label strings/line wrapping changed.
+
+No new repository tests were written; no unrelated cutoff suite, full dataset replay,
+pixel-duplicate scan, full-index audit, model inference or GPU/PACE run was performed.
+No validation edge case is claimed fixed. Prepared source blob:
+`aa1b9c2138d0edacb86fe6616db76bbf26323c7f`.
+
+### Authored final reply (exact text staged for delivery)
+
+Prepared before publication; delivered after verification succeeds.
+
+~~~~markdown
+Updated [`analysis/index_test_overlap.py`](https://github.com/pascalbermeo/GeoCache/blob/main/analysis/index_test_overlap.py):
+
+- Marked **reviewed for its current use**.
+- Added consistent future-validation cues for input structure, filename IDs and photographer headers.
+- Corrected both subgroup labels to say **found/not found among retrieved candidates**, and aligned the description.
+
+Verified that calculations and filtering are unchanged; the controlled report differs only in those labels. Your AI records are updated.
+~~~~
+
+### Publication scope/status at preparation
+
+Four intended changed files: analysis/index_test_overlap.py and the three personal AI records.
+All prior log entries, teammate records, other source, tests, configuration and historical
+results remain unchanged. Publication is pending on existing main with an expected-head
+non-force update, following Pascal's established no-new-branch preference. No new branch/PR.
+Remote exact-content and complete-tree scope checks belong to this same request; verified
+publication is appended after it occurs.
+
+### AI-drafted helpfulness assessments — for Pascal to review
+
+All tasks: November 11, 2026 America/New_York; tool/model as above.
+
+| Task | Draft rating | Strength | Limitation |
+|---|---|---|---|
+| T1: reviewed status and future cues | 4/5 | Uses the established searchable format with scoped status and actionable diagnostic locations. | Notes preserve limitations; no robustness implementation or broader-data validation. |
+| T2: labels and description | 4/5 | Aligns both groups and CLI description with the evidence actually inspected. | This wording correction does not establish full-index disjointness. |
+| T3: verification and records | 4/5 | AST and complete output comparisons isolate the wording change while preserving actual provenance. | No benchmark replay; checks are limited to structural comparison and a controlled fixture. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
