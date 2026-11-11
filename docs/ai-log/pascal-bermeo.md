@@ -1427,3 +1427,18 @@ All tasks: 2026-11-10, tool/model as above.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### Verified publication for PB-2026-11-10-02
+
+Published the three record appends on main in [`cf830a8`](https://github.com/pascalbermeo/GeoCache/commit/cf830a807720b3be9b84b325b2a72dcbc7fbf237).
+Read main back at that commit; all three remote contents exactly matched the prepared text.
+The complete tree comparison showed only the three Pascal records changed, zero deletions,
+and all other blobs unchanged, including retrieval_vs_vlm.py. Original log prefixes,
+added Markdown fences and relative record links were checked. No new branch or PR.
+Publication used the GitHub connector's commit/ref operations with an expected-head guard
+and no force; no shell Git push is claimed.
+
+This confirmation is a subsequent documentation-only append. Its own commit can be found
+in file history; the concrete publication claim above concerns the already-verified commit.
+Final ref/tree/content checks belong to this same interaction rather than a recursive new entry.

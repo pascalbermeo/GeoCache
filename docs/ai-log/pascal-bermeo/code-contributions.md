@@ -197,3 +197,11 @@ this same request.
   merge. Verified publication follows in revisions. No shell Git push claimed.
 - **Draft helpfulness:** T1–T4 each 4/5; detailed strengths/limits and Pascal's blank own-word
   fields are in [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-10-02
+
+The documentation appends are incorporated on main in [`cf830a8`](https://github.com/pascalbermeo/GeoCache/commit/cf830a807720b3be9b84b325b2a72dcbc7fbf237).
+Exact content and main ref were verified. Only the three personal records changed; no
+implementation contribution, new branch, PR or benchmark run. This status confirmation
+is saved by a following documentation-only commit identified in file history.

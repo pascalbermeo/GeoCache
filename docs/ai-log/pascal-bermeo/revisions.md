@@ -395,3 +395,19 @@ the observed state and plan, not a completed cleanup.
   using expected-head check and no force, then content/tree verification. Only the three
   linked personal records should differ. No new branch/PR.
 - **Draft helpfulness:** T1–T4 each 4/5; strengths and limits in interactions.
+
+
+## 2026-11-10 — R13: verify function-walkthrough record publication
+
+- **Session/tasks/tool:** PB-2026-11-10-02 / T4; same date/tool/model and draft rating as R12.
+- **Verified commit:** [`cf830a807720b3be9b84b325b2a72dcbc7fbf237`](https://github.com/pascalbermeo/GeoCache/commit/cf830a807720b3be9b84b325b2a72dcbc7fbf237) on main;
+  tree `0c1c97b835787b7bd5737edcab72175ab9247bae`, parent `d2dd41df3114c670509472d754e73d1b96d559df`.
+- **Publication:** expected-head, non-force ref update succeeded; main was read back at the
+  new commit. All three remote files exactly match prepared content.
+- **Scope verification:** complete recursive tree comparison found exactly the three personal
+  records changed, no deletions, and every other blob unchanged. Earlier log bytes preserved;
+  new Markdown fences and relative links checked.
+- **Effect:** documentation only. No implementation, test, configuration, result or teammate-log
+  changes; no branch or PR created. No benchmark or model execution added.
+- **This confirmation:** follows the observed publication; its own commit is tracked in file
+  history. Final read-back checks remain part of this same request, without another log entry.
