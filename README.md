@@ -84,3 +84,12 @@ The course requires every deliverable that used AI, the project included, to doc
 member keeps a log in `docs/ai-log/`; the format is in `docs/ai-log/README.md`.
 When assisting Pascal, record every request involving repository access, including read-only
 questions, in his linked records. `AGENTS.md` preserves that instruction for future sessions.
+
+## Framework draft for review, 2026-11-11
+
+The additive implementation on `draft/framework-components-2026-11-11` connects fresh retrieval
+to routing, VLM fallback and evaluation, with optional learned scoring and ANN experiments.
+See [the draft guide](docs/findings/framework-draft-2026-11-11.md) for commands, its relationship
+to `test-plan-rulings`, validation and remaining decisions. Existing source files are unchanged.
+The status and historical measurements above remain the baseline; real end-to-end accuracy,
+cost savings and a dataset-level calibration guarantee have not been measured for this draft.
