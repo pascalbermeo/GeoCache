@@ -427,3 +427,13 @@ the observed state and plan, not a completed cleanup.
 - **Publication:** prepared for expected-head, non-force update on existing main; not yet
   published at preparation. No new branch or PR. Outcome follows after verification.
 - **Draft helpfulness:** T1–T2 each 4/5; strengths/limits in interactions.
+
+
+### Verified publication for PB-2026-11-10-03
+
+Published the three record appends on main in [`acd2050`](https://github.com/pascalbermeo/GeoCache/commit/acd2050a23a1e536ba6c71bf17f21bf70f0b2527).
+Read-back verified main, exact contents of all three records, and a complete tree comparison:
+only these records changed, no deletions, all other blobs unchanged. No branch or PR created.
+No implementation or runtime change. This confirmation is a subsequent documentation-only
+append; its own commit is identified by file history. Final ref/tree/content verification
+belongs to the same request without a recursive log entry.
