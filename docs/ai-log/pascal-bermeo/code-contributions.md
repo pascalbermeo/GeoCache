@@ -268,3 +268,13 @@ in this same request without a recursive new interaction entry.
   No branch, PR, code change or implementation merge. Verified publication follows.
 - **Draft helpfulness:** T1 4/5, T2 4/5; strengths/limits in
   [interactions](../pascal-bermeo.md). No reattribution of existing code.
+
+
+### Verified publication for PB-2026-11-10-05
+
+Published on main in [`69a69ef`](https://github.com/pascalbermeo/GeoCache/commit/69a69efebc774d1653716e5a805974a533ca8f79).
+Verified the main ref, exact contents of all three records, and a complete tree comparison:
+only the three personal records changed, with no deletions and every other blob unchanged.
+No new branch, PR, source edit or test run. This confirmation is appended afterward; its own
+commit is available in file history. Final ref/tree/content checks remain part of this same
+interaction without a recursive log entry.
