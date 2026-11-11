@@ -456,3 +456,13 @@ belongs to the same request without a recursive log entry.
   without force, then exact-content and complete-tree verification. Earlier record prefixes
   preserved. No new branch or PR.
 - **Draft helpfulness:** T1–T2 each 4/5; strengths and limits in interactions.
+
+
+### Verified publication for PB-2026-11-10-04
+
+Published the three record appends on main in [`5b2613b`](https://github.com/pascalbermeo/GeoCache/commit/5b2613ba097bdd7b94d4938b5b834afd533bd16f).
+Verified main's head, exact contents of all three records, and the complete before/after tree:
+only these records changed, with no deletions and every other blob unchanged. No new branch,
+PR, implementation change or experiment. This confirmation is appended after those checks;
+its own commit is identified by file history. Final ref/tree/content verification is included
+in this same request without a recursive new interaction entry.
