@@ -2334,3 +2334,22 @@ All tasks: November 11, 2026 America/New_York; tool/model as above.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### Verified publication for PB-2026-11-11-04
+
+Published on main in [`472cb92`](https://github.com/pascalbermeo/GeoCache/commit/472cb926e05738af7e3e9239c2d555c7b4bba99f).
+Read-back verified main's head and exact contents of the script and all three records.
+Complete tree comparison found exactly those four changed files, no deletions and every
+other blob unchanged. The published source blob
+`aa1b9c2138d0edacb86fe6616db76bbf26323c7f` matches the checked local file.
+Historical outputs and teammate records remain unchanged. Publication used an expected-head,
+non-force GitHub API update on existing main, not a local Git push; no new branch or PR.
+
+This confirmation is appended after those checks to the three personal records only.
+Its own commit is identified by file history; final ref/tree/content verification remains
+part of this same request without a recursive interaction entry.
+
+**Final progress reply (verbatim)**
+
+> The published script matches the checked version, and the future validation work remains notes only. I’m finishing the publication record; only this script and your three AI records changed.
