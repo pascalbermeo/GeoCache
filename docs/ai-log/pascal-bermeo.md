@@ -1872,3 +1872,20 @@ All tasks: November 11, 2026; tool/model as above.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### Verified publication for PB-2026-11-11-01
+
+Published on main in [`25ff08b`](https://github.com/pascalbermeo/GeoCache/commit/25ff08bae110763165dfbfcade41f138e34a7305).
+Verified main's head and exact contents of all five prepared files. Complete tree comparison
+showed exactly analysis/retrieval_vs_vlm.py, AGENTS.md and the three Pascal records changed,
+with no deletions and every other blob unchanged. Source blob
+`96a871f44154180184bedce8fa1ac2779a3452aa` and AGENTS blob
+`1369b3cfd66b2679314970e0af646f315ae4f9e0` match the checked local files.
+Original log prefixes were preserved; added Markdown fences and relative record links checked.
+No new branch or PR. This used expected-head, non-force GitHub API publication, not a local
+Git push. Runtime behavior and the CLI-help docstring remain unchanged.
+
+This confirmation is appended afterward to the three personal records only. Its own commit
+is available in file history; final ref/tree/content verification belongs to this same
+request without a recursive new interaction entry.
