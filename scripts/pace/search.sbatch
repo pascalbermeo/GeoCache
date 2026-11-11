@@ -22,6 +22,7 @@ python -I "$CODE/geocache/index/g3_search.py" \
   --checkpoint "$DATA/g3/g3.pth" \
   --index "$DATA/g3/g3.index" \
   --test-csv "$DATA/g3/${TEST}_places365.csv" \
+  --metadata "$DATA/mp16pro/metadata/MP16_Pro_filtered.csv" \
   --photos "$DATA/$TEST/images" \
   --released "$DATA/g3/I_g3_${TEST}.npy" \
   --out "$OUT"
