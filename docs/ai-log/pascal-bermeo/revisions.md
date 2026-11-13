@@ -710,3 +710,21 @@ Publication used an expected-head, non-force GitHub API ref update, not a local 
 
 This confirmation is appended after those checks; its own commit is identified by file
 history. Final branch/PR/tree verification and record maintenance are part of the same request.
+
+
+## 2026-11-13 — PB-2026-11-13-01: current-state review and evidence correction
+
+Previous recorded state: README/decision prose still describes empty components while the November 11 framework is merged; main lacks newer photographer-cleaned YFCC4k evidence. New review distinguishes these snapshots and records completed, tested, planned and optional work without rewriting historical records.
+
+No runtime behavior changed. Review documents an uncaught malformed-VLM response failure, possible saved/live candidate-completeness mismatch, statistical-guarantee limits, inconsistent top-20/deep-search timing, overwritten run artifacts and stale prose. None is claimed fixed.
+
+Checks: 45 initial test entries with one skipped ANN module; isolated FAISS dependency then 50 passing tests, compilation/CLI success and two reproduced synthetic probes. No real-model/PACE/geolocation/cost experiment rerun. See [review and verification](../../findings/project-review-2026-11-13.md) and [conversation](project-review-conversation-2026-11-13.md) for exact evidence and T1–T5 draft assessments (4/5 each, with limits).
+
+Five documentation files are prepared on a separate branch from main `5b4c61c`; no implementation revision, merge or new PR. Publication is recorded after verification. All earlier entries, historical results and teammate logs are preserved.
+
+
+### Verified publication for PB-2026-11-13-01
+
+Published review/transcript and three record updates in [`cae61f5`](https://github.com/pascalbermeo/GeoCache/commit/cae61f5ea0cc37e8b842af5f1c130a1eeca85bb5) on `docs/project-review-2026-11-13`.
+GitHub read-back verified exact contents of all five intended files and the complete tree: exactly five changed/added documentation files, no deletions, every other tracked blob unchanged. Both inspected source branches still matched their pinned heads: main `5b4c61cd9c675481fd1294fa297c97f0d9ed741c`, test-plan-rulings `81c4f75365a2124dbfe9b822978ae3cd2f0c5314`.
+Publication used an expected-head, non-force GitHub API update. No implementation source/config/test changes, merge, PR creation/comment or message to teammates. This confirmation is appended to the three linked personal records only; its commit is identifiable in file history. Final ref/tree/content verification is part of this same request.
