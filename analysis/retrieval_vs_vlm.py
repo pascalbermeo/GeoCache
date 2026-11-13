@@ -19,6 +19,28 @@ checksums. Fetch them from the pinned commit:
 "Retrieval" is the first of candidate_gps_lis and "VLM" is the first of zs_gps_lis. Whether the
 first guess is the model's best guess is assumed, not documented in the GeoRanker README.
 """
+
+# REVIEW NOTES
+# Reviewed: 2026-11-11 (America/New_York); baseline d0028f7 on main.
+# Status: reviewed; no changes required for current use.
+# Scope: offline first-prediction comparison on the expected released CSV files.
+# Evidence: walkthrough and targeted synthetic checks on 2026-11-10; no benchmark replay.
+# Record: docs/ai-log/pascal-bermeo.md, PB-2026-11-10-02 and PB-2026-11-10-05.
+# Cue RVV-001 (known limitation): input robustness
+#   Concern: nonempty CSV rows, required fields and well-formed, nonempty candidate lists
+#     with numeric coordinates are assumed; invalid input is not handled gracefully.
+#   Start here: report() at rows[0]; first() at literal parsing, [0] and float conversion.
+#   Check: inspect the CSV schema and offending row/candidate before changing metrics.
+#     A header-only CSV reproduces the known IndexError in report().
+# Cue RVV-002 (evaluation caveat): interpretation of baseline accuracy
+#   Concern: the first VLM guess is not verified to be its best guess; released retrieval
+#     candidates can include the query photo itself, inflating retrieval accuracy.
+#   Start here: first(), report() at er/ev, and analysis/index_test_overlap.py.
+#   Check: verify upstream VLM-guess ordering and compare as-released accuracy with the
+#     overlap script's own-photo-removed results. Keep those result conventions distinct;
+#     correct arithmetic alone does not establish an unbiased evaluation.
+# END REVIEW NOTES
+
 import ast, csv, math, os, sys
 
 csv.field_size_limit(10**9)          # the candidate lists are long single cells

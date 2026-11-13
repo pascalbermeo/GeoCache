@@ -14,6 +14,7 @@ released zero-shot guesses.
 | `g3_sample_check.txt` | `geocache/index/g3_search.py`, `analysis/g3_sample_index.py` | Run on 2026-11-05 on a Mac. Whether the search script finds what G3 released, for 32 photos of each test set against real index rows |
 | `g3_search_im2gps3k.txt` | `geocache/index/g3_search.py`, through `scripts/pace/search.sbatch` | Run on 2026-11-05 on PACE. The search of the whole index for every test photo: time taken, and agreement with G3's released results |
 | `g3_search_yfcc4k.txt` | The same, as changed on 2026-11-09 | Run on 2026-11-10 on PACE. The same, searched 220 deep so the top 20 can be kept three ways (decision-record row 13): as returned, without the photo's own copy, and without any photo by its photographer. Ends with accuracy within 1 to 2,500 km for each |
+| `cutoff_fix_validation_2026-11-09.txt` | `tests/test_agreement_router.py`; before/after runs of `analysis/agreement_router.py` | Regression validation of the cutoff fix. Ten tests pass; checksum-verified replays of both released datasets match the historical report exactly. No new geolocation-performance claim. |
 
 ## Headline numbers
 

@@ -1925,3 +1925,48 @@ Claude added this round to the second commit, which had not left the Mac, and pu
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+# 2026-11-11 to 13: merging `main` into `test-plan-rulings`, and who agreed to rows 11 to 18
+
+- **Task:** bringing Pascal's work on `main` into the rulings branch, and correcting the record of
+  who agreed to the scope and test-plan decisions
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository, `origin/main` at `d3e3f17`, and Claude's saved memory note on the
+  rulings
+
+### Round 1 (Nov 11)
+
+> I wish to pull the changes made in main into the branch I recently worked on. What are the differences that need to be consolodated.
+
+Claude fetched GitHub and found 25 new commits on `main` since the branch point `e923f31`, all
+Pascal's, and 2 on the branch. A trial merge, made without touching the files, showed ten files
+that merge cleanly and conflicts in `README.md`, `results/README.md` and the decision record.
+Claude pointed out one contradiction that is not a line conflict: the branch said that on Nov 7
+Joseph reported the team had confirmed rows 11, 17 and 18, while `main` said Pascal confirmed on
+Nov 9 and Zixuan's agreement was not recorded.
+
+### Round 2 (Nov 13)
+
+> revise the ruling to Jay's confirmation on nov7, and pascal's on nov9. Also, update the rulings for rows 12-16 to pascal's agreement as well.
+
+Claude merged `origin/main` without committing and resolved the three conflicts. In both READMEs
+it kept the branch's text and added `main`'s cutoff-fix row and bullet. In the decision record:
+Joseph confirmed rows 11, 17 and 18 on Nov 7 and Pascal on Nov 9; Pascal has agreed to the
+rulings on rows 12 to 16; Zixuan's agreement is not recorded. A dated Nov 13 note was added under
+Pascal's Nov 9 note, which was left as written. The open-questions list keeps the branch's
+version, which the rulings had settled, with confirming rows 11 to 18 with Zixuan added back.
+
+### Checked and corrected
+
+- **Pascal's agreement to rows 12 to 16 has no date.** Pascal's own log on `main` still lists rows
+  12 to 16 as proposed. The record says Joseph reported the agreement on Nov 13, and that the date
+  was not supplied.
+- **Where the "team confirmed" wording came from.** Joseph's Nov 7 prompt said "the nov3 changes
+  have been confirmed". The earlier session wrote that as the whole team's confirmation. Earlier
+  entries in this log are left as written.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

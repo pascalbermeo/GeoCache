@@ -1,0 +1,352 @@
+# Code contributions: Pascal Bermeo
+
+Linked records: [interactions](../pascal-bermeo.md) · [revisions](revisions.md).
+
+Use the same session/task IDs as the interactions log. Record only AI-generated or AI-modified
+code actually incorporated into Pascal's work; distinguish diagnostics, proposed changes,
+local edits, commits and remote publication. Existing teammate code is not a new Pascal
+contribution. Add entries chronologically.
+
+## 2026-11-09 — PB-2026-11-09-01
+
+- **Tasks:** T1 inspection, T3 record setup, T4 diagnostic/recommendation.
+- **Tool/model:** ChatGPT Work / Codex; GPT-6-based assistant; exact model identifier/version not
+  exposed. Tool URL: <https://chatgpt.com/>.
+- **Inspected baseline:** `e923f31ed55af0529c3e8093025701e9d885973b` on `main`.
+- **Documentation branch:** `pascal/ai-records-2026-11-09`.
+
+| Item | Incorporated? | Files / behavior | Verified status |
+|---|---|---|---|
+| Implementation code | No | No additions or modifications under `analysis/`, `geocache/` or `scripts/`. | None to commit or push. Source/remote checks are in the revision record. |
+| Temporary diagnostic | Executed inline only | Imported existing `cutoff_for()` and `apply()`; a ten-query synthetic case returned `None` despite a qualifying cutoff of 8. | Executed locally with Python `-B`; snippet/output recorded in interactions T4; not a new executable repository file. |
+| Cutoff fix and regression tests | No | Proposed `analysis/agreement_router.py` edit and new `tests/test_agreement_router.py`. | Recommended only; not implemented, tested, committed or pushed. |
+| Personal documentation | Yes, documentation only | Updated `docs/ai-log/pascal-bermeo.md`; added this file and `revisions.md`. | See revision record for exact verified publication state. |
+
+**Attribution:** the existing geographic-agreement script is already documented in Joseph's AI
+log. This session inspected and diagnosed it. Neither the script nor historical PACE/analysis
+results are attributed to Pascal by this entry. No claim about overall team contribution is
+inferred from commits.
+
+**Draft helpfulness assessment:** T1/T3/T4 are each 4/5, with their individual strengths and
+limits in the [interactions task table](../pascal-bermeo.md#ai-drafted-helpfulness-assessments--for-pascal-to-review).
+These are AI drafts for Pascal's review, not his course critique.
+
+**Remaining:** agree on coordination, implement the proposed fix in a later task, run its checks,
+and append actual incorporation/commit/remote status at that time.
+
+## 2026-11-09 — PB-2026-11-09-02: workflow clarification
+
+Read-only GitHub checks and an explanation of branch publication versus merging. No implementation
+code or repository edits occurred in that turn. This retrospective entry links to the exact
+available prompt/reply in [interactions](../pascal-bermeo.md). The access was not logged at the time.
+Tool/model: same ChatGPT Work / Codex session family; exact model/version not exposed.
+Draft helpfulness: 3/5 (correct explanation/current-state check; delayed documentation).
+
+## 2026-11-09 — PB-2026-11-09-03: cutoff fix and approval documentation
+
+- **Tasks/tool:** T1–T4; ChatGPT Work / Codex, GPT-6-based assistant; exact model identifier/version
+  not exposed. <https://chatgpt.com/>.
+- **Baseline:** `main` at `b6251ab613b72f821ca4cf9827c4cd90c13be9a0`.
+- **Branch:** `pascal/fix-cutoff-and-record-approval`.
+
+| File / component | Incorporated AI assistance | Verification |
+|---|---|---|
+| `analysis/agreement_router.py::cutoff_for` | Removed premature termination, clarified the empirical-error contract and added the non-monotonicity comment. | Two representative failure patterns corrected; full regression suite and data replay pass. |
+| `tests/test_agreement_router.py` | Added ten behavioral tests using standard-library `unittest`. | Original helper produced four failure entries across three methods; corrected helper passes all ten. |
+| `AGENTS.md`; `docs/ai-log/README.md` | Added Pascal's requirement to record all repository-access requests, including read-only questions. | Scoped to Pascal, linked to his three records; does not absorb teammates' AI work. |
+| Current README / decision record / results documentation | Corrected Pascal's approval, updated stale current search status, documented the fix and its validation. | Confirmation sourced to Pascal's exact prompt; historical results preserved. |
+| Three personal records | Added the missed prior read-only exchange and the current prompt, assistance, checks, attribution and revision status. | Exact known text distinguished from retrospective summaries. |
+
+**Status at preparation:** code and tests are present in the local working snapshot and checks
+have passed. Remote commit/publication/PR results are recorded in the linked revision entry once
+verified. No local Git commit or shell `git push` is claimed; publication uses the GitHub API.
+
+**Attribution:** new fix/tests were generated by the AI in response to Pascal's request and
+incorporated into this change. The pre-existing geographic-agreement analysis and historical
+run outputs are not attributed to Pascal. No team role is assigned.
+
+**Evaluation:** both pinned input checksums match. Before/after reports are identical to the
+historical output, so no benchmark improvement is claimed. This remains empirical cutoff
+selection, not conformal calibration.
+
+**Draft helpfulness:** individual T1–T4 ratings are 4/5; strengths/limitations are in the
+interactions table. Pascal's personal critique remains for him to write.
+
+### Verified incorporation/publication for PB-2026-11-09-03
+
+The fix and tests are incorporated in remote commit
+[`c9908f9900ff4acf4954c4f8073b86271c3f5b88`](https://github.com/pascalbermeo/GeoCache/commit/c9908f9900ff4acf4954c4f8073b86271c3f5b88).
+The remote blobs match the local source/tests that passed validation. The branch comparison
+contains exactly the 11 intended paths. [PR #3](https://github.com/pascalbermeo/GeoCache/pull/3)
+was verified open, unmerged and clean/mergeable. This status supersedes the preparation-time
+status above; no implementation change is added by this confirmation. No local shell
+`git push` or merge to `main` is claimed.
+
+## 2026-11-09 — PB-2026-11-09-04: setup-conversation archive
+
+- **Tasks:** T1–T6 as indexed in [interactions](../pascal-bermeo.md); T6 is the repository write.
+- **Tool/model:** ChatGPT Work / GPT-6-based Codex assistant, <https://chatgpt.com/>;
+  exact model identifier/version not exposed. Earlier setup-turn models are not established.
+- **Baseline:** `main` at `5769ce6a9b9eac056f30ceb934faf7abb64d4b71`.
+- **Branch:** `pascal/log-setup-conversation-2026-11-09`.
+
+| Item | Incorporated? | Affected files / verified state |
+|---|---|---|
+| New implementation code or tests | No | No implementation, test, dependency, configuration or experiment files edited; no runtime tests run. |
+| Personal interaction record | Yes, documentation only | Appended session -04 to `docs/ai-log/pascal-bermeo.md`, including a retrospective account of the earlier GitHub-access reply and this request's accesses. |
+| Available conversation text | Yes, documentation only | Added `setup-conversation-2026-11-09.md`: 17 rounds and the latest edited starter prompt; incomplete early history explicitly marked. |
+| Linked contribution/revision records | Yes, documentation only | Appended this entry and revision R6; actual publication is recorded after verification in `revisions.md`. |
+| Historical `cutoff_for()` fix | No new contribution here | Already recorded under PB-2026-11-09-03; it is not rerun, rewritten or claimed as part of this setup chat. |
+| Source-file renaming / project settings | No repository code contribution | Earlier chat proposed names; Pascal said he would rename files and later reported changing memory. No assistant file-rename or UI-setting mutation is claimed. |
+
+**Attribution:** only assistance to Pascal is archived. A quotation of Jay's warning supplied
+by Pascal does not turn Jay's work into Pascal's contribution. Teammate logs, prior entries,
+historical submissions and experimental outputs remain unchanged.
+
+**Commit/publication:** initially prepared locally on the separate branch; no local Git commit
+or shell `git push` claimed. See the linked revision record for actual GitHub API publication.
+
+**Draft helpfulness:** T6 4/5 (explicit scope and evidence; partial historical capture). Individual
+T1–T5 ratings, dates and limitations are in the interactions table. Pascal's own-word assessment
+remains for him.
+
+
+### Verified publication for PB-2026-11-09-04
+
+The four documentation files are incorporated in remote commit
+[`840745863f953eea3be1996f1fed1523fe89f1bc`](https://github.com/pascalbermeo/GeoCache/commit/840745863f953eea3be1996f1fed1523fe89f1bc)
+on `pascal/log-setup-conversation-2026-11-09`, with
+[PR #4](https://github.com/pascalbermeo/GeoCache/pull/4) verified open and unmerged.
+Every prepared blob matched GitHub; all other repository blobs were unchanged. No implementation
+contribution, runtime test or merge is claimed. This confirmation is a subsequent documentation
+append; the exact follow-up commit is available from the branch/file history.
+
+
+## 2026-11-09 — PB-2026-11-09-05: familiarization closeout and branch cleanup
+
+- **Tasks/tool:** T1–T3; ChatGPT Work / GPT-6-based Codex assistant, <https://chatgpt.com/>.
+  Exact model/version not exposed. Recorded November 10 UTC.
+- **Implementation contribution:** none in this request. The cutoff fix/tests from session -03
+  are already incorporated in main through PR #3; the setup archive through PR #4.
+- **Documentation:** append the remaining branch explanation, exact cleanup prompt, repository
+  accesses, checked branch ancestry, capability limits and outcomes to the three linked records.
+- **Branch operations:** reuse `pascal/log-setup-conversation-2026-11-09` for these records;
+  no new branch is required. Deletion/publication remains pending at initial preparation.
+  [Revisions](revisions.md) records verified outcomes after they occur.
+- **Checks:** all three original branch tips are ancestors of main at `cf95cf8`;
+  no outstanding branch commits. No new runtime test or experiment claimed.
+- **Attribution:** earlier implementation and teammate work are not new contributions here.
+- **Draft helpfulness:** T1 4/5, T2 provisional 3/5, T3 4/5; individual strengths/limits in
+  [interactions](../pascal-bermeo.md). Pascal's own-word assessment remains blank.
+
+
+### Verified publication / remaining blocker for PB-2026-11-09-05
+
+The three documentation appends are published in
+[f3c3de8](https://github.com/pascalbermeo/GeoCache/commit/f3c3de8d43d40511a0b0b681ee945d37be68731b),
+verified on main after reuse of the existing setup-record branch. No new implementation,
+branch or PR was created. All other remote blobs remained unchanged.
+Branch deletion is incomplete: the browser's passkey sign-in failed, and no branch was deleted.
+This subsequent append records that outcome; revision R9 contains the checks.
+
+
+## 2026-11-10 — PB-2026-11-10-01: debugger orientation
+
+- **Tasks/date/tool:** T1–T4, November 10 America/New_York; ChatGPT Work / Codex, GPT-6-based
+  assistant, exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected version:** main at `2f5397de348a756605a42e502076eab4f053bf38`.
+- **Implementation contribution:** none. No changes to pipeline, analysis, tests, PACE scripts,
+  dependencies, saved experiments or external G3. Existing teammate work and the earlier
+  cutoff fix are not new Pascal contributions.
+- **AI-produced work:** a linked reading path, function-level inspection targets, a description
+  of current/missing components, and three personal record appends. Transient local file
+  snapshots/checks are inspection material, not incorporated project source.
+- **Verification:** hash-verified 40 snapshot files; 10 existing unit tests pass; 14 Python
+  files parse; 4 shell/job files pass bash syntax checks. No GPU/PACE execution or data replay.
+- **Publication:** prepared for a documentation-only update to existing main, honoring the
+  preference to avoid creating branches for each change. No publication is claimed at
+  preparation; verified outcome follows in the linked revision record.
+- **Draft helpfulness:** T1 4/5, T2 4/5, T3 4/5, T4 4/5; strengths/limits and Pascal's blank
+  own-word sections are in [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-10-01
+
+Documentation only is incorporated on main in [e55789c](https://github.com/pascalbermeo/GeoCache/commit/e55789c9cc17af43cd5202ea7d4422d36f47d05c); all three prepared contents and the
+main ref were read back successfully. Only the three Pascal records changed, with all
+implementation and other blobs preserved. No new branch, PR or implementation contribution.
+This subsequent status append is tracked by file history; its final verification belongs to
+this same request.
+
+
+## 2026-11-10 — PB-2026-11-10-02: retrieval_vs_vlm.py walkthrough
+
+- **Tasks/date/tool:** T1–T4, November 10 America/New_York (host November 11 UTC);
+  ChatGPT Work / Codex, GPT-6-based; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected version:** main at `d2dd41df3114c670509472d754e73d1b96d559df`; target source blob
+  `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf`.
+- **Implementation contribution:** none. Target script, other project code, tests,
+  configuration, saved results and external dependencies are unchanged.
+- **AI-produced work:** function-by-function explanation; inline temporary diagnostics;
+  three personal record appends. The diagnostic code is not incorporated into project source.
+- **Checks/results:** helper arithmetic and parsing checks, a four-query report, absent scene
+  fields, two-file CLI --km behavior, and header-only CSV limitation. Checks behaved as expected;
+  the empty CSV raised the expected IndexError. No benchmark replay or model/PACE run.
+- **Attribution:** pre-existing implementation is not a new Pascal contribution.
+- **Publication:** record appends prepared for existing main; no branch/PR or implementation
+  merge. Verified publication follows in revisions. No shell Git push claimed.
+- **Draft helpfulness:** T1–T4 each 4/5; detailed strengths/limits and Pascal's blank own-word
+  fields are in [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-10-02
+
+The documentation appends are incorporated on main in [`cf830a8`](https://github.com/pascalbermeo/GeoCache/commit/cf830a807720b3be9b84b325b2a72dcbc7fbf237).
+Exact content and main ref were verified. Only the three personal records changed; no
+implementation contribution, new branch, PR or benchmark run. This status confirmation
+is saved by a following documentation-only commit identified in file history.
+
+
+## 2026-11-10 — PB-2026-11-10-03: offline comparison versus runtime
+
+- **Tasks/tool:** T1–T2; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `6a459e1a7db5ffa279288c76204ff545320871a3`.
+- **Code contribution:** none. Conceptual clarification only; no implementation, test,
+  dependency, configuration or result edits, and no runtime execution.
+- **Documentation:** append this record, interactions and revisions. Publication is pending
+  at preparation and verified below after it occurs. No branch/PR or implementation merge.
+- **Draft helpfulness:** T1 4/5, T2 4/5; strengths/limits in
+  [interactions](../pascal-bermeo.md). Existing work is not reattributed to Pascal.
+
+
+### Verified publication for PB-2026-11-10-03
+
+Published the three record appends on main in [`acd2050`](https://github.com/pascalbermeo/GeoCache/commit/acd2050a23a1e536ba6c71bf17f21bf70f0b2527).
+Read-back verified main, exact contents of all three records, and a complete tree comparison:
+only these records changed, no deletions, all other blobs unchanged. No branch or PR created.
+No implementation or runtime change. This confirmation is a subsequent documentation-only
+append; its own commit is identified by file history. Final ref/tree/content verification
+belongs to the same request without a recursive log entry.
+
+
+## 2026-11-10 — PB-2026-11-10-04: experimental purpose and evaluation role
+
+- **Date/tool:** November 10, 2026 (America/New_York); ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `8ed739af8bc12b6fce6dd7044ff41fc001d024f3`.
+- **Tasks:** T1–T2.
+- **Implementation contribution:** none. Explained baseline analysis and possible reuse in a
+  future evaluator; no evaluator or source modification is implemented.
+- **Documentation:** append interactions, this record and revisions. Existing code/results
+  and teammate work are not new Pascal contributions.
+- **Checks/status:** source/README/decision-record identities checked; no runtime tests or
+  experiments. Publication pending at preparation, with verified result appended afterward.
+  No new branch/PR or implementation merge.
+- **Draft helpfulness:** T1 4/5, T2 4/5; strengths/limits in
+  [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-10-04
+
+Published the three record appends on main in [`5b2613b`](https://github.com/pascalbermeo/GeoCache/commit/5b2613ba097bdd7b94d4938b5b834afd533bd16f).
+Verified main's head, exact contents of all three records, and the complete before/after tree:
+only these records changed, with no deletions and every other blob unchanged. No new branch,
+PR, implementation change or experiment. This confirmation is appended after those checks;
+its own commit is identified by file history. Final ref/tree/content verification is included
+in this same request without a recursive new interaction entry.
+
+
+## 2026-11-10 — PB-2026-11-10-05: no-change review judgment
+
+- **Tasks/date/tool:** T1–T2; November 10 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected main:** `f279f277146cf8bbd20ee9d438d233f5c16d0656`; target source unchanged at
+  `52482bc0c0dedc096dc40c7f371bf23a4e0b55cf`.
+- **Implementation contribution:** none. Recommend no change for the present use; do not
+  imply universal correctness or end-to-end evaluator readiness.
+- **Checks:** source identity and current records refreshed. Synthetic test evidence comes
+  from PB-2026-11-10-02, not a new run. No runtime checks/experiments in this request.
+- **Documentation:** three personal record appends; pending publication at preparation.
+  No branch, PR, code change or implementation merge. Verified publication follows.
+- **Draft helpfulness:** T1 4/5, T2 4/5; strengths/limits in
+  [interactions](../pascal-bermeo.md). No reattribution of existing code.
+
+
+### Verified publication for PB-2026-11-10-05
+
+Published on main in [`69a69ef`](https://github.com/pascalbermeo/GeoCache/commit/69a69efebc774d1653716e5a805974a533ca8f79).
+Verified the main ref, exact contents of all three records, and a complete tree comparison:
+only the three personal records changed, with no deletions and every other blob unchanged.
+No new branch, PR, source edit or test run. This confirmation is appended afterward; its own
+commit is available in file history. Final ref/tree/content checks remain part of this same
+interaction without a recursive log entry.
+
+
+## 2026-11-11 — PB-2026-11-11-01: reviewed status and source cues
+
+- **Tasks/date/tool:** T1–T3; November 11 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed; <https://chatgpt.com/>.
+- **Inspected baseline:** main `d0028f7bc384ce7ea8245e88df114fe50421856f`.
+- **AI-modified source:** analysis/retrieval_vs_vlm.py gains only a dated review-comment block
+  with scoped status and cues RVV-001/RVV-002. No executable code or module-docstring change.
+  The earlier implementation remains existing work, not newly attributed to Pascal.
+- **AI-modified instructions:** AGENTS.md gains the reusable source-review-note format.
+- **Other documentation:** append interactions, this contribution record and revisions.
+- **Verification:** before/after ASTs and module docstrings identical; syntax compiles;
+  removal of the exact inserted block/spacing restores original source; markers, IDs,
+  metadata, evidence references and AGENTS prefix/fences checked. A temporary checker
+  initially mishandled blank-line removal, then passed after correction.
+- **Limits:** no runtime tests/benchmark/model runs repeated; no input-validation fix or
+  assumption verification claimed.
+- **Publication:** prepared locally / in memory at this entry's preparation; pending
+  expected-head update of existing main and remote verification. No new branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; strengths and limits in
+  [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-11-01
+
+Published on main in [`25ff08b`](https://github.com/pascalbermeo/GeoCache/commit/25ff08bae110763165dfbfcade41f138e34a7305).
+Verified main's head and exact contents of all five prepared files. Complete tree comparison
+showed exactly analysis/retrieval_vs_vlm.py, AGENTS.md and the three Pascal records changed,
+with no deletions and every other blob unchanged. Source blob
+`96a871f44154180184bedce8fa1ac2779a3452aa` and AGENTS blob
+`1369b3cfd66b2679314970e0af646f315ae4f9e0` match the checked local files.
+Original log prefixes were preserved; added Markdown fences and relative record links checked.
+No new branch or PR. This used expected-head, non-force GitHub API publication, not a local
+Git push. Runtime behavior and the CLI-help docstring remain unchanged.
+
+This confirmation is appended afterward to the three personal records only. Its own commit
+is available in file history; final ref/tree/content verification belongs to this same
+request without a recursive new interaction entry.
+
+
+## 2026-11-11 — PB-2026-11-11-02: overlap-script review
+
+- **Tasks/date/tool:** T1–T3; November 11, 2026 UTC; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Inspected main:** `23a5b145110c252974e7d067620054764695936f`; source blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Implementation contribution:** none. Existing analysis/index_test_overlap.py is reviewed
+  and remains unchanged. No source-review block or bug fix is added; existing work is not
+  newly attributed to Pascal. Temporary AI-written diagnostic code was executed but not
+  incorporated into the repository.
+- **Checks:** source hash identity and compile; seven controlled check groups pass; six
+  edge observations reproduced. These include empty-input IndexErrors, silent zip truncation,
+  filename-prefix sensitivity and blank photographer-header handling. The absence-from-index
+  label is an evidence overstatement. Exact evidence and limits are in [interactions](../pascal-bermeo.md).
+- **Limits:** no benchmark replay, full-index audit or model/PACE run; no inference that the
+  released datasets contain the malformed/nonstandard inputs used in edge probes.
+- **Documentation:** append only the three personal records, preserving previous content.
+  Publication pending at preparation on existing main with expected-head/non-force checks;
+  no new branch or PR. Verified status follows after read-back.
+- **Draft helpfulness:** T1–T3 each 4/5; per-task strengths/limits in the linked interaction.
+
+
+### Verified publication for PB-2026-11-11-02
+
+Published the three record appends on main in [`596b764`](https://github.com/pascalbermeo/GeoCache/commit/596b76448f57c40e6b9b143998e73f4c90d78747).
+Read-back verified the main ref and exact contents of all three prepared records. Complete
+tree comparison found only those three changed paths, no deletions and every other blob
+unchanged, including analysis/index_test_overlap.py at
+`2fb8ef4cfba759f2c2999a6cdde173204792044b`. Earlier log prefixes are preserved.
+No new branch or PR, source edit, test addition or benchmark/model run. Publication used the
+GitHub API with an expected-head, non-force ref update, not a local Git push.
+
+This confirmation is appended after those checks; its own commit is available in file history.
+Final ref/tree/content verification is part of this same request, without a recursive log entry.

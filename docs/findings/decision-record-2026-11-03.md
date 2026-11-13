@@ -1,6 +1,18 @@
 # GeoCache project progress: decision record
 
-Nov 3, 2026, updated Nov 10 · @Jay
+Nov 3, 2026, updated Nov 13 · @Jay
+
+**Update recorded Nov 9, 2026:** Pascal confirmed his agreement with the current scope
+(rows 11, 17 and 18: MP16-Pro, G3's ready-built index and deferred embedding agent / encoder
+comparison). He stated that he had already given agreement; its original date was not supplied.
+Zixuan's agreement and notification of the instructor remain unrecorded. This update corrects
+Pascal's current approval status; earlier AI-log entries retain the evidence available at their
+respective snapshots. Source: [Pascal's Nov 9 working session](../ai-log/pascal-bermeo.md).
+
+**Update recorded Nov 13, 2026:** Jay confirmed rows 11, 17 and 18 on Nov 7, and Pascal on Nov 9
+(above). Pascal has also agreed to Jay's rulings on rows 12 to 16; Jay reported this on Nov 13,
+and the date of Pascal's agreement was not supplied. Zixuan's agreement to rows 11 to 18 is not
+recorded. Source: [Joseph's AI log, Nov 11 to 13](../ai-log/joseph-townsend.md).
 
 > **Snapshot.** Exported on 2026-10-13 from the decision record in Claude Docs (revision 48), then
 > updated by hand on 2026-11-03 with the same edits made to that document. AI use:
@@ -9,9 +21,10 @@ Nov 3, 2026, updated Nov 10 · @Jay
 > `analysis/`, the proposal is in `docs/proposal/`, and `GeoCache-paper-summaries.pdf` is
 > `docs/findings/paper-summaries.pdf`. `Proposal_AI_Documentation.pdf` and
 > `Group11_Proposal_GeoCache.docx` are not in this repository. On 2026-11-10 the rulings on rows 12
-> to 16 were added to this copy only; the Claude Docs document does not have them yet.
+> to 16 were added to this copy only; the Claude Docs document does not have them yet. Nor does it
+> have the Nov 13 update on who agreed.
 
-GeoCache has a submitted proposal, a settled data and test plan, and a search of G3's index that reproduces G3's released results. The router, the VLM step and telemetry are not built. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison; on Nov 7 Jay reported that the team had confirmed these. Jay ruled on the test plan, rows 12 to 16, between Nov 7 and Nov 10. The demo slides are due Nov 30, 2026.
+GeoCache has a submitted proposal, a settled data and test plan, and a search of G3's index that reproduces G3's released results. The router, the VLM step and telemetry are not built. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Jay confirmed these on Nov 7 and Pascal on Nov 9. Jay ruled on the test plan, rows 12 to 16, between Nov 7 and Nov 10, and Pascal has agreed to those rulings. Zixuan's agreement to any of rows 11 to 18 is not recorded. The demo slides are due Nov 30, 2026.
 
 Each row of the decision log carries a status the team can change when it rules.
 
@@ -40,7 +53,7 @@ All eighteen decisions are settled.
 | 17 | Use G3's ready-built index and G3's own search model as the only encoder | Decided | Nov 3 |
 | 18 | Defer the embedding agent and the encoder comparison, and add them back only if time allows | Decided | Nov 3 |
 
-Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18, and on Nov 7 reported that the team had confirmed all three. Jay ruled on rows 12 to 16 between Nov 7 and Nov 10; Pascal's and Zixuan's agreement to those is not recorded. The rulings are in the last section before the open decisions.
+Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18. Jay confirmed all three on Nov 7, and Pascal on Nov 9. Jay ruled on rows 12 to 16 between Nov 7 and Nov 10, and Pascal has agreed to them; Jay reported this on Nov 13, and the date of Pascal's agreement was not supplied. Zixuan's agreement to rows 11 to 18 is not recorded. The rulings are in the last section before the open decisions.
 
 ## How the design was decided (rows 1 to 8)
 
@@ -159,7 +172,7 @@ Sources: [Jia-py/G3-checkpoint](https://huggingface.co/Jia-py/G3-checkpoint), [J
 
 ## Test-plan rulings, Nov 7 to 10 (rows 12 to 16)
 
-Jay ruled on rows 12 to 16 between Nov 7 and Nov 10, after reporting on Nov 7 that the team had confirmed rows 11, 17 and 18.
+Jay ruled on rows 12 to 16 between Nov 7 and Nov 10, after confirming rows 11, 17 and 18 on Nov 7. Pascal confirmed rows 11, 17 and 18 on Nov 9, and has agreed to these rulings; Jay reported this on Nov 13, and the date of Pascal's agreement was not supplied. Zixuan's agreement is not recorded.
 
 | # | Ruling | What it means for the build |
 | --- | --- | --- |
@@ -188,7 +201,7 @@ The check filtered the released top 20, so 17.00% is slightly low: for 48 photos
 
 Nine questions are open. The first four follow from the rulings.
 
-- [ ] Tell the instructor about rows 11, 17 and 18, if not done. Together they change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim. Whether the instructor has been told is not recorded.
+- [ ] Confirm rows 11 to 18 with Zixuan, and tell the instructor about rows 11, 17 and 18, if not done. Jay and Pascal have agreed to all eight rows. Rows 11, 17 and 18 together change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim. Whether the instructor has been told is not recorded.
 - [ ] Commit the list of photographers in each Im2GPS3k half (row 12).
 - [ ] Confirm which Im2GPS3k cutoff YFCC4k uses (row 13). It is taken to be one cutoff tuned on all 2,997 photos, not either fold's. Not yet confirmed.
 - [ ] Choose the confidence level for row 15's guarantee, and have whoever owns calibration check that \[25\]'s method gives the bound row 15 asks for.
@@ -198,7 +211,8 @@ Nine questions are open. The first four follow from the rulings.
 - [ ] Settle two points in the Oct 8 meeting notes: the dataset written as "gcore/ccore", and which of VLM and router comes first in the right/wrong box.
 - [ ] Agree how work is split between the team repository and the project notes folder.
 
-The proposal's tasks for the weeks of Oct 5 to Oct 26 are not recorded as done, including the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, has one commit on main, a README from Oct 8, and PR #1 open without review since Oct 14. Work kept elsewhere by teammates is not visible in these files.
+**Historical status captured Nov 3 (superseded for repository/search status by the Nov 5 reports and current README):**
+The proposal's tasks for the weeks of Oct 5 to Oct 26 were not recorded as done, including the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, has one commit on main, a README from Oct 8, and PR #1 open without review since Oct 14. Work kept elsewhere by teammates is not visible in these files.
 
 ## Sources
 
@@ -210,7 +224,9 @@ Every statement here comes from the files below, unless it is marked as an inter
 | `Proposal_AI_Documentation.pdf` and its `.tex` source | How rows 1 to 8 were reached, and the team's hand revision |
 | `Group11_Proposal_GeoCache.docx` | The data the AI draft named (row 8) |
 | `PROGRESS.md`, entries for Oct 12 and Oct 13 | Rows 9 to 16, the Oct 8 meeting notes, and every paper claim with its page number |
-| `PROGRESS.md`, entry for Nov 7 to 10 | The rulings on rows 12 to 16, and the report that the team confirmed rows 11, 17 and 18 |
+| `PROGRESS.md`, entry for Nov 7 to 10 | The rulings on rows 12 to 16, and Jay's Nov 7 confirmation of rows 11, 17 and 18 |
+| `docs/ai-log/pascal-bermeo.md`, Nov 9 working session | Pascal's confirmation of rows 11, 17 and 18 |
+| `PROGRESS.md`, entry for Nov 11 to 13 | Pascal's agreement to rows 12 to 16, as reported by Jay |
 | A check of Nov 7, run on G3's released top 20 and MP16-Pro's metadata; its script is not yet in `analysis/` | The photographer figures in the rulings section |
 | [`osv5m/osv5m` on Hugging Face](https://huggingface.co/datasets/osv5m/osv5m), read Nov 10 | The OSV-5M download figures |
 | `analysis/retrieval_vs_vlm.py`, `analysis/index_test_overlap.py`, `analysis/agreement_router.py` | Every measured number in this record, except the photographer, OSV-5M and PACE search figures |
@@ -225,3 +241,17 @@ Every statement here comes from the files below, unless it is marked as an inter
 - **AI use.** This record was drafted with an AI tool, Claude (Opus 5.5, in Claude Code). The prompts are logged word for word in `PROGRESS.md`, because the project must document its AI use (p3).
 
 For what each cited paper says, see `GeoCache-paper-summaries.pdf`. It was not reopened for this record.
+
+## Implementation correction, Nov 9: empirical cutoff selection
+
+`analysis/agreement_router.py::cutoff_for()` previously stopped at the first candidate cutoff
+whose accepted-set error exceeded alpha. That error fraction can decrease again when lower-score
+correct queries join, so the early exit could miss a qualifying cutoff. It now evaluates every
+observed cutoff and keeps the lowest qualifying one, as the original function contract intended.
+
+This changes the empirical analysis helper, not the intended conformal method or the dataset
+split. Ten regression tests pass. Both checksum-verified released datasets produce reports
+identical to the baseline code and to `results/agreement_router.txt`; no benchmark improvement
+is claimed. See [validation record](../../results/cutoff_fix_validation_2026-11-09.txt) and
+[Pascal's AI log](../ai-log/pascal-bermeo.md). The reason for the original early exit is not
+documented in the inspected sources.
