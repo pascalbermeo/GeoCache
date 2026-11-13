@@ -8,20 +8,27 @@ GeoCache answers "where was this photo taken" from an index of geotagged photos 
 router trusts the match, and sends the photo to a vision-language model (VLM) otherwise. The
 hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_proposal.pdf`.
 
-## Status, 2026-11-09
+## Status, 2026-11-13
 
 - **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
-  this on Nov 3; Pascal confirmed his agreement in the Nov 9 working session (the earlier
-  approval date was not supplied). Zixuan's agreement is not recorded. The tests are still undecided.
+  this on Nov 3 and confirmed it on Nov 7; Pascal confirmed his agreement on Nov 9. Zixuan's
+  agreement is not recorded.
+- **Tests:** Im2GPS3k is the main test, split by photographer into two halves that take turns at
+  tuning the router's cutoff. YFCC4k is second, reported with and without the photos taken by each
+  test photo's own photographer. An OSV-5M subset is a stretch goal. Joseph ruled on these between
+  Nov 7 and Nov 10, and Pascal has agreed to them (reported by Joseph on Nov 13). Zixuan's
+  agreement is not recorded.
 - **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
-  allows. Every decision so far, with how it was reached and what is still open, is in
+  allows. Every decision, with how it was reached and what is still open, is in
   `docs/findings/decision-record-2026-11-03.md`.
 - **Pipeline:** `geocache/index/g3_search.py` embeds test photos and searches G3's index, and
-  `scripts/pace/` runs it on PACE ICE. Saved Nov 5 reports cover the full 4,122,119-vector index
-  on Im2GPS3k and YFCC4k. The router, VLM and telemetry packages remain placeholders.
-- **Measurements:** offline analyses of released predictions, coordinate-alignment checks,
-  sample-index checks and the full PACE search reports are in `results/`. Search-order differences
-  remain unexplained; no end-to-end cost saving or conformal guarantee has been established.
+  `scripts/pace/` runs it on PACE ICE. The Nov 5 runs over the whole index found G3's first result
+  for 99.13% of Im2GPS3k and 99.47% of YFCC4k. On Nov 9 it gained the same-photographer exclusion.
+  Run on YFCC4k on Nov 10, it puts search within 25 km at 17.13% once the photographer's photos are
+  removed, below the VLM's 19.25%. The other packages in `geocache/` are empty.
+- **Measurements:** from released result files with no GPU, plus the searches on PACE (Nov 5, and
+  Nov 10 for YFCC4k). See `results/`. Search-order differences remain unexplained; no end-to-end
+  cost saving or conformal guarantee has been established.
 - **Cutoff analysis:** `cutoff_for()` now checks every observed cutoff; empirical accepted-set
   error can fall again after a failing cutoff. Ten regression tests pass, and checksum-verified
   replays of both released datasets match the historical report exactly. See

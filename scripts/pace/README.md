@@ -42,9 +42,21 @@ access to [`Jia-py/MP16-Pro`](https://huggingface.co/datasets/Jia-py/MP16-Pro).
 The output is in `~/scratch/geocache/results/`. Scratch has no backups, and files untouched for 120
 days are deleted at the end of a semester, so copy `g3_search_<test>.txt` into `results/` in git.
 
-The last line of that report compares the search with G3's released results. The first runs, in
-`results/`, found the same first result for 99.13% (Im2GPS3k) and 99.47% (YFCC4k) of photos, and
-99.4% top-20 overlap. Exact order is lower, 40.64% and 38.34%, for a reason not yet found.
+The search saves the top 20 three ways (decision-record row 13): `I_g3_<test>.npy` as the index
+returns them, `_own_removed` without the test photo's own copy, and `_photographer_removed` without
+any photo by the test photo's photographer. Each has a matching `D_` file of scores. To keep 20 after
+removing up to 199 photos by one photographer (MP16-Pro's limit), YFCC4k is searched 220 deep;
+Im2GPS3k shares no photographers with the index, so it stays at 20 and its three files are the same.
+The report ends with accuracy within 1 to 2,500 km for each.
+
+Runs before Nov 9, 2026 saved only the first way. To get the other two, copy the code again (step 1)
+and run `sbatch code/scripts/pace/search.sbatch yfcc4k`. Im2GPS3k needs a new run only for the
+accuracy lines in its report.
+
+One line of that report compares the search with G3's released results. The first runs, on Nov 5,
+found the same first result for 99.13% (Im2GPS3k) and 99.47% (YFCC4k) of photos, and 99.4% top-20
+overlap. Exact order is lower, 40.64% and 38.34%, for a reason not yet found. The Nov 10 YFCC4k run,
+now in `results/`, matched both of those and had 99.04% overlap, the difference being at ranks 18 to 20.
 
 ## If a job stops
 
