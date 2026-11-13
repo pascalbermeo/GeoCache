@@ -2411,3 +2411,34 @@ Publication used an expected-head, non-force GitHub API ref update, not a local 
 
 This confirmation is appended after those checks; its own commit is identified by file
 history. Final branch/PR/tree verification and record maintenance are part of the same request.
+
+
+## 2026-11-13 — PB-2026-11-13-01: framework and status review
+
+- **Session:** PB-2026-11-13-01; November 13, 2026 (America/New_York).
+- **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed. Three delegated review agents used the inherited configuration; their analyses support Pascal's review and do not reattribute teammate work.
+- **Inspected versions:** main `5b4c61cd9c675481fd1294fa297c97f0d9ed741c`; test-plan-rulings `81c4f75365a2124dbfe9b822978ae3cd2f0c5314` (4 ahead / 0 behind; open PR #5).
+- **Scope:** explain framework/pipeline, distinguish implementation from recorded experiments, identify gaps and prioritize review findings. No implementation edit requested or performed.
+- **Saved review:** [framework/status review](../findings/project-review-2026-11-13.md).
+- **Transcript/evidence:** [request, supplied context, visible responses, checks and assessments](pascal-bermeo/project-review-conversation-2026-11-13.md).
+- **Checks:** initial 45 test entries with ANN module skipped; after isolated FAISS 1.13.0 installation, all 50 tests passed; compilation and CLI help passed; synthetic candidate-completeness and malformed-VLM probes reproduced scoped concerns. No real benchmark/model/PACE rerun.
+- **Findings:** current framework exists despite stale placeholder prose; latest unmerged YFCC4k run reports 35.52/28.53/17.13% at 25 km across exclusions; integrated cost/accuracy hypothesis and statistical guarantee remain unestablished. Concrete failure/measurement/reproducibility issues are documented, not fixed.
+- **Changes:** five documentation/record files only, on separate `docs/project-review-2026-11-13` based on inspected main. No merge, implementation change or new PR. Branch publication/verification is recorded separately after it occurs.
+
+### AI-drafted helpfulness assessments — Pascal to review
+
+All tasks: November 13, 2026; tool/model as above. These are drafts, not Pascal's assessment.
+
+| Task | Rating | Strength | Limitation |
+|---|---|---|---|
+| T1: repository/branch orientation | 4/5 | Pins both current branches and identifies merged framework versus unmerged leakage work. | No access to uncommitted work or PACE files; fetched historical logs were read selectively. |
+| T2: architecture and intuitive diagram | 4/5 | Connects search, metadata, filtering, calibration, routing and measurement with file paths. | Diagram omits low-level setup and is not a real deployment demonstration. |
+| T3: result/evaluation assessment | 4/5 | Separates new branch retrieval, historical replay and synthetic tests; surfaces photographer leakage. | Historical metrics were not independently rerun on full datasets. |
+| T4: targeted verification | 4/5 | Runs all 50 existing tests and reproduces two gaps outside current coverage. | Scoped probes and static review are not a complete bug audit or a statistical proof. |
+| T5: record maintenance | 4/5 | Preserves exact user prompt/context and visible replies with linked records and branch provenance. | Pascal must supply his own strategy, critique and final helpfulness ratings. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

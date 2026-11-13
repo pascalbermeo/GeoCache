@@ -710,3 +710,14 @@ Publication used an expected-head, non-force GitHub API ref update, not a local 
 
 This confirmation is appended after those checks; its own commit is identified by file
 history. Final branch/PR/tree verification and record maintenance are part of the same request.
+
+
+## 2026-11-13 — PB-2026-11-13-01: current-state review and evidence correction
+
+Previous recorded state: README/decision prose still describes empty components while the November 11 framework is merged; main lacks newer photographer-cleaned YFCC4k evidence. New review distinguishes these snapshots and records completed, tested, planned and optional work without rewriting historical records.
+
+No runtime behavior changed. Review documents an uncaught malformed-VLM response failure, possible saved/live candidate-completeness mismatch, statistical-guarantee limits, inconsistent top-20/deep-search timing, overwritten run artifacts and stale prose. None is claimed fixed.
+
+Checks: 45 initial test entries with one skipped ANN module; isolated FAISS dependency then 50 passing tests, compilation/CLI success and two reproduced synthetic probes. No real-model/PACE/geolocation/cost experiment rerun. See [review and verification](../../findings/project-review-2026-11-13.md) and [conversation](project-review-conversation-2026-11-13.md) for exact evidence and T1–T5 draft assessments (4/5 each, with limits).
+
+Five documentation files are prepared on a separate branch from main `5b4c61c`; no implementation revision, merge or new PR. Publication is recorded after verification. All earlier entries, historical results and teammate logs are preserved.
