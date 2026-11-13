@@ -15,6 +15,7 @@ released zero-shot guesses.
 | `g3_search_im2gps3k.txt` | `geocache/index/g3_search.py`, through `scripts/pace/search.sbatch` | Run on 2026-11-05 on PACE. The search of the whole index for every test photo: time taken, and agreement with G3's released results |
 | `g3_search_yfcc4k.txt` | The same, as changed on 2026-11-09 | Run on 2026-11-10 on PACE. The same, searched 220 deep so the top 20 can be kept three ways (decision-record row 13): as returned, without the photo's own copy, and without any photo by its photographer. Ends with accuracy within 1 to 2,500 km for each |
 | `cutoff_fix_validation_2026-11-09.txt` | `tests/test_agreement_router.py`; before/after runs of `analysis/agreement_router.py` | Regression validation of the cutoff fix. Ten tests pass; checksum-verified replays of both released datasets match the historical report exactly. No new geolocation-performance claim. |
+| `im2gps3k_photographer_split_2026-11-13.json` | `analysis/im2gps3k_split.py` | Written on 2026-11-13. The agreed Im2GPS3k photographer split (decision-record row 12): seed, source checksum, and the photographers in each half with their photo counts. 1,499 and 1,498 photos, 99 photographers each |
 
 ## Headline numbers
 
