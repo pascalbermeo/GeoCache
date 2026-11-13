@@ -350,3 +350,123 @@ GitHub API with an expected-head, non-force ref update, not a local Git push.
 
 This confirmation is appended after those checks; its own commit is available in file history.
 Final ref/tree/content verification is part of this same request, without a recursive log entry.
+
+
+## 2026-11-11 — PB-2026-11-11-03: overlap-report clarification
+
+- **Tasks/date/tool:** T1–T3; November 11 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `d3e3f17e5211d026d337e62e65264c9c14757d3e`; source blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **Implementation contribution:** none. Explains existing code and recommends retaining
+  expected-input calculation/filtering logic, with a separate recommendation to correct
+  misleading absence wording. No wording, source comment, validation or runtime edit is made.
+- **Checks:** target source identity matches the prior review. No tests or experiments rerun;
+  prior controlled evidence is identified as historical.
+- **Records:** append the three personal files only, preserving prior entries and attribution.
+  Pending expected-head/non-force publication on existing main at preparation; no branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; strengths and limits in [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-11-03
+
+Published the three record appends on main in [`7d214da`](https://github.com/pascalbermeo/GeoCache/commit/7d214dae824b5a568754574ad98dacbfc1f02dfe).
+Read-back verified main, exact contents of all three records and a complete tree comparison:
+only the personal records changed, no deletions and all other blobs unchanged. Target source
+remains `2fb8ef4cfba759f2c2999a6cdde173204792044b`. Earlier record prefixes are preserved.
+No branch/PR, implementation edit, test rerun or experiment. Publication used the GitHub API
+with an expected-head, non-force ref update, not a local Git push.
+
+This confirmation is appended after those checks; its own commit is identified by file history.
+Final ref/tree/content verification belongs to the same request without a recursive entry.
+
+
+## 2026-11-11 — PB-2026-11-11-04: reviewed overlap script and accurate subgroup labels
+
+- **Tasks/date/tool:** T1–T3; November 11 America/New_York; ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `8fb5ad2108f4bd1bbe343099f156d24fc42a9cf4`; old source blob `2fb8ef4cfba759f2c2999a6cdde173204792044b`.
+- **AI-modified source incorporated into Pascal's requested work:** analysis/index_test_overlap.py
+  gains the scoped reviewed status and ITO-001/ITO-002 future-validation cues; both subgroup
+  labels now refer to retrieved candidates; matching module/CLI description is corrected.
+  Existing calculations and filtering remain prior work, not newly attributed to Pascal.
+- **Validation behavior:** unchanged. No new input checks, row repair, skipping or parsing fix.
+- **Checks:** source compiles; AST matches after restoring only the docstring/two labels;
+  complete before/after synthetic report output differs only in labels; no-argument CLI help
+  and note-format checks pass. No full benchmark, existing cutoff suite or model/PACE run.
+- **Prepared source blob:** `aa1b9c2138d0edacb86fe6616db76bbf26323c7f`.
+- **Other documentation:** append all three personal records; historical results preserved.
+- **Publication at preparation:** local source edit and prepared record appends, pending
+  expected-head/non-force update on existing main and verification; no new branch/PR.
+- **Draft helpfulness:** T1–T3 each 4/5; per-task strengths/limits in [interactions](../pascal-bermeo.md).
+
+
+### Verified publication for PB-2026-11-11-04
+
+Published on main in [`472cb92`](https://github.com/pascalbermeo/GeoCache/commit/472cb926e05738af7e3e9239c2d555c7b4bba99f).
+Read-back verified main's head and exact contents of the script and all three records.
+Complete tree comparison found exactly those four changed files, no deletions and every
+other blob unchanged. The published source blob
+`aa1b9c2138d0edacb86fe6616db76bbf26323c7f` matches the checked local file.
+Historical outputs and teammate records remain unchanged. Publication used an expected-head,
+non-force GitHub API update on existing main, not a local Git push; no new branch or PR.
+
+This confirmation is appended after those checks to the three personal records only.
+Its own commit is identified by file history; final ref/tree/content verification remains
+part of this same request without a recursive interaction entry.
+
+
+## 2026-11-11 — PB-2026-11-11-05: additive framework draft
+
+- **Task/date/tool:** T1–T6; November 11, America/New_York; ChatGPT Work / Codex,
+  GPT-6-based assistant; exact deployed model/version not exposed.
+- **Baseline:** main `c3ba9c321a7be2e86d945a3e057ccd74a4e0cb47`.
+- **Other branch inspected:** `test-plan-rulings` at
+  `da9ab0b8209ac2e486bab82759baa941a6178710`; Jay's newer search and rulings are
+  documented separately from main and are not attributed to Pascal.
+- **Authorization:** first draft, existing folders, separate review branch; no existing
+  code changes. Documentation/AI-record appends follow the standing instructions.
+- **Review branch:** `draft/framework-components-2026-11-11`, created from the baseline.
+- **Checks:** compilation; 50 passing tests (10 original, 40 new); full synthetic
+  HTTP/array/fold workflow; both ANN CLI sweeps; original blob comparisons; a clean
+  README merge preview against the newer branch. See the validation report.
+- **Limits:** no real G3 inference, real VLM calls, PACE experiments, measured real-data
+  savings or established dataset-level risk guarantee. VLM, confidence assumptions,
+  transfer cutoff, real split manifest and optional development dataset remain open.
+- **Publication at preparation:** local draft and a remote branch at baseline;
+  implementation commit/PR pending. Confirmation is appended after remote verification.
+- **Draft helpfulness:** T1 4/5, T2 3/5, T3 4/5, T4 4/5, T5 4/5, T6 4/5;
+  per-task strengths/limits and Pascal's empty own-word fields are in the transcript.
+
+### AI-generated code incorporated into this requested draft
+
+- `geocache/contracts.py` and `geocache/pipeline.py`: serving contracts and orchestration.
+- `geocache/index/results.py`, `live.py`, `ann.py`: array/metadata binding and filtering,
+  live adapter over existing team G3 functions, HNSW/IVF-PQ building and measurement.
+- `geocache/router/signals.py`, `scoring.py`, `calibration.py`: agreement/additional
+  signals, optional development-only logistic/GEV scoring and fixed-grid risk bounds.
+- `geocache/vlm/client.py`: configurable vLLM-compatible transport and strict failures.
+- `geocache/telemetry/records.py`: JSONL and explicit cost accounting.
+- `analysis/framework_draft.py`, `analysis/ann_benchmark.py`: executable workflows.
+- `tests/test_framework_draft.py`, `tests/test_ann_draft.py`: behavioral/synthetic tests.
+
+These additions are assistance to Pascal's requested work, not evidence of sole authorship
+of the pipeline, assignment of team roles or reattribution of existing G3/search/analysis
+work. External FAISS, numpy, SciPy, vLLM and G3 capabilities remain external/team dependencies.
+No original source file or requirement/configuration file was modified.
+
+[Transcript and task assessments](framework-draft-conversation-2026-11-11.md);
+[guide](../../findings/framework-draft-2026-11-11.md);
+[actual validation](../../../results/framework_draft_validation_2026-11-11.txt).
+
+
+### Verified publication for PB-2026-11-11-05
+
+Published implementation commit [`54645f5`](https://github.com/pascalbermeo/GeoCache/commit/54645f5cdd66002d4c21ca68141f32f4702c470d)
+on `draft/framework-components-2026-11-11`; opened [draft PR #6](https://github.com/pascalbermeo/GeoCache/pull/6) against main.
+GitHub read-back verified the exact content of all 21 changed files and the complete tree.
+Only README and Pascal's three existing records changed; every original code/configuration,
+historical result, submission and teammate-log blob was preserved. There are 17 new files
+and no new repository directories. Main remained at the inspected baseline when the PR opened.
+No merge, real-model run, PACE experiment or performance guarantee was made.
+Publication used an expected-head, non-force GitHub API ref update, not a local Git push.
+
+This confirmation is appended after those checks; its own commit is identified by file
+history. Final branch/PR/tree verification and record maintenance are part of the same request.
