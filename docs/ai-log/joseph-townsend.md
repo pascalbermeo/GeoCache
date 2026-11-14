@@ -2120,6 +2120,18 @@ usage, the three commits, the dry-run checks, and the open gaps: nothing run on 
 
 Claude added this round, committed the log and pushed the branch, which adds the commit to PR #9.
 
+### Round 5
+
+> yes, update the PR description
+
+Claude added `d854548` to the commit list in PR #9's description, leaving the rest unchanged,
+and checked on GitHub that the description listed all four commits and the PR head was `d854548`.
+
+> add the description edit to the log and push
+
+Claude added this round, committed the log and pushed the branch. The PR description's commit
+list stops at `d854548`; this log-only commit is not listed there.
+
 ### Checked and corrected
 
 - **Checked:** `bash -n` on the script. A dry run on the Mac with a stub `common.sh` and a stub
