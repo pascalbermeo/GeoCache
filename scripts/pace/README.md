@@ -66,11 +66,14 @@ now in `results/`, matched both of those and had 99.04% overlap, the difference 
 first 200,000 index vectors and 200 queries, then the full index:
 
 ```
-sbatch --mem=32G -t1:00:00 code/scripts/pace/ann.sbatch hnsw smoke
-sbatch --mem=32G -t1:00:00 code/scripts/pace/ann.sbatch ivfpq smoke
+sbatch --mem=48G -t1:00:00 code/scripts/pace/ann.sbatch hnsw smoke
+sbatch --mem=48G -t1:00:00 code/scripts/pace/ann.sbatch ivfpq smoke
 sbatch code/scripts/pace/ann.sbatch hnsw full
 sbatch --mem=64G code/scripts/pace/ann.sbatch ivfpq full
 ```
+
+The smoke runs need 48 GB, not less: the benchmark loads the whole 38 GB `g3.index` before taking
+the prefix. (Until Nov 13, 2026 this said 32 GB, which would have run out of memory.)
 
 The log ends with `ANN DONE`. Each job writes `ann_<kind>_<mode>_<test>_<jobid>.json` (the
 report) and `.faiss` (the built index) to `~/scratch/geocache/results/ann/`. A full HNSW index

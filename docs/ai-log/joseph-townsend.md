@@ -2043,3 +2043,66 @@ Claude added this entry, committed the three files and pushed the branch.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-13: adversarial review of the ANN sweep job, and the smoke-memory fix
+
+- **Task:** cost, systems and ANN measurements (Task 5 of `docs/findings/remaining-work-2026-11-13.md`)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `ann-sweep-sbatch-2026-11-13` at `77acccd`: `scripts/pace/ann.sbatch`,
+  `analysis/ann_benchmark.py`, `geocache/index/ann.py`, `geocache/contracts.py`,
+  `scripts/pace/common.sh`, `search.sbatch`, `setup.sbatch`, `requirements.txt`, `README.md`,
+  `geocache/index/g3_search.py`, and the previous entry of this log
+
+### Round 1
+
+> generate an adversarial review for scripts/pace/ann.sbatch. critiuqe the inefficiencies and identify any problems with running the script.
+
+Claude read the files above (read only, nothing run on PACE, no faiss on the Mac) and reported:
+
+- **Will fail:** the README's smoke command (`--mem=32G`) runs out of memory, because
+  `ann_benchmark.py` reads the whole 38 GB `g3.index` before taking the 200,000-vector prefix;
+  estimated peak about 42 GB.
+- **Could lose a full run:** results are held until the end, and the 40 GB `.faiss` is written
+  before the JSON report, so a timeout (8 hours is unmeasured) or a failed index write leaves no
+  report; no progress is logged. Each full HNSW job also writes about 40 GB to scratch.
+- **Smaller:** `set -e` comes after `source common.sh` with no `-u`, so a missing `common.sh`
+  gives a misleading STOP; BLAS thread variables were not set.
+- **Inefficiencies:** a built index cannot be reloaded for a new sweep; ANN rows are not saved;
+  IVF-PQ keeps the 8-hour limit and HNSW asks for 128 GB against an estimated 77 GB peak.
+- **Interpretation:** for YFCC4k, recall@20 is on the results as returned (own photo and
+  photographer included), not the photographer-removed top 20 of decision-record row 13;
+  IVF-PQ has no exact re-ranking; `efSearch` 16 is probably raised to k = 20 by faiss (not
+  checked); p95 from 20 samples; no code version or CPU model in the JSON.
+
+The memory figures are arithmetic from the index size; the build-time and faiss-behaviour
+points are estimates or recollection, not measurements.
+
+### Round 2
+
+> apply step1 to the branch and add the changes to the AI log.
+
+Step 1 of the review's suggested order: change the smoke runs to 48 GB and pin the BLAS
+threads. Claude changed two files on `ann-sweep-sbatch-2026-11-13`:
+
+- `scripts/pace/ann.sbatch`: the smoke example now says `--mem=48G`, with the reason; exports
+  `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` from the job's CPU count.
+- `scripts/pace/README.md`: both smoke commands now use `--mem=48G`, with a dated note that
+  32 GB would have run out of memory.
+
+Not changed: `ann_benchmark.py` (Pascal's code; the report-before-index order, saving ANN rows
+and reloading an index are for agreement with him), the full-run memory and time limits, and
+the YFCC4k depth question, which needs a team decision.
+
+### Checked and corrected
+
+- **Checked:** `bash -n` on the script. A dry run on the Mac with a stub `common.sh` and a stub
+  `python` that prints its environment: with `SLURM_CPUS_PER_TASK=7`, the three thread variables
+  reached Python as 7, the smoke arguments were unchanged, and the log ended with `ANN DONE`.
+- **Not checked:** nothing has run on PACE. The 48 GB figure is an estimate (38 GB index plus
+  about 4 GB built), not a measured peak; the smoke report's `process_peak_rss_bytes` will show it.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

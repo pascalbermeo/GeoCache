@@ -10,7 +10,9 @@
 #   sbatch ann.sbatch <hnsw|ivfpq> <smoke|full> [im2gps3k|yfcc4k]
 #
 # smoke: the first 200,000 index vectors (a prefix, not a sample) and 200 queries, to check the job
-#        runs. Submit with less: sbatch --mem=32G -t1:00:00 ann.sbatch hnsw smoke
+#        runs. Submit with less: sbatch --mem=48G -t1:00:00 ann.sbatch hnsw smoke
+#        Smoke still loads the whole 38 GB g3.index before taking the prefix, and builds about
+#        4 GB more, so 32 GB is too little (estimated peak about 42 GB, not yet measured).
 # full:  all 4,122,119 vectors and every test photo.
 #
 # CPU only: the code uses faiss-cpu, so no GPU is requested. Memory for full: the exact index is
@@ -28,6 +30,9 @@ KIND="${1:?usage: sbatch ann.sbatch <hnsw|ivfpq> <smoke|full> [test]}"
 MODE="${2:?usage: sbatch ann.sbatch <hnsw|ivfpq> <smoke|full> [test]}"
 TEST="${3:-im2gps3k}"
 THREADS="${SLURM_CPUS_PER_TASK:-16}"
+# The benchmark sets faiss's own thread count; these keep the BLAS libraries that exact search
+# uses from starting more threads than the job was given.
+export OMP_NUM_THREADS="$THREADS" OPENBLAS_NUM_THREADS="$THREADS" MKL_NUM_THREADS="$THREADS"
 
 INDEX="$DATA/g3/g3.index"
 QUERIES="$OUT/E_g3_${TEST}.npy"  # written by search.sbatch
