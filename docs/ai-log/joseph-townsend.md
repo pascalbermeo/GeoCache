@@ -2147,6 +2147,23 @@ Claude added this round and the correction below, committed the log and pushed t
 was true when written; Round 6 added it. This correction's own commit is not listed in the
 description.
 
+### Round 7
+
+> yes, close the loop in the PR description
+
+Claude replaced the AI-log commits in PR #9's commit list with one line: "The other commits only
+add to `docs/ai-log/joseph-townsend.md`, the AI-use record of this work, and change no other
+file." Only the code commits `77acccd` and `9d8f5c1` are still listed by hash, so later log-only
+commits need no description edit. Its first wording, "change no code or docs", was wrong (the
+log is documentation) and was corrected at once. Claude checked on GitHub that the corrected
+line was there, and in git that `d451f0c`, `d854548`, `71f44e3` and `55b397a` each change only
+this file.
+
+> add the description edit to the log and push
+
+Claude added this round, committed the log and pushed the branch. This commit is covered by the
+description's summary line.
+
 ### Checked and corrected
 
 - **Checked:** `bash -n` on the script. A dry run on the Mac with a stub `common.sh` and a stub
