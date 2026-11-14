@@ -2132,6 +2132,21 @@ and checked on GitHub that the description listed all four commits and the PR he
 Claude added this round, committed the log and pushed the branch. The PR description's commit
 list stops at `d854548`; this log-only commit is not listed there.
 
+### Round 6
+
+> update the PR description with the new commit
+
+Claude added `71f44e3` to the commit list in PR #9's description and checked on GitHub that it
+was listed and the PR head was `71f44e3`.
+
+> add a dated correction to the log and push
+
+Claude added this round and the correction below, committed the log and pushed the branch.
+
+**Correction, 2026-11-13:** Round 5 says `71f44e3` is not listed in PR #9's description. That
+was true when written; Round 6 added it. This correction's own commit is not listed in the
+description.
+
 ### Checked and corrected
 
 - **Checked:** `bash -n` on the script. A dry run on the Mac with a stub `common.sh` and a stub
