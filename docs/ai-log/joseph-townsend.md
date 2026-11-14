@@ -1970,3 +1970,76 @@ version, which the rulings had settled, with confirming rows 11 to 18 with Zixua
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-13: Jay's responsibilities, the ANN idea, and a PACE job for the ANN sweep
+
+- **Task:** cost, systems and ANN measurements (Task 5 of `docs/findings/remaining-work-2026-11-13.md`)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository, `origin/main` at `603f210`, with branch `task1-decisions-2026-11-13`
+  (PR #8, open) read for the roles; Claude's saved memory note on the Task 1 decisions
+
+### Round 1
+
+> This is Jay, reference the task split sheet. What are my responsibilities.
+
+No file called a task split sheet was found. Claude used the roles row of the "Task 1 decisions,
+Nov 13" table in the decision record, on the PR #8 branch, not yet on `main`: Jay owns cost,
+systems and ANN measurements (Task 5), then evaluation (Task 6). It listed both tasks from the
+remaining-work plan, the other members' roles, and the unowned items (slides, demo, finishing
+the report, cleanup).
+
+### Round 2
+
+> what can i do currently with tasks 2, 3, and 4 not completed yet?
+
+Claude read `results/README.md` and listed the `analysis/` scripts. It suggested starting the ANN
+sweeps with `analysis/ann_benchmark.py`, timing the steps other than the VLM at batch sizes 1 to
+64, writing the h\* cost model with the VLM time as an input, and building the evaluation
+pipeline on the released files, labelled as illustration. It listed what must wait for Tasks
+2 to 4.
+
+### Round 3
+
+> I"m not too knowledgable in the ANN routing idea. what is this about? what does it accomplish? what should I hope to see?
+
+Claude explained that ANN speeds up the search step, not the router; that GeoCache saves only
+when the hit rate exceeds h\* = (search + router) / VLM; how HNSW (`efSearch`) and IVF-PQ
+(`nprobe`) trade recall for speed; and what a good result looks like: milliseconds per photo at
+high recall, with the first result and agreement score unchanged. The thresholds it gave
+(recall@20 of 0.95 or more, about 99% top-1 agreement) are suggestions, not team decisions.
+
+### Round 4
+
+> draft the sbatch job for the ANN sweep
+
+Claude made branch `ann-sweep-sbatch-2026-11-13` from `origin/main` (`603f210`) and wrote
+`scripts/pace/ann.sbatch`: `sbatch ann.sbatch <hnsw|ivfpq> <smoke|full> [test]`, CPU only,
+16 CPUs, 128 GB, 8 hours, running `analysis/ann_benchmark.py` unchanged on `g3.index` with the
+saved test-photo embeddings `E_g3_<test>.npy` as queries. Smoke runs use the first 200,000
+vectors and 200 queries. It added a row and an "ANN sweep" section to `scripts/pace/README.md`.
+
+### Round 5
+
+> yes, add the log entry and commit and push
+
+Claude added this entry, committed the three files and pushed the branch.
+
+### Checked and corrected
+
+- **Checked:** `bash -n` on the script; the three Python files it runs parse under Python 3.9.
+  A dry run on a Mac, in a scratch environment with faiss-cpu 1.13.0 (the version PACE pins), on a
+  fake flat index of 210,000 random 96-dimension vectors: the HNSW and IVF-PQ smoke runs finished
+  and wrote reports, and missing inputs or a bad mode stop with a message. The first dry run failed
+  because of how the test environment was mocked, not because of the script. Recall on random
+  vectors is not meaningful.
+- **Not checked:** nothing has run on PACE. Memory (128 GB) and time (8 hours) for the full
+  index are estimates; build time on 4,122,119 vectors of 2,304 dimensions is unmeasured.
+- **Gap:** `ann_benchmark.py` does not save the ANN search results, so the reports cannot show
+  whether ANN changes the first result or the agreement score. Not changed, because it is
+  Pascal's code.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
