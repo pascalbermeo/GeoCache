@@ -2093,6 +2093,20 @@ Not changed: `ann_benchmark.py` (Pascal's code; the report-before-index order, s
 and reloading an index are for agreement with him), the full-run memory and time limits, and
 the YFCC4k depth question, which needs a team decision.
 
+Claude committed the three files as `9d8f5c1` in its own worktree and fast-forwarded the branch
+in the main checkout, which had only untracked files. It did not push.
+
+### Round 3
+
+> push it
+
+Claude pushed the branch: `origin/ann-sweep-sbatch-2026-11-13` went from `77acccd` to `9d8f5c1`,
+confirmed by fetching. It noted that this entry did not yet record the commit or the push.
+
+> yes, add round 3 and push
+
+Claude added this round and the commit note above, committed the log, and pushed the branch.
+
 ### Checked and corrected
 
 - **Checked:** `bash -n` on the script. A dry run on the Mac with a stub `common.sh` and a stub
