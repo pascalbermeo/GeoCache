@@ -8,6 +8,7 @@ access to [`Jia-py/MP16-Pro`](https://huggingface.co/datasets/Jia-py/MP16-Pro).
 | `setup.sbatch` | Installs Python 3.9, the packages in `requirements.txt` and G3's code | 4 CPUs, 8 GB, up to 1 hour |
 | `download.sbatch` | Fetches about 44 GB and checks it against `checksums.sha256` | 4 CPUs, 8 GB, up to 6 hours |
 | `search.sbatch <test>` | Embeds the test photos, searches `g3.index` and compares with G3's released results | 1 GPU, 16 CPUs, 64 GB, up to 4 hours |
+| `ann.sbatch <hnsw\|ivfpq> <smoke\|full> [test]` | Builds an HNSW or IVF-PQ index from `g3.index` and measures recall and latency against exact search | 16 CPUs, no GPU, 128 GB, up to 8 hours |
 
 ## Steps
 
@@ -57,6 +58,34 @@ One line of that report compares the search with G3's released results. The firs
 found the same first result for 99.13% (Im2GPS3k) and 99.47% (YFCC4k) of photos, and 99.4% top-20
 overlap. Exact order is lower, 40.64% and 38.34%, for a reason not yet found. The Nov 10 YFCC4k run,
 now in `results/`, matched both of those and had 99.04% overlap, the difference being at ranks 18 to 20.
+
+## ANN sweep
+
+`ann.sbatch` runs `analysis/ann_benchmark.py`. The queries are the test-photo embeddings
+`E_g3_<test>.npy` that `search.sbatch` saved, so run that first. Start with a smoke run on the
+first 200,000 index vectors and 200 queries, then the full index:
+
+```
+sbatch --mem=48G -t1:00:00 code/scripts/pace/ann.sbatch hnsw smoke
+sbatch --mem=48G -t1:00:00 code/scripts/pace/ann.sbatch ivfpq smoke
+sbatch code/scripts/pace/ann.sbatch hnsw full
+sbatch --mem=64G code/scripts/pace/ann.sbatch ivfpq full
+```
+
+The smoke runs need 48 GB, not less: the benchmark loads the whole 38 GB `g3.index` before taking
+the prefix. (Until Nov 13, 2026 this said 32 GB, which would have run out of memory.)
+
+The log ends with `ANN DONE`. Each job writes `ann_<kind>_<mode>_<test>_<jobid>.json` (the
+report) and `.faiss` (the built index) to `~/scratch/geocache/results/ann/`. A full HNSW index
+is about 40 GB, so delete the `.faiss` files you no longer need, and copy the `.json` reports
+into `results/` in git. Settings can be changed with environment variables, for example
+`SEARCH_VALUES="32 64 128" HNSW_M=16 sbatch ...`; the defaults are at the top of the script.
+
+The report gives recall@20 against exact search, and the batch and single-photo search times,
+for each `efSearch` (HNSW) or `nprobe` (IVF-PQ). It does not save the ANN search results, so it
+cannot yet show whether ANN changes the first result or the agreement score. Neither the full-index
+build time nor its memory has been measured. Drafted Nov 13, 2026 and run only on a small fake
+index on a Mac.
 
 ## If a job stops
 

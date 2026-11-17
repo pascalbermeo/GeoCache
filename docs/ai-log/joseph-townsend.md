@@ -1971,117 +1971,206 @@ version, which the rulings had settled, with confirming rows 11 to 18 with Zixua
 - **Critique:**
 - **Learning rating, 1–5:**
 
-# 2026-11-13: Task 1 of the remaining-work plan, decided with the team present
+## 2026-11-13: Jay's responsibilities, the ANN idea, and a PACE job for the ANN sweep
 
-- **Task:** settling the open decisions in Task 1 of `docs/findings/remaining-work-2026-11-13.md`
-  (decision record and project management)
-- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>.
-  One side question ran in a forked conversation (`/btw`) of the same session.
-- **Context:** the remaining-work overview, the decision record, Pascal's framework draft guide
-  and his Nov 13 project review, the proposal (p3, roles), `analysis/agreement_router.py`,
-  `geocache/router/calibration.py`, `geocache/index/results.py`, `data/im2gps3k.csv`,
-  `data/g3/im2gps3k_places365.csv`, GitHub (PR #5 and `main`), and Claude's saved memory notes.
-  Inspected `test-plan-rulings` at `81c4f75`; the changes were made on a new branch off `main` at
-  `603f210`.
-
-Jay stated at the start that all three members were present for the decisions. Answers to
-multiple-choice questions were entered through this session; they are recorded as the choices
-selected, not as typed prompts.
+- **Task:** cost, systems and ANN measurements (Task 5 of `docs/findings/remaining-work-2026-11-13.md`)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository, `origin/main` at `603f210`, with branch `task1-decisions-2026-11-13`
+  (PR #8, open) read for the roles; Claude's saved memory note on the Task 1 decisions
 
 ### Round 1
 
-> reference the overview document, the team is all present for future decisions in this session. Begin task #1
+> This is Jay, reference the task split sheet. What are my responsibilities.
 
-Claude read the overview, the decision record, Pascal's draft guide and the AI-log rules, found a
-new branch with Pascal's project review on GitHub, and checked PR #5 (then shown as open and
-mergeable). To give the team numbers for the error limit, it ran Pascal's `calibrate` and
-`photographer_folds` over GeoRanker's released Im2GPS3k file with a throwaway script, for five
-(α, δ) settings, using the example seed `draft-2026-11-11`. At α = 0.10 and 95% the index answered
-17.6% of photos held out by photographer, 4.6% of them wrong, with 34.73% accuracy within 25 km
-against 33.90% for always-VLM. α = 0.15 answered 25.0%, α = 0.20 29.4%, and α = 0.05 none. It
-then asked four multiple-choice questions. The team chose **"Agrees to all 8 rows"** for Zixuan
-and asked to clarify the other three.
+No file called a task split sheet was found. Claude used the roles row of the "Task 1 decisions,
+Nov 13" table in the decision record, on the PR #8 branch, not yet on `main`: Jay owns cost,
+systems and ANN measurements (Task 5), then evaluation (Task 6). It listed both tasks from the
+remaining-work plan, the other members' roles, and the unowned items (slides, demo, finishing
+the report, cleanup).
 
 ### Round 2
 
-> go with an index error of a 0.1
+> what can i do currently with tasks 2, 3, and 4 not completed yet?
 
-Claude recorded α = 0.10 and asked three simpler questions. Selected: **95% confidence**,
-**one YFCC4k cutoff tuned on all 2,997 Im2GPS3k photos**, and **Qwen2.5-VL-7B on PACE**. A
-second set of four questions (roles, split method, PR #5, instructor) was sent back for
-clarification.
+Claude read `results/README.md` and listed the `analysis/` scripts. It suggested starting the ANN
+sweeps with `analysis/ann_benchmark.py`, timing the steps other than the VLM at batch sizes 1 to
+64, writing the h\* cost model with the VLM time as an input, and building the evaluation
+pipeline on the released files, labelled as illustration. It listed what must wait for Tasks
+2 to 4.
 
-### Round 3 (side conversation)
+### Round 3
 
-> /btw evaluate this split for me: zixuan: router & vlm, pascal: end to end testing, jay: cost analysis, eval, and deliverables
+> I"m not too knowledgable in the ANN routing idea. what is this about? what does it accomplish? what should I hope to see?
 
-A forked copy of the session evaluated the split against the overview's estimates: about 6 to 11
-days for Zixuan, 3 to 6 for Pascal and 14 to 21 for Jay. It suggested moving work so each had a
-similar load. The fork's later rounds are not visible to this session and are not quoted here.
-Its last report described the final split as Zixuan on VLM then router, Pascal on end-to-end
-runs, debugging and starting the report, and Jay on cost, systems and ANN measurements then
-evaluation, with slides, demo, finishing the report and cleanup unassigned. The main session
-relayed these reports and did not record the split until Jay confirmed it.
+Claude explained that ANN speeds up the search step, not the router; that GeoCache saves only
+when the hit rate exceeds h\* = (search + router) / VLM; how HNSW (`efSearch`) and IVF-PQ
+(`nprobe`) trade recall for speed; and what a good result looks like: milliseconds per photo at
+high recall, with the first result and agreement score unchanged. The thresholds it gave
+(recall@20 of 0.95 or more, about 99% top-1 agreement) are suggestions, not team decisions.
 
 ### Round 4
 
-> I confirmed the split in the fork, what is the split you have currently
+> draft the sbatch job for the ANN sweep
 
-Claude listed the split as above and said which work had no owner.
+Claude made branch `ann-sweep-sbatch-2026-11-13` from `origin/main` (`603f210`) and wrote
+`scripts/pace/ann.sbatch`: `sbatch ann.sbatch <hnsw|ivfpq> <smoke|full> [test]`, CPU only,
+16 CPUs, 128 GB, 8 hours, running `analysis/ann_benchmark.py` unchanged on `g3.index` with the
+saved test-photo embeddings `E_g3_<test>.npy` as queries. Smoke runs use the first 200,000
+vectors and 200 queries. It added a row and an "ANN sweep" section to `scripts/pace/README.md`.
 
 ### Round 5
 
-> what is the photographer slpit?
+> yes, add the log entry and commit and push
 
-Claude explained row 12's split and the two ways to make it: Pascal's `photographer_folds` with a
-fixed seed, which his crossfit step reproduces, or Jay's Oct 13 alternating method from
-`agreement_router.py`, which crossfit does not use.
-
-### Round 6
-
-> use pascal's method
-
-Claude ran the split with the seed `im2gps3k-split-2026-11-13` on G3's query file, without
-saving: 1,499 photos and 99 photographers in one half, 1,498 and 99 in the other.
-
-### Round 7
-
-> double check the progress on pr#5. this should be merged already
-
-Claude checked GitHub. Pascal merged PR #5 on Nov 13 at 10:06 EST (`0ebcca0`), and his review as
-PR #7 (`603f210`). Claude's earlier statement that #5 "can be merged" was out of date by then.
-
-### Round 8
-
-> the instructor has not been notified of the scope change, but an email is not expected. Put today's progress into both mine and pascal's AI log. Ensure the guideliens for each are followed. Then create a separate branch for today's progress and submit a pr.
-
-In a separate worktree, on the branch `task1-decisions-2026-11-13` off `main` at `603f210`,
-Claude:
-
-- added `analysis/im2gps3k_split.py` and wrote `results/im2gps3k_photographer_split_2026-11-13.json`;
-- added the section "Task 1 decisions, Nov 13" to the decision record, with a dated note at the
-  top, and ticked off six of the nine open items;
-- updated the status in `README.md` and added a row to `results/README.md`;
-- committed the remaining-work overview, with an update on Task 1;
-- added this entry and a pointer entry in Pascal's records;
-- ran the regression tests (45 OK, 1 skipped: the ANN module, as FAISS is not installed on this Mac), committed, pushed and opened a pull request.
-
-The commit and PR details are in Claude's reply for this session, not repeated here.
+Claude added this entry, committed the three files and pushed the branch.
 
 ### Checked and corrected
 
-- **The committed split matches crossfit.** The JSON was checked against a fresh call of
-  `photographer_folds` with the same seed: no photo in the wrong half, and no photographer in both.
-  The source file's checksum matches `data/README.md`.
-- **The α figures are an illustration.** They come from released files (G3's search and
-  GeoRanker's VLM guesses), not team runs, and they used the seed `draft-2026-11-11`, not the
-  agreed one. The cutoffs could differ with the team's own VLM and search.
-- **PR #5.** Claude said in Round 1 that it could be merged. Pascal had merged it later that
-  morning; Jay caught this in Round 7.
-- **Who decided.** The decisions were entered through Jay's session, with the team present by
-  Jay's account. Zixuan and Pascal have not confirmed them in their own logs.
-- **Not done:** Hugging Face access for Pascal and Zixuan, owners for slides, demo, report and
-  cleanup, and the Claude Docs copy of the decision record.
+- **Checked:** `bash -n` on the script; the three Python files it runs parse under Python 3.9.
+  A dry run on a Mac, in a scratch environment with faiss-cpu 1.13.0 (the version PACE pins), on a
+  fake flat index of 210,000 random 96-dimension vectors: the HNSW and IVF-PQ smoke runs finished
+  and wrote reports, and missing inputs or a bad mode stop with a message. The first dry run failed
+  because of how the test environment was mocked, not because of the script. Recall on random
+  vectors is not meaningful.
+- **Not checked:** nothing has run on PACE. Memory (128 GB) and time (8 hours) for the full
+  index are estimates; build time on 4,122,119 vectors of 2,304 dimensions is unmeasured.
+- **Gap:** `ann_benchmark.py` does not save the ANN search results, so the reports cannot show
+  whether ANN changes the first result or the agreement score. Not changed, because it is
+  Pascal's code.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-13: adversarial review of the ANN sweep job, and the smoke-memory fix
+
+- **Task:** cost, systems and ANN measurements (Task 5 of `docs/findings/remaining-work-2026-11-13.md`)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `ann-sweep-sbatch-2026-11-13` at `77acccd`: `scripts/pace/ann.sbatch`,
+  `analysis/ann_benchmark.py`, `geocache/index/ann.py`, `geocache/contracts.py`,
+  `scripts/pace/common.sh`, `search.sbatch`, `setup.sbatch`, `requirements.txt`, `README.md`,
+  `geocache/index/g3_search.py`, and the previous entry of this log
+
+### Round 1
+
+> generate an adversarial review for scripts/pace/ann.sbatch. critiuqe the inefficiencies and identify any problems with running the script.
+
+Claude read the files above (read only, nothing run on PACE, no faiss on the Mac) and reported:
+
+- **Will fail:** the README's smoke command (`--mem=32G`) runs out of memory, because
+  `ann_benchmark.py` reads the whole 38 GB `g3.index` before taking the 200,000-vector prefix;
+  estimated peak about 42 GB.
+- **Could lose a full run:** results are held until the end, and the 40 GB `.faiss` is written
+  before the JSON report, so a timeout (8 hours is unmeasured) or a failed index write leaves no
+  report; no progress is logged. Each full HNSW job also writes about 40 GB to scratch.
+- **Smaller:** `set -e` comes after `source common.sh` with no `-u`, so a missing `common.sh`
+  gives a misleading STOP; BLAS thread variables were not set.
+- **Inefficiencies:** a built index cannot be reloaded for a new sweep; ANN rows are not saved;
+  IVF-PQ keeps the 8-hour limit and HNSW asks for 128 GB against an estimated 77 GB peak.
+- **Interpretation:** for YFCC4k, recall@20 is on the results as returned (own photo and
+  photographer included), not the photographer-removed top 20 of decision-record row 13;
+  IVF-PQ has no exact re-ranking; `efSearch` 16 is probably raised to k = 20 by faiss (not
+  checked); p95 from 20 samples; no code version or CPU model in the JSON.
+
+The memory figures are arithmetic from the index size; the build-time and faiss-behaviour
+points are estimates or recollection, not measurements.
+
+### Round 2
+
+> apply step1 to the branch and add the changes to the AI log.
+
+Step 1 of the review's suggested order: change the smoke runs to 48 GB and pin the BLAS
+threads. Claude changed two files on `ann-sweep-sbatch-2026-11-13`:
+
+- `scripts/pace/ann.sbatch`: the smoke example now says `--mem=48G`, with the reason; exports
+  `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS` and `MKL_NUM_THREADS` from the job's CPU count.
+- `scripts/pace/README.md`: both smoke commands now use `--mem=48G`, with a dated note that
+  32 GB would have run out of memory.
+
+Not changed: `ann_benchmark.py` (Pascal's code; the report-before-index order, saving ANN rows
+and reloading an index are for agreement with him), the full-run memory and time limits, and
+the YFCC4k depth question, which needs a team decision.
+
+Claude committed the three files as `9d8f5c1` in its own worktree and fast-forwarded the branch
+in the main checkout, which had only untracked files. It did not push.
+
+### Round 3
+
+> push it
+
+Claude pushed the branch: `origin/ann-sweep-sbatch-2026-11-13` went from `77acccd` to `9d8f5c1`,
+confirmed by fetching. It noted that this entry did not yet record the commit or the push.
+
+> yes, add round 3 and push
+
+Claude added this round and the commit note above, committed the log, and pushed the branch.
+
+### Round 4
+
+> open a PR for the branch
+
+Claude opened PR #9, <https://github.com/pascalbermeo/GeoCache/pull/9>, from
+`ann-sweep-sbatch-2026-11-13` into `main`, with no reviewers or labels. The description gives the
+usage, the three commits, the dry-run checks, and the open gaps: nothing run on PACE, the
+`ann_benchmark.py` changes left to Pascal, and the YFCC4k recall question for the team.
+
+> yes, add the round and push
+
+Claude added this round, committed the log and pushed the branch, which adds the commit to PR #9.
+
+### Round 5
+
+> yes, update the PR description
+
+Claude added `d854548` to the commit list in PR #9's description, leaving the rest unchanged,
+and checked on GitHub that the description listed all four commits and the PR head was `d854548`.
+
+> add the description edit to the log and push
+
+Claude added this round, committed the log and pushed the branch. The PR description's commit
+list stops at `d854548`; this log-only commit is not listed there.
+
+### Round 6
+
+> update the PR description with the new commit
+
+Claude added `71f44e3` to the commit list in PR #9's description and checked on GitHub that it
+was listed and the PR head was `71f44e3`.
+
+> add a dated correction to the log and push
+
+Claude added this round and the correction below, committed the log and pushed the branch.
+
+**Correction, 2026-11-13:** Round 5 says `71f44e3` is not listed in PR #9's description. That
+was true when written; Round 6 added it. This correction's own commit is not listed in the
+description.
+
+### Round 7
+
+> yes, close the loop in the PR description
+
+Claude replaced the AI-log commits in PR #9's commit list with one line: "The other commits only
+add to `docs/ai-log/joseph-townsend.md`, the AI-use record of this work, and change no other
+file." Only the code commits `77acccd` and `9d8f5c1` are still listed by hash, so later log-only
+commits need no description edit. Its first wording, "change no code or docs", was wrong (the
+log is documentation) and was corrected at once. Claude checked on GitHub that the corrected
+line was there, and in git that `d451f0c`, `d854548`, `71f44e3` and `55b397a` each change only
+this file.
+
+> add the description edit to the log and push
+
+Claude added this round, committed the log and pushed the branch. This commit is covered by the
+description's summary line.
+
+### Checked and corrected
+
+- **Checked:** `bash -n` on the script. A dry run on the Mac with a stub `common.sh` and a stub
+  `python` that prints its environment: with `SLURM_CPUS_PER_TASK=7`, the three thread variables
+  reached Python as 7, the smoke arguments were unchanged, and the log ended with `ANN DONE`.
+- **Not checked:** nothing has run on PACE. The 48 GB figure is an estimate (38 GB index plus
+  about 4 GB built), not a measured peak; the smoke report's `process_peak_rss_bytes` will show it.
 
 ### In your own words (not written by the AI)
 
