@@ -14,6 +14,13 @@ respective snapshots. Source: [Pascal's Nov 9 working session](../ai-log/pascal-
 and the date of Pascal's agreement was not supplied. Zixuan's agreement to rows 11 to 18 is not
 recorded. Source: [Joseph's AI log, Nov 11 to 13](../ai-log/joseph-townsend.md).
 
+**Update recorded Nov 13, 2026, later the same day:** with all three members present, Jay
+reported in one Claude Code session that Zixuan agrees to rows 11 to 18, and the team settled the
+YFCC4k cutoff, the error limit and confidence level, the VLM, the role split and the photographer
+split. The instructor has not been told about the scope change; the team does not expect to send
+an email. See [Task 1 decisions, Nov 13](#task-1-decisions-nov-13). The earlier Nov 13 note above
+is kept as written. Source: [Joseph's AI log, Nov 13 Task 1 entry](../ai-log/joseph-townsend.md).
+
 > **Snapshot.** Exported on 2026-10-13 from the decision record in Claude Docs (revision 48), then
 > updated by hand on 2026-11-03 with the same edits made to that document. AI use:
 > drafted with Claude (Opus 5.5). It cites files in the course-notes folder `courses/CS-6220/project/`.
@@ -24,7 +31,7 @@ recorded. Source: [Joseph's AI log, Nov 11 to 13](../ai-log/joseph-townsend.md).
 > to 16 were added to this copy only; the Claude Docs document does not have them yet. Nor does it
 > have the Nov 13 update on who agreed.
 
-GeoCache has a submitted proposal, a settled data and test plan, and a search of G3's index that reproduces G3's released results. The router, the VLM step and telemetry are not built. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Jay confirmed these on Nov 7 and Pascal on Nov 9. Jay ruled on the test plan, rows 12 to 16, between Nov 7 and Nov 10, and Pascal has agreed to those rulings. Zixuan's agreement to any of rows 11 to 18 is not recorded. The demo slides are due Nov 30, 2026.
+GeoCache has a submitted proposal, a settled data and test plan, and a search of G3's index that reproduces G3's released results. The router, the VLM step and telemetry are not built. The Oct 2 proposal settled the design. On Nov 3, Jay replaced Google Landmarks v2 with MP16-Pro and G3's ready-built index, and deferred the embedding agent and the encoder comparison. Jay confirmed these on Nov 7 and Pascal on Nov 9. Jay ruled on the test plan, rows 12 to 16, between Nov 7 and Nov 10, and Pascal has agreed to those rulings. Zixuan agreed to rows 11 to 18 on Nov 13, when the team also settled the cutoff settings, the VLM and the roles. The demo slides are due Nov 30, 2026.
 
 Each row of the decision log carries a status the team can change when it rules.
 
@@ -53,7 +60,7 @@ All eighteen decisions are settled.
 | 17 | Use G3's ready-built index and G3's own search model as the only encoder | Decided | Nov 3 |
 | 18 | Defer the embedding agent and the encoder comparison, and add them back only if time allows | Decided | Nov 3 |
 
-Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18. Jay confirmed all three on Nov 7, and Pascal on Nov 9. Jay ruled on rows 12 to 16 between Nov 7 and Nov 10, and Pascal has agreed to them; Jay reported this on Nov 13, and the date of Pascal's agreement was not supplied. Zixuan's agreement to rows 11 to 18 is not recorded. The rulings are in the last section before the open decisions.
+Rows 1 to 8 are in the proposal submitted on Oct 2. Rows 9 and 10 are the working rules for the data step: row 9 follows the instructor's Oct 8 advice, and row 10 the need for the Oct 15 presentation to cover all four sectors. Rows 11 to 16 come from the Oct 12 and Oct 13 dataset reviews. Jay adopted row 11 on Nov 3 and added rows 17 and 18. Jay confirmed all three on Nov 7, and Pascal on Nov 9. Jay ruled on rows 12 to 16 between Nov 7 and Nov 10, and Pascal has agreed to them; Jay reported this on Nov 13, and the date of Pascal's agreement was not supplied. Zixuan agreed to rows 11 to 18 on Nov 13. The rulings and the Nov 13 decisions are in the last two sections before the open decisions.
 
 ## How the design was decided (rows 1 to 8)
 
@@ -197,19 +204,56 @@ The check filtered the released top 20, so 17.00% is slightly low: for 48 photos
 
 **Row 15, interpretation.** Conformal risk control needs a loss that only falls as the cutoff rises, and the share of index answers that are wrong need not. That \[25\]'s method bounds that share is a reading of the two papers, not yet checked by whoever owns calibration. `analysis/agreement_router.py` picks the cutoff from the plain error rate on the tuning photos, with no confidence margin. A cutoff set with a margin answers at most as many photos from the index as its 26.4%, and likely fewer.
 
+## Task 1 decisions, Nov 13
+
+Task 1 of `docs/findings/remaining-work-2026-11-13.md`. Jay put these questions to the team in a
+Claude Code session on Nov 13 and stated that all three members were present for the decisions.
+The answers were entered through Jay's session; the session record is in
+[Joseph's AI log](../ai-log/joseph-townsend.md), with a pointer entry in
+[Pascal's](../ai-log/pascal-bermeo.md).
+
+| Item | Decision | What it means for the build |
+| --- | --- | --- |
+| Rows 11 to 18 | Zixuan agrees to all eight rows | All three members have now agreed to rows 11 to 18 |
+| Row 15, error limit | α = 0.10: at most 10% of the photos answered from the index may be more than 25 km off | The `--alpha 0.10 --error-km 25` settings of Pascal's `crossfit` and `calibrate` commands |
+| Row 15, confidence level | 95% (δ = 0.05) | `--delta 0.05`. Crossfit gives each fold δ/2 and corrects for the 10 cutoffs tried |
+| Row 13, YFCC4k cutoff | One cutoff tuned on all 2,997 Im2GPS3k photos, used unchanged on YFCC4k | Pascal's `calibrate` command on all of Im2GPS3k. YFCC4k results are a transfer test with no guarantee |
+| Row 12, photographer split | Pascal's `photographer_folds` with the seed `im2gps3k-split-2026-11-13`, fixed before any real run and not to be changed | Committed in `results/im2gps3k_photographer_split_2026-11-13.json`, written by `analysis/im2gps3k_split.py`: 1,499 photos and 99 photographers in half 0, 1,498 and 99 in half 1, no photographer in both. Crossfit with the same seed on the same 2,997 photos assigns every photo to the same half (checked Nov 13) |
+| VLM and compute | Qwen2.5-VL-7B, served with vLLM on PACE ICE | Pascal's client needs the exact served model ID. Serve it in an environment separate from G3's |
+| Roles | Zixuan: VLM baseline, then router calibration. Pascal: end-to-end runs, debugging, and starting the report. Jay: cost, systems and ANN measurements, then evaluation | Agreed in a side conversation of Jay's session; Jay confirmed it in the main session. Slides (Nov 30), the demo (Dec 3), finishing the report and repository cleanup have no owner yet |
+| Instructor | Not told about the scope change. The team does not expect to send an email | Recorded as a fact, not an open task |
+
+PR #5, listed in Task 1, was merged by Pascal on Nov 13 (`0ebcca0`) before these decisions.
+
+**What the α choice is expected to give, an illustration only.** Worked out in the session from
+GeoRanker's released Im2GPS3k files (G3's search and the released VLM guesses, not team runs) with
+Pascal's `calibrate`, and a different seed from the one agreed: at α = 0.10 and 95%, both folds
+chose cutoff 8 and the index answered 17.6% of photos, with 4.6% of those wrong. Accuracy within
+25 km was 34.73%, against 33.90% for always-VLM. One cutoff on all 2,997 photos was 7, answering
+20.7%. α = 0.15 would answer about 25%, and α = 0.05 qualifies no cutoff. A hit rate near 18%
+means GeoCache saves only if h\* turns out lower than that.
+
+**Checks still owed under row 15.** The decided bound assumes photos are independent. Photos by one
+photographer are not, so Pascal's code reports `guarantee_established=false` (framework draft,
+"Scoring and calibration choices"). Whoever owns calibration, now Zixuan, should still check that
+the method gives the bound row 15 asks for.
+
 ## Open decisions
 
-Nine questions are open. The first four follow from the rulings.
+Five questions are open. On Nov 13 the team settled six of the nine listed before; three of
+those are still open, and two new items were added. See the section above.
 
-- [ ] Confirm rows 11 to 18 with Zixuan, and tell the instructor about rows 11, 17 and 18, if not done. Jay and Pascal have agreed to all eight rows. Rows 11, 17 and 18 together change the proposal's Resources table (p3), drop Objective 3 and drop one novelty claim. Whether the instructor has been told is not recorded.
-- [ ] Commit the list of photographers in each Im2GPS3k half (row 12).
-- [ ] Confirm which Im2GPS3k cutoff YFCC4k uses (row 13). It is taken to be one cutoff tuned on all 2,997 photos, not either fold's. Not yet confirmed.
-- [ ] Choose the confidence level for row 15's guarantee, and have whoever owns calibration check that \[25\]'s method gives the bound row 15 asks for.
-- [ ] Confirm the VLM and the compute. The proposal's example is Qwen2.5-VL-7B on PACE ICE, and the AI documentation says the team had confirmed neither. PACE ICE gives each person 30 GB of home and 300 GB of scratch storage (checked with pace-quota on Nov 4), and a GPU compute node reached Hugging Face in a test on Nov 5. The 40 GB index fits; scratch is not shared between members.
+- [x] ~~Confirm rows 11 to 18 with Zixuan, and tell the instructor.~~ Zixuan agreed on Nov 13. The instructor has not been told, and the team does not expect to send an email.
+- [x] ~~Commit the list of photographers in each Im2GPS3k half (row 12).~~ Committed Nov 13.
+- [x] ~~Confirm which Im2GPS3k cutoff YFCC4k uses (row 13).~~ One cutoff tuned on all 2,997 photos.
+- [x] ~~Choose the confidence level for row 15's guarantee.~~ 95%, with α = 0.10. The check of \[25\]'s method is still owed by the calibration owner.
+- [x] ~~Confirm the VLM and the compute.~~ Qwen2.5-VL-7B with vLLM on PACE ICE. PACE ICE gives each person 30 GB of home and 300 GB of scratch storage (checked with pace-quota on Nov 4); scratch is not shared between members.
+- [x] ~~Name an owner for each role.~~ Split recorded above; see the next item.
+- [ ] Name owners for slides (Nov 30), the demo (Dec 3), finishing the report, and repository cleanup.
 - [ ] Get Pascal and Zixuan access to `Jia-py/MP16-Pro` on Hugging Face. Jay has access. It is gated with automatic approval, and the ready-built index is unusable without its metadata file.
-- [ ] Name an owner for each role. The proposal lists four roles (p3) for three members, and no file records who holds which.
 - [ ] Settle two points in the Oct 8 meeting notes: the dataset written as "gcore/ccore", and which of VLM and router comes first in the right/wrong box.
 - [ ] Agree how work is split between the team repository and the project notes folder.
+- [ ] Bring the Claude Docs copy of this record up to date. It lacks the Nov 10 rulings and both Nov 13 updates.
 
 **Historical status captured Nov 3 (superseded for repository/search status by the Nov 5 reports and current README):**
 The proposal's tasks for the weeks of Oct 5 to Oct 26 were not recorded as done, including the environment, the always-VLM baseline on 500 images, the first index of 100k images and the oracle-gap test. The team repository, `pascalbermeo/GeoCache`, has one commit on main, a README from Oct 8, and PR #1 open without review since Oct 14. Work kept elsewhere by teammates is not visible in these files.

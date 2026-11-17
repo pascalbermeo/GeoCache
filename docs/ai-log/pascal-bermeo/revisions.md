@@ -728,3 +728,21 @@ Five documentation files are prepared on a separate branch from main `5b4c61c`; 
 Published review/transcript and three record updates in [`cae61f5`](https://github.com/pascalbermeo/GeoCache/commit/cae61f5ea0cc37e8b842af5f1c130a1eeca85bb5) on `docs/project-review-2026-11-13`.
 GitHub read-back verified exact contents of all five intended files and the complete tree: exactly five changed/added documentation files, no deletions, every other tracked blob unchanged. Both inspected source branches still matched their pinned heads: main `5b4c61cd9c675481fd1294fa297c97f0d9ed741c`, test-plan-rulings `81c4f75365a2124dbfe9b822978ae3cd2f0c5314`.
 Publication used an expected-head, non-force GitHub API update. No implementation source/config/test changes, merge, PR creation/comment or message to teammates. This confirmation is appended to the three linked personal records only; its commit is identifiable in file history. Final ref/tree/content verification is part of this same request.
+
+## 2026-11-13 — PB-2026-11-13-02: Task 1 decisions recorded (Jay's session)
+
+Previous recorded state: the decision record listed nine open decisions, including the YFCC4k
+cutoff, the confidence level, the VLM, role owners, Zixuan's agreement and the photographer split.
+New state: those are recorded as decided on Nov 13 (section "Task 1 decisions, Nov 13"), with a
+committed split made by Pascal's `photographer_folds` and seed `im2gps3k-split-2026-11-13`.
+Pascal's role is recorded as end-to-end runs, debugging and starting the report.
+
+Affected files, all on branch `task1-decisions-2026-11-13` from `main` at `603f210`: decision
+record, `README.md`, `results/README.md`, `docs/findings/remaining-work-2026-11-13.md`,
+`analysis/im2gps3k_split.py`, the split JSON, Joseph's log, and Pascal's three records (this
+entry and its two links). No behavior of existing code changed. These are Jay's session's changes;
+Pascal did not author or review them.
+
+Checks: split cross-checked against `photographer_folds` (0 mismatches); source CSV checksum
+matches `data/README.md`; `python3 -m unittest discover -s tests`: 45 tests OK, 1 skipped (the ANN test module, FAISS not installed on this Mac). Limits: no real
+run of crossfit, VLM or PACE. Publication is through a PR for team review, not a merge.
