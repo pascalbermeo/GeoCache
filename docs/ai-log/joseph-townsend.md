@@ -1970,3 +1970,121 @@ version, which the rulings had settled, with confirming rows 11 to 18 with Zixua
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+# 2026-11-13: Task 1 of the remaining-work plan, decided with the team present
+
+- **Task:** settling the open decisions in Task 1 of `docs/findings/remaining-work-2026-11-13.md`
+  (decision record and project management)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>.
+  One side question ran in a forked conversation (`/btw`) of the same session.
+- **Context:** the remaining-work overview, the decision record, Pascal's framework draft guide
+  and his Nov 13 project review, the proposal (p3, roles), `analysis/agreement_router.py`,
+  `geocache/router/calibration.py`, `geocache/index/results.py`, `data/im2gps3k.csv`,
+  `data/g3/im2gps3k_places365.csv`, GitHub (PR #5 and `main`), and Claude's saved memory notes.
+  Inspected `test-plan-rulings` at `81c4f75`; the changes were made on a new branch off `main` at
+  `603f210`.
+
+Jay stated at the start that all three members were present for the decisions. Answers to
+multiple-choice questions were entered through this session; they are recorded as the choices
+selected, not as typed prompts.
+
+### Round 1
+
+> reference the overview document, the team is all present for future decisions in this session. Begin task #1
+
+Claude read the overview, the decision record, Pascal's draft guide and the AI-log rules, found a
+new branch with Pascal's project review on GitHub, and checked PR #5 (then shown as open and
+mergeable). To give the team numbers for the error limit, it ran Pascal's `calibrate` and
+`photographer_folds` over GeoRanker's released Im2GPS3k file with a throwaway script, for five
+(α, δ) settings, using the example seed `draft-2026-11-11`. At α = 0.10 and 95% the index answered
+17.6% of photos held out by photographer, 4.6% of them wrong, with 34.73% accuracy within 25 km
+against 33.90% for always-VLM. α = 0.15 answered 25.0%, α = 0.20 29.4%, and α = 0.05 none. It
+then asked four multiple-choice questions. The team chose **"Agrees to all 8 rows"** for Zixuan
+and asked to clarify the other three.
+
+### Round 2
+
+> go with an index error of a 0.1
+
+Claude recorded α = 0.10 and asked three simpler questions. Selected: **95% confidence**,
+**one YFCC4k cutoff tuned on all 2,997 Im2GPS3k photos**, and **Qwen2.5-VL-7B on PACE**. A
+second set of four questions (roles, split method, PR #5, instructor) was sent back for
+clarification.
+
+### Round 3 (side conversation)
+
+> /btw evaluate this split for me: zixuan: router & vlm, pascal: end to end testing, jay: cost analysis, eval, and deliverables
+
+A forked copy of the session evaluated the split against the overview's estimates: about 6 to 11
+days for Zixuan, 3 to 6 for Pascal and 14 to 21 for Jay. It suggested moving work so each had a
+similar load. The fork's later rounds are not visible to this session and are not quoted here.
+Its last report described the final split as Zixuan on VLM then router, Pascal on end-to-end
+runs, debugging and starting the report, and Jay on cost, systems and ANN measurements then
+evaluation, with slides, demo, finishing the report and cleanup unassigned. The main session
+relayed these reports and did not record the split until Jay confirmed it.
+
+### Round 4
+
+> I confirmed the split in the fork, what is the split you have currently
+
+Claude listed the split as above and said which work had no owner.
+
+### Round 5
+
+> what is the photographer slpit?
+
+Claude explained row 12's split and the two ways to make it: Pascal's `photographer_folds` with a
+fixed seed, which his crossfit step reproduces, or Jay's Oct 13 alternating method from
+`agreement_router.py`, which crossfit does not use.
+
+### Round 6
+
+> use pascal's method
+
+Claude ran the split with the seed `im2gps3k-split-2026-11-13` on G3's query file, without
+saving: 1,499 photos and 99 photographers in one half, 1,498 and 99 in the other.
+
+### Round 7
+
+> double check the progress on pr#5. this should be merged already
+
+Claude checked GitHub. Pascal merged PR #5 on Nov 13 at 10:06 EST (`0ebcca0`), and his review as
+PR #7 (`603f210`). Claude's earlier statement that #5 "can be merged" was out of date by then.
+
+### Round 8
+
+> the instructor has not been notified of the scope change, but an email is not expected. Put today's progress into both mine and pascal's AI log. Ensure the guideliens for each are followed. Then create a separate branch for today's progress and submit a pr.
+
+In a separate worktree, on the branch `task1-decisions-2026-11-13` off `main` at `603f210`,
+Claude:
+
+- added `analysis/im2gps3k_split.py` and wrote `results/im2gps3k_photographer_split_2026-11-13.json`;
+- added the section "Task 1 decisions, Nov 13" to the decision record, with a dated note at the
+  top, and ticked off six of the nine open items;
+- updated the status in `README.md` and added a row to `results/README.md`;
+- committed the remaining-work overview, with an update on Task 1;
+- added this entry and a pointer entry in Pascal's records;
+- ran the regression tests (45 OK, 1 skipped: the ANN module, as FAISS is not installed on this Mac), committed, pushed and opened a pull request.
+
+The commit and PR details are in Claude's reply for this session, not repeated here.
+
+### Checked and corrected
+
+- **The committed split matches crossfit.** The JSON was checked against a fresh call of
+  `photographer_folds` with the same seed: no photo in the wrong half, and no photographer in both.
+  The source file's checksum matches `data/README.md`.
+- **The α figures are an illustration.** They come from released files (G3's search and
+  GeoRanker's VLM guesses), not team runs, and they used the seed `draft-2026-11-11`, not the
+  agreed one. The cutoffs could differ with the team's own VLM and search.
+- **PR #5.** Claude said in Round 1 that it could be merged. Pascal had merged it later that
+  morning; Jay caught this in Round 7.
+- **Who decided.** The decisions were entered through Jay's session, with the team present by
+  Jay's account. Zixuan and Pascal have not confirmed them in their own logs.
+- **Not done:** Hugging Face access for Pascal and Zixuan, owners for slides, demo, report and
+  cleanup, and the Claude Docs copy of the decision record.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

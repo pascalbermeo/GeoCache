@@ -2449,3 +2449,62 @@ All tasks: November 13, 2026; tool/model as above. These are drafts, not Pascal'
 Published review/transcript and three record updates in [`cae61f5`](https://github.com/pascalbermeo/GeoCache/commit/cae61f5ea0cc37e8b842af5f1c130a1eeca85bb5) on `docs/project-review-2026-11-13`.
 GitHub read-back verified exact contents of all five intended files and the complete tree: exactly five changed/added documentation files, no deletions, every other tracked blob unchanged. Both inspected source branches still matched their pinned heads: main `5b4c61cd9c675481fd1294fa297c97f0d9ed741c`, test-plan-rulings `81c4f75365a2124dbfe9b822978ae3cd2f0c5314`.
 Publication used an expected-head, non-force GitHub API update. No implementation source/config/test changes, merge, PR creation/comment or message to teammates. This confirmation is appended to the three linked personal records only; its commit is identifiable in file history. Final ref/tree/content verification is part of this same request.
+
+## 2026-11-13 — PB-2026-11-13-02: Task 1 team decisions, in Jay's session (Pascal present)
+
+- **Session:** PB-2026-11-13-02; November 13, 2026 (America/New_York); start and end times not recorded.
+  **This was Joseph (Jay) Townsend's Claude Code session, not Pascal's.** Jay stated that all three
+  members were present for the decisions and asked for today's progress to be recorded in Pascal's
+  log as well. Entry written by the AI at Jay's request; Pascal has not reviewed it.
+- **Tool/model:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>,
+  run from Jay's account. One side question ran in a forked conversation of the same session.
+- **Inspected versions:** `test-plan-rulings` at `81c4f75365a2124dbfe9b822978ae3cd2f0c5314`;
+  `main` at `5b4c61c`, then `603f210` after Pascal merged PR #5 (`0ebcca0`) and PR #7.
+- **Scope:** Task 1 of `docs/findings/remaining-work-2026-11-13.md`: settle the open decisions.
+  The exact prompts are Jay's and are quoted in
+  [Joseph's log, Nov 13 Task 1 entry](joseph-townsend.md); they are not repeated here.
+- **Decisions recorded** (entered through Jay's session; see the decision record's
+  "Task 1 decisions, Nov 13"): Zixuan agrees to rows 11–18; α = 0.10 at 25 km; 95% confidence
+  (δ = 0.05); YFCC4k uses one cutoff tuned on all 2,997 Im2GPS3k photos; Qwen2.5-VL-7B with vLLM
+  on PACE; the Im2GPS3k split uses Pascal's `photographer_folds` with seed
+  `im2gps3k-split-2026-11-13`; roles: Zixuan VLM then router, **Pascal end-to-end runs, debugging
+  and starting the report**, Jay cost/systems/ANN then evaluation. The instructor has not been told
+  of the scope change; no email is expected. Slides, demo, finishing the report and cleanup are
+  unassigned.
+- **Reads/searches:** the overview, decision record, framework draft guide, Pascal's project review
+  (fetched branch `docs/project-review-2026-11-13`), proposal p3, AI-log rules and the latest
+  entries of both logs, `analysis/agreement_router.py`, `geocache/router/calibration.py`,
+  `geocache/index/results.py`, `analysis/framework_draft.py` (crossfit), both Im2GPS3k CSVs;
+  GitHub PR #5 state, repository permissions and `main`.
+- **Checks:** a throwaway script ran Pascal's `calibrate` and `photographer_folds` on GeoRanker's
+  released Im2GPS3k file for five (α, δ) settings, as illustration (seed `draft-2026-11-11`); the
+  split was generated with the agreed seed and cross-checked against a fresh `photographer_folds`
+  call (0 mismatches, 0 shared photographers, source checksum matches `data/README.md`);
+  `python3 -m unittest discover -s tests` before commit: 45 tests OK, 1 skipped (ANN module; FAISS not installed on this Mac). No PACE, GPU,
+  VLM or real benchmark run.
+- **Writes:** on branch `task1-decisions-2026-11-13` from `main` at `603f210`: the decision
+  record, `README.md`, `results/README.md`, the overview (first commit),
+  `analysis/im2gps3k_split.py` (new), `results/im2gps3k_photographer_split_2026-11-13.json` (new),
+  Joseph's log, and this entry with its two linked records. No change to Pascal's existing code,
+  earlier entries or his framework draft guide. Submitted as a PR for review; not merged.
+- **Outcome:** six of the nine open decisions settled. The calibration owner (now Zixuan) still has
+  to check the bound; `guarantee_established` stays false under Pascal's code.
+
+### AI-drafted helpfulness assessments — Pascal to review
+
+All tasks: November 13, 2026; tool/model as above. These are drafts, not Pascal's assessment, and
+they rate help given in Jay's session.
+
+| Task | Rating | Strength | Limitation |
+|---|---|---|---|
+| T1: framing the open decisions | 4/5 | Gave concrete coverage/accuracy figures for each α with Pascal's own calibration code. | Figures come from released files and an example seed, not team runs; first questions were too dense and had to be reworded. |
+| T2: role-split evaluation | 3/5 | Showed the first proposed split overloaded Jay and identified unowned deliverables. | Based on planning estimates, not measured times; the fork's later rounds are not in this record. |
+| T3: photographer split | 4/5 | Uses Pascal's `photographer_folds` so crossfit reproduces the committed split exactly; verified with 0 mismatches. | Assumes crossfit sees exactly the same 2,997 photos; not run inside crossfit on real arrays. |
+| T4: repository state | 3/5 | Rechecked GitHub when asked and recorded the merge commits. | Stated PR #5 "can be merged" after Pascal had merged it; Jay caught it. |
+| T5: record maintenance | 4/5 | Keeps Jay's and Pascal's records separate and links them; decisions attributed as entered through Jay's session. | Pascal and Zixuan have not confirmed the recorded decisions in their own words. |
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**

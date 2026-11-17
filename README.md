@@ -11,13 +11,17 @@ hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_
 ## Status, 2026-11-13
 
 - **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
-  this on Nov 3 and confirmed it on Nov 7; Pascal confirmed his agreement on Nov 9. Zixuan's
-  agreement is not recorded.
+  this on Nov 3 and confirmed it on Nov 7; Pascal confirmed his agreement on Nov 9, and Zixuan
+  agreed on Nov 13.
 - **Tests:** Im2GPS3k is the main test, split by photographer into two halves that take turns at
   tuning the router's cutoff. YFCC4k is second, reported with and without the photos taken by each
   test photo's own photographer. An OSV-5M subset is a stretch goal. Joseph ruled on these between
-  Nov 7 and Nov 10, and Pascal has agreed to them (reported by Joseph on Nov 13). Zixuan's
-  agreement is not recorded.
+  Nov 7 and Nov 10, and Pascal has agreed to them (reported by Joseph on Nov 13). Zixuan agreed
+  on Nov 13. The photographer split is fixed and committed in
+  `results/im2gps3k_photographer_split_2026-11-13.json`.
+- **Settings, Nov 13:** the router allows at most 10% wrong index answers (more than 25 km off) at
+  95% confidence; YFCC4k reuses one cutoff tuned on all of Im2GPS3k; the VLM is Qwen2.5-VL-7B
+  with vLLM on PACE. Roles are in the decision record's Nov 13 section.
 - **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
   allows. Every decision, with how it was reached and what is still open, is in
   `docs/findings/decision-record-2026-11-03.md`.
