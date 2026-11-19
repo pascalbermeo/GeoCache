@@ -236,3 +236,22 @@ source-file hashes match the original and both reviewed clean commits. New and
 changed documentation links resolve. These changes are prepared for publication
 on the same clean branch; no main merge, old-branch update or deletion occurs.
 Git commit/publication verification is recorded separately after the write.
+
+
+### Round 11 publication verified
+
+Published the final review and source-availability correction in commit
+`3f06d631e8b4f40fe7945597b7a61d7822cdc6ad`, with sole parent
+`0bd98abf3a2d99295123ec73aacd01c3b18012b8`. All 246 published blob hashes
+match the reviewed candidate; the follow-up diff is exactly 21 files, with
+no deletions. The source-preservation note, snapshot review and preservation
+manifest passed exact remote readbacks. All eight other branch heads, including
+main and the original task branch, remain unchanged. Author/committer contacts
+use GitHub no-reply addresses. This three-record publication receipt is a
+subsequent documentation-only commit; no further source or result edits occur.
+
+The user handoff is the existing [PR #12](https://github.com/pascalbermeo/GeoCache/pull/12).
+The branch is already published; merging is the user's separate action. Keep the
+private evidence archives after integration. No merge or branch deletion has
+been performed. Final branch/PR and receipt readbacks are checked before the
+assistant's handoff; the receipt commit is identifiable in Git history.
