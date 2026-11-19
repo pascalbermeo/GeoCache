@@ -183,3 +183,23 @@ record changes to either branch the user may retire. Commit contact metadata,
 three-file scope and remote readbacks are checked before handoff; the containing
 Git commit identifies publication. This does not certify that every teammate
 branch lacks later unmerged changes or has been retired by its owner.
+
+
+## Round 16 — branch inventory, documentation only
+
+Date/tool: 2026-11-19 (America/New_York), ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. The linked [interaction entry](interactions.md#round-16--requested-branch-deletion-inventory)
+records the exact prompt, all inspected branch/commit references and per-branch
+PR evidence. No code or scientific results changed; no tests or experiments ran.
+
+Compared nine non-main heads against main and independently checked all 12 PRs.
+Seven current heads are fully included in main and equal their merged PR heads.
+The original task branch is instead superseded by the reviewed clean snapshot.
+Keep main and this unmerged AI-log branch. No deletion, merge, teammate contact
+or ownership reassignment was performed. Unpushed local work is not visible.
+
+Appended this inventory to the existing log-only branch rather than creating
+another branch. All previous entries are retained. The three-file-only diff,
+no-reply commit contacts, expected parent/head and remote readbacks are checked
+before handoff. The containing commit records publication. Draft helpfulness
+4/5: checks exact remote states; cannot establish future teammate branch use.

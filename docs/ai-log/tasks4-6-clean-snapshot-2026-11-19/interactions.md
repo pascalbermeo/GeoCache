@@ -318,3 +318,56 @@ separate log-only branch based on the verified main commit. No source, tests,
 results, existing branch heads or private archives are changed. No new tests
 were run for this documentation-only update. Publication status is established
 by the containing commit and verified remote readbacks before handoff.
+
+
+## Round 16 — requested branch-deletion inventory
+
+Date: 2026-11-19 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. User prompt, exact:
+
+```text
+Please provide a list of the branches (their names) that could be deleted (including the ones that are not mine but of my teammates).
+```
+
+Refreshed all ten current branch heads and compared every non-main head with
+main `a7f0c93ad8107e7310344545455451409e2d9c88`. Independently reviewed all
+12 pull requests: all are merged and none are open. The seven branches below
+are ancestors of current main and still have exactly the heads of their merged
+PRs; no newer remote commits were found.
+
+| Branch | Merged PR | Checked head |
+|---|---|---|
+| `ann-sweep-sbatch-2026-11-13` | #9 | `1bc0280fa2363d4c6c51d7d55726810a999011a8` |
+| `docs/project-review-2026-11-13` | #7 | `6e9d57a6bdade49b1e505359ad09d9fe3ff42f9c` |
+| `task1-decisions-2026-11-13` | #8 | `63374ae838dacc6dfc787650b8f9f8975d0e7975` |
+| `tasks4-6-clean-2026-11-19` | #12 | `21db8dffdaa2f9b126c38d0e139b0bfa249b91e2` |
+| `test-plan-rulings` | #5 | `81c4f75365a2124dbfe9b822978ae3cd2f0c5314` |
+| `zixuan/task2-vlm-baseline` | #10 | `99f49b62b514c35745cafb5ccf926d04c7953784` |
+| `zixuan/task3-router-calibration` | #11 | `d6b809e8e79e9736340d00ee9a8871a7229b4393` |
+
+The original Task 4–6 branch remains at the audited source
+`f2f6f4e9135091ca54a409c30e7ec4e61456132f`. Its 157 unique commits are intentionally
+not merged: its necessary final work is preserved by the separately verified
+clean snapshot now in main. Its deletion recommendation relies on that scientific
+preservation review, not an inaccurate claim that its history was merged.
+
+Keep `main` and `docs/ai-log-clarifications-2026-11-19`. The latter contained
+one unmerged documentation commit at review start; this inventory is appended
+on that same branch. Do not delete it before preserving its new records.
+
+Visible progress replies, summarized: announced current-head/main/PR comparison;
+reported seven fully merged branches, the superseded original task branch, and
+the two branches to retain. Prepared final handoff lists the eight deletion
+candidates and clearly distinguishes the superseded original from merged history.
+No branch is deleted, no teammate is contacted, and no ownership is inferred.
+Unpushed local work or future branch use cannot be assessed from remote history.
+
+Only these three linked AI records are updated. No implementation, scientific
+result, calibration, private evidence, main branch or existing task branch changes.
+No tests or PACE work were run for this documentation-only inventory. Checks are
+Git ancestry, PR heads/status, log diff scope, contact metadata and exact remote
+readbacks; publication is identified by the containing commit.
+
+Draft helpfulness 4/5: current-head evidence supports concrete deletion guidance;
+it cannot establish whether teammates plan additional local work. Human critique
+and final rating remain for the contributor.
