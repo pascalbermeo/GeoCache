@@ -65,3 +65,22 @@ commit. Its publication uses a single-parent commit, reviewed no-reply contact
 metadata, exact tree/blob comparisons and unchanged-original-branch checks.
 Remote completion will be recorded after the write. No main merge or old-branch
 deletion is authorized or performed by this task.
+
+
+## Verified snapshot publication
+
+The initial clean snapshot was published and verified in commit
+`3f01b1d61af0298a7bbb3f343a7d9457b90cfb7a`. Its sole parent is the inspected main base
+`816f7dcca171b6f2043a965a95cc70d272e59c54`; no old task-branch ancestry
+was imported. All 244 remote blob hashes match the reviewed candidate. The
+comparison against main contains exactly 155 additions and 18 modifications,
+with no file deletions. Root README, snapshot report and preservation-manifest
+readbacks are exact. Main and all eight original branch heads are unchanged.
+
+Author/committer metadata uses public-account attribution with a GitHub
+no-reply contact, reviewed before the branch was created. The three linked
+records receive this documentation-only publication receipt afterward.
+That receipt uses an expected-head update and is checked for exact readbacks
+and a three-file-only diff. Scientific files remain those of the verified
+snapshot. The new branch is ready for a review/merge handoff only after those
+checks; no merge, branch deletion or history rewrite is performed.
