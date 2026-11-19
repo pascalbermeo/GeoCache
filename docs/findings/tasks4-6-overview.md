@@ -87,6 +87,10 @@ Task 6 supplies one CPU report runner and tests. Input hashes, frozen artifacts
 and measured settings bind the results to their experiments. Sanitized source
 organization does not mean the cleaned checkout was executed on PACE.
 
+The [Task 5 source-preservation note](../../scripts/pace/task5/SOURCE_REPRODUCTION.md)
+explains the checked fallback for historical wrappers after old-branch deletion.
+It preserves the original source bytes without requiring the original Git history.
+
 Retain the separate verified client, model-server and G3/search environments.
 No new GPU inference, embedding, search or construction is needed for the
 supported CPU reanalysis. Task 4–6 raw archives, logs and per-photo identities

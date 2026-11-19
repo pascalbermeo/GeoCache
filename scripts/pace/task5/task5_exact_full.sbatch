@@ -26,11 +26,64 @@ set -euo pipefail
 umask 077
 GEO_T5_ROOT="${GEO_TASK5_ROOT:-$HOME/scratch/geocache}"
 GEO_T5_BASE=e491aaf5a466e613f0843c33d5b276bd1029dbb8
+# BEGIN TASK5 SOURCE RESOLUTION
+# Preserve the historical content reference; a verified HEAD can supply identical
+# blobs after branch deletion or a squash merge. Never read mutable working files.
+GEO_T5_SOURCE_REFERENCE="$GEO_T5_BASE"
+GEO_T5_SOURCE_BLOBS=(
+    '27500b39c5a99f18ba11b75ab02cd64ca7e86e71 geocache/__init__.py'
+    'a629cd54a373f5141ba208cd8928b2723dc47980 geocache/contracts.py'
+    '2a7759d688cc9233341eb3bef2f8ee98f41ac77c geocache/index/__init__.py'
+    '72ce1d649a6903847055309de9c982567fc3bde4 geocache/index/g3_search.py'
+    '0ffcec622e89214884618fbe32b96afc86e909c9 geocache/index/results.py'
+    '5f19c48dbfd9bb468c426a9d0d93f1e2aa8e0a74 geocache/router/__init__.py'
+    'ef54b8fd49d506fd5eafde8cf93ad6813337aa11 geocache/router/calibration.py'
+    '15dc333f6ea21e6c01549f079872bf5785a77f73 geocache/router/scoring.py'
+    '181d78d266722bf0c3713b44529adc15003a30cf geocache/router/signals.py'
+)
+if ! git -C "$GEO_T5_ROOT/code" cat-file -e "${GEO_T5_BASE}^{commit}" 2>/dev/null; then
+    GEO_T5_BASE=HEAD
+fi
+GEO_T5_BASE=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}^{commit}")
+if [[ ! "$GEO_T5_BASE" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "STOP: source materialization requires a full commit SHA." >&2
+    exit 1
+fi
+for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+    GEO_T5_SOURCE_BLOB="${GEO_T5_SOURCE_ITEM%% *}"
+    GEO_T5_SOURCE_PATH="${GEO_T5_SOURCE_ITEM#* }"
+    if ! GEO_T5_SOURCE_ACTUAL=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}:${GEO_T5_SOURCE_PATH}" 2>/dev/null) ||
+            [[ "$GEO_T5_SOURCE_ACTUAL" != "$GEO_T5_SOURCE_BLOB" ]]; then
+        echo "STOP: source blob differs or is missing: $GEO_T5_SOURCE_PATH" >&2
+        exit 1
+    fi
+done
+# END TASK5 SOURCE RESOLUTION
+
+# BEGIN TASK5 SOURCE RECEIPT
+# Historical collectors do not include this supplemental future-run receipt;
+# preserve it separately with the private evidence. Never overwrite a prior file.
+geocache_task5_source_receipt() (
+    set -o noclobber
+    {
+        printf '{\n  "content_reference_commit": "%s",\n' "$GEO_T5_SOURCE_REFERENCE"
+        printf '  "materialization_commit": "%s",\n' "$GEO_T5_BASE"
+        printf '  "source_content_equivalent": true,\n  "expected_git_blob_sha1": {\n'
+        GEO_T5_SOURCE_SEPARATOR=""
+        for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+            printf '%s    "%s": "%s"' "$GEO_T5_SOURCE_SEPARATOR" "${GEO_T5_SOURCE_ITEM#* }" "${GEO_T5_SOURCE_ITEM%% *}"
+            GEO_T5_SOURCE_SEPARATOR=$',\n'
+        done
+        printf '\n  }\n}\n'
+    } > "$GEO_T5_OUT/source-materialization.json"
+)
+# END TASK5 SOURCE RECEIPT
 GEO_T5_OUT="$GEO_T5_ROOT/results/task5/exact-full-${SLURM_JOB_ID}"
 GEO_T5_PYTHON="$GEO_T5_ROOT/env/bin/python"
 test -x "$GEO_T5_PYTHON"
 test -f "$GEO_T5_ROOT/results/task5/embed-full-7162800/completed.txt"
 mkdir "$GEO_T5_OUT"
+geocache_task5_source_receipt
 trap 'status=$?; echo "FULL EXACT STOPPED: preserve partial outputs and inspect private terminal errors"; exit "$status"' ERR
 mkdir -p "$GEO_T5_OUT/code/geocache/index" "$GEO_T5_OUT/code/geocache/router"
 cp "$0" "$GEO_T5_OUT/submitted.sbatch"

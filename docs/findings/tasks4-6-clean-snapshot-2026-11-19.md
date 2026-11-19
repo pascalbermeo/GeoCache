@@ -54,8 +54,10 @@ No completed embedding, build, search or VLM job was repeated.
 - **337 tests run: 333 passed, four skipped, zero failures.** Four modules
   require FAISS, absent in this local environment; no dependencies were installed.
   Available private-evidence tests ran, including all 37 Task 6 tests.
-- All 30 PACE shell files passed syntax checks. The execution bodies and
-  non-private scheduler settings of all ten changed batch files are identical.
+- All 30 PACE shell files passed syntax checks. At initial publication, the
+  measurement bodies and non-private scheduler settings of all ten changed
+  batch files were identical; submission-guard help also gained account-option
+  placeholders. The subsequent source-availability fix is recorded below.
 - The preservation check compared all **50 Task 4–6 result files** and
   **38,713 numeric/boolean/null scientific entries**, excluding only explicitly
   named personal quota fields. All scientific values match.
@@ -92,6 +94,42 @@ that every inherited artifact or historical copy is identifier-free.
 Private original archives remain intact. No new full end-to-end deployment,
 ANN geolocation accuracy, GEV/learned-fusion study, original-truth reconstruction
 or formal 95% error guarantee is claimed. Final course packaging remains separate.
+
+## Final completeness review before integration
+
+The reviewed starting head was `0bd98abf3a2d99295123ec73aacd01c3b18012b8`.
+A fresh remote comparison confirmed all 237 original files remain, with no
+missing Task 4–6 objective, result, diagnostic variant or scientific limitation.
+The 50-file scientific preservation check passed again: 23 CSV tables and
+11 SVG figures are byte-identical, as are all 15 inherited Task 2/3 inputs.
+All six private archives were rehashed against their recorded transport hashes;
+the five Task 5 archives also passed all 621 internal payload-hash checks.
+Task 4's four workload receipts and eight record/summary hashes were rechecked.
+
+Two navigation gaps were corrected: the historical released-data guide again
+contains its pinned download/checksum commands, and the optional Task 4
+reproduction recipe selects an explicitly reviewed current ref instead of
+fetching the old task branch.
+
+One executable source dependency also needed correction before old-branch
+deletion. Task 5's historical source commit is outside the clean snapshot's
+ancestry. All 14 files extracted from it are nevertheless byte-identical in
+the clean snapshot. The ten affected wrappers now verify those frozen file
+hashes before falling back to a captured current-checkout commit. A separate
+receipt records the actual extraction commit and the original content reference.
+This changes source availability and provenance, not measurement algorithms,
+inputs, timing settings or original execution receipts. See the
+[source-preservation note](../../scripts/pace/task5/SOURCE_REPRODUCTION.md).
+
+Final post-fix validation ran **346 tests: 342 passed, four FAISS-dependent
+modules skipped, zero failures** (120.321 seconds). All nine new source tests,
+13 existing VLM wrapper tests and all 37 Task 6 tests passed. All 30 shell files
+parse, and all 21 affected embedded Python blocks are unchanged and parse as
+Python 3.9. Independent source/privacy review found no actionable issue.
+
+This review does not execute new PACE measurements or certify future job outputs.
+The original archives remain required private evidence; branch deletion does
+not replace their retention. No main merge or branch deletion was performed.
 
 AI-use documentation: [interactions](../ai-log/tasks4-6-clean-snapshot-2026-11-19/interactions.md),
 [code contributions](../ai-log/tasks4-6-clean-snapshot-2026-11-19/code-contributions.md),

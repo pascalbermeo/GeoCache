@@ -166,3 +166,73 @@ That receipt uses an expected-head update and is checked for exact readbacks
 and a three-file-only diff. Scientific files remain those of the verified
 snapshot. The new branch is ready for a review/merge handoff only after those
 checks; no merge, branch deletion or history rewrite is performed.
+
+## Round 11 — final completeness check before integration
+
+Date: 2026-11-19 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. User prompt, exact:
+
+```text
+I have checked the branch and to me it looks good. Please make sure to double check it once more to be certain that no important results were left out and that no important information with respect to the tasks (#4, #5, and #6) are left out either. After this final check, I will push the branch. Make sure to be precise in in this work as I will probably delete the other branch (the one we initially worked on together and which had 'sensitive data' leakage).
+```
+
+Read-only refresh confirmed the clean head
+`0bd98abf3a2d99295123ec73aacd01c3b18012b8`, original source
+`f2f6f4e9135091ca54a409c30e7ec4e61456132f` and main base
+`816f7dcca171b6f2043a965a95cc70d272e59c54` were unchanged. PR #12 was open,
+unmerged and mergeable. Every remote source/clean blob matched its local copy.
+All 237 source files remain. Independent reviews checked the objective matrix,
+all scientific outputs, private archive hashes and reproduction dependencies.
+
+The final comparison found no omitted scientific result or Task 4–6 objective.
+All 50 result files passed scientific preservation checks, including 38,713
+numeric/boolean/null entries, 23 identical CSV tables and 11 identical SVG plots.
+All 15 inherited Task 2/3 inputs remain identical. The six private archive
+transport hashes, 621 Task 5 manifest payloads and Task 4 record/summary/receipt
+checks passed again. No private archive or per-photo output was published.
+
+The review identified three reproduction issues: a stale released-data download
+pointer, an optional Task 4 command that fetched the old branch, and Task 5
+wrappers extracting code from a commit absent from clean/main ancestry. The
+first two are corrected in their guides. All 14 pinned Task 5 source files are
+exactly present in the clean tree, so the wrappers gain a checked fallback to
+an immutable current commit plus a separate materialization receipt. Original
+content-reference fields and completed-job audit receipts remain unchanged.
+
+Visible progress replies, summarized rather than quoted: announced the final
+comparison and no merge/deletion; reported the documentation/dependency findings;
+confirmed preserved result files and pinned source bytes; explained that the
+fallback is restricted to exact original hashes and receives local tests and
+independent review. No new experiment, environment installation, PACE access,
+teammate contact or responsibility reassignment occurred.
+
+Precision correction to the initial cleanup summary: submission-guard help text
+also gained account-option placeholders. The original measurement bodies and
+non-private resource settings were unchanged; the present source-materialization
+addition is a separate, explicitly documented behavior change.
+
+Draft helpfulness 4/5: the recheck preserved all scientific evidence and found a
+real dependency that mattered before branch deletion. Limits: local tests do
+not certify a new PACE run, optional FAISS checks remain unavailable, and this
+does not erase old history or other copies. Human critique/final rating remain
+for the contributor. Validation and publication status are recorded below.
+
+
+### Round 11 validation completed
+
+The full local suite ran **346 tests in 120.321 seconds: 342 passed, four
+FAISS-dependent modules skipped, zero failures**. This includes all nine new
+source-materialization tests, 13 existing VLM wrapper tests and all 37 Task 6
+tests. All 30 PACE shell files passed syntax checks; all 21 embedded Python
+blocks in the affected wrappers remain byte-identical and parse as Python 3.9.
+Independent review found no actionable issue in source resolution, receipt
+semantics or the scoped privacy changes. The complete outgoing files also
+passed comparison against the retained private-identifier pattern set.
+
+The post-fix preservation check again passed for all 50 scientific result files,
+38,713 numeric/boolean/null entries, 15 inherited Task 2/3 files and 51 current
+content-hash references. All 23 CSVs and 11 SVGs retain original bytes. Required
+source-file hashes match the original and both reviewed clean commits. New and
+changed documentation links resolve. These changes are prepared for publication
+on the same clean branch; no main merge, old-branch update or deletion occurs.
+Git commit/publication verification is recorded separately after the write.

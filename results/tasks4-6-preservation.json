@@ -32,6 +32,50 @@
   "csv_files_byte_identical": 23,
   "current_content_hashes_checked": 51,
   "date": "2026-11-19",
+  "final_review": {
+    "date": "2026-11-19",
+    "historical_execution_receipts_unchanged": true,
+    "missing_original_files": 0,
+    "private_archives_reverified": 6,
+    "reproduction_documentation": [
+      "data/README.md",
+      "scripts/pace/task4/README.md",
+      "scripts/pace/task5/SOURCE_REPRODUCTION.md"
+    ],
+    "reviewed_clean_start_commit": "0bd98abf3a2d99295123ec73aacd01c3b18012b8",
+    "scientific_preservation_rechecked": true,
+    "source_content_reference_commit": "e491aaf5a466e613f0843c33d5b276bd1029dbb8",
+    "source_fallback_scope": "Use original commit when present, otherwise immutable current commit only after required Git blob hashes match; separate materialization receipt; no new PACE execution.",
+    "source_files_retained": 237,
+    "source_input_blobs_verified": {
+      "geocache/__init__.py": "27500b39c5a99f18ba11b75ab02cd64ca7e86e71",
+      "geocache/contracts.py": "a629cd54a373f5141ba208cd8928b2723dc47980",
+      "geocache/index/__init__.py": "2a7759d688cc9233341eb3bef2f8ee98f41ac77c",
+      "geocache/index/ann.py": "7b97f1cb23c34c6cfe7aa9020510759c43d519ad",
+      "geocache/index/g3_search.py": "72ce1d649a6903847055309de9c982567fc3bde4",
+      "geocache/index/results.py": "0ffcec622e89214884618fbe32b96afc86e909c9",
+      "geocache/router/__init__.py": "5f19c48dbfd9bb468c426a9d0d93f1e2aa8e0a74",
+      "geocache/router/calibration.py": "ef54b8fd49d506fd5eafde8cf93ad6813337aa11",
+      "geocache/router/scoring.py": "15dc333f6ea21e6c01549f079872bf5785a77f73",
+      "geocache/router/signals.py": "181d78d266722bf0c3713b44529adc15003a30cf",
+      "geocache/vlm/__init__.py": "483e0a8fb72896b133a0f760fcec957c458cb7b3",
+      "geocache/vlm/client.py": "6e67ee14525cab8aaf08b4c5fae9e6d55be78c1b",
+      "scripts/pace/checksums.sha256": "bed3d5dc071456ff9b49e1648af1cd6a719e1159",
+      "scripts/pace/requirements.txt": "dd08e41f7296483828d73322219b88f201c27e0a"
+    },
+    "task4_record_summary_hashes_reverified": 8,
+    "task5_private_payload_hashes_reverified": 621,
+    "validation": {
+      "failures": 0,
+      "new_pace_jobs": 0,
+      "new_source_tests": 9,
+      "pace_shell_syntax_checks": 30,
+      "tests_passed": 342,
+      "tests_run": 346,
+      "tests_skipped_faiss": 4,
+      "unchanged_embedded_python_blocks": 21
+    }
+  },
   "inherited_task23_files_byte_identical": 15,
   "limits": [
     "Private source archives and identities were not published.",

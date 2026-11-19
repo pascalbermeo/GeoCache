@@ -90,3 +90,53 @@ That receipt uses an expected-head update and is checked for exact readbacks
 and a three-file-only diff. Scientific files remain those of the verified
 snapshot. The new branch is ready for a review/merge handoff only after those
 checks; no merge, branch deletion or history rewrite is performed.
+
+## Round 11 — completeness recheck and reproduction repairs
+
+Date/tool: 2026-11-19 (America/New_York), ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [request/reads](interactions.md#round-11--final-completeness-check-before-integration)
+and [code contribution](code-contributions.md#round-11--final-review-and-source-availability-correction).
+
+Before: scientific results and all 237 original files were present, but one
+data guide pointed to removed root-README commands, the Task 4 historical recipe
+fetched the old branch, and ten Task 5 wrappers required an old Git source object
+outside clean/main ancestry. Deleting the old branch could make that object
+unavailable in a fresh clone even though every required source file was retained.
+
+After: corrected documentation and a hash-verified current-commit fallback make
+source extraction independent of old task history. Original-content and actual
+materialization commits are distinguished in a supplemental receipt. Future
+collectors/audits need run-specific review; the completed-run evidence remains
+unchanged. This is source portability, not a new scientific experiment.
+
+The snapshot report also corrects the earlier shorthand about unchanged batch
+bodies: submission-help text changed with private scheduler options, while the
+measurement bodies and non-private allocations stayed unchanged. Historical log
+entries are retained; this clarification and the new fallback are appended.
+
+Fresh comparisons, archive checks and objective review found no omitted results,
+settings or documented limitations. New focused tests, independent review and
+publication checks are recorded below after execution. Main and original branches
+are outside this change; no merge or deletion is performed. Draft helpfulness
+4/5: catches a real reproducibility dependency without altering the evidence;
+future hardware execution and historical exposure remain outside these checks.
+
+
+### Round 11 validation completed
+
+The full local suite ran **346 tests in 120.321 seconds: 342 passed, four
+FAISS-dependent modules skipped, zero failures**. This includes all nine new
+source-materialization tests, 13 existing VLM wrapper tests and all 37 Task 6
+tests. All 30 PACE shell files passed syntax checks; all 21 embedded Python
+blocks in the affected wrappers remain byte-identical and parse as Python 3.9.
+Independent review found no actionable issue in source resolution, receipt
+semantics or the scoped privacy changes. The complete outgoing files also
+passed comparison against the retained private-identifier pattern set.
+
+The post-fix preservation check again passed for all 50 scientific result files,
+38,713 numeric/boolean/null entries, 15 inherited Task 2/3 files and 51 current
+content-hash references. All 23 CSVs and 11 SVGs retain original bytes. Required
+source-file hashes match the original and both reviewed clean commits. New and
+changed documentation links resolve. These changes are prepared for publication
+on the same clean branch; no main merge, old-branch update or deletion occurs.
+Git commit/publication verification is recorded separately after the write.

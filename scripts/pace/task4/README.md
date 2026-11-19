@@ -210,7 +210,12 @@ request within the partition time limit, not a guarantee of admission or complet
 Check the actual request with `sbatch --test-only` on PACE. This validates scheduler
 requirements without submitting or executing the program; it is not a runtime test.
 
-### Install the reviewed code and check the first request
+### Future reproduction: select a reviewed current ref
+
+The completed results need no new run. For a separately justified future
+reproduction, use a reviewed current `main` commit or clean release ref. This
+recipe does not depend on the former task branch; original execution sources
+remain in the private evidence snapshots.
 
 Before changing the PACE checkout, inspect local files:
 
@@ -220,20 +225,26 @@ git -C ~/scratch/geocache/code status --short --untracked-files=normal --ignored
 
 If it prints changes or local files, inspect them before continuing. Do not use
 force, reset or clean. Once the checkout is clean and no earlier job is using it,
-replace `REVIEWED_FULL_COMMIT` with the full code commit provided in the handoff:
+replace `REVIEWED_CURRENT_REF` with the reviewed branch/tag and
+`REVIEWED_FULL_COMMIT` with its exact full commit SHA. The fetched ref must
+resolve to that reviewed commit before switching:
 
 ```bash
 cd ~/scratch/geocache
-git -C code fetch origin pascal/task4-ai-log-2026-11-17
-git -C code switch --detach REVIEWED_FULL_COMMIT
-export GEO_TASK4_EXPECTED_COMMIT="$(git -C code rev-parse HEAD)"
+GEO_TASK4_REVIEWED_REF=REVIEWED_CURRENT_REF
+GEO_TASK4_REVIEWED_COMMIT=REVIEWED_FULL_COMMIT
+git -C code fetch origin "$GEO_TASK4_REVIEWED_REF"
+test "$(git -C code rev-parse FETCH_HEAD)" = "$GEO_TASK4_REVIEWED_COMMIT"
+git -C code switch --detach "$GEO_TASK4_REVIEWED_COMMIT"
+export GEO_TASK4_EXPECTED_COMMIT="$GEO_TASK4_REVIEWED_COMMIT"
 mkdir -p results/task4/logs
 sbatch --test-only --account="${GEO_SLURM_ACCOUNT:?Set GEO_SLURM_ACCOUNT}" \
     code/scripts/pace/task4/full.sbatch im2gps3k
 ```
 
 The full batch requires that exact exported commit and rejects tracked runtime
-changes. Keep the checkout fixed while any job is queued or running. If the
+changes. Stop if fetch or the commit comparison fails. Keep the checkout fixed
+while any job is queued or running. If the
 scheduler check reports a limit or permission error, inspect that result before
 choosing a different time or submitting. A queue estimate is not a promised start.
 

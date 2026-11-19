@@ -7,6 +7,11 @@ All dated inventory, setup, pilot, submission and collection steps below are
 historical records, not current actions. Reuse the saved arrays, indexes and
 private archives; no completed job needs repeating for this cleanup.
 
+For source availability after clean integration or old-branch deletion, read
+[source preservation](SOURCE_REPRODUCTION.md). The current wrappers verify
+frozen source bytes before using a current-checkout fallback; original execution
+receipts and job-specific audits retain their historical meaning.
+
 | Completed stage | Reproduction and settings |
 |---|---|
 | Full embeddings | [Embedding guide](FULL_MEASUREMENTS.md) |

@@ -30,6 +30,50 @@ GEO_T5_ENV="$GEO_T5_ROOT/env"
 GEO_T5_G3="$GEO_T5_ROOT/g3-code"
 GEO_T5_OUT="$GEO_T5_ROOT/results/task5/g3-setup-${SLURM_JOB_ID}"
 GEO_T5_BASE=e491aaf5a466e613f0843c33d5b276bd1029dbb8
+# BEGIN TASK5 SOURCE RESOLUTION
+# Preserve the historical content reference; a verified HEAD can supply identical
+# blobs after branch deletion or a squash merge. Never read mutable working files.
+GEO_T5_SOURCE_REFERENCE="$GEO_T5_BASE"
+GEO_T5_SOURCE_BLOBS=(
+    'dd08e41f7296483828d73322219b88f201c27e0a scripts/pace/requirements.txt'
+)
+if ! git -C "$GEO_T5_ROOT/code" cat-file -e "${GEO_T5_BASE}^{commit}" 2>/dev/null; then
+    GEO_T5_BASE=HEAD
+fi
+GEO_T5_BASE=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}^{commit}")
+if [[ ! "$GEO_T5_BASE" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "STOP: source materialization requires a full commit SHA." >&2
+    exit 1
+fi
+for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+    GEO_T5_SOURCE_BLOB="${GEO_T5_SOURCE_ITEM%% *}"
+    GEO_T5_SOURCE_PATH="${GEO_T5_SOURCE_ITEM#* }"
+    if ! GEO_T5_SOURCE_ACTUAL=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}:${GEO_T5_SOURCE_PATH}" 2>/dev/null) ||
+            [[ "$GEO_T5_SOURCE_ACTUAL" != "$GEO_T5_SOURCE_BLOB" ]]; then
+        echo "STOP: source blob differs or is missing: $GEO_T5_SOURCE_PATH" >&2
+        exit 1
+    fi
+done
+# END TASK5 SOURCE RESOLUTION
+
+# BEGIN TASK5 SOURCE RECEIPT
+# Historical collectors do not include this supplemental future-run receipt;
+# preserve it separately with the private evidence. Never overwrite a prior file.
+geocache_task5_source_receipt() (
+    set -o noclobber
+    {
+        printf '{\n  "content_reference_commit": "%s",\n' "$GEO_T5_SOURCE_REFERENCE"
+        printf '  "materialization_commit": "%s",\n' "$GEO_T5_BASE"
+        printf '  "source_content_equivalent": true,\n  "expected_git_blob_sha1": {\n'
+        GEO_T5_SOURCE_SEPARATOR=""
+        for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+            printf '%s    "%s": "%s"' "$GEO_T5_SOURCE_SEPARATOR" "${GEO_T5_SOURCE_ITEM#* }" "${GEO_T5_SOURCE_ITEM%% *}"
+            GEO_T5_SOURCE_SEPARATOR=$',\n'
+        done
+        printf '\n  }\n}\n'
+    } > "$GEO_T5_OUT/source-materialization.json"
+)
+# END TASK5 SOURCE RECEIPT
 GEO_T5_G3_COMMIT=b4e3acf7c0ac51221f21b7877fefb4826715c9e2
 export GIT_OPTIONAL_LOCKS=0 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 unset PYTHONHOME PYTHONPATH
@@ -46,6 +90,7 @@ done
 
 mkdir -p "$GEO_T5_ROOT/results/task5"
 mkdir "$GEO_T5_OUT"
+geocache_task5_source_receipt
 trap 'status=$?; echo "SETUP STOPPED: exit=$status line=$LINENO; partial files retained in $GEO_T5_OUT and the new G3 paths"; exit "$status"' ERR
 git -C "$GEO_T5_REPO" show "$GEO_T5_BASE:scripts/pace/requirements.txt" > "$GEO_T5_OUT/requirements.txt"
 git -C "$GEO_T5_REPO" rev-parse HEAD > "$GEO_T5_OUT/checkout-head.txt"

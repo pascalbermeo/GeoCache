@@ -26,11 +26,57 @@ set -euo pipefail
 GEO_T5_ROOT="${GEO_TASK5_ROOT:-$HOME/scratch/geocache}"
 GEO_T5_OUT="$GEO_T5_ROOT/results/task5/embed-pilot-${SLURM_JOB_ID}"
 GEO_T5_BASE=e491aaf5a466e613f0843c33d5b276bd1029dbb8
+# BEGIN TASK5 SOURCE RESOLUTION
+# Preserve the historical content reference; a verified HEAD can supply identical
+# blobs after branch deletion or a squash merge. Never read mutable working files.
+GEO_T5_SOURCE_REFERENCE="$GEO_T5_BASE"
+GEO_T5_SOURCE_BLOBS=(
+    '72ce1d649a6903847055309de9c982567fc3bde4 geocache/index/g3_search.py'
+    'bed3d5dc071456ff9b49e1648af1cd6a719e1159 scripts/pace/checksums.sha256'
+)
+if ! git -C "$GEO_T5_ROOT/code" cat-file -e "${GEO_T5_BASE}^{commit}" 2>/dev/null; then
+    GEO_T5_BASE=HEAD
+fi
+GEO_T5_BASE=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}^{commit}")
+if [[ ! "$GEO_T5_BASE" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "STOP: source materialization requires a full commit SHA." >&2
+    exit 1
+fi
+for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+    GEO_T5_SOURCE_BLOB="${GEO_T5_SOURCE_ITEM%% *}"
+    GEO_T5_SOURCE_PATH="${GEO_T5_SOURCE_ITEM#* }"
+    if ! GEO_T5_SOURCE_ACTUAL=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}:${GEO_T5_SOURCE_PATH}" 2>/dev/null) ||
+            [[ "$GEO_T5_SOURCE_ACTUAL" != "$GEO_T5_SOURCE_BLOB" ]]; then
+        echo "STOP: source blob differs or is missing: $GEO_T5_SOURCE_PATH" >&2
+        exit 1
+    fi
+done
+# END TASK5 SOURCE RESOLUTION
+
+# BEGIN TASK5 SOURCE RECEIPT
+# Historical collectors do not include this supplemental future-run receipt;
+# preserve it separately with the private evidence. Never overwrite a prior file.
+geocache_task5_source_receipt() (
+    set -o noclobber
+    {
+        printf '{\n  "content_reference_commit": "%s",\n' "$GEO_T5_SOURCE_REFERENCE"
+        printf '  "materialization_commit": "%s",\n' "$GEO_T5_BASE"
+        printf '  "source_content_equivalent": true,\n  "expected_git_blob_sha1": {\n'
+        GEO_T5_SOURCE_SEPARATOR=""
+        for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+            printf '%s    "%s": "%s"' "$GEO_T5_SOURCE_SEPARATOR" "${GEO_T5_SOURCE_ITEM#* }" "${GEO_T5_SOURCE_ITEM%% *}"
+            GEO_T5_SOURCE_SEPARATOR=$',\n'
+        done
+        printf '\n  }\n}\n'
+    } > "$GEO_T5_OUT/source-materialization.json"
+)
+# END TASK5 SOURCE RECEIPT
 test -x "$GEO_T5_ROOT/env/bin/python"
 test -f "$GEO_T5_ROOT/results/task5/g3-setup-7158725/completed.txt"
 test -f "$GEO_T5_ROOT/results/task5/assets-7158886/completed.txt"
 test -f "$GEO_T5_ROOT/data/task4-images-7147482/verified.json"
 mkdir "$GEO_T5_OUT"
+geocache_task5_source_receipt
 trap 'status=$?; echo "EMBEDDING PILOT STOPPED: exit=$status line=$LINENO; partial evidence retained"; exit "$status"' ERR
 cp "$0" "$GEO_T5_OUT/submitted.sbatch"
 git -C "$GEO_T5_ROOT/code" show "$GEO_T5_BASE:geocache/index/g3_search.py" > "$GEO_T5_OUT/g3_search_snapshot.py"

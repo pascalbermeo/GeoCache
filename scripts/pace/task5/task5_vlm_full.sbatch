@@ -27,6 +27,54 @@ set -euo pipefail
 umask 077
 GEO_T5_ROOT="${GEO_TASK5_ROOT:-$HOME/scratch/geocache}"
 GEO_T5_BASE=e491aaf5a466e613f0843c33d5b276bd1029dbb8
+# BEGIN TASK5 SOURCE RESOLUTION
+# Preserve the historical content reference; a verified HEAD can supply identical
+# blobs after branch deletion or a squash merge. Never read mutable working files.
+GEO_T5_SOURCE_REFERENCE="$GEO_T5_BASE"
+GEO_T5_SOURCE_BLOBS=(
+    '27500b39c5a99f18ba11b75ab02cd64ca7e86e71 geocache/__init__.py'
+    'a629cd54a373f5141ba208cd8928b2723dc47980 geocache/contracts.py'
+    '483e0a8fb72896b133a0f760fcec957c458cb7b3 geocache/vlm/__init__.py'
+    '6e67ee14525cab8aaf08b4c5fae9e6d55be78c1b geocache/vlm/client.py'
+    'bed3d5dc071456ff9b49e1648af1cd6a719e1159 scripts/pace/checksums.sha256'
+)
+if ! git -C "$GEO_T5_ROOT/code" cat-file -e "${GEO_T5_BASE}^{commit}" 2>/dev/null; then
+    GEO_T5_BASE=HEAD
+fi
+GEO_T5_BASE=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}^{commit}")
+if [[ ! "$GEO_T5_BASE" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "STOP: source materialization requires a full commit SHA." >&2
+    exit 1
+fi
+for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+    GEO_T5_SOURCE_BLOB="${GEO_T5_SOURCE_ITEM%% *}"
+    GEO_T5_SOURCE_PATH="${GEO_T5_SOURCE_ITEM#* }"
+    if ! GEO_T5_SOURCE_ACTUAL=$(git -C "$GEO_T5_ROOT/code" rev-parse --verify "${GEO_T5_BASE}:${GEO_T5_SOURCE_PATH}" 2>/dev/null) ||
+            [[ "$GEO_T5_SOURCE_ACTUAL" != "$GEO_T5_SOURCE_BLOB" ]]; then
+        echo "STOP: source blob differs or is missing: $GEO_T5_SOURCE_PATH" >&2
+        exit 1
+    fi
+done
+# END TASK5 SOURCE RESOLUTION
+
+# BEGIN TASK5 SOURCE RECEIPT
+# Historical collectors do not include this supplemental future-run receipt;
+# preserve it separately with the private evidence. Never overwrite a prior file.
+geocache_task5_source_receipt() (
+    set -o noclobber
+    {
+        printf '{\n  "content_reference_commit": "%s",\n' "$GEO_T5_SOURCE_REFERENCE"
+        printf '  "materialization_commit": "%s",\n' "$GEO_T5_BASE"
+        printf '  "source_content_equivalent": true,\n  "expected_git_blob_sha1": {\n'
+        GEO_T5_SOURCE_SEPARATOR=""
+        for GEO_T5_SOURCE_ITEM in "${GEO_T5_SOURCE_BLOBS[@]}"; do
+            printf '%s    "%s": "%s"' "$GEO_T5_SOURCE_SEPARATOR" "${GEO_T5_SOURCE_ITEM#* }" "${GEO_T5_SOURCE_ITEM%% *}"
+            GEO_T5_SOURCE_SEPARATOR=$',\n'
+        done
+        printf '\n  }\n}\n'
+    } > "$GEO_T5_OUT/source-materialization.json"
+)
+# END TASK5 SOURCE RECEIPT
 GEO_T5_OUT="$GEO_T5_ROOT/results/task5/vlm-full-${SLURM_JOB_ID}"
 GEO_T5_VLM="$GEO_T5_ROOT/task4-vlm"
 GEO_T5_CLIENT="$GEO_T5_ROOT/task4-client/env/bin/python"
@@ -38,6 +86,7 @@ test -x "$GEO_T5_VLM/env/bin/vllm"
 test -f "$GEO_T5_VLM/setup-manifest.json"
 test -n "${CUDA_VISIBLE_DEVICES:-}"
 mkdir "$GEO_T5_OUT"
+geocache_task5_source_receipt
 mkdir -p "$GEO_T5_OUT/code/geocache/vlm" "$GEO_T5_OUT/tmp"
 cp "$0" "$GEO_T5_OUT/submitted.sbatch"
 for file in geocache/__init__.py geocache/contracts.py geocache/vlm/__init__.py geocache/vlm/client.py; do

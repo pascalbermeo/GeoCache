@@ -84,3 +84,51 @@ That receipt uses an expected-head update and is checked for exact readbacks
 and a three-file-only diff. Scientific files remain those of the verified
 snapshot. The new branch is ready for a review/merge handoff only after those
 checks; no merge, branch deletion or history rewrite is performed.
+
+## Round 11 — final review and source-availability correction
+
+Date/tool: 2026-11-19 (America/New_York), ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. See the exact request and reviewed refs in
+[interactions](interactions.md#round-11--final-completeness-check-before-integration).
+
+Ten Task 5 batch wrappers retain the historical source pin, use it when present,
+and otherwise resolve one current commit. Required input blob hashes must match
+the frozen originals before extraction. A supplemental receipt distinguishes
+the original content reference from the actual source-materialization commit.
+The new CPU tests exercise this path without a PACE job or old source ancestry.
+All embedded measurement Python, scientific algorithms/settings and original
+published audit receipts are preserved.
+
+Documentation restores pinned released-data download instructions, replaces the
+Task 4 old-branch fetch with an explicitly reviewed current ref, and explains
+source preservation, receipt retention and the historical collectors' scope.
+The overview, snapshot review and three AI records link this correction.
+
+No scientific outputs were changed in this round. All 50 Task 4–6 result files,
+15 inherited Task 2/3 inputs and private archives passed the repeated preservation
+checks. The earlier suite result remains 337 tests: 333 passed, four optional
+FAISS-dependent skips. New focused validation and publication status follow below.
+
+Draft helpfulness 4/5: preserves the frozen source bytes while removing a Git
+ancestry dependency. Future job-specific collection/auditing still needs review;
+no new PACE execution or history-erasure claim is made.
+
+
+### Round 11 validation completed
+
+The full local suite ran **346 tests in 120.321 seconds: 342 passed, four
+FAISS-dependent modules skipped, zero failures**. This includes all nine new
+source-materialization tests, 13 existing VLM wrapper tests and all 37 Task 6
+tests. All 30 PACE shell files passed syntax checks; all 21 embedded Python
+blocks in the affected wrappers remain byte-identical and parse as Python 3.9.
+Independent review found no actionable issue in source resolution, receipt
+semantics or the scoped privacy changes. The complete outgoing files also
+passed comparison against the retained private-identifier pattern set.
+
+The post-fix preservation check again passed for all 50 scientific result files,
+38,713 numeric/boolean/null entries, 15 inherited Task 2/3 files and 51 current
+content-hash references. All 23 CSVs and 11 SVGs retain original bytes. Required
+source-file hashes match the original and both reviewed clean commits. New and
+changed documentation links resolve. These changes are prepared for publication
+on the same clean branch; no main merge, old-branch update or deletion occurs.
+Git commit/publication verification is recorded separately after the write.
