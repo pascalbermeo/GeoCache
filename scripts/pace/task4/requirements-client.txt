@@ -1,0 +1,3 @@
+# Installed into a separate Python 3.9 venv inheriting the verified task4-env.
+# NumPy 1.26.4 and pandas 2.2.3 stay in that unchanged base environment.
+Pillow==11.3.0

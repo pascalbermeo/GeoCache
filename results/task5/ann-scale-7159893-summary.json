@@ -1,0 +1,159 @@
+{
+  "job_id": "7159893",
+  "evidence": "User-uploaded tail -n80 stdout excerpt only; not raw-receipt audit or sacct verification",
+  "attachment_sha256": "1cdbe79cf6ea61c2a565440dd6fa83258a2862d7b083a4257253ee460cbeca86",
+  "completion_markers": {
+    "ANN BUILD COMPLETE: hnsw": true,
+    "ANN SERVE COMPLETE: hnsw": true,
+    "ANN BUILD COMPLETE: ivfpq": true,
+    "ANN SERVE COMPLETE: ivfpq": true,
+    "TASK5 ANN SCALE COMPLETE": true
+  },
+  "reported_wall_seconds": 459,
+  "reported_allocated_cpus": 4,
+  "reported_memory_request": "64G",
+  "reported_slurm_memory_K": 41950752,
+  "slurm_memory_GiB_if_K_is_KiB": 40.007354736328125,
+  "reported_cput_seconds": 1836,
+  "cpu_core_hours_from_allocation": 0.51,
+  "visible_condition_count": 49,
+  "visible_ann_conditions": 42,
+  "visible_exact_conditions": 7,
+  "visible_implied_timed_batches": 2667,
+  "missing_slots_visible": 0,
+  "checks_errors": [],
+  "builds": [
+    {
+      "phase": "ann_built",
+      "memory": {
+        "rss_bytes": 39968886784,
+        "process_peak_rss_bytes": 40474214400
+      },
+      "build_s": 73.50028298585676,
+      "train_s": 0.0,
+      "vectors": 200000,
+      "dimensions": 2304,
+      "selection": "prefix",
+      "seed": 20261118,
+      "kind": "hnsw"
+    },
+    {
+      "phase": "ann_built",
+      "memory": {
+        "rss_bytes": 38090346496,
+        "process_peak_rss_bytes": 40407904256
+      },
+      "build_s": 28.48351316107437,
+      "train_s": 15.732907403958961,
+      "vectors": 200000,
+      "dimensions": 2304,
+      "selection": "prefix",
+      "seed": 20261118,
+      "kind": "ivfpq"
+    }
+  ],
+  "index_storage": [
+    {
+      "phase": "index_saved",
+      "memory": {
+        "rss_bytes": 39969189888,
+        "process_peak_rss_bytes": 40474214400
+      },
+      "serialized_bytes": 1897622370,
+      "sha256": "0e39b0dbe7558d2616bb646948926a4f0defc506d6b2a68ea3ee4946d45f137b",
+      "write_s": 1.5531498258933425
+    },
+    {
+      "phase": "index_saved",
+      "memory": {
+        "rss_bytes": 38090395648,
+        "process_peak_rss_bytes": 40407904256
+      },
+      "serialized_bytes": 25520820,
+      "sha256": "b90f4b81964b973cd2b44543bb932fce635e34341b46e7e2426a5a50edf4f1bf",
+      "write_s": 0.02971598389558494
+    }
+  ],
+  "conditions": {
+    "exact": {
+      "recall_at_20": null,
+      "serial_mean_ms": 147.81318282863745,
+      "serial_p50_ms": 147.80664001591504,
+      "serial_p95_ms": 147.95249451417476,
+      "batch64_amortized_ms": 10.591461209211653,
+      "max_observed_current_rss_bytes": 39879659520,
+      "max_reported_process_peak_rss_bytes": 40407904256
+    },
+    "hnsw-128": {
+      "recall_at_20": 0.9921875,
+      "serial_mean_ms": 1.3275147042198416,
+      "serial_p50_ms": 1.3165919808670878,
+      "serial_p95_ms": 1.9971646368503568,
+      "batch64_amortized_ms": 0.3656823428173084,
+      "max_observed_current_rss_bytes": 1944051712,
+      "max_reported_process_peak_rss_bytes": 1943764992
+    },
+    "hnsw-32": {
+      "recall_at_20": 0.9625,
+      "serial_mean_ms": 0.49649049227203557,
+      "serial_p50_ms": 0.48236106522381306,
+      "serial_p95_ms": 0.7017456111498176,
+      "batch64_amortized_ms": 0.1306978750411266,
+      "max_observed_current_rss_bytes": 1944043520,
+      "max_reported_process_peak_rss_bytes": 1943764992
+    },
+    "ivfpq-1": {
+      "recall_at_20": 0.3921875,
+      "serial_mean_ms": 0.3522111207227378,
+      "serial_p50_ms": 0.348750501871109,
+      "serial_p95_ms": 0.38113591726869345,
+      "batch64_amortized_ms": 0.07990543842121649,
+      "max_observed_current_rss_bytes": 69914624,
+      "max_reported_process_peak_rss_bytes": 69378048
+    },
+    "ivfpq-256": {
+      "recall_at_20": 0.50546875,
+      "serial_mean_ms": 10.675210168604584,
+      "serial_p50_ms": 10.665924521163106,
+      "serial_p95_ms": 10.71800246136263,
+      "batch64_amortized_ms": 2.640184588623621,
+      "max_observed_current_rss_bytes": 74088448,
+      "max_reported_process_peak_rss_bytes": 73310208
+    },
+    "ivfpq-64": {
+      "recall_at_20": 0.50546875,
+      "serial_mean_ms": 3.2290168419422116,
+      "serial_p50_ms": 3.2715145498514175,
+      "serial_p95_ms": 3.7395920255221426,
+      "batch64_amortized_ms": 0.8211274265098231,
+      "max_observed_current_rss_bytes": 69943296,
+      "max_reported_process_peak_rss_bytes": 69378048
+    },
+    "ivfpq-8": {
+      "recall_at_20": 0.50390625,
+      "serial_mean_ms": 0.6455138027376961,
+      "serial_p50_ms": 0.6228744750842452,
+      "serial_p95_ms": 0.8158702636137604,
+      "batch64_amortized_ms": 0.16034107829909772,
+      "max_observed_current_rss_bytes": 69922816,
+      "max_reported_process_peak_rss_bytes": 69378048
+    }
+  },
+  "serving_memory": {
+    "hnsw_max_observed_rss_GiB": 1.8105392456054688,
+    "hnsw_max_reported_peak_GiB": 1.810272216796875,
+    "ivfpq_max_observed_rss_MiB": 70.65625,
+    "ivfpq_max_reported_peak_MiB": 69.9140625
+  },
+  "limitations": [
+    "First part of job omitted by tail80, including HNSW exact-reference/search and preflight/source-load records.",
+    "All42ANNconditions are visible; detailed per-batch or NPZ artifacts not supplied this turn.",
+    "64 unique query embeddings repeated3times; batch64 only3timed batches.",
+    "Neighbor recall on200kprefix, not full-corpus or geolocation accuracy.",
+    "IVF nlist/train settings changed relative10k; not size-only scaling comparison.",
+    "Build memory source-inclusive; serving memory is separate process including Python/libraries/arrays.",
+    "Current RSS and peak counter separately sampled; do not treat slight peak/current mismatch as failure.",
+    "Training time included in build time, not additive.",
+    "No activeCPU/GPUtime, dollar cost/savings or h* established."
+  ]
+}

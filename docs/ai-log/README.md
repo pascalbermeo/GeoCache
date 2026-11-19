@@ -23,6 +23,35 @@ The strategy and the critique, 60% of each task, must be in your own words.
 These logs are the raw material for that document. Prompts have to be word for word, which is
 why they are recorded during the session and not reconstructed at the end.
 
+## Clean-snapshot copies and redacted continuations
+
+Pascal's historical records in this snapshot are sanitized copies. Explicit
+placeholders and labeled excerpts identify privacy redactions; nonsensitive
+original text, interaction structure, scientific outcomes, checks, contribution
+and revision history, strengths/weaknesses, and team attribution are retained.
+An historical "exact" label does not override a visible redaction notice.
+Unmodified originals remain in the prior source history and the private original
+snapshot, without links here to the unredacted branch. These public copies do not
+purport to replace the preserved original transcripts.
+
+Continue using three linked records for every request. Do not put personal emails,
+account identifiers, private hosts/paths, private download links, physical device
+identifiers, or raw query records into new logs. Record necessary experimental
+settings and scientific outcomes in their place, and label summaries explicitly.
+Contributor names remain where needed for accurate attribution. Do not move
+teammates' interactions into Pascal's record.
+
+- [Task 5 completion interactions](task5-completion-2026-11-19/interactions.md),
+  [code contributions](task5-completion-2026-11-19/code-contributions.md), and
+  [revisions](task5-completion-2026-11-19/revisions.md).
+- [Task 6 evaluation interactions](task6-evaluation-2026-11-19/interactions.md),
+  [code contributions](task6-evaluation-2026-11-19/code-contributions.md), and
+  [revisions](task6-evaluation-2026-11-19/revisions.md).
+
+- [Tasks 4–6 cleanup interactions](tasks4-6-clean-snapshot-2026-11-19/interactions.md),
+  [code contributions](tasks4-6-clean-snapshot-2026-11-19/code-contributions.md), and
+  [revisions](tasks4-6-clean-snapshot-2026-11-19/revisions.md).
+
 ## Files
 
 One per member. Add to your own file only, newest entry last.

@@ -1,5 +1,7 @@
 # GeoCache setup conversation: available messages
 
+> Clean-snapshot redaction notice — November 19, 2026: This is a sanitized copy of the historical AI-use record. Explicit `[REDACTED_…]` placeholders replace personal contact, account, host, private path, private artifact-link, and raw-query details. Affected terminal excerpts are labeled; omitted repetitive download output is identified as a summary. Historical interaction headings, attribution, contributions, revisions, checks, limitations, and assessments are retained. An “exact” label applies to the remaining nonsensitive text; it does not make a redacted excerpt a verbatim transcript. Unmodified originals remain in the prior source history and the private original snapshot. Historical command excerpts are evidence, not current setup instructions.
+
 Linked records: [interactions](../pascal-bermeo.md) · [code contributions](code-contributions.md) · [revisions](revisions.md).
 
 - **Session:** PB-2026-11-09-04. Recorded November 9, 2026, America/New_York.
@@ -117,7 +119,8 @@ I’ve matched the paper titles to public sources. One useful distinction: the p
 **Assistant final reply — verbatim**
 
 ````text
-I found **27 distinct papers**: the proposal’s 26 references, plus **GeoRanker**, which appears in the presentation. I compared both documents: :codex-file-citation{path="sandbox:/workspace/scratch/9de7a0d17d1e/upload/group11_project_proposal.pdf" purpose="source"} and :codex-file-citation{path="sandbox:/workspace/scratch/9de7a0d17d1e/upload/GeoCache_proposal_presentation.pdf" purpose="source"}.
+[Redacted excerpt: explicit placeholders replace private details; remaining nonsensitive lines retain their original text.]
+I found **27 distinct papers**: the proposal’s 26 references, plus **GeoRanker**, which appears in the presentation. I compared both documents: :codex-file-citation{path="[REDACTED_PRIVATE_ARTIFACT_LINK] purpose="source"} and :codex-file-citation{path="[REDACTED_PRIVATE_ARTIFACT_LINK] purpose="source"}.
 
 For literature, I suggest extending our convention to **`CS6220_REF_PAPER_<Short_Title>.pdf`**. This distinguishes research papers from lecture references.
 
@@ -209,6 +212,7 @@ The instructions will treat code as evidence of what is implemented and dated de
 **Assistant final reply — verbatim**
 
 ````text
+[Redacted excerpt: explicit placeholders replace private details; remaining nonsensitive lines retain their original text.]
 Yes. The key is to distinguish **the agreed design, the current implementation, and verified results**. Jay’s documentation should help explain changes, while the code establishes what is actually implemented.
 
 You can replace the existing Project instructions with this:
@@ -306,7 +310,7 @@ The `CS6220_...` naming convention organizes Project sources. Use instructor-pre
 Explain findings and next steps clearly and concisely. Resolve routine implementation choices within the requested scope. Ask focused questions when missing information materially affects correctness, scope, attribution, or a team decision.
 :::
 
-The draft incorporates the supplied course requirements from :codex-file-citation{path="sandbox:/workspace/scratch/9de7a0d17d1e/upload/1_syllabus.pdf" purpose="source"}, :codex-file-citation{path="sandbox:/workspace/scratch/9de7a0d17d1e/upload/project_final_report_instructions.pdf" purpose="source"}, and :codex-file-citation{path="sandbox:/workspace/scratch/9de7a0d17d1e/upload/project_code_package_instructions.pdf" purpose="source"}.
+The draft incorporates the supplied course requirements from :codex-file-citation{path="[REDACTED_PRIVATE_ARTIFACT_LINK] purpose="source"}, :codex-file-citation{path="[REDACTED_PRIVATE_ARTIFACT_LINK] purpose="source"}, and :codex-file-citation{path="[REDACTED_PRIVATE_ARTIFACT_LINK] purpose="source"}.
 ````
 
 ## Round 7: moving this conversation into the Project (source messages 55–57)

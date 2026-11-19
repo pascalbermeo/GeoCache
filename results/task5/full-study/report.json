@@ -1,0 +1,144 @@
+{
+  "status": "complete_with_explicit_model_limits",
+  "source_audits": {
+    "embed-full-7162800-audit.json": "ebf15a68427e8cc7546da18f75dc5069543872911c59c03402543e4125695827",
+    "exact-full-7164446-audit.json": "8363907708eb5a399d7244d3bb277e953ef7a1cd330f348b5df29413ef55d145",
+    "ann-builds-7164448-7164449-audit.json": "7cb04b6a0568d0817871338ee4743f11b2dc5ef8d3a89aa945e5e8f03b3df282",
+    "ann-serve-7171465-7171481-audit.json": "bb220bfe21cd9b45ae87bd3aa568a7efbe081419e3f64b4b63f5893670eadb76",
+    "vlm-full-7163423-audit.json": "22c3e315ccf522d633b005f9cbe607c242e908f5202a81f7b81c1f7e22f295c3"
+  },
+  "private_evidence_identities": {
+    "embedding": {
+      "manifest_sha256": "a4bddd1388d967b0b59af9131524d007cef1757b675a2a7e91a845b18633c1c4",
+      "read_payload_sha256": {
+        "results/task5/embed-full-7162800/im2gps3k/selection.json": "6320e944ad8bb0201edfbc1b49c1c6608815b8342bf844fa19c84ae7f3a1ba3d",
+        "results/task5/embed-full-7162800/im2gps3k/batches.jsonl": "372cead75d9673304d67f8c0bf567f8e64ad1894092366eab2a2a5e1583ab6c7",
+        "results/task5/embed-full-7162800/yfcc4k/selection.json": "5ad259557a27e88adcfb3fab7670e9b1f7c19ae43357932680c733636d1118b1",
+        "results/task5/embed-full-7162800/yfcc4k/batches.jsonl": "1fe9e87c6986a554f9db303958b6c1cc123bb3e656c0c36fdc327b83e5c809f5",
+        "collection/sacct.txt": "8b747a8d8b1aae2ffeaa3b690a3d19d3e923392c02213408f7e84093a052f77b"
+      }
+    },
+    "exact": {
+      "manifest_sha256": "f71bf77377a1660b2c353bebd8e46b91632cd8a87f69ae8e69d59127a43e6fc5",
+      "read_payload_sha256": {
+        "results/task5/exact-full-7164446/inputs.json": "a6c8f535de2ad265141e4762f220a575f1a08d37c18d4c468c7f16174e8507a5",
+        "results/task5/exact-full-7164446/im2gps3k/batches.jsonl": "65679325a7933d5938562709ade4e8f6d1a358dae5c4c4f2c2309a7bcaa92d11",
+        "results/task5/exact-full-7164446/yfcc4k/batches.jsonl": "1c72ba31667b13deaaa53c097c05a3ff20e453fcbef2bda81095cc419ae69685",
+        "collection/sacct.txt": "e2503a367376aea24bc99fdbbd1d0e26c83b24887aba8d996457b06526a3448b"
+      }
+    },
+    "builds": {
+      "manifest_sha256": "0c0ecc5f50c90330f40ce84c0f26a76d160e97d3f67d293e163a1134238c5562",
+      "read_payload_sha256": {
+        "collection/sacct.txt": "514dbf22962718219022654ae8cbde8213dcbc522ee8678a78a162ef276b3afe"
+      }
+    },
+    "ann": {
+      "manifest_sha256": "560912d2e6b31c96d636506f876ecf11a33a46a1a5c81db5987dbdb6a5424ac6",
+      "read_payload_sha256": {
+        "results/task5/ann-serve-full-hnsw-7171465/summary.json": "1ecf030f6cac263d08150223f4659112a9bd9f81ebc8054863c239a069edda15",
+        "results/task5/ann-serve-full-hnsw-7171465/inputs.json": "a6c8f535de2ad265141e4762f220a575f1a08d37c18d4c468c7f16174e8507a5",
+        "results/task5/ann-serve-full-hnsw-7171465/index-load.json": "891c58b569d284f42eeeb05aaa42caf5789a21e6c3cc8fa42ccbc437fa6ad76c",
+        "results/task5/ann-serve-full-hnsw-7171465/metadata-load.json": "bc1093a252fc06134d64f0f7a7a5d5ef30c83a04955335983c8d1bd3cc2df6d0",
+        "results/task5/ann-serve-full-hnsw-7171465/saved-index.json": "a65fd23813e8c4a66f20131b37928a28ec23a39f6a41375c0bc12df72a525f91",
+        "results/task5/ann-serve-full-hnsw-7171465/search-32/im2gps3k/batches.jsonl": "610504d8b94ec71b4068e11edebb2351bb22706fcb64e289712332a9b86f2390",
+        "results/task5/ann-serve-full-hnsw-7171465/search-64/im2gps3k/batches.jsonl": "0f258f1a0312abf838e336d788c723be73b238fcc728ceafa927e30f81307d4a",
+        "results/task5/ann-serve-full-hnsw-7171465/search-128/im2gps3k/batches.jsonl": "ca03eb367988cd5ec1c6532532dd6a56839181372b393420e91add8b9395d21f",
+        "results/task5/ann-serve-full-hnsw-7171465/search-256/im2gps3k/batches.jsonl": "b6a9f07b87c7a25c9d7686b87428e4763182eef4e3cc98a25960fc55d52af19d",
+        "results/task5/ann-serve-full-hnsw-7171465/search-512/im2gps3k/batches.jsonl": "9e331fbdc3099a647c7965ac2e27e530156741c335e63248d23e5ceb5b6d136d",
+        "results/task5/ann-serve-full-hnsw-7171465/search-32/yfcc4k/batches.jsonl": "976cf75ce9304c376a4a4142aee02ab371ec50d9c5cae47b8d28ce182486648b",
+        "results/task5/ann-serve-full-hnsw-7171465/search-64/yfcc4k/batches.jsonl": "3c66c5d55bb1952690ee9500eb66d3787f30b55f345b96361ec499264912cbe9",
+        "results/task5/ann-serve-full-hnsw-7171465/search-128/yfcc4k/batches.jsonl": "af2ed88990b99324f2e291a447d747dca045aa0450c4723e0e1b484e5f945fa8",
+        "results/task5/ann-serve-full-hnsw-7171465/search-256/yfcc4k/batches.jsonl": "9ccf78271a1268a4ff92f312786763d57921dc65d97e3d88329ea3fd7d8961f6",
+        "results/task5/ann-serve-full-hnsw-7171465/search-512/yfcc4k/batches.jsonl": "7dc3a6c2ead87df07c5cee4b7f09ae04291820a0e2d6ec4f8bca94020bd7f5bf",
+        "results/task5/ann-serve-full-ivfpq-7171481/summary.json": "a10643f8cf28a3a58f4ed586216028cf87d1fe1968c7064b2fe55c245c8e91df",
+        "results/task5/ann-serve-full-ivfpq-7171481/inputs.json": "a6c8f535de2ad265141e4762f220a575f1a08d37c18d4c468c7f16174e8507a5",
+        "results/task5/ann-serve-full-ivfpq-7171481/index-load.json": "713eabd3dd5a6a72e6d8b25a043184699a732c06846472d448ccc9a0631c3788",
+        "results/task5/ann-serve-full-ivfpq-7171481/metadata-load.json": "8433578b830eaaf23a867cc86779672102da1f86ee3b77e3782a31fecc739559",
+        "results/task5/ann-serve-full-ivfpq-7171481/saved-index.json": "ba6c8e0d10143e4aa451373b1e0b800f59bb62754d4ad1cb05946d144eb8ac04",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-1/im2gps3k/batches.jsonl": "fdb9acf3f9a455dc5b19dc5a7da6ae70bbe386b7c5bf0d6943d2af0e80202e91",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-4/im2gps3k/batches.jsonl": "8e8838b7b629994b1a3eba562b9035913d8cb245fbc1217ec06932204afa5207",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-16/im2gps3k/batches.jsonl": "3ce06125f3fab5a485f092e19412930b8b65f01d59fbd8aa2ed37964e79cc2ff",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-64/im2gps3k/batches.jsonl": "937050b3093d9371b6240994dd7f79832b8c541c66060e460da1ebec49360dc0",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-256/im2gps3k/batches.jsonl": "afaf8d4bf846ee29d0891194ab8bc0856caf0e80d7a7181c90f129f085e92e97",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-1/yfcc4k/batches.jsonl": "af3dbabbf5b3dae3763536120fe2f2102cdd3071d2833f3f6c6e0d2f3edfee63",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-4/yfcc4k/batches.jsonl": "593cbb6c8c851a7b8691bda6bd50accd70a7c9ff374a6ea1874ba5558236c34e",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-16/yfcc4k/batches.jsonl": "1b47d588490bf38a3767f07ccc731a035906dfdf049f5eea73fba496c4874699",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-64/yfcc4k/batches.jsonl": "170793fb0d94aa7178ebfef29a8a162f00631f6bc7043063106914912606e06a",
+        "results/task5/ann-serve-full-ivfpq-7171481/search-256/yfcc4k/batches.jsonl": "f14f09c15954d1fc54958206340ca75e51d4cc03699bd989545bc04f72c9e833",
+        "collection/sacct.txt": "9f14c251d91455056519df854e3f1268e76ce155dcf2b79c1fd27eee812739df"
+      }
+    },
+    "vlm": {
+      "manifest_sha256": "7f66ed66d791f81cd07d4220066e458fb861650aac92bee56de29448cd7d358a",
+      "read_payload_sha256": {
+        "results/task5/vlm-full-7163423/selection.json": "bd24feba7ae1487f5bd4416c119a2db19a98d51a984dc8552bfbfdd7e7b44321",
+        "results/task5/vlm-full-7163423/summary.json": "b19c0fd6a56662faad204157f522153850dcb514de3a77671b62fb9d5310f3f5",
+        "results/task5/vlm-full-7163423/startup.json": "a1797f772e07a4a2f90521407c09029277e0ee450f8d01f37626d7d03de48038",
+        "collection/sacct.txt": "117a176f9d88cb7b7f418a5027441a890dc6085ae429b33bebb34bc6d347b6e3"
+      }
+    }
+  },
+  "cost_basis": {
+    "unit": "GPU-slot seconds plus rho times CPU-core-slot seconds",
+    "rho_scenarios": [
+      0.0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "actual_prices_used": false,
+    "ram_storage_priced": false,
+    "service_capacity": "elastic/reassignable stage slots; dedicated idle/model switching excluded",
+    "h_star": "fixed conditional VLM cost projection; no calibration or equal-cost claim",
+    "session_and_rebuild_request_horizons": [
+      null,
+      1000,
+      10000,
+      1000000
+    ],
+    "startup_scope": "recorded components only, shared VLM startup equal in both scenarios",
+    "ann_scope": "hypothetical fixed exact routes and VLM workload, not realized savings"
+  },
+  "matched_unique_queries_per_dataset": 256,
+  "timing_unique_queries_per_dataset": 512,
+  "full_recall_queries": {
+    "im2gps3k": 2997,
+    "yfcc4k": 4536
+  },
+  "observed_ledger_totals": {
+    "allocated_cpu_core_s": 547560,
+    "allocated_gpu_s": 13860,
+    "reported_cpu_execution_s": 180415.588
+  },
+  "table_rows": {
+    "component-timing.csv": 168,
+    "full-ann-recall.csv": 20,
+    "matched-service.csv": 154,
+    "vlm-performance.csv": 28,
+    "allocation-ledger.csv": 7,
+    "index-resources.csv": 3,
+    "accelerator-memory.csv": 10,
+    "startup-components.csv": 5,
+    "exact-cost-sensitivity.csv": 224,
+    "ann-hypothetical-cost-sensitivity.csv": 2240
+  },
+  "files_sha256": {
+    "README.md": "8b77db967fac28cd02dd8a1242e2e12d7fa83285747c8c1a9095bac8a2bf1623",
+    "accelerator-memory.csv": "68d65168f2c740cc7e5759f0b6f745abe55723a0a889e1fd9e6270367b93cf4d",
+    "allocation-ledger.csv": "6ede0c9d621c34cafd1f9f65acb08a706034aa7ce3c38b205408db1b57505c2d",
+    "ann-hypothetical-cost-sensitivity.csv": "e55be203c8cf69ad9c850a9b355649cd2653b806579786490044d77b219c8992",
+    "ann-recall-tradeoff.svg": "13a8a20bae539ec065ccec0b2cda7673d7c8d032e9ff749c9ab49b9ba23a3f0b",
+    "component-performance.svg": "51525e752e78e9a51f563f4bf8851f8e300081a94aff1725a358401fc69e09ab",
+    "component-timing.csv": "2baf4bb88dc840c4b79f413c1627cdaab41e6e819afe554101fd976cf69209d5",
+    "exact-break-even.svg": "7fa9e6f4e013a2bfb5c9e0d9f81e8b38b08225108e28fcd86de8177821a1164c",
+    "exact-cost-sensitivity.csv": "b10ccb3f65601318939a92e3b9b554ba262b1e7035da769a44f35f4f2647c9d6",
+    "exact-cost-sensitivity.svg": "2c99940e8f033453dfae752c36e39770a92cb780199b93f319839185fa8a2610",
+    "full-ann-recall.csv": "fec3e58b70fd597c8275730406262ee9ef22bec6360dbe5f07f9ba30ef98d5c1",
+    "index-resources.csv": "fa337899129526226393a8703e571edb8eb74af680c9322e48cebd2692c99ba7",
+    "matched-service.csv": "8e02e9236d8a6150b2d5629c34cb5043f0ca34a38a17b641883756fcb30cac4e",
+    "startup-components.csv": "c6d8bbc8b7c8d074101ec4edef80328dfa227185e1cd3855991f0bc7eceabac6",
+    "vlm-performance.csv": "23daf37ceb2c45a90e2745492a6dcfb80bdeb37d474d6248aa2e79dcb109d0ab",
+    "vlm-performance.svg": "3eb1627d06e1e9a7e0f9f6944e285a85194a1f93036a2b013c6397c3ad090536"
+  }
+}

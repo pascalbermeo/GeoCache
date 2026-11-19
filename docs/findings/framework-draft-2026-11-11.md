@@ -50,6 +50,18 @@ own-photo/photographer counts, following his conservative exclusion approach.
 
 ## Runtime and quick start
 
+**November 17, 2026 integration update:** `evaluate --vlm-profile task2` selects
+the image preparation, prompt, structured JSON and generation/retry settings from
+the team's Qwen3-VL Task 2 benchmark. The default `generic` profile preserves the
+original draft request below. Resolved settings are recorded in the evaluation
+summary. Malformed API envelopes now become explicit failures. The framework
+continues to require a completed response and to leave total retry token usage
+unknown, so historical Task 2 response acceptance/accounting is not silently
+redefined. See [Task 4 operations](../../scripts/pace/task4/README.md) for the small
+real-data integration pilot, its branch checks and the remaining runtime limits.
+Older open-decision statements in this November 11 draft are historical; use the
+subsequent Task 2/3 implementation and the current Task 4 instructions.
+
 Run commands from the repository root using `python -m ...`; do not use `-I`
 with these module commands. The existing PACE environment supplies numpy, pandas,
 FAISS and the G3 dependencies. The default draft router adds no dependency to it.

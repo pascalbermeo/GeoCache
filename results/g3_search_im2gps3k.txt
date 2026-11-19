@@ -1,4 +1,4 @@
-run: 2026-11-05 19:47 UTC on atl1-1-01-005-7-0.pace.gatech.edu
+run: 2026-11-05 19:47 UTC on [compute host redacted]
 GPU: Quadro RTX 6000; CPU threads for search: 16
 torch 2.1.1+cu121, transformers 4.42.0, faiss 1.13.0
 test set: im2gps3k, 2997 photos

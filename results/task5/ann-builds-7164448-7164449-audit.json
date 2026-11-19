@@ -1,0 +1,436 @@
+{
+  "status": "passed",
+  "source_commit": "e491aaf5a466e613f0843c33d5b276bd1029dbb8",
+  "source_index_sha256": "e93b979c68091d1820b3713cc0d6bc842524def6841de7621dea7464258e8861",
+  "source_index_bytes": 37989448749,
+  "source_rows": 4122119,
+  "dimension": 2304,
+  "verified_payload_hashes": 39,
+  "source_files_sha256": {
+    "submitted.sbatch": "5c639bb3c73cbdfd592039e9540f2386776fe326395127142e75c1470f2bb4a4",
+    "ann_build_full.py": "725520a2d8e6d044d0b8aeb634560ea632b8740d4dd2ae222d0fd86a873b84d4",
+    "ann_snapshot.py": "10beb6c944a15ae0841faab88827097ea69a163597601b6ce2ff2e016df52c07",
+    "expected-checksums.sha256": "a98eeebbccc8dae30db364bab6c9f97672cca84b6b7e439627101e8d9013a44b"
+  },
+  "indexes": {
+    "hnsw": {
+      "job_id": "7164448",
+      "configuration": {
+        "hnsw_m": 32,
+        "ef_construction": 100,
+        "seed": 20261118
+      },
+      "runtime": {
+        "python": "3.9.23",
+        "faiss": "1.13.0",
+        "numpy": "1.26.4",
+        "cpu_model": "Intel(R) Xeon(R) Gold 6226 CPU @ 2.70GHz",
+        "omp_threads": 16,
+        "blas_threads_requested": 1,
+        "faiss_compile_options": "OPTIMIZE AVX512 ",
+        "distance_compute_blas_threshold": 20
+      },
+      "recorded_index_sha256": "074473b49de83ffcbe17e8d2bf8567e4929a5735fc3d0d8a0b92da54fd1777aa",
+      "serialized_bytes": 39111161782,
+      "build": {
+        "chunks": 413,
+        "rows_added": 4122119,
+        "phase_records": 831,
+        "reconstruct_wall_s": 14.208193997852504,
+        "reconstruct_process_cpu_s": 19.37501913500185,
+        "validation_wall_s": 5.694525607395917,
+        "validation_process_cpu_s": 5.64472377299947,
+        "add_wall_s": 1087.1405992957298,
+        "add_process_cpu_s": 15459.65378526899,
+        "build_scope_wall_s": 1108.747300063027,
+        "build_scope_other_wall_s": 1.6304890841711313,
+        "total_build_process_wall_s_after_imports": 1398.1580502958968,
+        "build_process_other_wall_s": 0.924259363906458,
+        "phases": {
+          "source_hash": {
+            "wall_s": 117.91812718496658,
+            "process_cpu_s": 117.431328193,
+            "memory_before": {
+              "rss_bytes": 39321600,
+              "process_peak_rss_bytes": 38780928
+            },
+            "memory_after": {
+              "rss_bytes": 46829568,
+              "process_peak_rss_bytes": 54542336
+            }
+          },
+          "source_load": {
+            "wall_s": 17.56295098294504,
+            "process_cpu_s": 17.502066775999992,
+            "memory_before": {
+              "rss_bytes": 46854144,
+              "process_peak_rss_bytes": 54542336
+            },
+            "memory_after": {
+              "rss_bytes": 38036377600,
+              "process_peak_rss_bytes": 38035935232
+            }
+          },
+          "ann_create": {
+            "wall_s": 0.07349207787774503,
+            "process_cpu_s": 0.00035323900002026676,
+            "memory_before": {
+              "rss_bytes": 38036402176,
+              "process_peak_rss_bytes": 38035935232
+            },
+            "memory_after": {
+              "rss_bytes": 38036463616,
+              "process_peak_rss_bytes": 38035935232
+            }
+          },
+          "index_write": {
+            "wall_s": 34.17820155899972,
+            "process_cpu_s": 31.419050029000573,
+            "memory_before": {
+              "rss_bytes": 77250326528,
+              "process_peak_rss_bytes": 86184685568
+            },
+            "memory_after": {
+              "rss_bytes": 77250404352,
+              "process_peak_rss_bytes": 86184685568
+            }
+          },
+          "index_hash": {
+            "wall_s": 118.82721114205196,
+            "process_cpu_s": 118.53184315599901,
+            "memory_before": {
+              "rss_bytes": 77250404352,
+              "process_peak_rss_bytes": 86184685568
+            },
+            "memory_after": {
+              "rss_bytes": 77248647168,
+              "process_peak_rss_bytes": 86184685568
+            }
+          }
+        },
+        "source_loaded_memory": {
+          "rss_bytes": 38036402176,
+          "process_peak_rss_bytes": 38035935232
+        },
+        "memory_end": {
+          "rss_bytes": 77248913408,
+          "process_peak_rss_bytes": 86184685568
+        }
+      },
+      "reload": {
+        "phases": {
+          "index_hash": {
+            "wall_s": 118.62615300202742,
+            "process_cpu_s": 118.36366269999999,
+            "memory_before": {
+              "rss_bytes": 39337984,
+              "process_peak_rss_bytes": 39067648
+            },
+            "memory_after": {
+              "rss_bytes": 46821376,
+              "process_peak_rss_bytes": 54812672
+            }
+          },
+          "ann_load": {
+            "wall_s": 18.791155660990626,
+            "process_cpu_s": 18.699880219999997,
+            "memory_before": {
+              "rss_bytes": 46845952,
+              "process_peak_rss_bytes": 54812672
+            },
+            "memory_after": {
+              "rss_bytes": 39158140928,
+              "process_peak_rss_bytes": 39157673984
+            }
+          },
+          "serialization_check_search": {
+            "wall_s": 0.03166447300463915,
+            "process_cpu_s": 0.3176545979999901,
+            "memory_before": {
+              "rss_bytes": 39158341632,
+              "process_peak_rss_bytes": 39157870592
+            },
+            "memory_after": {
+              "rss_bytes": 39222595584,
+              "process_peak_rss_bytes": 39221895168
+            }
+          }
+        },
+        "memory_before_load": {
+          "rss_bytes": 46845952,
+          "process_peak_rss_bytes": 54812672
+        },
+        "memory_after_load_before_queries": {
+          "rss_bytes": 39158177792,
+          "process_peak_rss_bytes": 39157870592
+        },
+        "memory_end": {
+          "rss_bytes": 39223250944,
+          "process_peak_rss_bytes": 39222288384
+        },
+        "source_index_loaded": false,
+        "serialization_ids_and_scores_consistent": true,
+        "serialization_max_abs_score_difference": 0.0,
+        "serialization_search_value": 128
+      },
+      "arrays": {
+        "query_rows": 16,
+        "neighbors_per_query": 20,
+        "max_query_block_norm_error": 1.1920928955078125e-07,
+        "scope": "Corpus-vector serialization consistency only; not evaluation-query recall",
+        "training": {
+          "required": false
+        }
+      },
+      "scheduler": {
+        "status": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed_s": 1545,
+        "allocated_cpu_cores": 16,
+        "allocated_cpu_core_seconds": 24720,
+        "reported_total_cpu_s": 15916.0,
+        "requested_host_memory_bytes": 206158430208,
+        "batch_max_rss_bytes": 116613566464,
+        "scope": "Top-level allocation and TotalCPU counted once; batch MaxRSS is separately scoped accounting"
+      }
+    },
+    "ivfpq": {
+      "job_id": "7164449",
+      "configuration": {
+        "nlist": 4096,
+        "pq_m": 96,
+        "nbits": 8,
+        "train_size": 262144,
+        "seed": 20261118
+      },
+      "runtime": {
+        "python": "3.9.23",
+        "faiss": "1.13.0",
+        "numpy": "1.26.4",
+        "cpu_model": "Intel(R) Xeon(R) Gold 6226 CPU @ 2.70GHz",
+        "omp_threads": 16,
+        "blas_threads_requested": 1,
+        "faiss_compile_options": "OPTIMIZE AVX512 ",
+        "distance_compute_blas_threshold": 20
+      },
+      "recorded_index_sha256": "c4becd449381b201f1904a8a09204225d24f5355ace5e506948b464882b22b26",
+      "serialized_bytes": 468841356,
+      "build": {
+        "chunks": 413,
+        "rows_added": 4122119,
+        "phase_records": 833,
+        "reconstruct_wall_s": 13.658036265755072,
+        "reconstruct_process_cpu_s": 13.602599983000346,
+        "validation_wall_s": 4.950001154560596,
+        "validation_process_cpu_s": 4.9203344679981456,
+        "add_wall_s": 774.7395364693366,
+        "add_process_cpu_s": 3328.531920716001,
+        "build_scope_wall_s": 1184.100079787895,
+        "build_scope_other_wall_s": 2.0200365013442934,
+        "total_build_process_wall_s_after_imports": 1319.7236717140768,
+        "build_process_other_wall_s": 0.40729708410799503,
+        "phases": {
+          "source_hash": {
+            "wall_s": 116.76422127196565,
+            "process_cpu_s": 116.27158007700001,
+            "memory_before": {
+              "rss_bytes": 39358464,
+              "process_peak_rss_bytes": 39206912
+            },
+            "memory_after": {
+              "rss_bytes": 46866432,
+              "process_peak_rss_bytes": 54882304
+            }
+          },
+          "source_load": {
+            "wall_s": 16.529348517069593,
+            "process_cpu_s": 16.308964830999997,
+            "memory_before": {
+              "rss_bytes": 46891008,
+              "process_peak_rss_bytes": 54882304
+            },
+            "memory_after": {
+              "rss_bytes": 38036414464,
+              "process_peak_rss_bytes": 38036078592
+            }
+          },
+          "ann_create": {
+            "wall_s": 0.1499759939033538,
+            "process_cpu_s": 0.0009823019999828375,
+            "memory_before": {
+              "rss_bytes": 38036439040,
+              "process_peak_rss_bytes": 38036275200
+            },
+            "memory_after": {
+              "rss_bytes": 38038626304,
+              "process_peak_rss_bytes": 38038413312
+            }
+          },
+          "training_sample": {
+            "wall_s": 0.23448717105202377,
+            "process_cpu_s": 1.0402501750000113,
+            "memory_before": {
+              "rss_bytes": 38038630400,
+              "process_peak_rss_bytes": 38038413312
+            },
+            "memory_after": {
+              "rss_bytes": 40459018240,
+              "process_peak_rss_bytes": 40458825728
+            }
+          },
+          "train": {
+            "wall_s": 388.34800623194315,
+            "process_cpu_s": 501.81610044499996,
+            "memory_before": {
+              "rss_bytes": 40462229504,
+              "process_peak_rss_bytes": 41062707200
+            },
+            "memory_after": {
+              "rss_bytes": 40520216576,
+              "process_peak_rss_bytes": 41727533056
+            }
+          },
+          "index_write": {
+            "wall_s": 0.5040441579185426,
+            "process_cpu_s": 0.42243155599999227,
+            "memory_before": {
+              "rss_bytes": 38792110080,
+              "process_peak_rss_bytes": 41727533056
+            },
+            "memory_after": {
+              "rss_bytes": 38792187904,
+              "process_peak_rss_bytes": 41727533056
+            }
+          },
+          "index_hash": {
+            "wall_s": 1.4186808951199055,
+            "process_cpu_s": 1.4122379949999413,
+            "memory_before": {
+              "rss_bytes": 38792187904,
+              "process_peak_rss_bytes": 41727533056
+            },
+            "memory_after": {
+              "rss_bytes": 38792302592,
+              "process_peak_rss_bytes": 41727533056
+            }
+          }
+        },
+        "source_loaded_memory": {
+          "rss_bytes": 38036439040,
+          "process_peak_rss_bytes": 38036275200
+        },
+        "memory_end": {
+          "rss_bytes": 38792310784,
+          "process_peak_rss_bytes": 41727533056
+        }
+      },
+      "reload": {
+        "phases": {
+          "index_hash": {
+            "wall_s": 1.4168668128550053,
+            "process_cpu_s": 1.413114679,
+            "memory_before": {
+              "rss_bytes": 42860544,
+              "process_peak_rss_bytes": 42549248
+            },
+            "memory_after": {
+              "rss_bytes": 42962944,
+              "process_peak_rss_bytes": 50941952
+            }
+          },
+          "ann_load": {
+            "wall_s": 0.43072112603113055,
+            "process_cpu_s": 0.3674710010000002,
+            "memory_before": {
+              "rss_bytes": 42987520,
+              "process_peak_rss_bytes": 50941952
+            },
+            "memory_after": {
+              "rss_bytes": 511909888,
+              "process_peak_rss_bytes": 511639552
+            }
+          },
+          "serialization_check_search": {
+            "wall_s": 0.044652047799900174,
+            "process_cpu_s": 0.24185190400000023,
+            "memory_before": {
+              "rss_bytes": 512385024,
+              "process_peak_rss_bytes": 512032768
+            },
+            "memory_after": {
+              "rss_bytes": 516108288,
+              "process_peak_rss_bytes": 515178496
+            }
+          }
+        },
+        "memory_before_load": {
+          "rss_bytes": 42987520,
+          "process_peak_rss_bytes": 50941952
+        },
+        "memory_after_load_before_queries": {
+          "rss_bytes": 511954944,
+          "process_peak_rss_bytes": 511639552
+        },
+        "memory_end": {
+          "rss_bytes": 517005312,
+          "process_peak_rss_bytes": 515964928
+        },
+        "source_index_loaded": false,
+        "serialization_ids_and_scores_consistent": true,
+        "serialization_max_abs_score_difference": 0.0,
+        "serialization_search_value": 32
+      },
+      "arrays": {
+        "query_rows": 16,
+        "neighbors_per_query": 20,
+        "max_query_block_norm_error": 1.1920928955078125e-07,
+        "scope": "Corpus-vector serialization consistency only; not evaluation-query recall",
+        "training": {
+          "rows_passed_to_train": 262144,
+          "selection_reproduced": true,
+          "selection_audit_numpy": "2.3.5",
+          "training_array_bytes": 2415919104,
+          "row_ids_sha256": "d82428f919f77ffc25ff4e2ad9b017c0aea0df369a5570219aad2452d9d66487",
+          "clustering": {
+            "coarse": {
+              "niter": 10,
+              "nredo": 1,
+              "min_points_per_centroid": 39,
+              "max_points_per_centroid": 256,
+              "seed": 20261118,
+              "spherical": true
+            },
+            "pq": {
+              "niter": 25,
+              "nredo": 1,
+              "min_points_per_centroid": 39,
+              "max_points_per_centroid": 256,
+              "seed": 20261118,
+              "spherical": false
+            }
+          },
+          "scope": "Corpus rows only; FAISS may internally subsample individual clustering stages"
+        }
+      },
+      "scheduler": {
+        "status": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed_s": 1331,
+        "allocated_cpu_cores": 16,
+        "allocated_cpu_core_seconds": 21296,
+        "reported_total_cpu_s": 3991.0,
+        "requested_host_memory_bytes": 68719476736,
+        "batch_max_rss_bytes": 42176618496,
+        "scope": "Top-level allocation and TotalCPU counted once; batch MaxRSS is separately scoped accounting"
+      }
+    }
+  },
+  "limits": [
+    "Large ANN/source indexes are excluded: current payload hashes and source reconstructions cannot be recomputed here",
+    "Build/reload identities and serialization success are supported by verified executed code and receipts",
+    "Serialization queries do not establish evaluation-query recall, geolocation accuracy or serving throughput",
+    "Hash scans warm filesystem cache; recorded loads are not cold-storage benchmarks",
+    "Process RSS/high-water and Slurm batch MaxRSS have distinct scopes; allocated core-seconds are not active CPU time",
+    "This audit establishes no full-system cost saving or break-even coverage"
+  ]
+}

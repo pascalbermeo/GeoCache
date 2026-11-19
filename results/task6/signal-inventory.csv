@@ -1,0 +1,6 @@
+signal,status,saved_records,detail
+agreement,reused_frozen,16605,"Task 3 and Task 4 evaluated; cutoffs 7/8 on Im2, 7 on YFCC"
+top1_similarity,reproduced_historical,16605,Rank-equivalent to negative top-1 distance; no qualifying cutoff
+distance_margin,new_exploratory,16605,Saved Task 4 feature; fixed 0.01 grid with separate crossfit calibration
+gev_cdf,not_evaluated,0,All saved values null; independent development fit unavailable; a fixed CDF preserves top-1 ranking
+learned_fusion,deferred,0,No independent development set/model supplied; not trained on held-out evaluation labels

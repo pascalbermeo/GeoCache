@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-18",
+  "timezone": "America/New_York",
+  "status": "passed_with_scope_limits",
+  "archive": {
+    "filename": "task5-pilots-7159137-7159594.tar.gz",
+    "bytes": 1264859,
+    "sha256": "b8353c55c6a6ffcefe9ac215680b1384072fd2120e408c92387ec042d34dcb47",
+    "provided_sidecar_matches": true,
+    "regular_members": 111,
+    "manifest_payload_files": 110,
+    "all_manifest_hashes_and_sizes_match": true,
+    "uncompressed_payload_bytes": 2360798
+  },
+  "inspected_repository": {
+    "commit": "31497096425b626baf67cc380e6c23b751bbe67e",
+    "pace_code_commit": "e491aaf5a466e613f0843c33d5b276bd1029dbb8",
+    "ann_and_g3_code_snapshots_match_pinned_git": true
+  },
+  "numerical_audit": {
+    "errors": [],
+    "checks": 2484,
+    "numpy_audit_version": "2.3.5",
+    "queries": {
+      "shape": [
+        64,
+        2304
+      ],
+      "dtype": "float32",
+      "sha256": "c5ff98098f74a1e59c158d6b2b17c0a4f009bd6acbfa36d10ab08029fbbc7e79",
+      "max_block_norm_error": 1.1920928955078125e-07
+    },
+    "manifest_files_verified": 110,
+    "included_provenance_hash_references_verified": 15,
+    "external_hash_references_not_payload_verified": [
+      {
+        "path": "<PRIVATE_DATA_DIR>/task4-images-7147482/verified.json",
+        "origin": "embed provenance"
+      }
+    ],
+    "g3_python_sources_verified": 10,
+    "source_G3_py_receipt_verified_via_tar": true,
+    "ann": {
+      "hnsw": {
+        "npz_files": 18,
+        "timed_batches": 648,
+        "conditions": 6,
+        "recomputed": [
+          {
+            "label": "exact",
+            "batch_size": 1,
+            "recall": [],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "exact",
+            "batch_size": 8,
+            "recall": [],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "hnsw-32",
+            "batch_size": 1,
+            "recall": [
+              0.9609375,
+              0.9609375,
+              0.9609375
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "hnsw-32",
+            "batch_size": 8,
+            "recall": [
+              0.9609375,
+              0.9609375,
+              0.9609375
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "hnsw-128",
+            "batch_size": 1,
+            "recall": [
+              0.9984375,
+              0.9984375,
+              0.9984375
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "hnsw-128",
+            "batch_size": 8,
+            "recall": [
+              0.9984375,
+              0.9984375,
+              0.9984375
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          }
+        ]
+      },
+      "ivfpq": {
+        "npz_files": 24,
+        "timed_batches": 864,
+        "conditions": 8,
+        "recomputed": [
+          {
+            "label": "exact",
+            "batch_size": 1,
+            "recall": [],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "exact",
+            "batch_size": 8,
+            "recall": [],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "ivfpq-1",
+            "batch_size": 1,
+            "recall": [
+              0.47734375,
+              0.47734375,
+              0.47734375
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "ivfpq-1",
+            "batch_size": 8,
+            "recall": [
+              0.47734375,
+              0.47734375,
+              0.47734375
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "ivfpq-8",
+            "batch_size": 1,
+            "recall": [
+              0.62890625,
+              0.62890625,
+              0.62890625
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "ivfpq-8",
+            "batch_size": 8,
+            "recall": [
+              0.62890625,
+              0.62890625,
+              0.62890625
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "ivfpq-32",
+            "batch_size": 1,
+            "recall": [
+              0.63125,
+              0.63125,
+              0.63125
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "label": "ivfpq-32",
+            "batch_size": 8,
+            "recall": [
+              0.63125,
+              0.63125,
+              0.63125
+            ],
+            "missing": [
+              0,
+              0,
+              0
+            ],
+            "same_rows": [
+              true,
+              true,
+              true
+            ]
+          }
+        ]
+      }
+    },
+    "ann_totals": {
+      "npz_files": 42,
+      "query_result_rows": 2688,
+      "neighbor_slots": 53760,
+      "timed_batches": 1512,
+      "conditions": 14,
+      "recomputed_ann_recalls": 30
+    },
+    "exact_ids_agree_all_12_files": true,
+    "score_repeat_comparisons": 28,
+    "max_abs_score_difference_across_repeats": 0,
+    "batch_shape_id_comparisons": 21,
+    "embedding_totals": {
+      "conditions": 6,
+      "timed_batches": 216,
+      "timed_image_executions": 384,
+      "unique_images": 64,
+      "limitation": "Only reference embeddings persisted; cross-condition tensor differences cannot independently be recalculated."
+    },
+    "passed": true
+  },
+  "accounting_and_receipts": {
+    "accounting_all_rows_completed_zero_exit": true,
+    "accounting_rows": 12,
+    "allocations": [
+      {
+        "job": "7158725",
+        "wall_seconds": 421,
+        "cpu_core_hours": 0.4677777777777778,
+        "gpu_hours": 0,
+        "alloc_tres": "billing=4,cpu=4,mem=16G,node=1"
+      },
+      {
+        "job": "7158886",
+        "wall_seconds": 524,
+        "cpu_core_hours": 0.5822222222222222,
+        "gpu_hours": 0,
+        "alloc_tres": "billing=4,cpu=4,mem=16G,node=1"
+      },
+      {
+        "job": "7159137",
+        "wall_seconds": 174,
+        "cpu_core_hours": 0.19333333333333333,
+        "gpu_hours": 0.04833333333333333,
+        "alloc_tres": "billing=4,cpu=4,gres/gpu:a40=1,gres/gpu=1,mem=32G,node=1"
+      },
+      {
+        "job": "7159594",
+        "wall_seconds": 95,
+        "cpu_core_hours": 0.10555555555555556,
+        "gpu_hours": 0,
+        "alloc_tres": "billing=4,cpu=4,mem=64G,node=1"
+      }
+    ],
+    "ann_script_differs_only_by_mail_directives": true,
+    "asset_count": 10,
+    "asset_receipt_bytes": 41468972683,
+    "sha256_length_etags_verified": 3,
+    "short_etags_not_compared_to_sha256": 7,
+    "source_receipts_agree": true,
+    "package_receipts_agree": true,
+    "all_pace_checkouts": "e491aaf5a466e613f0843c33d5b276bd1029dbb8",
+    "embedding_model_load_wall_s": 16.506704282015562
+  },
+  "methods": [
+    "Safely read archive members without executing archived code; outer SHA256 matched supplied sidecar; all member hashes/sizes matched manifest.",
+    "Recomputed ANN neighbor-set recall from saved NPZ scores/rows and batch-matched exact files; validated IDs, shapes, dtypes, ordering, repeats, condition summaries and timed batch aggregates.",
+    "Validated saved reference embedding and copied query arrays, identity receipts, timing/phase aggregates, provenance references and archived G3 Python sources.",
+    "Compared archived GeoCache ANN and G3-search source snapshots byte-for-byte with pinned GitHub commit e491aaf5a466e613f0843c33d5b276bd1029dbb8.",
+    "Read Slurm accounting and quota captured by the collection helper. These are archived observations, not a new direct PACE query."
+  ],
+  "limitations": [
+    "The 10,000-row source prefix and 64 unique queries do not establish full-corpus retrieval or geolocation accuracy.",
+    "Only reference embeddings are stored; cross-batch embedding agreement is reported by the GPU job and cannot be independently recomputed without other embeddings.",
+    "Large model/index/image payloads and the Task 4 image-verification receipt are excluded. Their recorded hashes are cross-checked where possible, not independently rehashed.",
+    "Saved ANN index roundtrip success is in job records; excluded index payloads were not independently loaded during this audit.",
+    "Existing ANN pilot RSS includes full source and exact prefix; it is not isolated ANN serving memory.",
+    "Allocation CPU-core-hours and GPU-hours are distinct units, not active compute or dollar costs. No rate basis, amortized savings or h* is established.",
+    "Model loading, setup, staging and 10k build observations are preserved; none predicts full HNSW/IVF-PQ runtime.",
+    "No Task 2, 3 or 4 policies, splits or predictions were changed or rerun."
+  ]
+}

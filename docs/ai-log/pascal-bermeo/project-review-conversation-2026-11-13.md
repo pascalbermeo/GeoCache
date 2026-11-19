@@ -1,5 +1,7 @@
 # PB-2026-11-13-01: comprehensive framework and project-status review
 
+> Clean-snapshot redaction notice — November 19, 2026: This is a sanitized copy of the historical AI-use record. Explicit `[REDACTED_…]` placeholders replace personal contact, account, host, private path, private artifact-link, and raw-query details. Affected terminal excerpts are labeled; omitted repetitive download output is identified as a summary. Historical interaction headings, attribution, contributions, revisions, checks, limitations, and assessments are retained. An “exact” label applies to the remaining nonsensitive text; it does not make a redacted excerpt a verbatim transcript. Unmodified originals remain in the prior source history and the private original snapshot. Historical command excerpts are evidence, not current setup instructions.
+
 - **Session:** PB-2026-11-13-01; November 13, 2026 (America/New_York).
 - **Tool/model:** ChatGPT Work / Codex, GPT-6-based assistant; exact deployed model/version not exposed. Three delegated review agents used the inherited configuration; their analyses support Pascal's review and do not reattribute teammate work.
 - **Inspected versions:** main `5b4c61cd9c675481fd1294fa297c97f0d9ed741c`; test-plan-rulings `81c4f75365a2124dbfe9b822978ae3cd2f0c5314` (4 ahead / 0 behind; open PR #5).

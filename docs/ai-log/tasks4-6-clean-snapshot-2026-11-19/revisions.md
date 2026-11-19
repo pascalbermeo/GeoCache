@@ -1,0 +1,73 @@
+# Tasks 4–6 clean snapshot: revision record
+
+Date: 2026-11-19 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact variant unavailable. This continuation records assistance attributable
+to the requesting contributor. Public team attribution is retained; private
+contact/account/runtime details are omitted. Human critique and final ratings
+remain for the contributor.
+
+Linked [interactions](interactions.md) and [code contributions](code-contributions.md).
+
+## Rounds 6–9 — deferred recording
+
+The user requested no changes while discussing privacy and merging. No files
+were written in those rounds. After explicit authorization, this continuation
+records them retrospectively without fabricating transcripts or execution.
+Draft helpfulness 4/5 per round: clear distinction between final-file cleanup
+and removal of historical exposure.
+
+## Round 10 — previous and new behavior
+
+Before: the task branch contained complete scientific evidence alongside
+dated preparation guides and identifying details in older operational logs.
+A normal merge of that branch would import its earlier commit ancestry.
+
+After: a new snapshot on the reviewed main base contains all source files,
+retained scientific outputs, consistent overview/navigation and redacted
+contributor records. Original task/main branches remain unchanged. Cleanup
+does not rewrite old history, delete branches, alter teammate responsibility,
+rerun PACE experiments or assemble Task 7 deliverables.
+
+Private contact/login/account/host/path/device identifiers are redacted or
+replaced by locally supplied configuration. Personal quota fields are removed;
+measured resource allocation, memory and costs are retained. Literal Task 4
+run IDs become validated fingerprints; private evidence receipts and all
+scientific counts remain bound to their originals. Current generated-source
+hashes are updated after CPU reproduction; executed-source receipts retain
+the hashes of the original executed code.
+
+During review, clarified that accepted-set errors are not full-population
+retrieval errors, restored explicit public team attribution, and marked
+historical setup/pending-status statements so they cannot override completed
+study evidence. Retained inherited Task 2/3 per-photo calibration dependencies.
+
+The [snapshot report](../../findings/tasks4-6-clean-snapshot-2026-11-19.md) and
+[preservation manifest](../../../results/tasks4-6-preservation.json) record
+actual checks and remaining boundaries. Draft helpfulness 4/5: preserves
+science and makes review straightforward, without claiming removal of
+inherited/history/fork/cache exposure.
+
+## Completed local validation and publication boundary
+
+The full suite ran 337 tests: 333 passed and four FAISS-dependent modules were
+skipped, with zero failures. All 37 Task 6 tests ran successfully with private
+evidence. All 30 PACE shell files passed syntax checks. Ten changed batch
+execution bodies/non-private resource settings remain identical. All 50
+Task 4–6 result files retain scientific values (38,713 numeric/status entries);
+23 CSV tables and 11 SVG plots retain exact original bytes. Task 6 regenerated
+12 CSVs/five SVGs identically; its report changes only the evidence-module hash.
+All 15 inherited Task 2/3 files and original executed-source receipts are intact.
+
+Independent review cross-checked private literals against complete outgoing
+files, confirmed run fingerprints and preserved receipt equality, and reported
+no remaining scoped privacy or scientific defect. Private archives are unchanged.
+The original contributor log headings remain in order; labeled redactions
+preserve history without republishing private fragments. Required calibration
+identities and an inherited teammate session reference remain unchanged in main's
+existing content, so this is not an identifier-free repository/history claim.
+
+The initial snapshot is prepared for a new branch based on the inspected main
+commit. Its publication uses a single-parent commit, reviewed no-reply contact
+metadata, exact tree/blob comparisons and unchanged-original-branch checks.
+Remote completion will be recorded after the write. No main merge or old-branch
+deletion is authorized or performed by this task.
