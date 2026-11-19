@@ -159,3 +159,27 @@ The branch is already published; merging is the user's separate action. Keep the
 private evidence archives after integration. No merge or branch deletion has
 been performed. Final branch/PR and receipt readbacks are checked before the
 assistant's handoff; the receipt commit is identifiable in Git history.
+
+
+## Rounds 12–15 — Documentation-only continuation
+
+Date: 2026-11-19 (America/New_York), ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. The linked [interaction record](interactions.md#rounds-1215--branch-deletion-and-evidence-retention-clarifications)
+contains the four exact prompts, summaries, actual checks and per-round draft
+helpfulness assessments (4/5, 4/5, 3/5, 4/5 respectively). Human final ratings
+and critique remain for the contributor.
+
+Recorded the merge/delete order, meaning of private raw evidence archives,
+recommendation for a second private backup, and current merge verification.
+No scientific code, outputs or settings changed; no tests or experiments ran.
+ICE retention was not verified, and no Phoenix/Hive retention rule was presented
+as ICE policy. Refreshed GitHub state confirms PR #12 merged to main commit
+`a7f0c93ad8107e7310344545455451409e2d9c88`, whose tree is identical to the reviewed
+clean snapshot. The assistant does not merge or delete any branch.
+
+These three record files are prepared for a separate log-only branch rooted at
+that main commit, preserving all previous entries. This avoids adding unmerged
+record changes to either branch the user may retire. Commit contact metadata,
+three-file scope and remote readbacks are checked before handoff; the containing
+Git commit identifies publication. This does not certify that every teammate
+branch lacks later unmerged changes or has been retired by its owner.

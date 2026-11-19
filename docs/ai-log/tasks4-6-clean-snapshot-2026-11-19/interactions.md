@@ -255,3 +255,66 @@ The branch is already published; merging is the user's separate action. Keep the
 private evidence archives after integration. No merge or branch deletion has
 been performed. Final branch/PR and receipt readbacks are checked before the
 assistant's handoff; the receipt commit is identifiable in Git history.
+
+
+## Rounds 12–15 — branch deletion and evidence-retention clarifications
+
+Date: 2026-11-19 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Rounds 12–14 are retrospective summaries
+of the visible exchanges; prompts below are exact. No teammate interaction
+is attributed to the requesting contributor.
+
+### Round 12 — Merge and deletion order
+
+User prompt, exact:
+
+```text
+So am I safe to delete the old branch and push/merge the new branch? Please answer briefly.
+```
+
+Visible reply, summarized: advised merging the already-pushed clean PR first, then deleting the old branch; retain private archives. Clarified that branch deletion does not guarantee erasure of historical copies. Answer relied on the immediately preceding review; no new repository inspection or mutation in that exchange.
+
+Draft helpfulness 4/5: clear ordering and exposure boundary; no fresh state check in that exchange.
+
+### Round 13 — Meaning of private evidence archives
+
+User prompt, exact:
+
+```text
+What do you mean by 'keep the private evidence archives'?
+```
+
+Visible reply, summarized: identified the uploaded Task 4/5 tar.gz experiment archives and checksum files. Explained their role in verifying/regenerating reports without repeated PACE experiments, their private storage boundary, and independence from GitHub branch deletion. No repository access or changes in that exchange.
+
+Draft helpfulness 4/5: distinguishes raw evidence from public aggregates; does not independently verify every storage location.
+
+### Round 14 — PACE scratch as evidence storage
+
+User prompt, exact:
+
+```text
+Ohhh I see, yes, these documents will be saved in my PACE space (scratch/geocache). If I keep them then I am safe merging the new branch and deleting the old one, right?
+```
+
+Visible reply, summarized: confirmed merge-first/delete-after ordering, recommended a second private copy outside scratch, and explicitly said ICE's current retention policy could not be confirmed. Read official PACE storage/orientation and maintenance sources; the accessible Phoenix/Hive policies were not asserted as ICE's current policy. No PACE access, file transfer, job, repository change or archive deletion occurred.
+
+Draft helpfulness 3/5: avoids treating scratch alone as a permanent backup; current ICE retention remained unverified.
+
+### Round 15 — Confirm merged snapshot and explain teammate branches
+
+User prompt, exact:
+
+```text
+Can I now delete the old branch? Also, just a clarification: can I delete branches which already had their work merged? My last question is because I was wondering if I can delete the old branches that my teammate provided and which I already accepted and merged from...
+```
+
+Current review: refreshed PR #12 and all nine branch heads. PR #12 is merged; main is a7f0c93ad8107e7310344545455451409e2d9c88. Its tree cd015fd3a6322ef760e3c539cffac88fce0b662f exactly matches the reviewed clean head 21db8dffdaa2f9b126c38d0e139b0bfa249b91e2. The original task branch still points to the previously audited source f2f6f4e9135091ca54a409c30e7ec4e61456132f. No newer commits appeared on those branches. Prepared handoff: the original task branch can now be retired; deleting a fully merged branch does not remove work already in main. Other teammate branches should have no later unmerged work and should no longer be in active use. This is general guidance, not an individual certification of every teammate branch. The assistant performs no merge or deletion.
+
+Draft helpfulness 4/5: confirms the exact merged snapshot and states the unmerged-work condition; no individual audit of all teammate branches.
+
+The read-only verification and these linked records are one documentation task.
+Because the clean PR is already merged, the record update is prepared on a
+separate log-only branch based on the verified main commit. No source, tests,
+results, existing branch heads or private archives are changed. No new tests
+were run for this documentation-only update. Publication status is established
+by the containing commit and verified remote readbacks before handoff.
