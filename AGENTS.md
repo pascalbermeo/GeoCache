@@ -1,5 +1,22 @@
 # Instructions for AI assistants
 
+## Clean snapshot and private evidence
+
+This checkout contains explicitly redacted copies of Pascal's historical AI-use
+records. Unmodified originals remain in the prior source history and the private
+original snapshot. The cleanup changes neither the recorded scientific results
+nor the attribution of anyone's work. Historical links to unredacted log branches
+are omitted or replaced by local clean-snapshot paths.
+
+Keep new public records in the redacted continuation format: retain the request,
+assistance, checks, limitations, contribution/revision status, and draft helpfulness
+assessment, while replacing personal contacts, account identifiers, private hosts
+and paths, private artifact links, physical device/run identifiers, and raw query
+records with labeled omissions. Preserve nonsensitive exact text and identify
+every excerpt or summary as such. Public contributor names may remain for accurate
+attribution. Required calibration artifacts are separate scientific evidence;
+the redaction of logs does not make the whole repository identifier-free.
+
 Read the repository README, the relevant component code/configuration and current progress
 documentation before making changes. For AI-use records, follow `docs/ai-log/README.md`.
 

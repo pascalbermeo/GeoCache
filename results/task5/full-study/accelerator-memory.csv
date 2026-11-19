@@ -1,0 +1,11 @@
+component,metric,bytes,scope,window,samples
+embedding,max_recorded_python_rss_bytes,2913337344,recorded process or PyTorch allocator maximum; not device-wide sampled memory,,
+embedding,max_recorded_python_lifetime_peak_rss_bytes,4375871488,recorded process or PyTorch allocator maximum; not device-wide sampled memory,,
+embedding,max_recorded_cuda_peak_allocated_bytes,2894332928,recorded process or PyTorch allocator maximum; not device-wide sampled memory,,
+embedding,max_recorded_cuda_peak_reserved_bytes,3141533696,recorded process or PyTorch allocator maximum; not device-wide sampled memory,,
+vlm,max_sampled_gpu_device_memory_used,43611324416,one-second device-wide samples; not continuous peak,all_samples,12478
+vlm,max_sampled_server_tree_rss_sum,7320956928,sum of process RSS may double-count shared pages; not equivalent to Slurm MaxRSS,all_samples,12478
+vlm,max_sampled_gpu_device_memory_used,38615908352,one-second device-wide samples; not continuous peak,server_startup,260
+vlm,max_sampled_server_tree_rss_sum,7320956928,sum of process RSS may double-count shared pages; not equivalent to Slurm MaxRSS,server_startup,260
+vlm,max_sampled_gpu_device_memory_used,43611324416,one-second device-wide samples; not continuous peak,client_window,12218
+vlm,max_sampled_server_tree_rss_sum,5588803584,sum of process RSS may double-count shared pages; not equivalent to Slurm MaxRSS,client_window,12218

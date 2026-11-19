@@ -1,0 +1,61 @@
+Task 4 client alignment and integration pilot — local validation
+Date: November 17, 2026 (America/New_York)
+Base implementation: main 816f7dcca171b6f2043a965a95cc70d272e59c54
+Tool: ChatGPT Work / Codex; exact deployed model identifier unavailable.
+
+Local runtime: Python 3.12.14; NumPy 2.3.5; pandas 2.2.3; Pillow 13.0.0.
+No PACE account, GPU, full MP16 metadata or real prepared artifacts accessed here.
+
+Command: python3 -m unittest discover -s tests -v
+Result: Ran 68 tests in 3.660s; OK (skipped=1).
+67 tests passed: 10 historical cutoff tests, 34 existing framework tests,
+15 new Task 2 client tests, and 8 new integration-pilot tests.
+The skipped module is tests/test_ann_draft.py: faiss-cpu is unavailable.
+No ANN implementation was changed.
+
+The existing framework HTTP workflow test passed using its synthetic loopback
+server. New client tests use captured transport and actual small image fixtures;
+new pilot tests use synthetic CSV/NPY/binding/feature/policy files and a test
+client. No actual model inference or model-server call occurred.
+
+Checks covered:
+- Complete request equality against the unmodified Task 2 benchmark under the
+  same local image runtime, including prompt, schema, content order, seed,
+  temperature, token limit and request URL/method/timeout/content type.
+- EXIF orientation, resize to <=1024, RGB JPEG quality 90, metadata stripping,
+  no upscaling of small images, and corrupt-image failures.
+- Retry status/delay equivalence; total token usage remains unknown after retry.
+- Generic request defaults/positional arguments preserved; lazy Pillow import.
+- Malformed response envelopes become explicit failures; unexpected transport
+  programming errors are not swallowed. Incomplete finish reasons remain failures.
+- Full original artifact identity, crossfit assignments, metadata/array/query
+  binding, calibration receipt counts/errors, frozen settings and no overwrite.
+- Deterministic accepted/escalated selection without correctness-based sampling;
+  16 cases across four workloads, zero accepted-route fallback calls and one
+  escalation call, one paired VLM invocation sequence per selected case.
+- Duplicate fallback calls and model failures produce failed pilot reports;
+  failed answers remain recorded and never become retrieval substitutions.
+- Validation-only mode makes no model calls. Saved-array total retrieval/GeoCache
+  latencies and costs stay null; sample accuracy is not a pass criterion.
+
+Additional static/operational checks passed:
+- Python 3.9 grammar for the five changed/new Python source/test files.
+- bash -n for both Task 4 batch scripts and grammar for their embedded Python.
+- Direct execution and sourcing guards for both batch scripts.
+- Pilot CLI help, including validate-only and require-task4-settings.
+- Exact comparison confirms the A40 resource requests, vLLM serve flags and
+  server cleanup block are unchanged from the successful corrected smoke wrapper;
+  the short VLLM_RPC_BASE_PATH export remains before server launch.
+
+Remaining checks:
+- Python 3.9 / Pillow 11.3.0 execution on PACE via client_setup.sbatch, including
+  validation of Pascal's real prepare-7146768 and calibrate-7147078 artifacts.
+- The actual 16-case A40 integration job via pilot.sbatch.
+- Full workload evaluation and any fresh G3 embedding/search measurements.
+
+Interpretation limits:
+Request/image parity was tested in one Pillow runtime, not across Pillow versions.
+The framework's strict finish_reason="stop" and conservative retry token totals
+remain different from historical Task 2 outcome/accounting handling and are recorded.
+This change does not claim improved geolocation accuracy, full runtime savings,
+or a statistical calibration guarantee.

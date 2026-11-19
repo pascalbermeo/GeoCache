@@ -1,0 +1,280 @@
+{
+  "job_id": "7160156",
+  "evidence": "User-pasted stdout; arithmetic and expected helper behavior checked, not independent raw-receipt or sacct audit",
+  "inspected_repository_commit": "55a98c978888f081b65bc875252a875e2dfd70d2",
+  "reported_pass": true,
+  "completion_markers": [
+    "VLM CLIENT PREFLIGHT PASSED",
+    "VLM MODEL AND ENVIRONMENT VERIFIED",
+    "VLM SERVER READY; running timing pilot",
+    "TASK5 VLM CLIENT PILOT COMPLETE",
+    "TASK5 VLM PILOT COMPLETE"
+  ],
+  "measured_requests": 384,
+  "valid_responses": 384,
+  "invalid_responses": 0,
+  "requests_with_retries": 0,
+  "measured_attempts": 384,
+  "measured_groups": 146,
+  "measured_group_wall_s": 222.11108345421962,
+  "prompt_tokens": 299940,
+  "completion_tokens": 11686,
+  "expected_warmup_requests": 73,
+  "warmup_evidence": "Not enumerated in stdout; matching published helper emits client completion only after all73 warmups and384 measurements are valid single-attempt responses. Actual submitted script/records await collection.",
+  "pooled_conditions": [
+    {
+      "client_group_size": 1,
+      "measured_requests": 128,
+      "timed_groups": 128,
+      "sum_group_wall_s": 147.24872578214854,
+      "amortized_group_wall_s_per_request": 1.1503806701730355,
+      "throughput_requests_per_s": 0.8692774712996387,
+      "per_pass_request_p50_s": [
+        1.1175453135510907,
+        1.1166676225839183
+      ],
+      "per_pass_request_p95_s": [
+        1.2742034026654436,
+        1.272183187212795
+      ]
+    },
+    {
+      "client_group_size": 8,
+      "measured_requests": 128,
+      "timed_groups": 16,
+      "sum_group_wall_s": 41.28960527013987,
+      "amortized_group_wall_s_per_request": 0.32257504117296776,
+      "throughput_requests_per_s": 3.100053855263373,
+      "per_pass_request_p50_s": [
+        2.386763031943701,
+        2.384507057373412
+      ],
+      "per_pass_request_p95_s": [
+        2.5466245844378137,
+        2.5584709581453353
+      ]
+    },
+    {
+      "client_group_size": 64,
+      "measured_requests": 128,
+      "timed_groups": 2,
+      "sum_group_wall_s": 33.57275240193121,
+      "amortized_group_wall_s_per_request": 0.2622871281400876,
+      "throughput_requests_per_s": 3.8126156136259186,
+      "per_pass_request_p50_s": [
+        10.278062895522453,
+        10.289545563980937
+      ],
+      "per_pass_request_p95_s": [
+        16.35559086705325,
+        16.479282743274233
+      ]
+    }
+  ],
+  "per_pass_conditions": [
+    {
+      "repeat": 0,
+      "client_group_size": 1,
+      "measured_requests": 64,
+      "timed_groups": 64,
+      "sum_group_wall_s": 73.71397216734476,
+      "request_client_wall_p50_s": 1.1175453135510907,
+      "request_client_wall_p95_s": 1.2742034026654436,
+      "group_wall_p50_s": 1.1177261364646256,
+      "group_wall_p95_s": 1.2743866260279901,
+      "amortized_group_wall_s_per_request": 1.151780815114762,
+      "requests_per_s_all_outcomes": 0.8682207472785187,
+      "valid_requests_per_s": 0.8682207472785187,
+      "sum_payload_prepare_s": 0.5106361375655979,
+      "valid_responses": 64,
+      "invalid_responses": 0,
+      "requests_with_retries": 0,
+      "total_attempts": 64,
+      "all_token_counts_known": true,
+      "total_prompt_tokens": 49990,
+      "total_completion_tokens": 1940,
+      "memory": {
+        "rss_bytes": 39047168,
+        "process_peak_rss_bytes": 37044224
+      }
+    },
+    {
+      "repeat": 0,
+      "client_group_size": 8,
+      "measured_requests": 64,
+      "timed_groups": 8,
+      "sum_group_wall_s": 20.683072104351595,
+      "request_client_wall_p50_s": 2.386763031943701,
+      "request_client_wall_p95_s": 2.5466245844378137,
+      "group_wall_p50_s": 2.518770289956592,
+      "group_wall_p95_s": 2.861748550564516,
+      "amortized_group_wall_s_per_request": 0.3231730016304937,
+      "requests_per_s_all_outcomes": 3.0943178884211684,
+      "valid_requests_per_s": 3.0943178884211684,
+      "sum_payload_prepare_s": 1.6070549602154642,
+      "valid_responses": 64,
+      "invalid_responses": 0,
+      "requests_with_retries": 0,
+      "total_attempts": 64,
+      "all_token_counts_known": true,
+      "total_prompt_tokens": 49990,
+      "total_completion_tokens": 1959,
+      "memory": {
+        "rss_bytes": 131723264,
+        "process_peak_rss_bytes": 129818624
+      }
+    },
+    {
+      "repeat": 0,
+      "client_group_size": 64,
+      "measured_requests": 64,
+      "timed_groups": 1,
+      "sum_group_wall_s": 16.86271676584147,
+      "request_client_wall_p50_s": 10.278062895522453,
+      "request_client_wall_p95_s": 16.35559086705325,
+      "group_wall_p50_s": 16.86271676584147,
+      "group_wall_p95_s": 16.86271676584147,
+      "amortized_group_wall_s_per_request": 0.26347994946627296,
+      "requests_per_s_all_outcomes": 3.7953552140331124,
+      "valid_requests_per_s": 3.7953552140331124,
+      "sum_payload_prepare_s": 4.068596519064158,
+      "valid_responses": 64,
+      "invalid_responses": 0,
+      "requests_with_retries": 0,
+      "total_attempts": 64,
+      "all_token_counts_known": true,
+      "total_prompt_tokens": 49990,
+      "total_completion_tokens": 1938,
+      "memory": {
+        "rss_bytes": 706035712,
+        "process_peak_rss_bytes": 764006400
+      }
+    },
+    {
+      "repeat": 1,
+      "client_group_size": 64,
+      "measured_requests": 64,
+      "timed_groups": 1,
+      "sum_group_wall_s": 16.710035636089742,
+      "request_client_wall_p50_s": 10.289545563980937,
+      "request_client_wall_p95_s": 16.479282743274233,
+      "group_wall_p50_s": 16.710035636089742,
+      "group_wall_p95_s": 16.710035636089742,
+      "amortized_group_wall_s_per_request": 0.2610943068139022,
+      "requests_per_s_all_outcomes": 3.8300337230744783,
+      "valid_requests_per_s": 3.8300337230744783,
+      "sum_payload_prepare_s": 12.925559367518872,
+      "valid_responses": 64,
+      "invalid_responses": 0,
+      "requests_with_retries": 0,
+      "total_attempts": 64,
+      "all_token_counts_known": true,
+      "total_prompt_tokens": 49990,
+      "total_completion_tokens": 1950,
+      "memory": {
+        "rss_bytes": 606470144,
+        "process_peak_rss_bytes": 764006400
+      }
+    },
+    {
+      "repeat": 1,
+      "client_group_size": 8,
+      "measured_requests": 64,
+      "timed_groups": 8,
+      "sum_group_wall_s": 20.606533165788278,
+      "request_client_wall_p50_s": 2.384507057373412,
+      "request_client_wall_p95_s": 2.5584709581453353,
+      "group_wall_p50_s": 2.515182188944891,
+      "group_wall_p95_s": 2.8653248087037353,
+      "amortized_group_wall_s_per_request": 0.32197708071544184,
+      "requests_per_s_all_outcomes": 3.105811127232947,
+      "valid_requests_per_s": 3.105811127232947,
+      "sum_payload_prepare_s": 1.6582009301055223,
+      "valid_responses": 64,
+      "invalid_responses": 0,
+      "requests_with_retries": 0,
+      "total_attempts": 64,
+      "all_token_counts_known": true,
+      "total_prompt_tokens": 49990,
+      "total_completion_tokens": 1959,
+      "memory": {
+        "rss_bytes": 588779520,
+        "process_peak_rss_bytes": 764006400
+      }
+    },
+    {
+      "repeat": 1,
+      "client_group_size": 1,
+      "measured_requests": 64,
+      "timed_groups": 64,
+      "sum_group_wall_s": 73.53475361480378,
+      "request_client_wall_p50_s": 1.1166676225839183,
+      "request_client_wall_p95_s": 1.272183187212795,
+      "group_wall_p50_s": 1.1168503834633157,
+      "group_wall_p95_s": 1.2723651945474557,
+      "amortized_group_wall_s_per_request": 1.148980525231309,
+      "requests_per_s_all_outcomes": 0.8703367707635282,
+      "valid_requests_per_s": 0.8703367707635282,
+      "sum_payload_prepare_s": 0.5148569815792143,
+      "valid_responses": 64,
+      "invalid_responses": 0,
+      "requests_with_retries": 0,
+      "total_attempts": 64,
+      "all_token_counts_known": true,
+      "total_prompt_tokens": 49990,
+      "total_completion_tokens": 1940,
+      "memory": {
+        "rss_bytes": 588779520,
+        "process_peak_rss_bytes": 764006400
+      }
+    }
+  ],
+  "memory": {
+    "samples": 515,
+    "gpu_samples": 515,
+    "server_samples": 515,
+    "errors": 0,
+    "requested_interval_s": 1,
+    "max_sampled_gpu_device_memory_used_mib": 40431,
+    "max_sampled_server_tree_rss_sum_bytes": 6619058176,
+    "scope": "startup and serving samples; match unix_ns to client group intervals for phase analysis",
+    "limits": [
+      "Sampled maxima can miss short peaks; interval may exceed request during telemetry calls",
+      "Device memory is not Torch allocated/reserved memory or active GPU time",
+      "Server tree RSS sums include shared pages more than once; not unique physical memory",
+      "Server processes only; client/sampler RSS is separate from this sum"
+    ]
+  },
+  "derived_memory": {
+    "max_sampled_device_memory_GiB": 39.4833984375,
+    "max_sampled_server_rss_sum_GiB": 6.164478302001953,
+    "max_client_process_peak_MiB": 728.61328125,
+    "slurm_reported_memory_GiB_if_K_is_KiB": 8.714675903320312
+  },
+  "allocation": {
+    "reported_wall_seconds": 681,
+    "cpus": 8,
+    "gpus": 1,
+    "gpu_model": "NVIDIA A40",
+    "requested_host_memory": "48G",
+    "allocated_A40_hours": 0.18916666666666668,
+    "allocated_CPU_core_hours": 1.5133333333333334,
+    "reported_cput_seconds": 5448,
+    "reported_Slurm_memory_K": 9138000,
+    "prolog_to_epilog_seconds": 679,
+    "clock_boundary_note": "Printed timestamps span679s vs681s accounting walltime; retain both, not evidence of failure.",
+    "active_GPU_time_measured": false,
+    "active_CPU_time_measured": false
+  },
+  "limitations": [
+    "64 unique Im2GPS3k images, two passes; size64 has only two measured groups.",
+    "HTTP concurrency caps1/8/64 are not GPU batch sizes; server max-num-seqs12.",
+    "Request latency differs from amortized group completion and throughput; pooled percentiles cannot be recovered from per-pass percentiles.",
+    "Payload times overlap under concurrency and are not additive wall phases.",
+    "Device/server sampled maxima include startup and serving; do not attribute the overall GPU maximum to a specific concurrency.",
+    "Server RSS sum may double-count shared pages; client peak is process-lifetime, not fresh-process per condition.",
+    "Explicit prefix/MM processor cache controls differ from original Task4; other runtime state remains warm.",
+    "Startup/warmup/per-request records not independently audited or backed up this turn.",
+    "No full-index performance, geolocation accuracy, dollar savings or h* established."
+  ]
+}

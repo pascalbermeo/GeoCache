@@ -1,0 +1,87 @@
+Task 4 full-evaluation preparation — 2026-11-17 (America/New_York)
+
+Baseline implementation: 22e3b1ca3e1376cf1beeaf51b4407815806cc1e9.
+Inspected/published-from log branch head: a2fd3ab5182c10a05a6ef0090606a5fa6584d73f.
+Containing implementation commit records the new source version.
+
+Previous behavior
+- pilot.py selects two accepted and two escalated queries per workload (16 cases).
+- The generic framework evaluator already supports full manifests but has no
+  Task4-specific full-count/completion wrapper or matching GPU batch file.
+
+New behavior
+- full.py reuses strict pilot preflight, checks all four complete input counts,
+  and evaluates one complete workload with the existing evaluator.
+- task2 request profile, frozen split/cutoffs, transfer handling and paired
+  baseline invocation/reuse remain unchanged. No cross-workload VLM cache.
+- Full output must match query order, policy IDs, cutoffs, source identities,
+  routing and summary counts before completion.json is written.
+- Model failures remain measured outcomes; incomplete runs are not labeled
+  complete. Existing output paths are refused and partial JSONL is preserved.
+- full.sbatch uses one A40 / 8 CPUs / 48G / four hours, with the same vLLM command
+  and separate Python runtimes as the successful pilot. Focused wrapper tests
+  run in the actual Python3.9 client at job start. Final server process/HTTP
+  health is required for TASK4 FULL BATCH COMPLETED and batch success.
+
+New/updated files
+- scripts/pace/task4/full.py
+- scripts/pace/task4/full.sbatch
+- tests/test_task4_full.py
+- scripts/pace/task4/README.md
+- README.md
+- this validation report; linked personal AI-use records updated separately.
+
+Local checks actually executed (Python3.12.14)
+1. Focused full-wrapper suite: 8 tests, 0.563s, OK.
+   Synthetic six-query full manifests exercise every workload through the real
+   evaluator; only the VLM transport and production fixture limits are replaced.
+   Checks cover task2/transfer mapping, full query ordering, one paired invocation,
+   failed-response accounting, validation-only behavior, production guards,
+   preflight tampering, interruption/preservation, output refusal, corrupted
+   records and inconsistent summaries. No model/GPU requests.
+2. Full available test discovery:
+   python -m unittest discover -s tests -v
+   Ran 76 tests in 4.057s; OK (skipped=1): 75 passed, one ANN test module skipped
+   because FAISS is not installed locally. Its methods did not execute.
+3. bash -n scripts/pace/task4/full.sbatch: passed.
+4. Python3.9 grammar parsing of full.py, its test and both embedded Python blocks:
+   passed. This is syntax compatibility, not execution under Python3.9.
+5. Full CLI --help: passed.
+6. Bash early guards: no Slurm allocation, missing workload and invalid workload
+   each rejected with the expected exit status before runtime files are touched.
+7. Isolated final-health shell harness: healthy server/model succeeds; dead
+   process, wrong model and HTTP failure each exit nonzero without health receipt
+   or full-batch success marker. No real server involved.
+8. Static preservation: the entire vLLM serve invocation matches pilot.sbatch
+   exactly. GPU/CPU/memory, client path, model and IPC controls retained; new
+   four-hour request, workload mapping and distinct output paths confirmed.
+9. Independent read-only implementation review: no remaining correctness blocker
+   reported after addressing the dead-server completion issue; actual final
+   health tail is also covered by the executed shell harness.
+
+Prior user-run evidence (not newly executed here)
+- CPU client job7150641: 23 tests and full-input preflight passed, COMPLETED0:0.
+- GPU pilot7151110: all four workloads/16 cases passed, COMPLETED0:0 in9:41.
+- Uploaded pilot summary/records reconcile; 16 valid responses, no retries,
+  8 pipeline escalation calls, 16 paired calls and 8 distinct input images.
+
+Historical scheduler preflight context (private association details redacted)
+- Partition/request limits and user-association limits are distinct.
+- Attached partition-QoS limits were not supplied. Four hours was a proposed
+  scheduler request, not verified admission or a measured full-run duration.
+  Any future deliberate run must check scheduler admission before submission.
+- Full runs subsequently completed; see results/task4/README.md. This file
+  preserves the earlier preparation-stage checks, not current completion status.
+
+Remaining limits
+- No new full batch submitted, no new Python3.9 runtime execution, and no full
+  2,997/4,536-query GPU results. Full inputs/model are on PACE, unavailable here;
+  local integration checks use synthetic fixtures.
+- The full wrapper is serial and has no resume support; timeouts/requeue may
+  leave preserved partial records. A deliberate rerun needs a new output/job ID.
+- Per-query valid coordinates do not imply geographic correctness. Failed
+  responses stay in denominators and are reported separately from completion.
+- Saved arrays do not measure embedding/search or full-system latency/cost.
+  Costs and savings remain null; no statistical guarantee is introduced.
+- Local tests, grammar checks and scheduler-only checks do not prove a full
+  PACE run will finish within the requested time.

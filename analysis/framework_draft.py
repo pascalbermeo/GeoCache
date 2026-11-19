@@ -247,7 +247,8 @@ def evaluate(args):
         search = LiveG3Search(args.g3_code, args.checkpoint, args.index, metadata, queries,
                               spec, args.device, args.threads)
     import os
-    vlm = VisionClient(args.vlm_url, args.vlm_model, os.environ.get(args.api_key_env), args.timeout, args.retries)
+    vlm = VisionClient(args.vlm_url, args.vlm_model, os.environ.get(args.api_key_env),
+                       args.timeout, args.retries, profile=args.vlm_profile)
     rates = CostRates(args.cpu_rate, args.embed_rate, args.vlm_rate, args.input_rate, args.output_rate,
                       args.setup_cost_per_query)
     run_id, records = str(uuid.uuid4()), []
@@ -294,7 +295,8 @@ def evaluate(args):
                    "python": platform.python_version(), "platform": platform.platform(),
                    "spec": asdict(spec), "source_artifact": data["artifact_id"],
                    "rates": asdict(rates), "mode": "live" if args.live else "saved_arrays",
-                   "model": args.vlm_model, "policy_artifact_sha256": sha256_file(args.policy),
+                   "model": args.vlm_model, "vlm_request_settings": vlm.request_settings(),
+                   "policy_artifact_sha256": sha256_file(args.policy),
                    "retrieval_setup_s": getattr(search, "setup_s", None),
                    "baseline_accounting": "one VLM invocation sequence per query; reuse fallback result for paired always-VLM; all failed answers count as wrong; setup excluded from latency"})
     write_json(args.out, report)
@@ -335,7 +337,10 @@ def main():
         e.add_argument("--" + name, required=True)
     e.add_argument("--api-key-env", default="GEOCACHE_VLM_API_KEY")
     e.add_argument("--timeout", type=float, default=120)
-    e.add_argument("--retries", type=int, default=0)
+    e.add_argument("--retries", type=int, default=None,
+                   help="defaults to 0 for generic, 1 for the fixed Task 2 profile")
+    e.add_argument("--vlm-profile", choices=["generic", "task2"], default="generic",
+                   help="task2 matches the benchmark request; generic preserves the draft request")
     e.add_argument("--allow-transfer", action="store_true")
     e.add_argument("--live", action="store_true")
     for name in ("index", "checkpoint", "g3-code"):

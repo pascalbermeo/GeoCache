@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 #SBATCH -J gc-q3-task2
 #SBATCH -p ice-gpu
-#SBATCH -A scs
 #SBATCH --qos=coc-ice
 #SBATCH --gres=gpu:a40:1
 #SBATCH -c 8
 #SBATCH --mem=48G
 #SBATCH -t 03:00:00
+# Supply private --account and optional --mail-user through sbatch options; see README.md.
 set -euo pipefail
 
 cd "${SLURM_SUBMIT_DIR:?}"

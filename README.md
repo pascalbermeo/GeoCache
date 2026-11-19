@@ -1,106 +1,97 @@
 # GeoCache
-Selective Image Geolocation Through Calibrated Retrieval and VLM Escalation
 
-CS 6220 Big Data Systems & Analytics, Fall 2026, Group 11: Pascal Bermeo, Joseph Townsend,
-Zixuan Weng.
+Selective image geolocation through calibrated retrieval and VLM escalation.
+CS 6220 Big Data Systems & Analytics, Group 11: Pascal Bermeo, Joseph Townsend
+and Zixuan Weng.
 
-GeoCache answers "where was this photo taken" from an index of geotagged photos when a calibrated
-router trusts the match, and sends the photo to a vision-language model (VLM) otherwise. The
-hypothesis, design and plan are in the proposal, `docs/proposal/group11_project_proposal.pdf`.
+GeoCache returns a retrieved location when its router trusts the match and
+otherwise invokes a vision-language model. The project tests whether that
+selective escalation can reduce cost while preserving geolocation accuracy.
 
-## Status, 2026-11-13
+## Current results
 
-- **Index:** MP16-Pro with G3's ready-built index, in place of Google Landmarks v2. Joseph chose
-  this on Nov 3 and confirmed it on Nov 7; Pascal confirmed his agreement on Nov 9, and Zixuan
-  agreed on Nov 13.
-- **Tests:** Im2GPS3k is the main test, split by photographer into two halves that take turns at
-  tuning the router's cutoff. YFCC4k is second, reported with and without the photos taken by each
-  test photo's own photographer. An OSV-5M subset is a stretch goal. Joseph ruled on these between
-  Nov 7 and Nov 10, and Pascal has agreed to them (reported by Joseph on Nov 13). Zixuan agreed
-  on Nov 13. The photographer split is fixed and committed in
-  `results/im2gps3k_photographer_split_2026-11-13.json`.
-- **Settings, Nov 13:** the router allows at most 10% wrong index answers (more than 25 km off) at
-  95% confidence; YFCC4k reuses one cutoff tuned on all of Im2GPS3k; the VLM is Qwen2.5-VL-7B
-  with vLLM on PACE. Roles are in the decision record's Nov 13 section.
-- **Scope:** the embedding agent and the encoder comparison are deferred, to add back if time
-  allows. Every decision, with how it was reached and what is still open, is in
-  `docs/findings/decision-record-2026-11-03.md`.
-- **Pipeline:** `geocache/index/g3_search.py` embeds test photos and searches G3's index, and
-  `scripts/pace/` runs it on PACE ICE. The Nov 5 runs over the whole index found G3's first result
-  for 99.13% of Im2GPS3k and 99.47% of YFCC4k. On Nov 9 it gained the same-photographer exclusion.
-  Run on YFCC4k on Nov 10, it puts search within 25 km at 17.13% once the photographer's photos are
-  removed, below the VLM's 19.25%. The other packages in `geocache/` are empty.
-- **Measurements:** from released result files with no GPU, plus the searches on PACE (Nov 5, and
-  Nov 10 for YFCC4k). See `results/`. Search-order differences remain unexplained; no end-to-end
-  cost saving or conformal guarantee has been established.
-- **Cutoff analysis:** `cutoff_for()` now checks every observed cutoff; empirical accepted-set
-  error can fall again after a failing cutoff. Ten regression tests pass, and checksum-verified
-  replays of both released datasets match the historical report exactly. See
-  `results/cutoff_fix_validation_2026-11-09.txt`.
+Tasks 4–6 have completed their supported measurements and analysis. Start with
+the [Tasks 4–6 overview](docs/findings/tasks4-6-overview.md) for the requirement
+coverage, evidence boundaries and reproduction paths.
 
-## Layout
+| Task | Completed work | Read first |
+|---|---|---|
+| 4: Integrated evaluation | Four PACE runs with saved retrieval, frozen routing and live paired VLM predictions; 16,605 workload records | [Task 4 results](results/task4/README.md) |
+| 5: Systems and costs | PACE embedding/search/VLM timing, full-index ANN construction/serving, memory and modeled break-even coverage | [Task 5 results](results/task5/full-study/README.md) |
+| 6: Evaluation and analysis | Local CPU verification, paired comparisons, photographer-aware synthetic mixtures, signal comparisons and failure diagnosis | [Task 6 results](results/task6/README.md) |
 
-| Path | What goes there |
+At 25 km, frozen GeoCache scores **32.30%** on Im2GPS3k and **15.17%** on
+photographer-removed YFCC4k, versus paired always-VLM scores of **28.09%** and
+**12.08%**. Always-retrieval is more accurate at this radius: 34.03% and 17.13%.
+The exact-search model shows negative savings at every tested positive CPU/GPU
+price ratio. CPU-free and hypothetical ANN scenarios do not establish deployed
+savings. [Task 6 findings](docs/findings/task6-evaluation-2026-11-19.md) explain
+where the hypothesis succeeds, fails and remains untested.
+
+## Implemented system and fixed evaluation
+
+- **Retrieval:** G3's MP16-Pro index contains 4,122,119 vectors of dimension
+  2,304. Metadata lookup and exclusion precede routing. The headline YFCC
+  transfer test excludes every indexed photo by the query photographer;
+  unfiltered and own-image-removed variants remain diagnostics.
+- **Routing:** the evaluated policy uses geographic agreement among the top
+  ten retrieved locations. Im2GPS3k uses two frozen photographer folds with
+  cutoffs 7/8; YFCC uses cutoff 7 calibrated on Im2. The target is at most 10%
+  retrieval-only errors beyond 25 km. Observed rates are empirical results,
+  not a formal 95% guarantee.
+- **VLM:** the executed Task 4/5 profile uses Qwen3-VL-8B-Instruct with vLLM.
+  Earlier proposal references to Qwen2.5-VL are historical. Each experiment
+  retains its own paired predictions and server settings.
+- **Evaluation:** accuracy is reported at 1, 25, 100, 200, 750, 1,500 and
+  2,500 km for always-VLM, always-retrieval, GeoCache and a truth-dependent
+  paired oracle. Task 4 invokes the VLM on every photo to obtain paired
+  comparisons; route coverage is not measured savings from that run.
+
+The original multi-encoder agent and tool-using escalation are deferred.
+Learned fusion and GEV scoring have optional code but lack the independent
+development evidence needed for a new evaluation. ANN neighbor recall and
+hypothetical cost substitutions do not establish ANN geolocation accuracy.
+
+## Repository map
+
+| Path | Purpose |
 |---|---|
-| `geocache/` | The pipeline, one package per component in the proposal (section 3, p2–p3) |
-| `geocache/agent/` | Embedding agent: picks the encoder and index for each photo. Deferred |
-| `geocache/index/` | Searching G3's ready-built index and building approximate indexes from it |
-| `geocache/router/` | Trust signals, calibration and the cutoff |
-| `geocache/vlm/` | VLM escalation |
-| `geocache/telemetry/` | Per-query route, latency, cost and outcome |
-| `analysis/` | One-off measurement scripts |
-| `tests/` | Standard-library regression tests for the analysis code |
-| `scripts/pace/` | PACE ICE job scripts. Its README has the steps |
-| `results/` | Small outputs and performance measurements, kept in git |
-| `data/` | Datasets, kept out of git. `data/README.md` lists sources and checksums |
-| `docs/findings/` | What the team has found, and summaries of the related papers |
-| `docs/proposal/` | The submitted proposal |
-| `docs/ai-log/` | One AI-use log per member, for the course's AI documentation |
+| [geocache/](geocache/) | Retrieval, routing, VLM client, pipeline and telemetry |
+| [analysis/](analysis/) | Calibration, audits and CPU report generation |
+| [scripts/pace/](scripts/pace/) | Recorded measurement runners and environment guidance |
+| [tests/](tests/) | Regression and evidence-validation tests |
+| [results/](results/README.md) | Scientific result guides, aggregates and plots |
+| [docs/findings/](docs/findings/tasks4-6-overview.md) | Findings, current overview and dated design records |
+| [docs/proposal/](docs/proposal/) | Historical submitted proposal |
+| [docs/ai-log/](docs/ai-log/README.md) | Separate interaction, contribution and revision records |
+| [data/](data/README.md) | Input descriptions and data preparation guidance |
 
-Add `eval/` (metrics and baselines) when its first file exists.
+## Reproduce and check
 
-## Reproduce the first measurements
+Use the task-specific result guides above to analyze the saved evidence first.
+Private archives, per-photo Task 4–6 records and operational logs are required
+for complete audits; aggregate tables alone cannot recreate raw measurements.
+The inherited Task 2/3 calibration artifacts remain dependencies of those
+checks. Existing successful PACE runs do not need to be repeated to regenerate
+the CPU analyses.
 
-Needs Python 3 and nothing else. From the repository root:
+The [Task 6 guide](results/task6/README.md) records the validated CPU environment,
+commands and optional private integration-test inputs. The Task 4 and Task 5
+runner guides preserve the separate model/client/search environments. Do not
+apply older generic setup instructions over those verified environments.
 
-```
-cd data
-BASE=https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/GeoRanker/2100e9e7c4b95000e16434c7d1fd4e6a4b8424d6/dataset
-curl -sLO $BASE/im2gps3k/im2gps3k.csv
-curl -sLO $BASE/yfcc4k/yfcc4k.csv
-shasum -a 256 *.csv        # compare with data/README.md
-python3 -I ../analysis/retrieval_vs_vlm.py   im2gps3k.csv yfcc4k.csv
-python3 -I ../analysis/index_test_overlap.py im2gps3k.csv yfcc4k.csv
-python3 -I ../analysis/agreement_router.py   im2gps3k.csv yfcc4k.csv
-```
+## Historical records and attribution
 
-`analysis/g3_row_alignment.py` also needs numpy, pandas and the files in `data/README.md`, one of
-which needs Hugging Face access to MP16-Pro. Its command is at the top of the script.
+The [proposal](docs/proposal/group11_project_proposal.pdf),
+[decision record](docs/findings/decision-record-2026-11-03.md) and
+[original work plan](docs/findings/remaining-work-2026-11-13.md) explain the design
+and scope changes. Dated preparation notes and early released-file measurements
+remain historical evidence; their old pending statuses, models and baselines
+must not replace the completed Task 4–6 findings.
 
-
-## Run regression tests
-
-From the repository root, with Python 3 and no third-party packages:
-
-```
-python3 -m unittest discover -s tests -v
-```
-
-These tests cover empirical cutoff selection, including non-monotone error rates, ties,
-empty input and boundary cases. They do not validate a conformal guarantee or the GPU pipeline.
-
-## AI use
-
-The course requires every deliverable that used AI, the project included, to document how. Each
-member keeps a log in `docs/ai-log/`; the format is in `docs/ai-log/README.md`.
-When assisting Pascal, record every request involving repository access, including read-only
-questions, in his linked records. `AGENTS.md` preserves that instruction for future sessions.
-
-## Framework draft for review, 2026-11-11
-
-The additive implementation on `draft/framework-components-2026-11-11` connects fresh retrieval
-to routing, VLM fallback and evaluation, with optional learned scoring and ANN experiments.
-See [the draft guide](docs/findings/framework-draft-2026-11-11.md) for commands, its relationship
-to `test-plan-rulings`, validation and remaining decisions. Existing source files are unchanged.
-The status and historical measurements above remain the baseline; real end-to-end accuracy,
-cost savings and a dataset-level calibration guarantee have not been measured for this draft.
+This consolidation covers the imported Task 4–6 work and selected contributor
+record redactions. It does not claim that all inherited files or prior history
+are free of identifiers. It does not reassign team responsibilities or infer
+individual contribution from commit volume. Each member's AI assistance remains
+separately attributed in the [AI-use records](docs/ai-log/README.md). Final
+course submission packaging is a separate deliverable.

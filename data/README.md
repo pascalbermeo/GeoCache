@@ -17,7 +17,20 @@ files carry no similarity scores.
 | `yfcc4k.csv` | 4,536 | 25.1 MB | `3064409a4e77c9a76972a338c71b80e7057c99f5dd0767fa5b63a7d3e6aaa094` |
 
 Source: [Applied-Machine-Learning-Lab/GeoRanker](https://github.com/Applied-Machine-Learning-Lab/GeoRanker/tree/2100e9e7c4b95000e16434c7d1fd4e6a4b8424d6/dataset),
-pinned to commit `2100e9e`. The download commands are in the top-level README.
+pinned to commit `2100e9e`. To reproduce these historical released-file analyses,
+start from the repository root and download the two public files into `data/`:
+
+```bash
+cd data
+GEO_RELEASED_DATA_BASE=https://raw.githubusercontent.com/Applied-Machine-Learning-Lab/GeoRanker/2100e9e7c4b95000e16434c7d1fd4e6a4b8424d6/dataset
+curl -fLO "$GEO_RELEASED_DATA_BASE/im2gps3k/im2gps3k.csv"
+curl -fLO "$GEO_RELEASED_DATA_BASE/yfcc4k/yfcc4k.csv"
+sha256sum im2gps3k.csv yfcc4k.csv
+```
+
+Compare the hashes with the table above before analysis. The commands and
+interpretation for the historical comparison are also documented in
+[`analysis/retrieval_vs_vlm.py`](../analysis/retrieval_vs_vlm.py).
 
 Caveat: 467 of the 4,536 YFCC4k test photos are themselves in the index these files were made
 with, so YFCC4k retrieval scores are inflated (`results/index_test_overlap.txt`).

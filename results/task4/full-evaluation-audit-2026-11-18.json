@@ -1,0 +1,447 @@
+{
+  "source_archive": "task4-full-7152616-7152619.tar.gz",
+  "archive_sha256": "45a47819fefe894595f156c7de69f4d68879e5ca1ffc2117abbe56d51ce812fc",
+  "runtime_commit": "e491aaf5a466e613f0843c33d5b276bd1029dbb8",
+  "audit_date": "2026-11-18",
+  "audit_scope": "Recomputed aggregate metrics from stored per-query errors and checked internal hashes/identities/routes; original ground-truth CSVs, retrieval arrays, model and policies are not included in this archive and were not re-executed.",
+  "workloads": [
+    {
+      "workload": "im2gps3k",
+      "job_id": "7152616",
+      "records": 2997,
+      "records_sha256": "8e960f2cdcef5b28dbfb72d807e98d6e1b4f855fb82267b88670dd3948c4fc92",
+      "summary_sha256": "fd10e0953029b9630468b4f91f75cbca7b4aa0f791ceac1725c5dba8ef166e91",
+      "checks_passed": [
+        "full_counts",
+        "records.jsonl_sha256",
+        "summary.json_sha256",
+        "unique_query_ids",
+        "query_order_sha256",
+        "artifact_identities",
+        "all_record_identities_routing_predictions_oracle_valid_coordinates_live_responses",
+        "retrieval_all_accuracy_thresholds",
+        "vlm_all_accuracy_thresholds",
+        "geocache_all_accuracy_thresholds",
+        "oracle_all_accuracy_thresholds",
+        "coverage_risk_route_counts",
+        "curve_0",
+        "curve_1",
+        "curve_2",
+        "curve_3",
+        "curve_4",
+        "curve_5",
+        "curve_6",
+        "curve_7",
+        "curve_8",
+        "curve_9",
+        "vlm_latency_summary",
+        "vlm_latency_record_consistency",
+        "successful_receipt",
+        "healthy_server",
+        "scope_unknown_costs_and_total_latency"
+      ],
+      "accuracy_correct_counts": {
+        "retrieval": {
+          "1": 400,
+          "25": 1020,
+          "100": 1209,
+          "200": 1364,
+          "750": 1845,
+          "1500": 2153,
+          "2500": 2340
+        },
+        "vlm": {
+          "1": 223,
+          "25": 842,
+          "100": 1145,
+          "200": 1420,
+          "750": 2033,
+          "1500": 2303,
+          "2500": 2465
+        },
+        "geocache": {
+          "1": 308,
+          "25": 968,
+          "100": 1222,
+          "200": 1475,
+          "750": 2047,
+          "1500": 2311,
+          "2500": 2471
+        },
+        "oracle": {
+          "1": 516,
+          "25": 1275,
+          "100": 1556,
+          "200": 1784,
+          "750": 2312,
+          "1500": 2551,
+          "2500": 2688
+        }
+      },
+      "retrieval_answers": 574,
+      "accepted_wrong_at_25km": 34,
+      "coverage": 0.19152485819152487,
+      "retrieval_risk": 0.059233449477351915,
+      "route_vlm": 2423,
+      "vlm_failures": 0,
+      "unresolved": 0,
+      "vlm_attempt_histogram": {
+        "1": 2997
+      },
+      "vlm_prompt_tokens": 2257208,
+      "vlm_completion_tokens": 91226,
+      "vlm_latency_s": {
+        "mean": 1.1794117338306553,
+        "p50": 1.1416364361066371,
+        "p95": 1.3341665983665731
+      },
+      "geocache_vs_vlm_25km": {
+        "gained": 134,
+        "lost": 8,
+        "net": 126
+      },
+      "geocache_vs_retrieval_25km": {
+        "gained": 247,
+        "lost": 299,
+        "net": -52
+      },
+      "threshold_counts": {
+        "7.0": 1499,
+        "8.0": 1498
+      },
+      "run_id_sha256": "db9ea13de5d1292a66779c1c610af856c2c79d0786e8fe16ad735643e48ffdc9"
+    },
+    {
+      "workload": "yfcc4k_own_removed",
+      "job_id": "7152618",
+      "records": 4536,
+      "records_sha256": "868319339551b2b217664a1fda8d1da465dc768aa140ff84cdb1d18d39124d53",
+      "summary_sha256": "5e8c253bbd2ef3ca184c37241a64fe1b38e1f0bb7d72cf32ed9aff528e6d0040",
+      "checks_passed": [
+        "full_counts",
+        "records.jsonl_sha256",
+        "summary.json_sha256",
+        "unique_query_ids",
+        "query_order_sha256",
+        "artifact_identities",
+        "all_record_identities_routing_predictions_oracle_valid_coordinates_live_responses",
+        "retrieval_all_accuracy_thresholds",
+        "vlm_all_accuracy_thresholds",
+        "geocache_all_accuracy_thresholds",
+        "oracle_all_accuracy_thresholds",
+        "coverage_risk_route_counts",
+        "curve_0",
+        "curve_1",
+        "curve_2",
+        "curve_3",
+        "curve_4",
+        "curve_5",
+        "curve_6",
+        "curve_7",
+        "curve_8",
+        "curve_9",
+        "vlm_latency_summary",
+        "vlm_latency_record_consistency",
+        "successful_receipt",
+        "healthy_server",
+        "scope_unknown_costs_and_total_latency"
+      ],
+      "accuracy_correct_counts": {
+        "retrieval": {
+          "1": 865,
+          "25": 1294,
+          "100": 1493,
+          "200": 1719,
+          "750": 2495,
+          "1500": 2956,
+          "2500": 3223
+        },
+        "vlm": {
+          "1": 131,
+          "25": 548,
+          "100": 874,
+          "200": 1199,
+          "750": 2119,
+          "1500": 2585,
+          "2500": 2860
+        },
+        "geocache": {
+          "1": 337,
+          "25": 776,
+          "100": 1047,
+          "200": 1343,
+          "750": 2209,
+          "1500": 2644,
+          "2500": 2910
+        },
+        "oracle": {
+          "1": 924,
+          "25": 1493,
+          "100": 1814,
+          "200": 2125,
+          "750": 3003,
+          "1500": 3434,
+          "2500": 3675
+        }
+      },
+      "retrieval_answers": 488,
+      "accepted_wrong_at_25km": 20,
+      "coverage": 0.10758377425044091,
+      "retrieval_risk": 0.040983606557377046,
+      "route_vlm": 4048,
+      "vlm_failures": 0,
+      "unresolved": 0,
+      "vlm_attempt_histogram": {
+        "1": 4536
+      },
+      "vlm_prompt_tokens": 1028410,
+      "vlm_completion_tokens": 133279,
+      "vlm_latency_s": {
+        "mean": 0.9821743334257955,
+        "p50": 0.9670233429642394,
+        "p95": 1.1252266737865284
+      },
+      "geocache_vs_vlm_25km": {
+        "gained": 228,
+        "lost": 0,
+        "net": 228
+      },
+      "geocache_vs_retrieval_25km": {
+        "gained": 199,
+        "lost": 717,
+        "net": -518
+      },
+      "threshold_counts": {
+        "7.0": 4536
+      },
+      "run_id_sha256": "3ef55668a492b0a49e395a488b9212947015d42b79c45c2c647e84d557ca7e5f"
+    },
+    {
+      "workload": "yfcc4k_photographer_removed",
+      "job_id": "7152619",
+      "records": 4536,
+      "records_sha256": "8053570dd2b734bd3539f867037a239a35c03b1ee72275bc80dba46842fa2cb0",
+      "summary_sha256": "2577db8599cd4c7bf3af5ddb0fdb24010a3157a54cca28831b6cd4f95fb34533",
+      "checks_passed": [
+        "full_counts",
+        "records.jsonl_sha256",
+        "summary.json_sha256",
+        "unique_query_ids",
+        "query_order_sha256",
+        "artifact_identities",
+        "all_record_identities_routing_predictions_oracle_valid_coordinates_live_responses",
+        "retrieval_all_accuracy_thresholds",
+        "vlm_all_accuracy_thresholds",
+        "geocache_all_accuracy_thresholds",
+        "oracle_all_accuracy_thresholds",
+        "coverage_risk_route_counts",
+        "curve_0",
+        "curve_1",
+        "curve_2",
+        "curve_3",
+        "curve_4",
+        "curve_5",
+        "curve_6",
+        "curve_7",
+        "curve_8",
+        "curve_9",
+        "vlm_latency_summary",
+        "vlm_latency_record_consistency",
+        "successful_receipt",
+        "healthy_server",
+        "scope_unknown_costs_and_total_latency"
+      ],
+      "accuracy_correct_counts": {
+        "retrieval": {
+          "1": 374,
+          "25": 777,
+          "100": 989,
+          "200": 1241,
+          "750": 2151,
+          "1500": 2715,
+          "2500": 3028
+        },
+        "vlm": {
+          "1": 131,
+          "25": 548,
+          "100": 874,
+          "200": 1199,
+          "750": 2119,
+          "1500": 2585,
+          "2500": 2860
+        },
+        "geocache": {
+          "1": 240,
+          "25": 688,
+          "100": 971,
+          "200": 1271,
+          "750": 2163,
+          "1500": 2612,
+          "2500": 2883
+        },
+        "oracle": {
+          "1": 436,
+          "25": 1007,
+          "100": 1382,
+          "200": 1742,
+          "750": 2779,
+          "1500": 3297,
+          "2500": 3571
+        }
+      },
+      "retrieval_answers": 391,
+      "accepted_wrong_at_25km": 31,
+      "coverage": 0.08619929453262787,
+      "retrieval_risk": 0.0792838874680307,
+      "route_vlm": 4145,
+      "vlm_failures": 0,
+      "unresolved": 0,
+      "vlm_attempt_histogram": {
+        "1": 4536
+      },
+      "vlm_prompt_tokens": 1028410,
+      "vlm_completion_tokens": 133279,
+      "vlm_latency_s": {
+        "mean": 0.9818126852300743,
+        "p50": 0.96680663456209,
+        "p95": 1.1254905738169327
+      },
+      "geocache_vs_vlm_25km": {
+        "gained": 141,
+        "lost": 1,
+        "net": 140
+      },
+      "geocache_vs_retrieval_25km": {
+        "gained": 229,
+        "lost": 318,
+        "net": -89
+      },
+      "threshold_counts": {
+        "7.0": 4536
+      },
+      "run_id_sha256": "1137ba389737104a989b86ed30b431ee9e433ec88887326d699575a4c659e5d7"
+    },
+    {
+      "workload": "yfcc4k_unfiltered",
+      "job_id": "7152617",
+      "records": 4536,
+      "records_sha256": "7082e9827ddec3269db12b7a63286496479ff4aad77680df0f33d060a6b78867",
+      "summary_sha256": "02e0271e5c2ec3137b050be3b576441157aa1df64420153bd278466ac4695a91",
+      "checks_passed": [
+        "full_counts",
+        "records.jsonl_sha256",
+        "summary.json_sha256",
+        "unique_query_ids",
+        "query_order_sha256",
+        "artifact_identities",
+        "all_record_identities_routing_predictions_oracle_valid_coordinates_live_responses",
+        "retrieval_all_accuracy_thresholds",
+        "vlm_all_accuracy_thresholds",
+        "geocache_all_accuracy_thresholds",
+        "oracle_all_accuracy_thresholds",
+        "coverage_risk_route_counts",
+        "curve_0",
+        "curve_1",
+        "curve_2",
+        "curve_3",
+        "curve_4",
+        "curve_5",
+        "curve_6",
+        "curve_7",
+        "curve_8",
+        "curve_9",
+        "vlm_latency_summary",
+        "vlm_latency_record_consistency",
+        "successful_receipt",
+        "healthy_server",
+        "scope_unknown_costs_and_total_latency"
+      ],
+      "accuracy_correct_counts": {
+        "retrieval": {
+          "1": 1239,
+          "25": 1611,
+          "100": 1783,
+          "200": 1992,
+          "750": 2696,
+          "1500": 3109,
+          "2500": 3353
+        },
+        "vlm": {
+          "1": 131,
+          "25": 548,
+          "100": 874,
+          "200": 1199,
+          "750": 2119,
+          "1500": 2585,
+          "2500": 2860
+        },
+        "geocache": {
+          "1": 369,
+          "25": 779,
+          "100": 1050,
+          "200": 1344,
+          "750": 2210,
+          "1500": 2644,
+          "2500": 2910
+        },
+        "oracle": {
+          "1": 1293,
+          "25": 1786,
+          "100": 2075,
+          "200": 2360,
+          "750": 3148,
+          "1500": 3538,
+          "2500": 3755
+        }
+      },
+      "retrieval_answers": 492,
+      "accepted_wrong_at_25km": 19,
+      "coverage": 0.10846560846560846,
+      "retrieval_risk": 0.03861788617886179,
+      "route_vlm": 4044,
+      "vlm_failures": 0,
+      "unresolved": 0,
+      "vlm_attempt_histogram": {
+        "1": 4536
+      },
+      "vlm_prompt_tokens": 1028410,
+      "vlm_completion_tokens": 133279,
+      "vlm_latency_s": {
+        "mean": 1.0093171142587931,
+        "p50": 0.98999092890881,
+        "p95": 1.1695176381617785
+      },
+      "geocache_vs_vlm_25km": {
+        "gained": 231,
+        "lost": 0,
+        "net": 231
+      },
+      "geocache_vs_retrieval_25km": {
+        "gained": 175,
+        "lost": 1007,
+        "net": -832
+      },
+      "threshold_counts": {
+        "7.0": 4536
+      },
+      "run_id_sha256": "12dbd1079849ee045fd7d248414c5bfe3a29706e48cf3bc5c19c230c1b4ad8f4"
+    }
+  ],
+  "additional_checks": {
+    "im2_committed_photographer_split_counts_and_threshold_assignment": true,
+    "yfcc_query_order_and_vlm_predictions_errors_identical": true,
+    "independent_second_audit_agrees": true,
+    "runtime_source_hashes_match_pinned_commit_and_logged_wrapper": true,
+    "all_four_logs_eight_tests_and_batch_completion_markers": true
+  },
+  "remaining_limitations": [
+    "Original ground-truth CSV, calibration policy files, image receipt and retrieval arrays not present in supplied archive: distances, policy fitting and underlying inputs were not independently re-derived in this audit.",
+    "Fresh embedding/search time and full-system costs absent; no monetary saving or formal calibration guarantee established.",
+    "Paired baseline evaluation invokes the VLM on every query, including retrieval-accepted queries."
+  ],
+  "source_hashes": {
+    "client_py": "eb926d51cf9db44413ca32b3c2d77f58adb269655b3e35c6290c135b25ac0096",
+    "pilot_py": "3c8c9df2632afc182bd4393dc4a220b5a44a7255534dff3976bf118703423ded",
+    "full_py": "447c14308f55d9dc95fe46757da7f79c97146b0b06deb8f7b49a9d5d87cc009f"
+  }
+}

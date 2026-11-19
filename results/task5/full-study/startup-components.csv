@@ -1,0 +1,6 @@
+component,recorded_startup_wall_s,cpu_cores,gpus,scope
+embedding,161.10035655926913,4,1,preflight plus model load; excludes imports and unrecorded gaps
+exact,80.23592759296298,16,0,index hash/load plus metadata hash/load; excludes other startup
+vlm_shared,410.586182798,8,1,client preflight plus validation plus server ready; shared by both model scenarios
+hnsw,63.53025239799172,16,0,index hash/load plus metadata hash/load; excludes other startup
+ivfpq,19.72339770104736,16,0,index hash/load plus metadata hash/load; excludes other startup

@@ -1,0 +1,257 @@
+# Tasks 4–6 clean snapshot: interaction record
+
+Date: 2026-11-19 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact variant unavailable. This continuation records assistance attributable
+to the requesting contributor. Public team attribution is retained; private
+contact/account/runtime details are omitted. Human critique and final ratings
+remain for the contributor.
+
+Linked [code contributions](code-contributions.md) and [revisions](revisions.md).
+Previous rounds 1–5 are in the [Task 6 continuation](../task6-evaluation-2026-11-19/interactions.md).
+
+The following rounds are retrospective records of the visible conversation.
+They were deliberately not written during the user-requested no-change pause.
+Prompts are exact; the visible answers are labeled summaries, not transcripts.
+
+## Round 6 — whether clean work can be ready for merging
+
+User prompt, exact:
+
+```text
+I just want to make sure, do not implement/change anything yet, would you be able to cleanup and consolidate everything we worked on such that I can just merge the branches right after without any leakage of sensitive information? Is this possible, or not?
+```
+
+Visible answer and actions, retrospective summary: Explained that clean final files can be prepared, but ordinary merging also imports branch ancestry and cannot establish zero exposure without review. Distinguished current-content cleanup from historical exposure. Explicitly promised no changes, including AI logs. No repository write occurred in this round.
+
+Draft helpfulness 4/5: clarified the integration/privacy boundary; a complete
+privacy audit was still pending and no absolute erasure guarantee was offered.
+
+## Round 7 — explanation of history versus snapshot
+
+User prompt, exact:
+
+```text
+What do you mean by this? Please be brief, clear, targeted, and intuitive in your response.
+```
+
+Visible answer and actions, retrospective summary: The selected passage concerned reviewing final files/history and choosing sanitized history or a clean snapshot. Explained that deleting an email in today's file does not remove yesterday's commit; history rewriting changes commit IDs, whereas a clean snapshot brings reviewed files without the old task branch commits. Neither approach had started; no repository write occurred.
+
+Draft helpfulness 4/5: clarified the integration/privacy boundary; a complete
+privacy audit was still pending and no absolute erasure guarantee was offered.
+
+## Round 8 — proposed snapshot and later branch deletion
+
+User prompt, exact:
+
+```text
+I lean towards the second option: use a clean snapshot. My reasonining is that we eventually are going to bring the reviewed final files into main, additionally, we have kept all our work in the branches (nothing was pushed/committed to main yet), and finally, I will delete the branches after them being accepted (merge). Is this approach logical? Would this help get rid of the 'sensitive information'?
+```
+
+Visible answer and actions, retrospective summary: Confirmed that clean integration can keep old task commits out of main, but branch deletion does not guarantee erasure from pull-request references, cached commits, forks or clones. Read official GitHub documentation on merge methods and sensitive-data removal. No repository files or branches changed. This did not authorize deletion, history rewriting or a merge.
+
+Draft helpfulness 4/5: clarified the integration/privacy boundary; a complete
+privacy audit was still pending and no absolute erasure guarantee was offered.
+
+## Round 9 — revised delivery plan
+
+User prompt, exact:
+
+```text
+Great! I really liked your proposed approach, but with all the new information we discussed, should this approach change or not really?
+Additionally, with respect to your "use a clean snapshot" approach, and the ideas of clean integration and remaining exposure, how would this work from my end such that when you end working on this task I just have to merge the branch? Should we create a new branch with only the cleaned up and consolidated versions such that the commit history in that branch is entirely new, and then I can delete the other (existing) branch which has leakage issues... would this work?
+```
+
+Visible answer and actions, retrospective summary: The selected heading was "My proposed approach:". Kept the inventory/organization/redaction/verification plan and added a new integration branch from latest main. Clarified that it inherits main's existing history but not the old task branch ancestry. Proposed copying reviewed changes, testing, and providing one branch/PR for user review and merge. No implementation, log writes, branch deletion or merge occurred.
+
+Draft helpfulness 4/5: clarified the integration/privacy boundary; a complete
+privacy audit was still pending and no absolute erasure guarantee was offered.
+
+References used in round 8:
+
+- https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github
+- https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+
+## Round 10 — authorized cleanup and consolidation
+
+User prompt, exact:
+
+```text
+Great! Let's then proceed with the cleanup and consolidation process. Make sure that all the results and objectives from Task #4 through Task #6 are there (no point in erasing/overlooking information that is crucial to our task, we only want to get rid of 'sensitive information' and organize our work in a consistent way). Go ahead and proceed. Make sure you double check all your steps so that the cleanup and consolidation is precise and does what we discussed.
+```
+
+Inspected source snapshot: `f2f6f4e9135091ca54a409c30e7ec4e61456132f`.
+Inspected main base: `816f7dcca171b6f2043a965a95cc70d272e59c54`.
+Existing branch identifiers are omitted from this public continuation.
+All 237 source files were fetched or reused only after matching immutable Git
+blob hashes. An oversized file read returned empty content; fetching its blob
+recovered the exact bytes. A UTF-8 binary read failed; explicit base64 file
+reads succeeded. These were access-format issues, not evidence corruption.
+
+Read repository instructions, root/component READMEs, relevant progress and AI
+records, all Task 4–6 scientific result files, source/report dependencies,
+execution guides and tests. Reused the earlier proposal/course interpretation.
+Independent reviewers covered requirement completeness, scientific preservation,
+operational scripts and privacy. No inference, PACE access, environment install,
+new index/search job, teammate contact or reassignment was performed.
+
+Visible progress replies are summarized here (not verbatim): announced a new
+branch based on current main, identified private historical-log/pilot details,
+explained inherited Task 2/3 dependency boundaries, and reported preservation
+checks before publication. The promised scope leaves main and existing branches
+unchanged. New documentation clearly distinguishes PACE Task 4/5 measurements
+from Task 6 CPU reanalysis.
+
+The [snapshot report](../../findings/tasks4-6-clean-snapshot-2026-11-19.md) records
+actual validation and the review/publication boundary. The linked code and
+revision records identify the precise behavior changes. No file deletion or
+history rewrite is part of this task. Original source/archive hashes continue
+to identify executed evidence; cleaned scripts are not described as having
+been rerun on PACE.
+
+## Draft helpfulness assessments
+
+| Item | Rating | Strength | Limitation |
+|---|---:|---|---|
+| Privacy/inventory | 4/5 | Reviews complete outgoing files and separates identifying details from scientific settings | Does not erase existing main history, forks, caches or old branches |
+| Consolidated presentation | 4/5 | One overview maps every Task 4–6 objective to reports/results and limits | Final course packaging remains separate |
+| Scientific preservation | 4/5 | Checks table/plot bytes, numeric fields, fixed inputs and evidence regeneration | Original truth CSVs and optional FAISS dependencies remain outside these local checks |
+| Clean integration | 4/5 | New commit descends from reviewed main, not old task ancestry | Later main updates can require revalidation |
+
+## In the contributor's own words — not written by AI
+
+- Strategy:
+- Critique:
+- Final learning ratings:
+
+## Completed local validation and publication boundary
+
+The full suite ran 337 tests: 333 passed and four FAISS-dependent modules were
+skipped, with zero failures. All 37 Task 6 tests ran successfully with private
+evidence. All 30 PACE shell files passed syntax checks. Ten changed batch
+execution bodies/non-private resource settings remain identical. All 50
+Task 4–6 result files retain scientific values (38,713 numeric/status entries);
+23 CSV tables and 11 SVG plots retain exact original bytes. Task 6 regenerated
+12 CSVs/five SVGs identically; its report changes only the evidence-module hash.
+All 15 inherited Task 2/3 files and original executed-source receipts are intact.
+
+Independent review cross-checked private literals against complete outgoing
+files, confirmed run fingerprints and preserved receipt equality, and reported
+no remaining scoped privacy or scientific defect. Private archives are unchanged.
+The original contributor log headings remain in order; labeled redactions
+preserve history without republishing private fragments. Required calibration
+identities and an inherited teammate session reference remain unchanged in main's
+existing content, so this is not an identifier-free repository/history claim.
+
+The initial snapshot is prepared for a new branch based on the inspected main
+commit. Its publication uses a single-parent commit, reviewed no-reply contact
+metadata, exact tree/blob comparisons and unchanged-original-branch checks.
+Remote completion will be recorded after the write. No main merge or old-branch
+deletion is authorized or performed by this task.
+
+
+## Verified snapshot publication
+
+The initial clean snapshot was published and verified in commit
+`3f01b1d61af0298a7bbb3f343a7d9457b90cfb7a`. Its sole parent is the inspected main base
+`816f7dcca171b6f2043a965a95cc70d272e59c54`; no old task-branch ancestry
+was imported. All 244 remote blob hashes match the reviewed candidate. The
+comparison against main contains exactly 155 additions and 18 modifications,
+with no file deletions. Root README, snapshot report and preservation-manifest
+readbacks are exact. Main and all eight original branch heads are unchanged.
+
+Author/committer metadata uses public-account attribution with a GitHub
+no-reply contact, reviewed before the branch was created. The three linked
+records receive this documentation-only publication receipt afterward.
+That receipt uses an expected-head update and is checked for exact readbacks
+and a three-file-only diff. Scientific files remain those of the verified
+snapshot. The new branch is ready for a review/merge handoff only after those
+checks; no merge, branch deletion or history rewrite is performed.
+
+## Round 11 — final completeness check before integration
+
+Date: 2026-11-19 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. User prompt, exact:
+
+```text
+I have checked the branch and to me it looks good. Please make sure to double check it once more to be certain that no important results were left out and that no important information with respect to the tasks (#4, #5, and #6) are left out either. After this final check, I will push the branch. Make sure to be precise in in this work as I will probably delete the other branch (the one we initially worked on together and which had 'sensitive data' leakage).
+```
+
+Read-only refresh confirmed the clean head
+`0bd98abf3a2d99295123ec73aacd01c3b18012b8`, original source
+`f2f6f4e9135091ca54a409c30e7ec4e61456132f` and main base
+`816f7dcca171b6f2043a965a95cc70d272e59c54` were unchanged. PR #12 was open,
+unmerged and mergeable. Every remote source/clean blob matched its local copy.
+All 237 source files remain. Independent reviews checked the objective matrix,
+all scientific outputs, private archive hashes and reproduction dependencies.
+
+The final comparison found no omitted scientific result or Task 4–6 objective.
+All 50 result files passed scientific preservation checks, including 38,713
+numeric/boolean/null entries, 23 identical CSV tables and 11 identical SVG plots.
+All 15 inherited Task 2/3 inputs remain identical. The six private archive
+transport hashes, 621 Task 5 manifest payloads and Task 4 record/summary/receipt
+checks passed again. No private archive or per-photo output was published.
+
+The review identified three reproduction issues: a stale released-data download
+pointer, an optional Task 4 command that fetched the old branch, and Task 5
+wrappers extracting code from a commit absent from clean/main ancestry. The
+first two are corrected in their guides. All 14 pinned Task 5 source files are
+exactly present in the clean tree, so the wrappers gain a checked fallback to
+an immutable current commit plus a separate materialization receipt. Original
+content-reference fields and completed-job audit receipts remain unchanged.
+
+Visible progress replies, summarized rather than quoted: announced the final
+comparison and no merge/deletion; reported the documentation/dependency findings;
+confirmed preserved result files and pinned source bytes; explained that the
+fallback is restricted to exact original hashes and receives local tests and
+independent review. No new experiment, environment installation, PACE access,
+teammate contact or responsibility reassignment occurred.
+
+Precision correction to the initial cleanup summary: submission-guard help text
+also gained account-option placeholders. The original measurement bodies and
+non-private resource settings were unchanged; the present source-materialization
+addition is a separate, explicitly documented behavior change.
+
+Draft helpfulness 4/5: the recheck preserved all scientific evidence and found a
+real dependency that mattered before branch deletion. Limits: local tests do
+not certify a new PACE run, optional FAISS checks remain unavailable, and this
+does not erase old history or other copies. Human critique/final rating remain
+for the contributor. Validation and publication status are recorded below.
+
+
+### Round 11 validation completed
+
+The full local suite ran **346 tests in 120.321 seconds: 342 passed, four
+FAISS-dependent modules skipped, zero failures**. This includes all nine new
+source-materialization tests, 13 existing VLM wrapper tests and all 37 Task 6
+tests. All 30 PACE shell files passed syntax checks; all 21 embedded Python
+blocks in the affected wrappers remain byte-identical and parse as Python 3.9.
+Independent review found no actionable issue in source resolution, receipt
+semantics or the scoped privacy changes. The complete outgoing files also
+passed comparison against the retained private-identifier pattern set.
+
+The post-fix preservation check again passed for all 50 scientific result files,
+38,713 numeric/boolean/null entries, 15 inherited Task 2/3 files and 51 current
+content-hash references. All 23 CSVs and 11 SVGs retain original bytes. Required
+source-file hashes match the original and both reviewed clean commits. New and
+changed documentation links resolve. These changes are prepared for publication
+on the same clean branch; no main merge, old-branch update or deletion occurs.
+Git commit/publication verification is recorded separately after the write.
+
+
+### Round 11 publication verified
+
+Published the final review and source-availability correction in commit
+`3f06d631e8b4f40fe7945597b7a61d7822cdc6ad`, with sole parent
+`0bd98abf3a2d99295123ec73aacd01c3b18012b8`. All 246 published blob hashes
+match the reviewed candidate; the follow-up diff is exactly 21 files, with
+no deletions. The source-preservation note, snapshot review and preservation
+manifest passed exact remote readbacks. All eight other branch heads, including
+main and the original task branch, remain unchanged. Author/committer contacts
+use GitHub no-reply addresses. This three-record publication receipt is a
+subsequent documentation-only commit; no further source or result edits occur.
+
+The user handoff is the existing [PR #12](https://github.com/pascalbermeo/GeoCache/pull/12).
+The branch is already published; merging is the user's separate action. Keep the
+private evidence archives after integration. No merge or branch deletion has
+been performed. Final branch/PR and receipt readbacks are checked before the
+assistant's handoff; the receipt commit is identifiable in Git history.
