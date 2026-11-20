@@ -224,3 +224,36 @@ PACE runs, merges or deletions. Publication checks cover parent/tree/diff scope,
 no-reply contacts and exact remote readbacks. Draft helpfulness 4/5: accurate
 capability boundary; complete transcript retrieval and new task requirements
 remain unverified. Human critique/final assessment remain for the contributor.
+
+
+## Round 18 — review of the proposed Task 5 GPU addendum
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Assessment only; no new experiment or
+experimental source change was requested. Draft helpfulness 4/5: identifies
+the missing comparison and evidence-reuse path; CUDA execution, runtime and
+new savings remain unverified. Human critique and final rating remain for Pascal.
+
+See the [interaction entry](interactions.md#round-18--review-of-the-proposed-task-5-gpu-addendum)
+for the exact prompt, inspected immutable references, detailed review findings,
+actual checks and limitations. The addendum at `2c34ef73cad021d9c292fbe009f434ee682fcd44`
+is unexecuted; main was `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`.
+
+Before: Round 17 identified a newer addendum but did not inspect it. After:
+read its complete guide/wrapper, commit diff and relevant teammate record;
+compared it with completed measurements and private prerequisite schemas.
+Established that embeddings and VLM used A40 GPUs while search used CPU.
+
+Recorded the missing GPU-search comparison, reusable evidence, incomplete
+preflight, copied-root portability limit, incorrect frozen-accuracy implication,
+potential tie-contract issue and per-batch matched-membership requirement.
+These are review findings, not changes to experimental behavior or results.
+One focused job is the recommended next experiment after prerequisite and
+correctness review; no new job was launched. All proposed speed/cost benefits
+remain unmeasured. CPU cost reanalysis must follow audited GPU output.
+
+Appended only the three linked records, retaining prior entries and independent
+team attribution. Actual local checks were shell syntax and Python 3.9 parsing;
+no CUDA or measurement block ran, and no full test suite was rerun. Whole-file
+privacy, append-only diff, parent/contact metadata and remote-readback checks
+precede handoff. No main/addendum edits, merge, deletion or environment change.

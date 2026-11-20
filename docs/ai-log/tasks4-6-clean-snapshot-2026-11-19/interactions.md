@@ -416,3 +416,106 @@ the containing Git commit identifies publication. Draft helpfulness 4/5: tests
 partial history retrieval and states its limits; full transcript coverage and
 the new assignment's evidence needs remain unknown. Human critique/rating remain
 for the contributor.
+
+
+## Round 18 — review of the proposed Task 5 GPU addendum
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Assessment only; no new experiment or
+experimental source change was requested. Draft helpfulness 4/5: identifies
+the missing comparison and evidence-reuse path; CUDA execution, runtime and
+new savings remain unverified. Human critique and final rating remain for Pascal.
+
+User prompt, exact:
+
+```text
+Okay, I think we need to extend our analysis of Task #5 and our new assignment may be (very possibly) related to the newer Task #5 GPU-exact addendum branch that you found in the repository. Please inspect this branch in detail to see what is being asked and what needs to be accomplished based on that from the work we have already done.
+
+I just had a conversation with one of my other teammates who is working on Task #7, given that I have worked on the vast majority of tasks, and this is what we talked about (I believe this will also enlighten where I need your help / the new undertaking): he looked through the progress, and he believes that one of the reasons our current pipeline is so costly is because all the compute is done in on CPU (although I remember running GPU on many things). He advises we should rerun on a GPU to compare results. The problem with this is that to perform this he would need about all of the environment I set up on PACE.
+
+Please assess the situation just described. Did we already run what was needed on GPU? Is my teammate right and should we rerun using GPU certain parts? Is there a way to optimize this so that I don't waste so much time doing all of the pilot runs and all of the prerequired runs before running GPU?
+
+Please provide a brief, clear, targeted, simple, and intuitive response.
+```
+
+Inspected main `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2` and branch
+`task5-gpu-exact-addendum-2026-11-20` at
+`2c34ef73cad021d9c292fbe009f434ee682fcd44`. The addendum is two commits
+ahead of main, with three changed files: its guide, standalone batch wrapper
+and Joseph's AI record. No open PR or executed addendum results were found.
+This records Pascal's review request, not Joseph's interactions or authorship.
+
+Reads/checks: repository and AI-record instructions, root README, complete
+addendum guide/wrapper/diff, relevant Joseph log additions, completed Task 5
+report/results README, exact-search module and measurement implementation,
+matched timing/cost tables, branch/commit/PR metadata, and private prerequisite
+schemas. Independent read-only reviewers covered execution prerequisites,
+routing comparability and costs; one reviewer matched 20 relevant local Task 5
+files to current main. Private records and paths are not reproduced here.
+The frozen CPU measurement module hash agrees with the new wrapper's pin.
+
+Visible replies, summary (not verbatim): embeddings and VLM already used A40
+GPUs. Exact and ANN search used 16 CPU cores. Thus the teammate identified a
+worthwhile GPU-search comparison, but the claim that everything used CPU is
+incorrect. CPU exact search accounts for over 99.8% of retrieval-stage wall
+time in the matched batch-64 measurements; this does not mean it dominates
+total priced GeoCache cost or that GPU search guarantees savings.
+
+The unexecuted branch adds exhaustive FP32 GPU search using saved embeddings,
+and embedding timing with background image preparation. It reuses the full
+corpus, same query samples, seven batch sizes, frozen policies and reference
+outputs. It does not run VLM inference, build ANN indexes, recalibrate routing,
+or establish new geolocation accuracy. The quoted runtime in the guide is an
+estimate, not a measurement. Its two phases execute sequentially, so shared
+GPU residency and end-to-end serving performance remain unmeasured.
+
+Findings to address before a GPU submission:
+
+- The guide incorrectly treats equality with fresh Task 5 CPU exact results as
+  proof of unchanged frozen Task 4 accuracy. Fresh CPU exact already changed
+  one Im2 route and 26 retrieval coordinates. GPU-to-fresh-CPU and GPU-to-frozen
+  comparisons are distinct; preserve both and their paired baselines.
+- Login preflight checks top-level paths, source hashes and basic imports but
+  omits necessary nested inputs, exact package versions, offline cache payloads,
+  sample-image readability and output permissions. Complete those inexpensive
+  checks before allocating a GPU; do not reinstall established environments.
+- A copied workspace is not automatically portable: original frozen feature
+  records contain absolute input paths and hash-bound receipts. The inherited
+  resolver requires them under the configured root. Reuse the original intact
+  workspace, or develop a separately validated mapping that preserves receipts.
+- Static correctness concern, not an observed runtime failure: top-k candidate
+  truncation with a finite extra margin may discard the required row ordering
+  when many scores tie. Review/test tie semantics before claiming equivalence.
+- Reusing matched VLM timing requires checking membership of the first 256
+  sampled queries at each measured batch size. Full-population equality at
+  one batch size alone is insufficient. A completion marker indicates completed
+  phases, not universal equality of all reconciliation fields.
+
+Recommended minimum next step: strengthen prerequisite/correctness checks, then
+submit one focused A40 job in the original workspace, including an early GPU
+sanity check. Reuse saved full embedding arrays, existing index, model/cache,
+frozen inputs and completed CPU/VLM evidence. No separate generic pilot series,
+full embedding regeneration, repeated CPU baseline, ANN rebuild or VLM rerun is
+currently justified. A teammate can consume reviewed aggregate results without
+replicating the entire private environment. A failure would require diagnosis,
+not an automatic retry or indiscriminate rerun.
+
+After successful measurements: audit GPU/fresh/frozen reconciliation, then
+recompute matched-sample costs and break-even coverage on CPU, retaining
+conditional VLM costs, explicit CPU/GPU prices and startup/index-transfer
+amortization. Keep allocation, latency, throughput and amortized time distinct.
+The wrapper exports cost inputs; it does not replace the complete cost report.
+No positive savings, unchanged accuracy or formal guarantee is asserted.
+
+Actual local validation: shell syntax passed; the one embedded GPU Python body
+parsed using Python 3.9 grammar. No measurement block was executed. Torch/FAISS
+were unavailable locally; no packages were installed. No PACE access, CUDA run,
+full test-suite rerun, environment change, teammate contact, merge or deletion
+occurred. Previously recorded test results are not fresh checks in this round.
+
+Only these three linked records are appended on the existing documentation
+branch, preserving previous text. Complete outgoing files, exact append-only
+scope, no-reply commit contacts and remote readbacks are checked before handoff.
+Publication is identified by the containing commit, without modifying main or
+the reviewed addendum branch. See [contribution record](code-contributions.md#round-18--review-of-the-proposed-task-5-gpu-addendum)
+and [revision record](revisions.md#round-18--review-of-the-proposed-task-5-gpu-addendum).

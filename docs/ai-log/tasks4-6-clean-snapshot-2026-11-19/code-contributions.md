@@ -216,3 +216,31 @@ PACE runs, merges or deletions. Publication checks cover parent/tree/diff scope,
 no-reply contacts and exact remote readbacks. Draft helpfulness 4/5: accurate
 capability boundary; complete transcript retrieval and new task requirements
 remain unverified. Human critique/final assessment remain for the contributor.
+
+
+## Round 18 — review of the proposed Task 5 GPU addendum
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Assessment only; no new experiment or
+experimental source change was requested. Draft helpfulness 4/5: identifies
+the missing comparison and evidence-reuse path; CUDA execution, runtime and
+new savings remain unverified. Human critique and final rating remain for Pascal.
+
+See the [interaction entry](interactions.md#round-18--review-of-the-proposed-task-5-gpu-addendum)
+for the exact prompt, inspected immutable references, detailed review findings,
+actual checks and limitations. The addendum at `2c34ef73cad021d9c292fbe009f434ee682fcd44`
+is unexecuted; main was `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`.
+
+No implementation contribution in this round. Reviewed the proposed GPU exact
+search and pipelined embedding job against completed CPU/GPU evidence. Proposed
+fixes and a focused job are recommendations, not implemented or executed work.
+Joseph's code and AI interactions remain attributed to Joseph.
+
+Only the interaction, contribution and revision records receive append-only
+updates on `docs/ai-log-clarifications-2026-11-19`. Experimental code, evidence,
+main and the addendum branch are unchanged. Shell syntax and embedded Python
+3.9 parsing passed locally; CUDA, model loading, actual inputs and timings were
+not executed. No full suite was rerun, no dependency installed, no PACE job
+submitted, and no branch merged or deleted. Publication checks cover complete
+outgoing files, parent/tree/diff scope, no-reply contacts and exact readbacks;
+the containing commit identifies publication status.
