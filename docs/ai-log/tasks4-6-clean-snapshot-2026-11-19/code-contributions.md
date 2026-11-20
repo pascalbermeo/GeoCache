@@ -244,3 +244,21 @@ not executed. No full suite was rerun, no dependency installed, no PACE job
 submitted, and no branch merged or deleted. Publication checks cover complete
 outgoing files, parent/tree/diff scope, no-reply contacts and exact readbacks;
 the containing commit identifies publication status.
+
+
+## Round 19 — where to continue the GPU comparison
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-19--where-to-continue-the-gpu-comparison),
+[code contributions](code-contributions.md#round-19--where-to-continue-the-gpu-comparison),
+and [revisions](revisions.md#round-19--where-to-continue-the-gpu-comparison).
+
+No implementation contribution. Clarified that available Task 5 conversation
+excerpts/summaries and the preceding repository/evidence review support continuing
+here. Complete transcript access was not established; no new retrieval or tests
+were performed. Only the three linked AI records are appended on the existing
+documentation branch; main, addendum and scientific evidence are unchanged.
+Publication checks cover prior-text preservation, whole-file privacy, parent/diff
+scope, no-reply contacts and exact readbacks. The containing commit identifies
+publication. Draft helpfulness 4/5: accurate continuity boundary; missing earlier
+decisions require verification. Human critique/final rating remain for Pascal.

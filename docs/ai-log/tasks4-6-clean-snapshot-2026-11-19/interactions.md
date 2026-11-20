@@ -519,3 +519,39 @@ scope, no-reply commit contacts and remote readbacks are checked before handoff.
 Publication is identified by the containing commit, without modifying main or
 the reviewed addendum branch. See [contribution record](code-contributions.md#round-18--review-of-the-proposed-task-5-gpu-addendum)
 and [revision record](revisions.md#round-18--review-of-the-proposed-task-5-gpu-addendum).
+
+
+## Round 19 — where to continue the GPU comparison
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-19--where-to-continue-the-gpu-comparison),
+[code contributions](code-contributions.md#round-19--where-to-continue-the-gpu-comparison),
+and [revisions](revisions.md#round-19--where-to-continue-the-gpu-comparison).
+
+User prompt, exact:
+
+```text
+Perfect! Do you have access to the Work Conversation of Task #5 that worked on the related material ("Task 5 Part II") and could pick it up, or should I work in that Work Conversation to address this matter? Be brief and clear in your answer.
+```
+
+Final reply, exact:
+
+**We can continue here; you don’t need to return to “Task 5 Part II.”**
+
+I have excerpts and summaries from that conversation, **not its complete transcript**. Together with the repository and saved evidence already reviewed, that gives us enough context to pick up the GPU comparison. I’ll verify any missing earlier decisions before making changes.
+
+Reused available conversation excerpts/summaries and the preceding completed
+repository/evidence review. No fresh transcript retrieval was performed, and
+complete access to that Work conversation is not claimed. Refreshed branch
+metadata: main remains `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`, addendum
+remains `2c34ef73cad021d9c292fbe009f434ee682fcd44`, and the documentation parent
+is `7d9ac659110bfe06eb3b0872c5b9fca3cfe7456b`. Reused recording instructions
+and exact files verified in the immediately preceding round.
+
+Only the three AI records are appended. Checks cover unchanged prior contents,
+whole outgoing files, three-file diff, no-reply contact metadata and remote
+readbacks. No implementation, new scientific review, tests, experiments, PACE
+access, merge or deletion. The containing commit identifies publication.
+Draft helpfulness 4/5: clarifies continuity without claiming universal transcript
+access; any missing decision still needs verification. Human critique/rating
+remain for Pascal.

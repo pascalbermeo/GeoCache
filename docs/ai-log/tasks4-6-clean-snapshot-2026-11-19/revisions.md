@@ -257,3 +257,22 @@ team attribution. Actual local checks were shell syntax and Python 3.9 parsing;
 no CUDA or measurement block ran, and no full test suite was rerun. Whole-file
 privacy, append-only diff, parent/contact metadata and remote-readback checks
 precede handoff. No main/addendum edits, merge, deletion or environment change.
+
+
+## Round 19 — where to continue the GPU comparison
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-19--where-to-continue-the-gpu-comparison),
+[code contributions](code-contributions.md#round-19--where-to-continue-the-gpu-comparison),
+and [revisions](revisions.md#round-19--where-to-continue-the-gpu-comparison).
+
+Appended the exact short clarification request and final reply, preserving all
+previous entries. Explained partial conversation context and the ability to
+continue from inspected repository/evidence; did not claim a full transcript.
+Refreshed branch metadata only, with no new experiment or experimental revision.
+Only the three records change. Prior-text preservation, whole-file privacy,
+three-file scope, no-reply metadata and exact remote-readback checks precede
+handoff. No source changes, tests, PACE runs, merge or deletion. The containing
+commit identifies publication. Draft helpfulness 4/5: clear continuation advice;
+missing earlier decisions remain to be verified. Human critique/rating remain
+for Pascal.
