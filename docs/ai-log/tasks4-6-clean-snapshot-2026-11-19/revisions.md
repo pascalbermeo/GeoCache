@@ -203,3 +203,24 @@ another branch. All previous entries are retained. The three-file-only diff,
 no-reply commit contacts, expected parent/head and remote readbacks are checked
 before handoff. The containing commit records publication. Draft helpfulness
 4/5: checks exact remote states; cannot establish future teammate branch use.
+
+
+## Round 17 — access to other Work conversations
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. This is a capability/continuity clarification;
+the new assignment has not been specified or started.
+
+See the [interaction entry](interactions.md#round-17--access-to-other-work-conversations)
+for the exact prompt and inspected references. Retrieved prior Task 5 discussion
+excerpts/summaries; complete transcripts and universal project-chat access were
+not established. Refreshed main/branch metadata and current recording instructions;
+a newer Task 5 addendum exists but its contents were not reviewed.
+
+No implementation contribution or scientific revision. Appended only the three
+linked records, preserving all prior text, on a documentation continuation rooted
+at current main. The active addendum branch and main remain unchanged. No tests,
+PACE runs, merges or deletions. Publication checks cover parent/tree/diff scope,
+no-reply contacts and exact remote readbacks. Draft helpfulness 4/5: accurate
+capability boundary; complete transcript retrieval and new task requirements
+remain unverified. Human critique/final assessment remain for the contributor.
