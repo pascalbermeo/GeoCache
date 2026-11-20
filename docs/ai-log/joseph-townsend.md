@@ -2177,3 +2177,166 @@ description's summary line.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-19 to 2026-11-20: pulling Tasks 2–6, explaining the findings, and a GPU exact-search job
+
+- **Task:** cost, systems and ANN measurements and evaluation (Tasks 5–6); the last PACE changes
+  before the final deliverables
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository, `main` fast-forwarded to `6b8e7b7` (PRs #8–#13 merged).
+  Claude read the following:
+  - `AGENTS.md` and `docs/ai-log/README.md`
+  - `docs/findings/tasks4-6-overview.md` and the Task 4, 5 and 6 findings documents
+  - `results/README.md`, plus `results/task2/README.md` and `results/task3/README.md`
+  - the Task 5 full-study CSVs (`matched-service.csv`, `component-timing.csv`)
+  - the Task 6 CSVs, and the Task 3 per-query files
+  - `scripts/pace/task5/task5_embed_full.sbatch`, `task5_exact_full.sbatch`,
+    `task5_exact_full.py` and `geocache/index/g3_search.py`
+  - Claude's own saved memory notes, kept outside the repository
+
+The conversation ran out of context after Round 3 and was summarized. Rounds 1–3 below are
+summaries of what Claude did; the prompts are word for word.
+
+### Round 1
+
+> look into the progress made in the git, pull it into local
+
+Claude fetched and fast-forwarded the local `main` from the Nov 13 state to `origin/main` at
+`6b8e7b7`. Merged since Nov 13:
+- **Nov 17:** #8 Task 1 decisions, #9 the ANN sweep job, #10 Zixuan's Task 2 VLM baseline,
+  #11 Zixuan's Task 3 router calibration
+- **Nov 19:** #12 Pascal's Tasks 4–6 clean snapshot, #13 Pascal's AI-log clarifications
+
+An untracked local copy of `docs/findings/remaining-work-2026-11-13.md` blocked the switch.
+Claude diffed it against `main`, found it was an older subset, and moved it to a backup outside
+the repository instead of deleting it. It then summarized the merged work. It noted:
+- The VLM actually run is Qwen3-VL-8B-Instruct, not the Qwen2.5-VL-7B chosen on Nov 13.
+- PR #12 was committed by Pascal, although Tasks 5–6 were Jay's role.
+
+It offered two things, both still unanswered:
+- deleting the three merged local branches (`ann-sweep-sbatch-2026-11-13`, `test-plan-rulings`,
+  `task1-decisions-2026-11-13`) and the last one's worktree
+- logging the session
+
+### Round 2
+
+> explain to me how the ANN and cpu-free options were only modeled scenarios.
+
+Claude explained:
+- **CPU-free** is the price scenario rho = 0 in the Task 5 cost formula, not a measurement.
+- **ANN cost rows** keep the exact-search routing and the measured VLM work, and swap in only
+  the ANN search time.
+- No ANN-routed VLM run or ANN accuracy evaluation was done, and recall@20 measures agreement
+  with exact search, not geolocation accuracy.
+
+### Round 3
+
+> explain all the current findings to me that have resulted from the progress made.
+
+Claude explained the findings task by task:
+- **Historical:** YFCC self-retrieval, and why YFCC is scored three ways.
+- **Task 2:** the VLM baseline, 27.83% (Im2GPS3k) and 11.88% (YFCC) within 25 km.
+- **Task 3:** router coverage 19.15% and 8.62%, with 5.92% and 7.93% accepted error, and no
+  formal guarantee.
+- **Task 4 accuracy:** GeoCache 32.30% versus VLM 28.09% and retrieval 34.03% on Im2GPS3k, and
+  15.17% / 12.08% / 17.13% on photographer-removed YFCC.
+- **Task 5 costs:** negative at every positive CPU price.
+- **Task 6:** mixtures, signals and the failure diagnosis, plus the remaining limits.
+
+Claude checked one cost cell by hand against `matched-service.csv`. For Im2GPS3k at batch 64
+and rho = 0.01, the baseline is 0.2792 and GeoCache 0.2916, a −4.44% saving, matching the
+Task 5 document. It recomputed nothing else.
+
+### Round 4
+
+> I have tonight  to make any changings or revisions to the experimentations on pace. Given the results identified may there be any fruit to trying to decrease cost or increase accruacy?
+
+Claude's recommendation, based on the Task 5 stage timings:
+
+- **Cost: two changes that leave routing and accuracy unchanged**
+  - Exact search on 16 CPU cores is the largest overhead.
+  - Half of the embedding time is CPU image decoding while the GPU waits. The script decodes
+    serially, with zero loader workers.
+- **Modeled effect of exact search on the GPU, plus background decoding** (rho = 0.01):
+
+  | Case | Now | With both changes |
+  |---|---:|---:|
+  | Im2GPS3k, one at a time | −19.4% | +10 to +13% |
+  | Im2GPS3k, batch 64 | −4.4% | about +13% |
+  | YFCC, one at a time | −31.4% | +4 to +7% |
+  | YFCC, batch 64 | −27.3% | about +2% |
+
+  The GPU search times in these figures were Claude's estimates from A40 memory bandwidth,
+  not measurements.
+- **Router cutoff replay** (a uniform cutoff, using the Task 3 per-query files and the Task 2
+  VLM predictions):
+  - On Im2GPS3k, cutoff 5 answers 26.4% of photos from retrieval with 9.6% wrong, and scores
+    34.83% at 25 km.
+  - On YFCC, cutoff 6 already has 13.2% wrong, so the extra coverage does not transfer.
+  - Claude advised against using this, since the cutoff is chosen after seeing the true
+    locations, and noted it needs no PACE time.
+- **Optional exploratory accuracy run:** give the VLM the retrieved neighbors' coordinates.
+- **Not worth PACE time:** ANN tuning, VLM image-size changes, and GEV or learned routers.
+- **Proposed job 1:** GPU exact search plus pipelined embedding, with an FP16 index as a
+  possible second variant.
+
+### Round 5
+
+> write the job1 sbatch script now on a new branch, adapted from teh task 5 embedding and exact-search scripts.
+
+On branch `task5-gpu-exact-addendum-2026-11-20`, Claude wrote two files, committed in Round 6
+as `40e811d`:
+- `scripts/pace/task5/task5_gpu_exact.sbatch`
+- `scripts/pace/task5/GPU_EXACT_ADDENDUM.md`, the run guide
+
+The job requests one A40, 4 CPUs, 64 GB and a two-hour cap. It has two phases:
+- **Search phase:**
+  - Loads the full 4,122,119 × 2,304 FP32 index onto the GPU.
+  - Reruns the Task 5 exact search sweep by importing CPU job 7164446's measurement module
+    unchanged, after checking its hash. Only `index.search` is replaced.
+  - Compares every route, agreement score and retrieval coordinate against job 7164446 and the
+    frozen Task 4 records.
+- **Embedding phase:**
+  - Re-times the unchanged FP32 G3 model with three background decode workers.
+  - Requires every vector to match job 7162800's saved arrays.
+
+A `preflight` mode lists missing prerequisites on a login node. Claude flagged that the Task 5
+inputs were produced under Pascal's PACE account, so Jay's account may not have them.
+
+### Round 6
+
+> commit and push the branch, and add the AI log entry
+
+Claude committed the two files as `40e811d`. It then added this entry, committed the log
+separately, and pushed the branch to `origin`. No pull request was opened.
+
+### Checked and corrected
+
+- **Checked locally, on CPU only:**
+  - `bash -n`, and Python 3.9 grammar
+  - the index-header parser and loader against a real FAISS-written `IndexFlatIP`
+  - GPU-search code against FAISS search at depths 20 and 220 and batches 1, 7 and 64:
+    identical ordered results
+  - the loader pipeline against sequential processing
+  - the summary and reconciliation helpers on synthetic records
+  - preflight on an empty root (exit 1, missing items listed) and on a complete mock root (exit 0)
+- **Corrected during the session:**
+  - **Tie order:** the first version ordered exact ties by ascending row. Testing against FAISS
+    showed that FAISS 1.13 keeps the smallest rows among ties at the cutoff and lists them by
+    descending row. The code now does the same. It keeps 64 extra candidates and pads the last
+    chunk so all chunks share one shape, and a 30-duplicate test then matched FAISS exactly.
+  - **FP16 variant dropped:** Round 4 proposed an FP16 index as a second variant, but the job
+    does not include it. Torch 2.1 offers no FP16-input, FP32-output matrix product, so scores
+    would be rounded to about 0.002 near 2.5, which would reorder neighbors.
+- **Not checked:**
+  - nothing has run on PACE
+  - the CUDA path, A40 timings and G3 model loading
+  - whether Jay's account can read the Task 5 inputs
+  - the 30–45 minute runtime, which is an estimate
+  - Round 4's modeled savings, which rest on estimated GPU search times until this job measures them
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
