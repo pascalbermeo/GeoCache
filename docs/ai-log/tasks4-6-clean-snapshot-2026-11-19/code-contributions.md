@@ -262,3 +262,136 @@ Publication checks cover prior-text preservation, whole-file privacy, parent/dif
 scope, no-reply contacts and exact readbacks. The containing commit identifies
 publication. Draft helpfulness 4/5: accurate continuity boundary; missing earlier
 decisions require verification. Human critique/final rating remain for Pascal.
+
+
+
+## Task 5 GPU continuation from the measurement conversation
+
+Rounds 20–25 below are retrospective publication of the six privately maintained
+rounds in the Task 5 measurement conversation, dated 2026-11-20
+(America/New_York). They correspond to private rounds 1–6 in order; they do not
+copy Joseph's or another conversation's interactions into Pascal's record.
+Earlier Task 5 completion rounds remain in their existing linked continuation.
+Private-status statements describe their status when those rounds occurred.
+Only these redacted documentation copies are published by the containing commit;
+private implementation, evidence and operational details are not uploaded here.
+Public contributor names and immutable source references preserve attribution.
+Exact text, excerpts, summaries and prepared replies are labeled separately;
+prepared replies are not represented as independently recovered transcripts.
+Linked [interactions](interactions.md), [code contributions](code-contributions.md)
+and [revisions](revisions.md) cover all seven requests, including this publication.
+
+## Round 20 — initial read-only GPU review
+
+### Contribution and status
+
+No GeoCache implementation code was generated, modified or incorporated during
+this review. Existing teammate code was inspected, not reattributed.
+
+Private review artifacts were generated: review.md, interactions.md,
+code-contributions.md, revisions.md, final-reply.md and a checksum manifest,
+packaged as one review archive. Read-only source copies and restored historical
+evidence were created outside the repository. Temporary local inspection code
+performed archive hash/size/safe-member checks and source grammar checks; it
+was not incorporated into GeoCache or installed on PACE.
+
+Reviewed branch: task5-gpu-exact-addendum-2026-11-20
+Reviewed commit: 2c34ef73cad021d9c292fbe009f434ee682fcd44
+Repository edits: none. Commit/push/merge: none. Jobs: none.
+Proposed private wrapper/preflight/audit fixes: not implemented.
+
+### Verification and limits
+
+Archive integrity: 45 embedding + 189 CPU exact + 32 VLM payload files matched.
+Current wrapper Bash syntax and Python 3.9 AST grammar passed. Numerical
+reviewer ran a logical tie counterexample in pure Python. No new benchmark,
+PACE check, GPU test, speedup or cost result was executed or claimed.
+
+### Draft AI helpfulness
+
+4/5: concrete scoped review, preserved attribution and existing evidence.
+Limitation: proposed implementation and GPU behavior remain unverified.
+User's own assessment is pending.
+
+
+## Round 21 — 2026-11-20
+
+Linked interaction: interactions.md, Round 21. Tool: ChatGPT Work / Codex,
+GPT-6 family, exact deployment unverified. Compared supplied checkout/package
+versions with reviewed setup; all match. No implementation contribution, repository
+edit, job, commit or push. Only private linked records and their archive updated.
+Draft helpfulness 4/5: concise verification and explanation; full readiness unverified.
+
+## Round 22 — 2026-11-20
+
+Linked interaction: interactions.md Round 22. ChatGPT Work / Codex, GPT-6 family,
+exact deployment unverified. Explanation only; no implementation contribution or
+new evaluation performed. Private linked records updated. No repository changes,
+commits, pushes or jobs. Draft helpfulness 4/5; distinction clearer after prior confusion.
+
+## Rounds 23–24 — 2026-11-20
+
+Tool: ChatGPT Work / Codex, GPT-6 family; exact deployment unverified. Linked
+interaction: interactions.md Rounds 23–24. Round 23 was explanation only. Round 24 created
+private executable files, not repository changes:
+
+- task5_gpu_exact.sbatch: extended teammate's reviewed wrapper; deterministic tied
+  top-k membership, guarded preflight/source provenance, independent CUDA checks,
+  VRAM headroom, package/Slurm allocation checks, spawned workers, cache identity,
+  sampled memory and distinct completion/matched-cost eligibility.
+- task5_gpu_preflight.py: read-only installed/source/receipt/vector/nested input/
+  image availability/offline-cache verification with sanitized output.
+- task5_gpu_eligibility.py: per-photo matched256 eligibility at every size/repeat,
+  complete batch/condition accounting and mismatch evidence validation.
+- task5_collect_gpu.py: bounded private completed/failed job evidence collection,
+  checksums, no overwrite and no full data/model/index payloads.
+- task5_gpu_run.sh: embedded delivery, immutable isolated script folder, check,
+  explicit-resource submit/email, duplicate-submission guard and collect commands.
+- Six test modules, README, trusted prerequisite manifest, local-validation record,
+  reviewed source diff and package identity manifest.
+
+The original historical exact measurement helper remains byte-for-byte unchanged.
+Source branch2c34ef73cad021d9c292fbe009f434ee682fcd44 refreshed unchanged. Existing
+team contributions are retained; this record concerns this session's extensions.
+63 local checks passed; actual CUDA/A40 execution not performed. No PACE operation,
+repository edit, commit, push, merge or dependency install. Artifacts remain private.
+Draft helpfulness4/5: deployable focused workflow with substantive tests; no CUDA
+execution available locally. User assessment pending.
+
+Draft assessment for Round 23 specifically: 3/5; the explanation clarified
+private records but earlier repeated downloads caused confusion. Round 24: 4/5;
+focused implementation and checks, with CUDA execution still pending.
+
+## Round 25 — 2026-11-20
+
+Linked interaction: interactions.md Round 25; revision: revisions.md Round 25.
+ChatGPT Work / Codex, GPT-6 family; exact deployment unverified. No code changes.
+User executed the private runner; supplied stdout establishes prerequisite checks
+passed and submission accepted. No assistant PACE execution or completed GPU
+measurement. Private linked records only; no commits, pushes or publication.
+Draft helpfulness 4/5: concise operational interpretation; runtime results pending.
+
+
+## Round 26 — publish the redacted GPU conversation records
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Tool URL: https://chatgpt.com/. Linked
+[interactions](interactions.md#round-26--publish-the-redacted-gpu-conversation-records),
+[code contributions](code-contributions.md#round-26--publish-the-redacted-gpu-conversation-records)
+and [revisions](revisions.md#round-26--publish-the-redacted-gpu-conversation-records).
+
+No new experiment implementation contribution. Published redacted copies of
+Pascal's six privately recorded GPU rounds plus this publication request. The
+private wrapper/checker/eligibility/collector/runner changes belong to Round 24
+and remain outside this commit. Joseph's original addendum and newer smoke mode
+retain their attribution; his AI interactions are not copied into Pascal's log.
+
+Only the existing interaction, contribution and revision Markdown files change.
+No new source, tests, scientific outputs, private artifacts or operational logs
+are incorporated. Documentation checks cover unchanged prefixes, complete-file
+privacy, links, three-file diff, parent/contact metadata and remote readback.
+The containing commit identifies publication on the authorized documentation
+branch; no merge, force push, PACE operation or new benchmark occurs.
+
+Draft helpfulness 4/5: records what was actually built and submitted without
+claiming audited GPU results; new outcome verification remains pending.

@@ -276,3 +276,147 @@ handoff. No source changes, tests, PACE runs, merge or deletion. The containing
 commit identifies publication. Draft helpfulness 4/5: clear continuation advice;
 missing earlier decisions remain to be verified. Human critique/rating remain
 for Pascal.
+
+
+
+## Task 5 GPU continuation from the measurement conversation
+
+Rounds 20–25 below are retrospective publication of the six privately maintained
+rounds in the Task 5 measurement conversation, dated 2026-11-20
+(America/New_York). They correspond to private rounds 1–6 in order; they do not
+copy Joseph's or another conversation's interactions into Pascal's record.
+Earlier Task 5 completion rounds remain in their existing linked continuation.
+Private-status statements describe their status when those rounds occurred.
+Only these redacted documentation copies are published by the containing commit;
+private implementation, evidence and operational details are not uploaded here.
+Public contributor names and immutable source references preserve attribution.
+Exact text, excerpts, summaries and prepared replies are labeled separately;
+prepared replies are not represented as independently recovered transcripts.
+Linked [interactions](interactions.md), [code contributions](code-contributions.md)
+and [revisions](revisions.md) cover all seven requests, including this publication.
+
+## Round 20 — initial read-only GPU review
+
+### Repository revisions
+
+None. No current or historical Task 4–6 code/results/docs/logs were altered.
+No branch creation/deletion, checkout update, commit, push, merge or history rewrite.
+
+### Review revisions and reasons
+
+- Refreshed the handoff's branch state; the supplied head remains current.
+- Reconciled the guide's CPU-equivalence claim against the existing CPU audit.
+  The one route and 26 coordinate changes prevent automatic frozen-accuracy carryover.
+- Narrowed prerequisites to the original intact workspace; no demonstrated need
+  for the optional CPU starter or a new clone/environment.
+- Distinguished recorded per-batch frozen comparisons from the missing explicit
+  matched256 cost-eligibility gate.
+- Documented finite-margin tie failure as a static guarantee defect, not an observed
+  A40 failure.
+- Kept estimated runtime/memory separate from measurements; no end-to-end or
+  combined-residency claim.
+- Corrected a local grammar-check extraction delimiter; source code was unchanged.
+  Recovered local source-copy argument limits and missing transfer companion;
+  these were review tooling issues, not PACE benchmark failures.
+
+### Checks and remaining limitations
+
+See the linked interaction entry for the source context, checks and sequence;
+the detailed review stays private.
+All 266 archive payload hashes and sidecars passed; syntax/grammar checks passed.
+PACE packages/files, GPU tie behavior, workload membership and new costs remain
+to be verified. Proposed fixes remain unimplemented.
+
+Status: private artifacts only; not appended to repository, committed or pushed.
+Draft helpfulness: 4/5, strong evidence/scoping, limited by no PACE/GPU execution.
+User assessment pending.
+
+
+## Round 21 — 2026-11-20
+
+Linked interaction: interactions.md, Round 21. Tool: ChatGPT Work / Codex,
+GPT-6 family, exact deployment unverified. Added user-reported checkout/package
+confirmation and clarified that no Task 4 rerun is indicated. Historical findings
+remain unchanged; precision differences are not asserted as the cause of the
+previous frozen/fresh drift. Private documentation only; no repository writes,
+commits, pushes or PACE jobs. Draft helpfulness 4/5; user assessment pending.
+
+## Round 22 — 2026-11-20
+
+Linked interaction: interactions.md Round 22. ChatGPT Work / Codex, GPT-6 family,
+exact deployment unverified. Clarified that new GPU-search accuracy can be evaluated
+using saved paired VLM answers and new retrieval predictions. Repeating expensive
+Task 4 inference is not indicated; evaluating changed predictions remains necessary.
+No historical results replaced or new accuracy computed. Private documentation only,
+uncommitted/unpushed. Draft helpfulness 4/5; user's assessment pending.
+
+## Rounds 23–24 — 2026-11-20
+
+Tool: ChatGPT Work / Codex, GPT-6 family; exact deployment unverified. Links:
+interactions.md Rounds 23–24 and code-contributions.md Rounds 23–24.
+
+Private implementation supersedes the review-only preparation status for the new
+request; repository-write restrictions remain. Replaced finite-margin candidate
+pruning with deterministic threshold-tie recovery; made explicit preflight read-only
+inside Slurm; bound all reused receipts, nested paths, source/package hashes and
+matched VLM membership; separated completion from eligibility; retained frozen
+Task4 comparison independently of fresh CPU comparison. Added explicit resources/
+export to prevent inherited Slurm flags changing the run, spawn workers after CUDA,
+full staged CLIP validation and bounded evidence collection. Newly confirmed full
+E backup arrays exist in the earlier embedding archive; no regeneration necessary.
+
+Local original-source copies and repository files were unchanged. The historical
+exact helper was preserved. Tests passed63/63, plus Bash/Python3.9 grammar and
+actual one-file delivery smoke tests. An independent integration reviewer requested
+explicit Slurm export/resource settings and precise parent-memory labels; both are
+included. No remaining known blocker after PACE preflight, but no actualGPU run.
+
+No commits/pushes/publication/jobs. Three linked records updated privately. Draft
+helpfulness4/5: actionable changes with tested scopes; A40 validation and measurements
+remain. User rating pending.
+
+Draft assessment for Round 23 specifically: 3/5; the explanation clarified
+private records but earlier repeated downloads caused confusion. Round 24: 4/5;
+focused implementation and checks, with CUDA execution still pending.
+
+## Round 25 — 2026-11-20
+
+Linked interaction: interactions.md Round 25; code-contributions.md Round 25.
+ChatGPT Work / Codex, GPT-6 family; exact deployment unverified. Updated private
+status from prepared runner to user-reported successful preflight and accepted
+submission. 59 small-file hashes checked; large asset/image hashes and live CUDA
+checks deferred explicitly. No code, frozen evidence or repository changes.
+Review limited to supplied stdout; no new benchmark or numerical audit performed.
+Private linked record archive refreshed with checksums. Draft helpfulness 4/5;
+clarified submission/completion boundary, GPU outcome remains pending.
+
+
+## Round 26 — publish the redacted GPU conversation records
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Tool URL: https://chatgpt.com/. Linked
+[interactions](interactions.md#round-26--publish-the-redacted-gpu-conversation-records),
+[code contributions](code-contributions.md#round-26--publish-the-redacted-gpu-conversation-records)
+and [revisions](revisions.md#round-26--publish-the-redacted-gpu-conversation-records).
+
+Before: the repository's clarification continuation ended at Round 19; the
+subsequent six GPU-review/preparation/submission rounds were kept privately.
+After: their redacted interaction, code-contribution and revision records are
+appended as Rounds 20–25, followed by this explicitly authorized publication
+round. Older entries remain byte-for-byte prefixes. Historical private-only
+status statements are scoped to their original rounds, not silently rewritten.
+
+Recorded the initial review, environment confirmation, both Task 4 accuracy/rerun
+clarifications, unnecessary ZIP explanation, private implementation/local checks,
+and user-reported successful preflight/submission. Recorded the newly observed
+separate teammate smoke work without importing it or changing the pinned runner.
+Prepared replies and retrospective summaries remain labeled; exact available
+prompt/reply text is preserved with explicit privacy omissions where needed.
+
+Publication changes only these three Markdown files on the named existing
+documentation branch. Complete-file privacy, prior-text preservation, links,
+three-file scope, expected parent/head, no-reply contacts and remote content
+checks support handoff. No source, scientific evidence, environment, job, main
+or GPU-branch edit; no history rewrite, merge, force push or teammate contact.
+The containing commit identifies publication. Draft helpfulness 4/5: preserves
+chronology and validation limits; the full GPU job is not yet audited.
