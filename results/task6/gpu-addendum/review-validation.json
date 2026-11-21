@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-20",
+  "timezone": "America/New_York",
+  "scope": "Local CPU review of the completed Task 5 GPU addendum and additive Task 6 analysis; no new hardware measurement",
+  "reviewed_branch_head": "45c391140f8cf98050a2d9d6a7a5b34b3a8b5c90",
+  "tests": {
+    "runner": "python -m unittest discover -s tests -v",
+    "discovered": 394,
+    "passed": 390,
+    "skipped_module_placeholders": 4,
+    "failures": 0,
+    "errors": 0,
+    "skip_reason": "FAISS unavailable locally; existing real-FAISS draft/build/serving/exact modules skipped",
+    "skipped_modules": [
+      "test_ann_draft",
+      "test_task5_ann_build_full",
+      "test_task5_ann_serve_full",
+      "test_task5_exact_full"
+    ],
+    "new_task6_gpu_tests_passed": 23,
+    "task5_gpu_tests_passed": 25,
+    "private_integration_and_executed_source_parity_enabled": true
+  },
+  "reproduction": {
+    "task5_generated_artifacts_identical": 10,
+    "task6_generated_artifacts_identical": 15,
+    "task6_input_variants_compared": [
+      "verified_extracted_GPU_collection",
+      "original_compressed_GPU_collection"
+    ],
+    "replicates": 1000,
+    "seed": 20261121,
+    "task5_cost_cells_verified": 448,
+    "task6_photos_replayed": 7533,
+    "task6_accuracy_fractions": 56,
+    "overlapping_accuracy_fractions_crosschecked": 42,
+    "task5_artifacts": {
+      "integrity.json": {
+        "equal_bytes": true,
+        "generated_sha256": "eb1817c27638ccd56a27d8f84d7e177993578036dc43fec7101b6317966214f0"
+      },
+      "numerical-audit.json": {
+        "equal_bytes": true,
+        "generated_sha256": "667ebfbf039cf4f0c14eeb86a4ca72768371f38f6db2f2946b334b21ab3c8c16"
+      },
+      "accuracy.csv": {
+        "equal_bytes": true,
+        "generated_sha256": "0c8ae9b154b43ced904152fff35213ce3b61af5fea15710799a7738549d0ca0b"
+      },
+      "component-timing.csv": {
+        "equal_bytes": true,
+        "generated_sha256": "f633d901d59656d4a3f6210d53d0e7f99ddc6fef884e3c66e2b6e9d84a8f4d0e"
+      },
+      "matched-service.csv": {
+        "equal_bytes": true,
+        "generated_sha256": "293dce98f599324f5aee0b04ccea3cd9df81d97610f4f2ffc1087784dec4a298"
+      },
+      "cost-sensitivity.csv": {
+        "equal_bytes": true,
+        "generated_sha256": "bcc2c21b00e2713b7b90c8e1e3a6d876f71357ffe84230b9f8bb69eb1e363770"
+      },
+      "cost-audit.json": {
+        "equal_bytes": true,
+        "generated_sha256": "6d202960f9e9d59bae654b92ae7e654ec0de10e5225927b920e7fa8c3b003b24"
+      },
+      "component-timing.svg": {
+        "equal_bytes": true,
+        "generated_sha256": "fe2a88dfe044feb0f4b30d9a3ed808b456c99152a350a341232abce4ace10404"
+      },
+      "cost-sensitivity.svg": {
+        "equal_bytes": true,
+        "generated_sha256": "ba3f2b29d3a9c1d44af6d2631d4b219f5983e2b6201d04481bd164456df9d8dd"
+      },
+      "runtime-audit.json": {
+        "equal_bytes": true,
+        "generated_sha256": "984387b1212494fec0036203a341eaac534fab2dc392d8189f7cb1d9018eebfa"
+      }
+    }
+  },
+  "visual_review": {
+    "new_svg_figures": 3,
+    "rendered_and_reviewed": true,
+    "outcome": "Readable axes, legends and scope notes; no clipping observed"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "limitations": [
+    "Checks reuse private archived evidence; large index/model/image assets and newly timed embedding arrays were not available for independent local rehash/replay.",
+    "Cost mixtures are conditional models of measured homogeneous windows; no new deployment or mixed-batch throughput measurement.",
+    "Privacy and preservation review covers the recent outgoing changes, not all historical repository content."
+  ],
+  "artifact_role": "Additional review receipt; separate from the 15 deterministic report-generator outputs."
+}

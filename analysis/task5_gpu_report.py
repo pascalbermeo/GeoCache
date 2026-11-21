@@ -349,7 +349,7 @@ than proving a pure parallel-loader or kernel-only causal speedup.
 
 ## Reproduction and outputs
 
-Run `gpu_cost_report.py --help`, then supply the private extracted GPU evidence,
+Run `python analysis/task5_gpu_report.py --help`, then supply the private extracted GPU evidence,
 the three earlier embedding/exact/VLM evidence archives, the completed numerical
 audit JSON and an output directory. The code validates manifest-bound bytes,
 sample/repeat/condition/group denominators and raw timing sums without importing

@@ -18,7 +18,7 @@ coverage, evidence boundaries and reproduction paths.
 |---|---|---|
 | 4: Integrated evaluation | Four PACE runs with saved retrieval, frozen routing and live paired VLM predictions; 16,605 workload records | [Task 4 results](results/task4/README.md) |
 | 5: Systems and costs | PACE embedding/search/VLM timing, full-index ANN construction/serving, memory and modeled break-even coverage; GPU exact-search addendum | [Original study](results/task5/full-study/README.md), [GPU addendum](results/task5/gpu-addendum/README.md) |
-| 6: Evaluation and analysis | Local CPU verification, paired comparisons, photographer-aware synthetic mixtures, signal comparisons and failure diagnosis | [Task 6 results](results/task6/README.md) |
+| 6: Evaluation and analysis | Local CPU verification, paired comparisons, photographer-aware synthetic mixtures, signal comparisons and failure diagnosis; fresh GPU follow-up | [Original analysis](results/task6/README.md), [GPU follow-up](results/task6/gpu-addendum/README.md) |
 
 At 25 km, frozen GeoCache scores **32.30%** on Im2GPS3k and **15.17%** on
 photographer-removed YFCC4k, versus paired always-VLM scores of **28.09%** and
@@ -34,6 +34,11 @@ cost model gives positive Im2 savings across sizes 1–64 at illustrative ρ=.05
 photographer-removed YFCC is positive only at size 1. This does not establish
 deployed savings. Fresh GPU/CPU final predictions agree, while frozen Task 4
 remains a separate accuracy reference.
+
+The [Task 6 GPU follow-up](docs/findings/task6-gpu-addendum-2026-11-20.md)
+adds the fresh paired oracle at all seven radii, CPU/GPU break-even comparisons
+and explicitly synthetic workload mixtures. It reuses saved evidence; no new
+PACE run or router calibration was needed.
 
 ## Implemented system and fixed evaluation
 

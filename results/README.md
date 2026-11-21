@@ -16,8 +16,9 @@ Inherited Task 2/3 artifacts remain the frozen dependencies of the current audit
 | 5: Systems and cost model | [task5/full-study/README.md](task5/full-study/README.md) | PACE component measurements plus explicit cost/startup/build assumptions |
 | 5: GPU exact-search addendum | [task5/gpu-addendum/README.md](task5/gpu-addendum/README.md) | Full-index GPU exact/parallel embedding, numerical reconciliation, fixed-policy replay and matched modeled costs |
 | 6: Evaluation and analysis | [task6/README.md](task6/README.md) | Local CPU reaggregation, synthetic mixtures, signal comparisons and diagnosis |
+| 6: GPU follow-up | [task6/gpu-addendum/README.md](task6/gpu-addendum/README.md) | Fresh paired accuracy/oracle, CPU/GPU coverage versus h*, photographer resampling and modeled benchmark-window mixtures |
 
-For the latest consolidated accuracy, use [Task 6 accuracy.csv](task6/accuracy.csv):
+For consolidated frozen Task 4 accuracy, use [Task 6 accuracy.csv](task6/accuracy.csv):
 four methods × four workloads × seven distance thresholds. It preserves Task 4's
 paired VLM baseline. Photographer-removed YFCC is the headline transfer test;
 the other YFCC variants use the same photos and are diagnostic comparisons.
@@ -25,6 +26,8 @@ the other YFCC variants use the same photos and are diagnostic comparisons.
 The separate [GPU addendum accuracy](task5/gpu-addendum/accuracy.csv) compares
 fresh GPU/CPU retrieval with that frozen reference using saved VLM answers.
 It does not replace Task 4/6 accuracy or their original CPU-cost conclusions.
+The [Task 6 GPU follow-up](task6/gpu-addendum/README.md) extends that fresh replay
+with the paired oracle, outcome contrasts and scoped workload analyses.
 
 Task 5's matched256 cost coverage is 44/256 for Im2 and 25/256 for YFCC. It is
 separate from Task 4's population coverage. Fresh exact-search changes are not

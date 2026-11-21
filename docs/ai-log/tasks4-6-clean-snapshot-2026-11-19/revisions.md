@@ -551,3 +551,140 @@ Draft helpfulness 4/5: publishes auditable results with consistent navigation,
 source provenance and privacy boundaries; the extracted public source has no new
 hardware execution, and integrated serving costs remain modeled. Pascal's own
 strategy, critique and final learning rating remain open.
+
+
+## Retrospective A — staged GPU handoff
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#retrospective-a--staged-gpu-handoff),
+[code contributions](code-contributions.md#retrospective-a--staged-gpu-handoff) and
+[revisions](revisions.md#retrospective-a--staged-gpu-handoff).
+
+**Retrospectively recorded from the preserved private handoff records.** The
+original local round label belonged to another conversation; this entry does
+not renumber or replace any earlier published round. Statements about pending
+work and publication below describe the interaction at that time.
+
+**Revision (retrospective summary):** replaced a premature execution pathway with
+a separately tested CPU prerequisite check while repository writes remained
+paused. Corrected unperformed-check labels to DEFERRED, kept actual runtime/GPU
+readiness unresolved, and retained fresh/frozen, matched256/all512 and private
+evidence/public aggregate boundaries. The original 18 tests passed after those
+checker changes. No scientific result, repository history or runtime environment
+changed in this interaction.
+
+Draft helpfulness 4/5: a tested, bounded first action and an explicit reuse/privacy
+path; live runtime readiness and GPU corrections remained unresolved at that
+time. Pascal's strategy, critique and final rating remain open.
+
+
+## Retrospective B — continuation in Task 5 Part II
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#retrospective-b--continuation-in-task-5-part-ii),
+[code contributions](code-contributions.md#retrospective-b--continuation-in-task-5-part-ii) and
+[revisions](revisions.md#retrospective-b--continuation-in-task-5-part-ii).
+
+**Retrospectively recorded from the preserved private handoff records.** The
+original local round label belonged to another conversation; this entry does
+not renumber or replace any earlier published round. Statements about pending
+work and publication below describe the interaction at that time.
+
+**Revision (retrospective summary):** added a handoff prompt for the conversation
+with more setup history. Clarified immediate review versus later private
+implementation, reused completed evidence, preserved executed-source differences
+and maintained eventual publication/attribution requirements. The optional
+checker remained background. No experimental revision, test or execution
+occurred; prompt and records remained private and uncommitted at that time.
+
+Draft helpfulness 4/5: preserves context and attribution without repeating completed
+work; the receiving conversation still needed to inspect current runtime evidence.
+Pascal's strategy, critique and final rating remain open.
+
+
+## Round 31 — Task 6 analysis of the completed GPU addendum
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum),
+[code contributions](code-contributions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum) and
+[revisions](revisions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum).
+
+**Previous state:** Task 5 GPU results and scoped audits were published for review;
+Task 6 still described its original frozen accuracy and CPU-based cost analysis.
+**New work in progress:** retain those historical outputs and add a separately
+identified Task 6 GPU evaluation, comparisons and deterministic workload-window
+mixtures. Recent-GPU cleanup is limited to consistency/navigation issues; the
+earlier major cleanup and scientific records are not reopened.
+
+The new cost analysis rechecks both GPU embedding choices against published
+arithmetic, uses the primary measured prefix with iterator launch for direct
+comparison, and preserves all price/session scenarios. It recomputes conditional
+VLM cost from mixture-weighted escalated work and coverage; it does not average
+conditional costs or saving percentages, omit first-batch identities, or assign
+shared pipeline timings to independent photos. Known startup is charged once
+per service session, with shared VLM startup cancelling only the cost difference.
+
+Nine focused cost tests and Python 3.9 grammar checks passed. Invalid coverage,
+denominators, missing/duplicate cells, changed audit bytes and changed timing/cost
+values are rejected. The independent published-cost arithmetic difference is at
+most 4.44e-16. Final accuracy/report validation and publication are pending; no
+new hardware job, model inference, calibration or positive-savings requirement
+is introduced.
+
+Appended the previously deferred handoff interactions as Retrospective A/B after
+checking they were absent here; original round labels and prior bytes are
+preserved. Current Round 31 retains the exact nonsensitive user request and
+initial visible reply; other assistance is explicitly summarized.
+
+**Coordinator completion pending:** record final scoped edits, validation results,
+privacy/prefix checks, publication commit/readbacks and final reply. Current
+publication status is not yet committed or pushed; the user retains the merge.
+
+Draft helpfulness 4/5: adds evidence-based comparisons while retaining unfavorable
+results and provenance; workload costs remain modeled and archival/runtime limits
+remain explicit. Pascal's strategy, critique and final rating remain open.
+
+
+### Round 31 — completed local validation
+
+This completion update supersedes the earlier in-progress draft fields above.
+The full local suite discovered 394 tests: 390 passed, four existing FAISS-dependent
+module placeholders were skipped, and there were no failures or errors. All
+23 new Task 6 GPU tests and 25 Task 5 GPU tests ran, including private-evidence
+integration and executed-source parity. The skips concern the existing real-FAISS
+draft, exact, ANN-build and ANN-serving modules, not the new analysis.
+
+The retained GPU archive passed its sidecar and all 209 payload hash/size checks.
+The original delivery supplied the missing local-validation receipt; its embedded
+payload was decoded and checked without executing the runner. All ten reproducible
+published Task 5 GPU artifacts, including runtime/numerical audits and cost figures,
+match byte-for-byte. The new report reproduces all fifteen generated files exactly
+from both extracted and compressed GPU evidence at 1,000 resamples/seed 20261121.
+It covers 7,533 photos, 56 fresh accuracy fractions, 42 prior-audit matches, 448 GPU
+cost checks, 224 CPU/GPU comparisons and 560 deterministic cost mixtures. All
+three new SVG figures were rendered and visually reviewed: readable, no clipping.
+The separate [review receipt](../../../results/task6/gpu-addendum/review-validation.json)
+records these actual checks and their limits.
+
+The original frozen Task 4/6 result tables and earlier CPU/ANN measurements remain
+unchanged. The fresh comparison preserves all cutoffs, experiment-specific paired
+VLM answers and photographer dependence. No new hardware run, inference, model
+installation, test-label tuning or formal guarantee was introduced. Private large
+assets and newly timed embedding arrays remain unavailable for local replay;
+modeled stage costs do not prove integrated deployment savings.
+
+Publication boundary at this entry: local verification is complete; these files
+are prepared for the existing review branch. A verified publication receipt will
+record the commit, remote file hashes and branch heads after the update. Main and
+the teammate's GPU branch have not been changed; merging remains the user's action.
+
+**Final scientific revisions:** the new accuracy replay derives distances from
+hash-bound truth CSVs for the two headline cohorts, adds their paired oracle,
+and keeps the original 112 frozen fractions separate. Cost analysis retains the
+measured matched256 membership, baseline/escalated VLM differences, worker launch,
+explicit resource rates and startup/build assumptions. Fresh agreement curves
+remain descriptive; prior signal comparisons retain their original calibration.
+The findings revisit all five proposal failure causes and separate photographer
+accuracy resampling from deterministic homogeneous-window cost models. A stale
+help-command filename and an initially mismatched private-test environment name
+were corrected before publication; final CLI output and documented names agree.

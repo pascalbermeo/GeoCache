@@ -1300,3 +1300,193 @@ strategy, critique and final learning rating remain open.
 **Final response scope:** a one-sentence confirmation linking the review branch,
 identifying the published results/supporting material/AI records and confirming
 that private details were omitted and main was not changed by this work.
+
+
+## Retrospective A — staged GPU handoff
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#retrospective-a--staged-gpu-handoff),
+[code contributions](code-contributions.md#retrospective-a--staged-gpu-handoff) and
+[revisions](revisions.md#retrospective-a--staged-gpu-handoff).
+
+**Retrospectively recorded from the preserved private handoff records.** The
+original local round label belonged to another conversation; this entry does
+not renumber or replace any earlier published round. Statements about pending
+work and publication below describe the interaction at that time.
+
+**User prompt (exact, retained nonsensitive text):**
+
+> Perfect, so what should we do? What should I run in PACE, what can I reuse? Where should we start? Note: we are not going to change anything in the repository yet, when we get the results we will provide them through a separate branch in the repository. Remember that at all times we need to leave all 'sensitive' and 'personal' information out. Based on the work we have done, how can I pick up this task, run it on the GPU, gather all the results and information needed, and then provide the results to the repository?
+
+**Assistance and visible replies (retrospective summary):** prepared a standalone
+CPU prerequisite checker, focused fixtures and a staged guide outside repository
+checkouts. Reused verified environment, saved embeddings/index and prior CPU/VLM
+evidence. The immediate action was prerequisite inspection, not GPU submission;
+a corrected private GPU runner and correctness gates remained future work. The
+proposed continuation retained private evidence, gated VLM reuse on matched
+identities/routing, recomputed explicit costs and h*, and allowed only reviewed
+scientific aggregates and redacted documentation in a later publication.
+
+The preserved record states that remote heads/instructions and retained schemas
+were checked read-only. All 18 focused checker tests passed, including Python 3.9
+grammar, missing/mismatched inputs, safe failure labels, deferred states and
+unchanged fixture bytes. Unperformed checks were relabeled DEFERRED instead of
+PASS; a context-mismatched documentation patch was corrected without partial
+changes. These historical checks are recorded here, not claimed newly rerun.
+
+At that time the user had paused repository writes. The checker, guide and three
+linked records remained private and uncommitted; no GPU runner, PACE execution,
+scientific experiment, dependency installation or GitHub mutation was performed.
+Detailed paths, contacts, artifacts and private links are omitted from this
+retrospective entry. Later completed work is documented in subsequent rounds.
+
+Draft helpfulness 4/5: a tested, bounded first action and an explicit reuse/privacy
+path; live runtime readiness and GPU corrections remained unresolved at that
+time. Pascal's strategy, critique and final rating remain open.
+
+
+## Retrospective B — continuation in Task 5 Part II
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#retrospective-b--continuation-in-task-5-part-ii),
+[code contributions](code-contributions.md#retrospective-b--continuation-in-task-5-part-ii) and
+[revisions](revisions.md#retrospective-b--continuation-in-task-5-part-ii).
+
+**Retrospectively recorded from the preserved private handoff records.** The
+original local round label belonged to another conversation; this entry does
+not renumber or replace any earlier published round. Statements about pending
+work and publication below describe the interaction at that time.
+
+**User prompt (exact, retained nonsensitive text):**
+
+> Given that your provided solution seems to rely a lot on what currently exists in my PACE scratch storage regarding Task #5, I believe it is a better call for me to bring this new undertaking to the Work Conversation that has more details about Task #5 in general ("Task 5 Part II"). Is there a way you can create a good prompt that explains the situation, encourages the agent to inspect the undertaking and the details that are related to it in the repository without making any changes to it, to just use the branch we created in the repository to work on this project, to maintain the same consistent format to report results as well as replication steps, to leave out 'sensitive' and 'personal/private' information out, and to reuse as much of the already performed task to do what is asked? (Feel free to add any details that I might have forgotten). To not confuse the LLM of the other conversation let's now mention the very last output where you presented the zip file and an approach, so in that way the other LLM can analyze a feasible pathway that tailors best to the information it has.
+>
+> Do you think this is a good idea, to migrate to the other Work Conversation with more detailed context?
+
+**Assistance and visible reply (retrospective summary):** agreed that returning to
+the conversation with more setup history was reasonable, while requiring a new
+inspection of current repository/runtime evidence. Prepared a copy-ready private
+handoff prompt with the known starting version, read-only pause, completed-work
+reuse, numerical/routing concerns, privacy and cost/accuracy boundaries, executed
+source provenance and consistent later reporting. The earlier optional checker
+was background rather than a required approach or a claim of live PACE readiness.
+
+Used verified prior findings and the private handoff records; no fresh GitHub or
+PACE inspection occurred in that interaction. Independent review clarified the
+review-versus-implementation boundary and retention of executed-source hashes
+and differences. No scientific test or experiment ran. Only private prompt/record
+artifacts changed; there was no repository commit, push, merge, branch change,
+teammate contact or environment change. This appendix now records that deferred
+interaction without transferring another teammate's AI use to Pascal.
+
+Draft helpfulness 4/5: preserves context and attribution without repeating completed
+work; the receiving conversation still needed to inspect current runtime evidence.
+Pascal's strategy, critique and final rating remain open.
+
+
+## Round 31 — Task 6 analysis of the completed GPU addendum
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum),
+[code contributions](code-contributions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum) and
+[revisions](revisions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum).
+
+**User prompt (exact):**
+
+> I have finished the newer undertaking of Task #5 with the other Work Conversation ("Task 5 Part II") in the same project ("GeoCache - CS 6220 Project"). Please make sure to check over the updated branch we've be working on, add your updates regarding Task #6 with respect to this small subtask assignment from Task #5, and do a cleanup and consolidation of the recent work only (subtask of Task #5), if needed, but do not revisit/change what we already worked on before our major cleanup and consolidation. When everything has been verified please confirm so I can review the branch myself and merge it to main if I agree with the changes. Make sure to update the AI logs for our recent conversation.
+
+**Initial visible reply (exact):**
+
+> I’ll review the completed GPU addendum, update the Task #6 analysis it affects, and check the recent files for consistency and privacy. I’ll keep changes on the working branch, preserve the earlier consolidated work, and leave the merge to you.
+
+**Supplied context and progress replies (summary):** the GPU undertaking was
+completed in the other Work conversation. The user requested review of the
+existing working branch, an additive Task 6 evaluation update, cleanup limited to
+the recent GPU work, accurate AI records, and review before any user-controlled
+merge. Prior major cleanup, frozen results and team attribution remain protected.
+The two deferred interactions above were recovered from preserved local records;
+their prompts were checked against this log to avoid duplicate entries.
+
+**Review and assistance so far (summary):** inspected the working branch
+`docs/ai-log-clarifications-2026-11-19` at
+`45c391140f8cf98050a2d9d6a7a5b34b3a8b5c90`, its current instructions and
+recent GPU findings, timing/cost/accuracy results, provenance and prior Task 6
+code. Reused completed measurements and public scientific aggregates. The
+independent cost calculation reproduced all 448 published GPU scenarios with
+maximum absolute difference 4.44e-16. No new PACE run or inference is indicated.
+
+Prepared additive Task 6 analysis for fresh fixed-policy GPU accuracy, paired
+oracle and photographer dependence, plus CPU/GPU cost comparisons and synthetic
+benchmark-window mixtures. Existing frozen accuracy, CPU/ANN measurements and
+signal comparisons retain their original scope. The new cost module validates
+matched identities through existing audit bindings, startup assumptions, all
+price/session cells and paired historical VLM inputs before producing 224
+comparisons and 560 deterministic mixture scenarios. Pipeline readiness/fill
+and iterator launch remain included; its shared timing dependencies are not
+treated as independent per-photo cost samples. Conditional escalated VLM cost
+is recomputed for each mixture. These are modeled homogeneous-window mixtures,
+not new mixed-batch throughput measurements or formal guarantees.
+
+At size 64 and illustrative price ratio .05, a 50/50 benchmark mixture has
+2.77% modeled savings in the large-session limit, but 0.74% higher modeled cost
+at 10,000 requests per session. These findings retain unfavorable scenarios and
+do not change the meaning of the original CPU exact-search cost results. Fresh
+CPU/GPU replay and frozen Task 4 remain separate accuracy experiments.
+
+Actual completed checks at this entry: nine focused cost-analysis tests passed,
+including all endpoint mixtures, startup cancellation, conditional-cost
+denominators, invalid inputs and altered audit bytes. Both new cost/test modules
+parse with Python 3.9 grammar. A stale generated GPU-report command reference
+was identified for scoped correction. Combined report generation, broader
+validation, final privacy/scope review and remote publication are still pending
+at the time this draft entry is appended. No commit or push is claimed here.
+
+**Coordinator completion pending:** append or complete the actual final file
+scope, test/reproduction counts, limitations, publication commit/readbacks and
+final visible reply after those operations finish. Keep previous records intact.
+
+Draft helpfulness 4/5: adds evidence-based comparisons while retaining unfavorable
+results and provenance; workload costs remain modeled and archival/runtime limits
+remain explicit. Pascal's strategy, critique and final rating remain open.
+
+
+### Round 31 — completed local validation
+
+This completion update supersedes the earlier in-progress draft fields above.
+The full local suite discovered 394 tests: 390 passed, four existing FAISS-dependent
+module placeholders were skipped, and there were no failures or errors. All
+23 new Task 6 GPU tests and 25 Task 5 GPU tests ran, including private-evidence
+integration and executed-source parity. The skips concern the existing real-FAISS
+draft, exact, ANN-build and ANN-serving modules, not the new analysis.
+
+The retained GPU archive passed its sidecar and all 209 payload hash/size checks.
+The original delivery supplied the missing local-validation receipt; its embedded
+payload was decoded and checked without executing the runner. All ten reproducible
+published Task 5 GPU artifacts, including runtime/numerical audits and cost figures,
+match byte-for-byte. The new report reproduces all fifteen generated files exactly
+from both extracted and compressed GPU evidence at 1,000 resamples/seed 20261121.
+It covers 7,533 photos, 56 fresh accuracy fractions, 42 prior-audit matches, 448 GPU
+cost checks, 224 CPU/GPU comparisons and 560 deterministic cost mixtures. All
+three new SVG figures were rendered and visually reviewed: readable, no clipping.
+The separate [review receipt](../../../results/task6/gpu-addendum/review-validation.json)
+records these actual checks and their limits.
+
+The original frozen Task 4/6 result tables and earlier CPU/ANN measurements remain
+unchanged. The fresh comparison preserves all cutoffs, experiment-specific paired
+VLM answers and photographer dependence. No new hardware run, inference, model
+installation, test-label tuning or formal guarantee was introduced. Private large
+assets and newly timed embedding arrays remain unavailable for local replay;
+modeled stage costs do not prove integrated deployment savings.
+
+Publication boundary at this entry: local verification is complete; these files
+are prepared for the existing review branch. A verified publication receipt will
+record the commit, remote file hashes and branch heads after the update. Main and
+the teammate's GPU branch have not been changed; merging remains the user's action.
+
+**Assistance summary:** reviewed the completed GPU addendum, added the fresh paired
+oracle and scoped Task 6 workload/cost analysis, updated the five-cause diagnosis,
+and consolidated links for the recent work. A 50/50 modeled benchmark mixture at
+size 64/rho=.05 saves 2.77% in a large session but costs 0.74% more at 10,000
+requests. Reported that the tests and exact reproduction passed and that final
+publication checks were being completed. This is a summary of visible assistance,
+not a reconstructed transcript of another conversation.

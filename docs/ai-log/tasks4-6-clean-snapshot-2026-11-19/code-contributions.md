@@ -515,3 +515,135 @@ Draft helpfulness 4/5: publishes auditable results with consistent navigation,
 source provenance and privacy boundaries; the extracted public source has no new
 hardware execution, and integrated serving costs remain modeled. Pascal's own
 strategy, critique and final learning rating remain open.
+
+
+## Retrospective A — staged GPU handoff
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#retrospective-a--staged-gpu-handoff),
+[code contributions](code-contributions.md#retrospective-a--staged-gpu-handoff) and
+[revisions](revisions.md#retrospective-a--staged-gpu-handoff).
+
+**Retrospectively recorded from the preserved private handoff records.** The
+original local round label belonged to another conversation; this entry does
+not renumber or replace any earlier published round. Statements about pending
+work and publication below describe the interaction at that time.
+
+**Contribution (retrospective summary):** created a private standalone CPU
+prerequisite checker, its 18-test standard-library fixture suite and handoff
+instructions. It performs bounded prerequisite/receipt checks and emits safe
+labels/counts, preserving scientific inputs and runtime environments. No GPU
+runner or scientific measurement implementation changed. The recorded 18 tests
+passed at that time; this retrospective entry does not rerun them. The checker
+and handoff remained outside the repository, uncommitted and unpushed. Only
+these linked retrospective records are being incorporated now.
+
+Draft helpfulness 4/5: a tested, bounded first action and an explicit reuse/privacy
+path; live runtime readiness and GPU corrections remained unresolved at that
+time. Pascal's strategy, critique and final rating remain open.
+
+
+## Retrospective B — continuation in Task 5 Part II
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#retrospective-b--continuation-in-task-5-part-ii),
+[code contributions](code-contributions.md#retrospective-b--continuation-in-task-5-part-ii) and
+[revisions](revisions.md#retrospective-b--continuation-in-task-5-part-ii).
+
+**Retrospectively recorded from the preserved private handoff records.** The
+original local round label belonged to another conversation; this entry does
+not renumber or replace any earlier published round. Statements about pending
+work and publication below describe the interaction at that time.
+
+**Contribution (retrospective summary):** no experimental code contribution.
+Created a private continuation prompt and updated the three private records.
+No checker, GPU runner, scientific code/result or repository change occurred.
+No tests, PACE jobs, commits, pushes, merges or environment changes were made
+in that interaction. Historical sources were labeled as previously verified,
+with renewed inspection required in the receiving conversation.
+
+Draft helpfulness 4/5: preserves context and attribution without repeating completed
+work; the receiving conversation still needed to inspect current runtime evidence.
+Pascal's strategy, critique and final rating remain open.
+
+
+## Round 31 — Task 6 analysis of the completed GPU addendum
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum),
+[code contributions](code-contributions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum) and
+[revisions](revisions.md#round-31--task-6-analysis-of-the-completed-gpu-addendum).
+
+**Current implementation status:** new `analysis/task6_gpu_cost.py` and
+`tests/test_task6_gpu_cost.py` implement additive aggregate validation, 224
+CPU/GPU cost comparisons and 560 deterministic benchmark-window mixtures. They
+reuse the existing Task 5 cost equations and old Task 6 CPU-table verifier;
+original analysis and result files are not replaced. The new module checks
+published schemas, complete unique grids, paired historical inputs, measured
+coverage, pipeline-launch inclusion and numerical-audit content bindings.
+
+Nine focused tests passed, covering measured-window endpoints, shared/incremental
+startup, weighted conditional VLM cost, deterministic outputs and malformed or
+tampered inputs. Both modules pass Python 3.9 grammar. Separate additive accuracy
+and report integration are being coordinated with this cost module; their final
+files/checks will be recorded after completion, not assumed from this draft.
+
+Only recent GPU interpretation/navigation and new Task 6 addendum material are
+within the requested consolidation scope. The original measurement sources,
+prior task outputs and historical major cleanup remain distinct. Existing
+teammate contributions are not reassigned. Raw evidence, private operational
+material, query identities and contacts are excluded from outgoing content.
+
+**Validation/publication pending:** final integrated file list, tests, generated
+artifacts and expected-head/commit-contact/readback checks will be recorded by
+the coordinator. These current changes are local at this writing; no commit,
+push or main merge is claimed.
+
+Draft helpfulness 4/5: adds evidence-based comparisons while retaining unfavorable
+results and provenance; workload costs remain modeled and archival/runtime limits
+remain explicit. Pascal's strategy, critique and final rating remain open.
+
+
+### Round 31 — completed local validation
+
+This completion update supersedes the earlier in-progress draft fields above.
+The full local suite discovered 394 tests: 390 passed, four existing FAISS-dependent
+module placeholders were skipped, and there were no failures or errors. All
+23 new Task 6 GPU tests and 25 Task 5 GPU tests ran, including private-evidence
+integration and executed-source parity. The skips concern the existing real-FAISS
+draft, exact, ANN-build and ANN-serving modules, not the new analysis.
+
+The retained GPU archive passed its sidecar and all 209 payload hash/size checks.
+The original delivery supplied the missing local-validation receipt; its embedded
+payload was decoded and checked without executing the runner. All ten reproducible
+published Task 5 GPU artifacts, including runtime/numerical audits and cost figures,
+match byte-for-byte. The new report reproduces all fifteen generated files exactly
+from both extracted and compressed GPU evidence at 1,000 resamples/seed 20261121.
+It covers 7,533 photos, 56 fresh accuracy fractions, 42 prior-audit matches, 448 GPU
+cost checks, 224 CPU/GPU comparisons and 560 deterministic cost mixtures. All
+three new SVG figures were rendered and visually reviewed: readable, no clipping.
+The separate [review receipt](../../../results/task6/gpu-addendum/review-validation.json)
+records these actual checks and their limits.
+
+The original frozen Task 4/6 result tables and earlier CPU/ANN measurements remain
+unchanged. The fresh comparison preserves all cutoffs, experiment-specific paired
+VLM answers and photographer dependence. No new hardware run, inference, model
+installation, test-label tuning or formal guarantee was introduced. Private large
+assets and newly timed embedding arrays remain unavailable for local replay;
+modeled stage costs do not prove integrated deployment savings.
+
+Publication boundary at this entry: local verification is complete; these files
+are prepared for the existing review branch. A verified publication receipt will
+record the commit, remote file hashes and branch heads after the update. Main and
+the teammate's GPU branch have not been changed; merging remains the user's action.
+
+**Completed contribution scope:** added `analysis/task6_gpu_accuracy.py`,
+`analysis/task6_gpu_cost.py`, `analysis/task6_gpu_report.py` and their three test
+modules. Added `results/task6/gpu-addendum/` with nine CSVs, three SVGs, a generated
+guide, settings/validation JSON and a separate review receipt; added
+`docs/findings/task6-gpu-addendum-2026-11-20.md`. Navigation changes are confined to
+the root/results guides, current overview and recent Task 5 GPU guide. Corrected
+only the generated help-command filename in `analysis/task5_gpu_report.py` and
+updated its validation fingerprint; numerical code/results did not change.
+The three continuation records append the deferred interactions and this request;
+prior published entries remain intact.

@@ -5,6 +5,10 @@ See the [findings](../../../docs/findings/task5-gpu-addendum-2026-11-20.md) for
 interpretation. This directory extends the [original CPU/ANN study](../full-study/README.md)
 without replacing its measurements or frozen Task 4/6 accuracy.
 
+The [Task 6 GPU follow-up](../../task6/gpu-addendum/README.md) adds the fresh
+paired oracle, CPU/GPU break-even comparisons, synthetic workload analysis
+and the updated hypothesis diagnosis using this evidence.
+
 GPU exact retrieval is 38.3–80.7× faster per query than the earlier CPU
 configuration on the matched seven-size sweep. At illustrative ρ=.05, Im2
 has 6.91–9.95% modeled savings in the large-session limit; the headline YFCC
