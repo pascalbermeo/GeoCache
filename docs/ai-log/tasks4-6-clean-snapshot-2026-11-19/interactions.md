@@ -1028,3 +1028,49 @@ results, PACE operation, rename, merge or force push. The containing commit reco
 publication. Draft helpfulness 4/5: explains the actual omission process and the
 misleading retained branch label; the earlier wording should have been clearer.
 Human strategy, critique and final rating remain for Pascal.
+
+
+## Round 28 — inherited name versus inherited content
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-28--inherited-name-versus-inherited-content),
+[code contributions](code-contributions.md#round-28--inherited-name-versus-inherited-content)
+and [revisions](revisions.md#round-28--inherited-name-versus-inherited-content).
+
+User prompt, exact:
+
+> Just to clarify, the branch inherited the name but not the content from the previously delete branch with the same name, right?
+
+Visible progress reply, exact:
+
+> Not quite: the recreated branch inherited `main`’s content, including earlier work already merged there. I’ll verify that ancestry so the distinction is precise.
+
+Final reply, prepared for delivery:
+
+**Not exactly.** The name was reused, but the recreated branch inherited `main`’s content and history.
+
+Because the previous branch had already been merged into `main`, **that merged work is included**. Reusing the name did not automatically recover any unmerged changes from the deleted branch.
+
+Verified Git ancestry: main commit `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`
+merged PR #13 and includes former documentation head
+`37387ede00b2ee4c922ab9b4d98176323aa1edb2` as its second parent. The first
+recorded recreated-branch commit `ce02618d9f723f80a1853f4b0fdcda0eb7ac5788`
+has that main commit as its sole parent. Thus inherited merged content/history
+and reuse of a branch label are separate facts. This clarification does not
+claim that the full inherited history is free of private information or that
+unmerged content was restored by matching a branch name.
+
+Refreshed the current documentation head at
+`6c0f2bcd4f18a7f12caffd2927b177ec4c975433` and these three linked records.
+Reused unchanged recording instructions from the preceding rounds. Only this
+clarification is appended under the standing recording instruction and existing
+branch authorization. Prior-prefix/privacy/link/scope checks, single-parent and
+no-reply contact checks, expected-head update and exact remote readbacks support
+the handoff. No scientific files, PACE job, branch rename/creation/deletion,
+merge or history rewrite. The containing commit identifies publication.
+A local tool-output naming collision occurred after tree staging and before any
+branch update; it was corrected without altering prior source content or running
+an experiment.
+Draft helpfulness 4/5: corrects a misleading inference with direct ancestry;
+this is not a fresh privacy audit of inherited repository history. Human strategy,
+critique and final rating remain for Pascal.

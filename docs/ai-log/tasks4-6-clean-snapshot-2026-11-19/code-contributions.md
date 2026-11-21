@@ -413,3 +413,20 @@ previously authorized documentation branch. The containing commit identifies
 publication; parent/no-reply metadata, exact file scope and remote readbacks are
 checked. Draft helpfulness 4/5: concrete scope and naming explanation; no broader
 repository privacy guarantee or GPU outcome verification.
+
+
+## Round 28 — inherited name versus inherited content
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-28--inherited-name-versus-inherited-content),
+[code contributions](code-contributions.md#round-28--inherited-name-versus-inherited-content)
+and [revisions](revisions.md#round-28--inherited-name-versus-inherited-content).
+
+No implementation contribution. Verified the former documentation merge and
+recreated branch's parent, then explained why already-merged work is inherited
+from main even though the branch name was reused. Only the three linked AI
+records are appended. No source, scientific result, test, GPU/PACE operation,
+merge, rename or branch deletion. Publication is identified by the containing
+commit; content/privacy/scope, parent/no-reply metadata and exact remote
+readbacks are checked. Draft helpfulness 4/5: precise ancestry explanation;
+no repository-wide history/privacy assurance.
