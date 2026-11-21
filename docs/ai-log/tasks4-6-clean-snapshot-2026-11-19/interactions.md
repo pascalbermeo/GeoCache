@@ -1074,3 +1074,129 @@ an experiment.
 Draft helpfulness 4/5: corrects a misleading inference with direct ancestry;
 this is not a fresh privacy audit of inherited repository history. Human strategy,
 critique and final rating remain for Pascal.
+
+
+## Round 29 — completed GPU measurements and independent evidence audit
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit),
+[code contributions](code-contributions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit)
+and [revisions](revisions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit).
+
+User request, redacted copy (physical run identifier and artifact names omitted):
+
+> These are the files from the job that just terminated (Job ID: [GPU_ADDENDUM_JOB_ID]):
+>
+> - @[private GPU result archive]
+> - @[private SHA256 sidecar]
+>
+> What's next (if anything)?
+
+Visible progress replies, exact:
+
+1. I’ll verify the archive and check whether the GPU measurements completed successfully. Then I’ll audit the outputs to determine whether we can proceed to the report or need a specific fix.
+2. The job completed successfully in 29 minutes 21 seconds, and both measurement phases finished. The initial comparison shows the same routing decisions as the CPU run for all 7,533 images. I’m checking the remaining numerical differences and matched costs before drawing conclusions about savings.
+3. All 209 archived payload files passed their checksum and size checks. GPU retrieval is much faster, but the initial cost analysis is mixed: faster search does not produce savings in every workload. I’m finishing the paired accuracy and cost checks using saved results; no further PACE run is indicated so far.
+4. The paired accuracy check is complete without rerunning Task #4 inference. GPU GeoCache predictions match the fresh CPU version. Compared with frozen Task #4, Im2 has one fewer correct result at 25 km; YFCC is unchanged. I’ll report that difference alongside the speed and cost results.
+5. The audit passed, including all 14 matched workload checks and the cost calculations. No additional PACE job is needed for this addendum. I’m preparing the report with tables, plots and reproduction code; the remaining step will be publishing the reviewed scientific files on an approved results branch.
+
+Reads and provenance: locally read the supplied archive/sidecar; refreshed main,
+GPU-addendum and documentation branch heads. Main remained
+`6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`; GPU source branch remained
+`8ca56f6b96d4f69b406beded31b69b51ecd7bf64`; documentation parent was
+`35e77c19813b4fbc8b012a59604c97b61e14199c`. Refreshed AGENTS.md and AI-log
+README hashes; their instructions were unchanged. Reused the reviewed runtime,
+original completed study/report code and private embedding/CPU-exact/VLM archives.
+Read exact executed code, conditions/batches/reference arrays, comparisons,
+receipt bindings, saved policies/paired VLM answers/truth CSVs, startup/memory,
+Slurm accounting and the current three linked records. Three delegated audits
+covered numerical evidence, timing/cost and runtime/provenance; an additional
+read-only reviewer independently checked cost formulas and the final report.
+All assistance in this round is attributed to Pascal's session; original team
+implementation and separately reported teammate smoke work retain attribution.
+
+Integrity/runtime audit passed: outer checksum and all 209 payload hashes/sizes,
+210 unique safe regular members. Slurm completed with exit 0:0 in 1,761 seconds,
+one A40/four CPU cores/64 GiB host memory. Both phases passed. Submitted wrapper,
+extracted executed program, historical exact helper and source/package bindings
+match the delivered version. Thirteen archived package files and all fourteen
+retained delivery files match; the small local-validation receipt omitted from
+collection remains available and hash-verified, so no recollection is needed.
+The actual GPU self-test has 18 synthetic cases, distinct from 54 measurement
+conditions; all pass. Three diagnostic FAISS tie-order differences still satisfy
+the independent deterministic oracle. Real-query top-1 sanity agrees on 64/64.
+
+Numerical audit independently checks all 7,533 references, 54 search conditions,
+6,208 batches and 13,824 matched per-photo comparisons. All 14 matched cost cells
+are eligible. GPU/fresh-CPU routes and final GeoCache predictions agree. Neighbor
+ordering/sets can differ; one changed Im2 retrieval coordinate lies on a VLM
+route. Frozen Task 4 remains separate: six Im2 final predictions differ, already
+present in fresh CPU search. Saved-answer fixed-policy replay gives 967/2,997
+correct at 25 km versus frozen 968/2,997; headline YFCC remains 688/4,536. All
+seven radii, original cutoffs and paired answers are retained; no new calibration,
+formal guarantee or VLM inference. Actual YFCC depth is 220, with 2,075 queries
+encountering photographer exclusions and complete top-20 output.
+
+Embedding receipts cover 54 warmups, 54 conditions, 6,208 batches and 27,648 image
+evaluations. All recorded FP32 shape/finite/consistency checks pass; maximum
+measured absolute difference is 1.893e-6. New timed vectors are not archived,
+so the local audit verifies receipts and executed comparison logic, not a local
+replay of those comparisons. Memory has 1,541 successful samples, zero failures;
+sampled device maximum 37.119 GiB, parent RSS 4.433 GiB and scheduler MaxRSS
+6.090 GiB have distinct scopes. Parent RSS excludes workers; samples are lower
+bounds. Allocated GPU time is 0.489167 hours, not active GPU compute time.
+
+Cost analysis recomputes 28 timing rows, 14 matched pairs and 448 price/horizon/
+embedding scenarios from hash-bound raw batches/groups. The reused VLM evidence
+has 112 conditions and 26,740 measured responses. Independent equations agree
+within 4.44e-16, and a deliberately wrong evidence binding is rejected before
+output. GPU complete retrieval is 38.3–80.7 times faster than the historical CPU
+configuration. Parallel embedding is not uniformly faster with worker startup/
+fill included. At illustrative CPU-core/A40 price ratio 0.05, the primary large-
+session model gives Im2 savings 6.910–9.948%; headline YFCC is positive only at
+size 1 (+2.004%). Recorded incremental startup is 83.932 seconds; finite-session
+results can reverse positive margins. Conditional VLM costs are measured, not
+assumed equal. The model retains cold-prefix worker costs and does not measure
+persistent-loader steady state, shared residency or deployed end-to-end savings.
+Partial startup, model switching, idle capacity and unpriced RAM/storage remain
+explicit limitations. Original index construction is an unmeasured shared sunk
+input; no new index was built.
+
+Checks actually run locally: four audit/report scripts, hash and alignment checks,
+raw numerical/accuracy/timing/cost recomputation, Python 3.9 grammar, scoped privacy
+scans, evidence-mismatch rejection, independent analytical review and plot review.
+Local replay used Python 3.12.14, NumPy 2.3.5 and matplotlib 3.10.8; PACE packages
+were unchanged. An initially over-strict VLM timestamp equality check was corrected
+after verifying separate clock reads (maximum gap about 28 microseconds); timed
+group-wall values remain the basis. An audit-binding comparison was narrowed to
+the four required input keys because the numerical audit also records its code
+hash. These were local validation-harness corrections, not job failures.
+
+Created a private standalone report containing four tables, two plots and twenty
+individually downloadable aggregate/code/receipt files. Every embedded byte/hash
+and download target was checked; complete decoded text passed scoped privacy
+review. Runtime/numerical/cost audit results and code are linked by content hashes.
+Large assets and raw evidence are not embedded or published. Full metadata is
+absent, so source/hash-bound filtering checks do not independently reconstruct
+it; later-repeat arrays also rely partly on executed stability checks. No
+additional PACE run is indicated. The original scientific outputs remain intact.
+
+Only these three AI records are appended to the previously authorized documentation
+branch. The report, tables, plots and audit code remain privately reviewable,
+pending scientific publication on an explicitly approved results branch. Whole-
+file privacy, prior-prefix preservation, three-file scope, single expected parent,
+no-reply contacts and remote readbacks are checked before handoff. No main/GPU-
+branch edit, merge, history rewrite or new job. The containing commit identifies
+this AI-record publication. Final reply is a concise outcome/next-step summary
+with a private report link; that link is omitted here.
+
+Draft helpfulness 4/5: completes the audit and reproducible analysis without more
+GPU inference; numerical and cost limits remain visible, and scientific repository
+publication is still pending. Pascal's own strategy, critique and final rating
+remain open.
+
+Publication tooling note: two expected-head Git-ref updates returned a GitHub
+GraphQL missing-object error; the branch remained at the inspected parent. The
+same reviewed three-record update uses the contents API as a sequential fallback,
+with current file-blob guards, parent/contact checks and exact readbacks. This
+changes no scientific file and does not use a force push or bypass an approval.
