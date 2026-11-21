@@ -498,3 +498,56 @@ GraphQL missing-object error; the branch remained at the inspected parent. The
 same reviewed three-record update uses the contents API as a sequential fallback,
 with current file-blob guards, parent/contact checks and exact readbacks. This
 changes no scientific file and does not use a force push or bypass an approval.
+
+
+
+## Round 30 — publish the audited GPU addendum for review
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-30--publish-the-audited-gpu-addendum-for-review),
+[code contributions](code-contributions.md#round-30--publish-the-audited-gpu-addendum-for-review) and
+[revisions](revisions.md#round-30--publish-the-audited-gpu-addendum-for-review).
+
+Previous status: completed GPU audit and private scientific package; only AI records
+published. New status: user explicitly authorized scientific publication on the
+existing review branch. Add a separately named GPU findings/results package and
+reproducible audit/source material; qualify historical CPU-only cost statements
+without replacing earlier measured results, Task 4 accuracy, splits or policies.
+
+The copied audit scripts regenerate exact integrity/runtime/numerical/accuracy,
+timing, conditional-cost and plot outputs from the saved evidence. Independent
+review checks privacy, evidence bindings and interpretation. New public material
+omits actual contacts, account/host/path and physical run identifiers; private raw
+archives/logs/query records are not added. Leave the legacy operational guide and
+repository history unchanged; this is scientific publication, not broader cleanup.
+
+Published the scientific package through `6c198eaf1c5b3fc082fbe76e8a0ce27b91df209a`
+on `docs/ai-log-clarifications-2026-11-19`: exactly 28 scientific/code/navigation
+files, with exact GitHub content and blob-hash readbacks and no removed files.
+Used sequential contents updates on the existing branch, checking the current
+head before each write and the single expected parent and no-reply contact
+metadata after each commit. The three linked AI records accompany that package;
+their containing commits identify this record publication. Final handoff verifies
+all 31 intended files, prior-log prefix preservation, unchanged main/reference
+branch heads and no extra changes. No merge, force push or history rewrite.
+
+Publication source checks passed: eight NumPy-shim search/loader fixtures,
+15 matched-membership fixtures and two private-source AST parity checks. Parent
+verification independently ran the 23 ordinary checks (two parity skips), then
+both parity checks with retained private source. All 31 measurement definitions,
+seven eligibility functions and fixed scientific constants retain the recorded
+logic after explicit operational path/reference-label substitutions. The public
+modules have distinct fingerprints and are not claimed to be the executed bytes
+or a newly GPU-tested bootstrap package. The standalone source guide explains
+the preserved private runner, required staged context and duplicate guard.
+
+Corrected a draft reproduction command: numerical `--out` takes a JSON filename,
+not a directory; cost reproduction now reads that same filename. This affects
+instructions only. New/added text, source fingerprints, Python 3.9 grammar and
+relative links passed review. Transient bytecode and the unchanged legacy Task 5
+operational guide are excluded from the outgoing set.
+
+Draft helpfulness 4/5: publishes auditable results with consistent navigation,
+source provenance and privacy boundaries; the extracted public source has no new
+hardware execution, and integrated serving costs remain modeled. Pascal's own
+strategy, critique and final learning rating remain open.
