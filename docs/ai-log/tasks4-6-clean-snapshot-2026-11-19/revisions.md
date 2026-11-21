@@ -688,3 +688,32 @@ The findings revisit all five proposal failure causes and separate photographer
 accuracy resampling from deterministic homogeneous-window cost models. A stale
 help-command filename and an initially mismatched private-test environment name
 were corrected before publication; final CLI output and documented names agree.
+
+
+### Round 31 — verified publication and scoped privacy review
+
+Published the scientific follow-up and records as
+[`7c1f738`](https://github.com/pascalbermeo/GeoCache/commit/7c1f738e8a10594d093d5c1db37acc98703bf219)
+on `docs/ai-log-clarifications-2026-11-19`, using an expected-head fast-forward
+from `45c391140f8cf98050a2d9d6a7a5b34b3a8b5c90`. The remote tree matched all
+293 expected file blobs, including the 32 outgoing files. Both author and
+committer use GitHub no-reply contacts. The live branch head was read back at
+the publication commit; main remained `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`
+and the teammate's GPU branch remained `8ca56f6b96d4f69b406beded31b69b51ecd7bf64`.
+No merge, branch deletion, force push or history rewrite occurred.
+
+Final whole-file review covered nine modified files and 23 additions. All
+261 other baseline files were unchanged, none were missing, all 40 preexisting
+scientific CSV/SVG files retained exact bytes, and all three earlier AI-log
+prefixes were preserved. Scans against 18,754 retained private identity strings
+and contact/path/token/device/raw-query patterns found no disclosure in outgoing
+content. All relative file links resolve; generated-file/source fingerprints
+match. This is a scoped review, not a certification of all inherited history.
+
+The completed result is the new Task 6 GPU guide and findings, reproducible
+aggregate tables/plots, the bounded Task 5 command-reference correction, current
+navigation and these linked records. The final privacy check also confirmed that
+private integration-test environment names agree across source, tests and guide.
+No remaining actionable issue was found within this review. This appended receipt
+is documentation-only; it does not change the tested scientific package. The
+user retains review and merge control.
