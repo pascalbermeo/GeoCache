@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "status": "passed",
+    "raw_gpu_embedding_conditions": 54,
+    "raw_gpu_embedding_batches": 6208,
+    "raw_vlm_conditions": 112,
+    "raw_vlm_measured_requests": 26740,
+    "recomputed_timing_rows": 28,
+    "recomputed_matched_cells": 14,
+    "cost_sensitivity_rows": 448,
+    "all_exported_timing_values_match_raw_batches": true,
+    "historical_vlm_pair_values_match_raw_groups": true,
+    "reported_matched_eligibility": true,
+    "independent_routing_eligibility_audit": "passed",
+    "independent_numerical_audit_sha256": "667ebfbf039cf4f0c14eeb86a4ca72768371f38f6db2f2946b334b21ab3c8c16",
+    "independent_numerical_evidence_binding": {
+      "gpu_collection_manifest_sha256": "7aac59e0a58387b56df017e512240ee488a2b904f1f119679df9fee28a84e1ad",
+      "cpu_archive_sha256": "79153cae0df291cdd6c24df248e91eea6fb6be76fca0b53fa5cf599d2ba687b5",
+      "embedding_archive_sha256": "955e4a225054b96d61f380e48bfe35d9adb7ca9f6e7664c15aece2e761c79864",
+      "vlm_archive_sha256": "09b1b9b3bf2543389e53e151cf763a810b938ab596f813c624c4cc2c412df993"
+    },
+    "vlm_event_vs_elapsed_boundary_max_abs_s": 2.8173804821562953e-05,
+    "archive_member_hashes_checked_on_each_read": true,
+    "manifest_sha256": {
+      "gpu": "7aac59e0a58387b56df017e512240ee488a2b904f1f119679df9fee28a84e1ad",
+      "embedding": "a4bddd1388d967b0b59af9131524d007cef1757b675a2a7e91a845b18633c1c4",
+      "cpu_exact": "f71bf77377a1660b2c353bebd8e46b91632cd8a87f69ae8e69d59127a43e6fc5",
+      "vlm": "7f66ed66d791f81cd07d4220066e458fb861650aac92bee56de29448cd7d358a"
+    }
+  },
+  "recorded_startup_components_s": {
+    "gpu_search": 60.12244267226197,
+    "pipelined_embedding": 23.80981303099543,
+    "sequential_embedding": 161.10035655926913,
+    "vlm_shared": 410.586182798
+  },
+  "cost_basis": {
+    "unit": "A40 GPU-slot seconds plus rho times CPU-core-slot seconds",
+    "rho_scenarios": [
+      0.0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "gpu_retrieval_and_embedding_cpu_cores": 4,
+    "vlm_cpu_cores": 8,
+    "actual_fees": false,
+    "host_ram_and_storage_priced": false,
+    "equal_vlm_cost_assumed": false,
+    "new_index_build": "No new index build: existing exact corpus reused; original construction is unmeasured shared sunk input"
+  },
+  "limits": [
+    "Cost model combines separately measured stages; not measured deployed savings or end-to-end latency.",
+    "Charged service slots are released/reassigned between stages; persistent idle or simultaneous multi-GPU capacity is not priced.",
+    "Embedding primary prefix includes first-batch readiness/fill and all measured iterator launch cost per 256-image window.",
+    "Between-batch bookkeeping and end-of-pass worker shutdown are outside batch timers; a 512-pass residual is reported separately and not attributed to the matched prefix.",
+    "Finite-session startup includes only recorded index hash/load, metadata hash/load, cache validation/model load and shared VLM readiness; imports, other prerequisite checks, warmups and model switches are excluded.",
+    "First-batch-excluded embedding is a different sample; it is not used in the primary matched cost model.",
+    "Original CPU and GPU measurements used different hardware placement and CPU allocations; timing contrasts are observed configurations, not controlled kernel-only comparisons.",
+    "h* holds escalated conditional VLM cost fixed under hypothetical coverage changes; it is not a calibrated or empirical accuracy guarantee.",
+    "Full corpus GPU search and embedding/VLM residency were separate; simultaneous service residency is not established.",
+    "Repeated observations do not increase the 256 matched or 512 timing unique-image counts."
+  ]
+}
