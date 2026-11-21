@@ -2341,7 +2341,7 @@ separately, and pushed the branch to `origin`. No pull request was opened.
 - **Critique:**
 - **Learning rating, 1–5:**
 
-## 2026-11-20: running the GPU job on PACE, a standalone smoke test (job 7202390) and its results
+## 2026-11-20: running the GPU job on PACE, a standalone smoke test and its results
 
 - **Task:** cost, systems and ANN measurements and evaluation (Tasks 5–6); the addendum from
   the previous entry
@@ -2355,13 +2355,17 @@ separately, and pushed the branch to `origin`. No pull request was opened.
     `exact-cost-sensitivity.csv`
   - `analysis/task5_full_report.py` (`cost_model`) and `analysis/task6_cost.py`
   - `tests/test_task5_source_materialization.py`
-  - job 7202390's output files, which Jay copied to his laptop; they are kept private
+  - the smoke-test job's output files, which Jay copied to his laptop; they are kept private
   - Claude's own saved memory notes, kept outside the repository
 
 The conversation was summarized twice during this entry: after the previous entry's Round 6,
 and after Round 9 below. The prompts are word for word except where marked. The replies are
 summaries. Jay's PACE username, the PACE login host, a private page link and index row
 numbers are omitted.
+
+*Redaction, 2026-11-21:* the smoke-test job's Slurm ID was removed from this entry before the
+branch was merged into main. It appears as `[STANDALONE_GPU_JOB_ID]` in Round 13's prompt and
+is omitted from the heading and lists. The original text is in the branch's commit history.
 
 ### Round 1
 
@@ -2504,7 +2508,7 @@ Claude held the commit and gave nine steps:
 
 ### Round 13
 
-> the job id is 7202390, put that into step 8 and give me the command to copy to terminal
+> the job id is [STANDALONE_GPU_JOB_ID], put that into step 8 and give me the command to copy to terminal
 
 Claude gave a single `scp` command that copies the job's `.json` and `.csv` files and its log
 into a private folder on Jay's laptop, outside the repository.
@@ -2514,7 +2518,7 @@ into a private folder on Jay's laptop, outside the repository.
 > the files are there, analyze the results first and then commit the changes
 
 Claude read the results. The full figures are in `GPU_EXACT_ADDENDUM.md`, under "Results:
-job 7202390".
+standalone smoke test".
 - **Run:** it completed in 11 min 8 s, and the index hash matches Task 5's.
 - **Search time:** GPU search takes 2.39 ms per query at batch 64 and 66 ms at batch 1. The
   16-core CPU took 232 ms and 2.6–2.8 s, so the GPU is 40–113× faster.
@@ -2544,7 +2548,7 @@ entry, and pushed the branch. No pull request was opened.
   - **Failure handling:** a wrong expected hash is labelled; a misread loader is caught by the
     FAISS comparison; a GPU failure skips the FAISS phase; a header mismatch stops the run.
   - **CLI modes:** each was run, including the job flow up to the environment check.
-- **Checked on PACE (job 7202390):**
+- **Checked on PACE (the smoke-test job):**
   - The Python that ran has the same SHA-256 as the committed heredoc (`74f89d2c…`).
   - Both phases completed.
   - Package versions, the A40 and the TF32 setting were as pinned.
@@ -2574,6 +2578,89 @@ entry, and pushed the branch. No pull request was opened.
   - search time with real photo queries
   - GPU memory left over for co-resident embedding
   - Jay's router revision scripts, which are not in the repository
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-21: Pascal's GPU results, and merging the addendum branch into main
+
+- **Task:** cost, systems and ANN measurements and evaluation (Tasks 5–6); the GPU addendum
+  from the previous two entries
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `task5-gpu-exact-addendum-2026-11-20` at `8ca56f6`; local `main` at
+  `6b8e7b7`, then `3a6be09` after the pull. Claude read the following:
+  - Pascal's commits `6b8e7b7..3a6be09` (PR #14), in particular
+    `docs/findings/task5-gpu-addendum-2026-11-20.md` and
+    `docs/findings/task6-gpu-addendum-2026-11-20.md`
+  - `results/task5/gpu-addendum/cost-sensitivity.csv` and `matched-service.csv`, and
+    `results/task6/gpu-addendum/review-validation.json`
+  - the changes to `README.md`, `docs/findings/tasks4-6-overview.md` and
+    `results/task5/full-study/README.md`
+  - Rounds 18 and 24–26 of Pascal's record
+    `docs/ai-log/tasks4-6-clean-snapshot-2026-11-19/interactions.md`, and
+    `docs/ai-log/README.md`
+  - Claude's own saved memory notes, kept outside the repository
+
+The prompts are word for word. The replies are summaries.
+
+### Round 1
+
+> pull the newest changes made by pascal, what progress did he make?
+
+Claude fetched and fast-forwarded local `main` from `6b8e7b7` to `3a6be09` without switching
+branches, then reported:
+- **PR #14, merged 2026-11-20:** 43 commits by Pascal, made with ChatGPT/Codex according to
+  his records. He reviewed Jay's draft job at `2c34ef7`, corrected it outside the repository
+  and ran it as one A40 job (1,761 s). He then published the Task 5 GPU addendum and a Task 6
+  follow-up. His records credit the draft to Jay.
+- **His corrections to the draft:**
+  - GPU results compared separately with fresh CPU and with frozen Task 4
+  - a fuller preflight
+  - handling of tied scores
+  - a per-batch check that the matched VLM sample is unchanged
+- **Results:**
+  - GPU exact retrieval is 38–81× faster than the 16-core CPU run.
+  - GPU and fresh CPU give the same final prediction for all 7,533 queries.
+  - Im2GPS3k is 967/2,997 within 25 km, against frozen Task 4's 968. That change was
+    already in the CPU replay.
+- **Costs, large-session limit, ρ = 0.01:**
+  - Im2GPS3k saves 5.8% to 9.0% at every batch size.
+  - YFCC4k saves only at batch 1; batch 64 is −9.3%.
+  - Pipelined embedding was slower than sequential (YFCC4k batch 64: 25.0 vs 17.6 ms per
+    query). With sequential embedding, YFCC4k batch 64 is −3.95%, close to the −3.4%
+    projected in the previous entry.
+- **Jay's branch:** not in main. It merges cleanly and holds his Nov 19–20 log entries.
+
+### Round 2
+
+> open the PR and get the branch into main
+
+Claude:
+- merged `origin/main` into the branch, with no conflicts
+- added a dated status note to the top of `GPU_EXACT_ADDENDUM.md` that points to Pascal's
+  published addendum
+- added a dated correction under the guide's claim that matching CPU exact search means Task 4
+  accuracy carries over unchanged; Pascal's review had found it
+- replaced the smoke-test job's Slurm ID with `[STANDALONE_GPU_JOB_ID]` in the guide and the
+  previous entry, following the redaction rule for new records in `AGENTS.md`
+- added this entry, pushed the branch and opened a pull request to squash-merge, so that
+  main's history holds only the redacted text
+
+### Checked and corrected
+
+- **Tests:** `python3 -m unittest discover -s tests` on the merged tree (macOS, Python 3.13,
+  NumPy 2.4, no FAISS): 394 run, 15 failures or errors, 52 skipped.
+  - A detached copy of `origin/main` gives the same 15, so the merge adds none.
+  - They come from this Mac: some tests read Linux `/proc` files, and macOS reports `/var`
+    temporary paths as `/private/var`.
+  - `test_task5_source_materialization`, which expects 11 wrappers, passes.
+  - Pascal's receipt records 390 passed on his setup. That was not reproduced here.
+- **Not checked:** Pascal's private evidence and GPU job outputs, beyond the published files
+  listed above.
+- **Merge:** done after this entry was written, so its result is not recorded here.
 
 ### In your own words (not written by the AI)
 

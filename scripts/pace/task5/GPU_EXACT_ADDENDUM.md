@@ -1,5 +1,23 @@
 # Task 5 addendum: exact search on the GPU and pipelined embedding
 
+> **Status, 2026-11-21 (added when this branch was merged into main).** This guide and
+> `task5_gpu_exact.sbatch` are kept as drafted on 2026-11-20. They are not the published GPU
+> result. Pascal reviewed the draft at `2c34ef7`, corrected it outside the repository and ran
+> the full measurement on one A40. The audited results are in the
+> [Task 5 GPU addendum](../../../docs/findings/task5-gpu-addendum-2026-11-20.md) and its
+> [result guide](../../../results/task5/gpu-addendum/README.md). The public form of the
+> program that ran is [`task5_gpu_measure.py`](task5_gpu_measure.py), described in
+> [`GPU_ADDENDUM_REPRODUCTION.md`](GPU_ADDENDUM_REPRODUCTION.md). Cite those, not this file's
+> full-job mode, which was not run as written.
+>
+> - The standalone smoke test below is a separate, index-only check. Its Slurm job ID is
+>   omitted from this copy and shown as `[STANDALONE_GPU_JOB_ID]`.
+> - The measured costs replace the what-if below. For example, YFCC4k at batch 64 and
+>   ρ = 0.01 is −9.3% with pipelined embedding and −3.95% with sequential embedding (large-
+>   session limit), against −3.4% projected here. Pipelined embedding was slower than
+>   sequential.
+> - One statement under "What to bring back" was wrong; a dated correction follows it.
+
 `task5_gpu_exact.sbatch` (drafted 2026-11-20) tests the two overheads that make every
 positive-rho exact-search cost cell lose money in the Task 5 model:
 
@@ -119,7 +137,7 @@ for the cost model's downstream term and for `routing_equivalent`.
 `status: passed` on a phase means the phase ran to completion. It is not the equivalence
 verdict, which is `equivalent`.
 
-### Results: job 7202390 (2026-11-20)
+### Results: standalone smoke test, job [STANDALONE_GPU_JOB_ID] (2026-11-20)
 
 Run from Jay's account on one A40 (AMD EPYC 7452 host, four cores) with the pinned Python
 3.9.23 packages and TF32 off. The Python that ran has SHA-256 `74f89d2c…ddc44b1`, the same
@@ -237,6 +255,13 @@ How to read them:
 
 - `routing_equivalent: true` for both datasets means every route, agreement score and
   retrieval coordinate matches CPU exact search, so Task 4 accuracy carries over unchanged.
+
+  *Correction, 2026-11-21:* the last part does not follow. Fresh CPU exact search already
+  differs from frozen Task 4 by one Im2GPS3k route and 26 retrieval coordinates
+  (`docs/findings/tasks4-6-overview.md`). Matching CPU exact search shows only that GPU
+  equals fresh CPU, not that Task 4 accuracy is unchanged. Pascal's review found this. In
+  his run, the GeoCache replay has 967/2,997 Im2GPS3k photos within 25 km, against frozen
+  Task 4's 968; the fresh CPU replay already had that difference.
 - `cost-inputs.csv` puts the following side by side, per dataset, batch size and sample
   scope (`first256` matches the matched VLM sample):
   - CPU exact and GPU search time
