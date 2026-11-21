@@ -14,12 +14,17 @@ Inherited Task 2/3 artifacts remain the frozen dependencies of the current audit
 | 3: Frozen calibration | [task3/README.md](task3/README.md) | Photographer split, agreement/top-1 comparison and frozen cutoffs |
 | 4: Integrated evaluation | [task4/README.md](task4/README.md) | PACE saved-retrieval/live-VLM accuracy; four workload variants |
 | 5: Systems and cost model | [task5/full-study/README.md](task5/full-study/README.md) | PACE component measurements plus explicit cost/startup/build assumptions |
+| 5: GPU exact-search addendum | [task5/gpu-addendum/README.md](task5/gpu-addendum/README.md) | Full-index GPU exact/parallel embedding, numerical reconciliation, fixed-policy replay and matched modeled costs |
 | 6: Evaluation and analysis | [task6/README.md](task6/README.md) | Local CPU reaggregation, synthetic mixtures, signal comparisons and diagnosis |
 
 For the latest consolidated accuracy, use [Task 6 accuracy.csv](task6/accuracy.csv):
 four methods × four workloads × seven distance thresholds. It preserves Task 4's
 paired VLM baseline. Photographer-removed YFCC is the headline transfer test;
 the other YFCC variants use the same photos and are diagnostic comparisons.
+
+The separate [GPU addendum accuracy](task5/gpu-addendum/accuracy.csv) compares
+fresh GPU/CPU retrieval with that frozen reference using saved VLM answers.
+It does not replace Task 4/6 accuracy or their original CPU-cost conclusions.
 
 Task 5's matched256 cost coverage is 44/256 for Im2 and 25/256 for YFCC. It is
 separate from Task 4's population coverage. Fresh exact-search changes are not
@@ -52,3 +57,4 @@ The frozen split and its provenance are documented in the Task 3 guide. Earlier
 same-sample cutoff explorations, zero-error retrieval ceilings and historical
 VLM scores must not be presented as results of the frozen calibrated policy.
 Current tests and scientific limits are recorded in the task-specific findings.
+
