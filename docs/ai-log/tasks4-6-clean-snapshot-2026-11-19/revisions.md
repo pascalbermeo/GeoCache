@@ -458,3 +458,43 @@ privacy/scope, parent/no-reply metadata, expected-head and remote readback check
 No scientific, PACE or branch-structure change. The containing commit identifies
 publication. Draft helpfulness 4/5: resolves the naming/content distinction;
 historical privacy was not re-audited. Human critique/rating remain open.
+
+
+## Round 29 — completed GPU measurements and independent evidence audit
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit),
+[code contributions](code-contributions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit)
+and [revisions](revisions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit).
+
+Previous status: user-reported successful preflight and submission; GPU outcome,
+matched eligibility, new costs and accuracy replay were pending. New status:
+completed measurement and independent scoped audit passed; scientific aggregates,
+plots and reproducible code are privately prepared. No additional PACE job is
+indicated. Reconciled the GPU version with fresh CPU and frozen Task 4 separately;
+the original Task 4–6 findings remain preserved.
+
+Recorded actual18 CUDA synthetic cases (54 refers to measured conditions), per-
+photo matched VLM eligibility, the one-fewer Im2 correct25km result already present
+in fresh CPU, and unchanged YFCC final predictions. Kept speedup separate from
+modeled savings, allocated time separate from active compute, parent RSS separate
+from worker/scheduler memory, and cold-prefix timing separate from persistent-
+loader steady state. Startup and conditional VLM cost assumptions remain explicit.
+
+The numerical audit now binds the GPU manifest, all three historical archive hashes
+and its own code hash; the cost audit checks those same inputs before calculation.
+A negative binding test rejects mismatched evidence. Corrected local timestamp
+and binding-dictionary validation assumptions without changing raw measurements.
+Four generic audit scripts parse as Python3.9; aggregate/plot/report privacy and
+embedded-file identity checks passed. Only three linked AI records change on the
+authorized documentation branch, preserving previous bytes. Expected-parent,
+no-reply metadata and remote-readback checks precede handoff. Scientific publication
+remains separate; no source/experiment/main/GPU-branch edits or history rewrite.
+Draft helpfulness 4/5: completes the measurement-analysis handoff with limitations;
+deployed service costs and broader historical privacy are not certified.
+
+Publication tooling note: two expected-head Git-ref updates returned a GitHub
+GraphQL missing-object error; the branch remained at the inspected parent. The
+same reviewed three-record update uses the contents API as a sequential fallback,
+with current file-blob guards, parent/contact checks and exact readbacks. This
+changes no scientific file and does not use a force push or bypass an approval.
