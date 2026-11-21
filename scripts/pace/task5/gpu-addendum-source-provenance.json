@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "scope": "Public source representation of a completed private GPU measurement; no new GPU execution of these transformed files.",
+  "reviewed_source_commit": "2c34ef73cad021d9c292fbe009f434ee682fcd44",
+  "exact_executed_sha256": {
+    "submitted_wrapper": "723c644179ca8895c81ecf243e4feada85f744004716e1bcb2041fe037786a23",
+    "measurement_program": "ad81fd923b79328a307e530decbc87f0e8ec1e310776533dc4cf78742f3572a0",
+    "eligibility_module": "60437edae29d71a16a80582dcdbb6fd62ea8d978cae5fab02ed2fd66ac1ad74c",
+    "unchanged_cpu_exact_helper": "7037345db07b036466ca4e70246f489406d39fe6afe4eb50dfebfe91a76b7ee4",
+    "private_delivery_runner": "a3c135594672d634ea2f69564c2eea9ac79d3f61203c6d32f7065582661e0446"
+  },
+  "public_source_sha256": {
+    "task5_gpu_measure.py": "58c4aa3f4ed3a42e9cedfe209b0efbd52623facc3342ab0761db5a3a1df6a0f7",
+    "task5_gpu_eligibility.py": "7c3f27bf9dbdf9312b78ff813f30fae5819343189d73a34019fe760d6a282059"
+  },
+  "transformations": [
+    "Replace the two literal run-directory constants with explicit private relative-path environment bindings.",
+    "Parameterize asset-staging and image directories; parameterize matched-VLM selection directory in the eligibility module.",
+    "Replace operational run identifiers in explanatory strings with reference labels.",
+    "Use cpu_exact_reference and sequential_reference output dictionary labels; archived outputs retain their original labels.",
+    "Add os import to the eligibility module for its private path binding."
+  ],
+  "validation": {
+    "measurement_functions_classes_ast_equal_after_bindings": 31,
+    "eligibility_functions_ast_equal_after_bindings": 7,
+    "scientific_literal_constants_equal": true,
+    "search_loader_fixture_tests_passed": 8,
+    "matched_membership_fixture_tests_passed": 15,
+    "private_source_parity_tests_passed": 2,
+    "total_tests_passed": 25,
+    "python_39_grammar": "passed",
+    "actual_cuda_execution_of_public_transformation": false
+  },
+  "limitations": [
+    "AST parity after explicit operational substitutions is not byte identity or a guarantee of identical future timings.",
+    "The extracted public modules require the recorded bootstrap context and complete private inputs; the archived delivery runner remains the exact historical submission source.",
+    "No private prerequisite manifest, runtime archive, contact/account information, private path value or raw query record is published here."
+  ]
+}

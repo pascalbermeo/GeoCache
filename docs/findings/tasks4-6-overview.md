@@ -1,8 +1,10 @@
 # Tasks 4–6: completed work and evidence guide
 
 GeoCache's supported Task 4–6 study is complete. The measurements show higher
-frozen-policy accuracy than the paired VLM baseline, but no exact-search saving
-at the tested positive CPU/GPU price ratios. This is a measured diagnosis of
+frozen-policy accuracy than the paired VLM baseline, but the original CPU
+exact-search model has no saving at the tested positive CPU/GPU price ratios.
+The [GPU addendum](task5-gpu-addendum-2026-11-20.md) reports faster retrieval
+and dataset-dependent modeled savings. This is a measured diagnosis of
 the hypothesis, not a claim that a deployed cascade jointly achieved the
 reported accuracy and costs.
 
@@ -15,8 +17,9 @@ the final course submission.
 | Task | Where it ran | Findings | Results and reproduction |
 |---|---|---|---|
 | 4: Integrated evaluation | PACE; four saved-retrieval/live-VLM runs | [Task 4 findings](task4-full-evaluation-2026-11-18.md) | [Task 4 guide](../../results/task4/README.md) |
-| 5: Systems and costs | PACE measurements; local evidence audits/report generation | [Task 5 findings](task5-full-study-2026-11-19.md) | [Full-study guide](../../results/task5/full-study/README.md) |
+| 5: Systems and costs | PACE measurements; local evidence audits/report generation | [Original findings](task5-full-study-2026-11-19.md), [GPU addendum](task5-gpu-addendum-2026-11-20.md) | [Full-study guide](../../results/task5/full-study/README.md), [GPU guide](../../results/task5/gpu-addendum/README.md) |
 | 6: Evaluation and analysis | Local CPU analysis of saved Task 2–5 evidence | [Task 6 findings](task6-evaluation-2026-11-19.md) | [Task 6 guide](../../results/task6/README.md) |
+| 6: GPU follow-up | Local CPU analysis of saved GPU retrieval and paired Task 4/5 evidence | [GPU follow-up findings](task6-gpu-addendum-2026-11-20.md) | [GPU follow-up guide](../../results/task6/gpu-addendum/README.md) |
 
 The original [Task 4–6 definitions](remaining-work-2026-11-13.md) and
 [proposal, section 5](../proposal/group11_project_proposal.pdf) establish the
@@ -48,11 +51,29 @@ evidence governs what has actually been measured.
 
 Among retrieval-accepted photos, the frozen error rates beyond 25 km are 5.92%
 and 7.93%, below the configured 10% target in these observed subsets. They do
-not establish formal error control. At rho=.01, exact matched256 serial
+not establish formal error control. In the original CPU study, at rho=.01,
+exact matched256 serial
 steady-state savings are
 −19.37% and −31.38%; all 168 exact grid cells with positive tested rho have
 negative modeled savings. The CPU-free and ANN alternatives are qualified
 scenarios, not a demonstrated deployment improvement.
+
+The GPU follow-up measures 38.3–80.7× faster exact retrieval on matched samples.
+At illustrative rho=.05 its primary large-session model gives 6.91–9.95%
+savings on Im2, while headline YFCC has positive savings only at size 1.
+It retains prefix worker readiness/launch and separate-stage cost boundaries.
+Fresh GPU and CPU final GeoCache predictions agree; their Im2 replay has
+967/2,997 correct at 25 km versus frozen Task 4's 968/2,997. The frozen table
+above and Task 6's original CPU-cost analyses retain their historical scope.
+
+The [Task 6 GPU follow-up](task6-gpu-addendum-2026-11-20.md) completes the fresh
+four-method comparison at all seven radii, compares CPU/GPU costs and coverage
+against h*, and updates synthetic mixtures and the proposal's failure diagnosis.
+Its truth-CSV audit independently rederives the two headline cohorts' paired
+distances, extending the evidence available to the original report; it does not
+change the frozen results or establish a formal guarantee. Accuracy resampling
+uses full photographer groups, while cost mixtures use measured benchmark windows
+and are explicitly modeled rather than newly timed mixed workloads.
 
 The [Task 6 tables and figures](../../results/task6/README.md) contain the
 remaining radii, diagnostic YFCC variants, risk/coverage, signal comparisons
@@ -74,6 +95,8 @@ retain all measured settings, resource boundaries and price sensitivities.
 - **Fresh versus frozen retrieval:** Task 5 changes one Im2 route and 26
   retrieval coordinates relative to frozen results. Unchanged membership
   inside the timing samples does not establish unchanged fresh accuracy.
+  The GPU addendum records its additional numerical differences and explicitly
+  replays the fixed policy with saved VLM answers; it does not recalibrate.
 - **Cost scope:** Task 5 uses nested matched256 samples from the 512-photo
   timing samples. CPU/GPU rates and session/rebuild horizons are explicit.
   Task 6 recomputes conditional escalated VLM cost when resampling serial
@@ -110,3 +133,4 @@ requirements for final architecture attribution, at least four measurements,
 examples and submission packaging belong to the final deliverable stage;
 this snapshot supplies the scientific results rather than claiming that
 submission is assembled.
+

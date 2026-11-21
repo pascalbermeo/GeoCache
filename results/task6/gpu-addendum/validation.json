@@ -1,0 +1,46 @@
+{
+  "accuracy_fractions": 56,
+  "files_sha256": {
+    "README.md": "75c32c761adb18a7c241d0652e7b2b617835dd4acb623a517fd7c56d2cfaf3fb",
+    "accuracy-workload-mixes.csv": "faf0870c9052e2a0cb1b33f8c508b2009db8a7c17f27314d6e3fbb73aa11e9b4",
+    "accuracy.csv": "3c88ea71bc3163e208a57a365ef65c888df7bf3a3f8adba31f6af142ff43d4a2",
+    "accuracy.svg": "a90eedfa868963092a9721f1d9a12efe15a7a21eef7831c670b721cd58b6a622",
+    "agreement-risk-coverage.csv": "007f20ecfeef7c178101c0e564608d585e6894d4440dd56190db86d8180abdb7",
+    "cost-comparison.csv": "5ac35e1942039caec78acd94f378f23bfd7e847508a4538e773fffd319b4203c",
+    "cost-coverage.svg": "3bd9f8123a1aabb3bb6fda040907fb3241f101bf7416837c05c56aaab9b588bb",
+    "fresh-reconciliation.csv": "a9f1145964afbdc4d077025cee8e7f99f5e14c1c678d1da2dbc02faac2a2d2b9",
+    "gpu-vs-frozen.csv": "505630f30725a490ebdca991b78f84dabe13951f27daa4c43ec38d058f51740c",
+    "paired-differences.csv": "5c6ca26df4d700074f879beb7732462c4832ac45ae6b77b3eaa770434f692162",
+    "routing.csv": "eff03557a46605c16335a46e88e0036cbb3bf7166b0f56aa15989b579767e1ac",
+    "settings.json": "0e3f96f7dea1c3860d4fd4f4d0821a521b08a23e7ddf90e9a55fb8264d74f2ce",
+    "synthetic-workload-mixes.csv": "e01a6c1bc23fceba6cb443003e3b73017380b171dbfa33aea3d9b9e6a353a5ec",
+    "workload-mixes.svg": "d6387034dd3b313f579690f464c5358fbe63fa910086bb47ad8e42532b5291ac"
+  },
+  "frozen_cutoffs_preserved": true,
+  "full_headline_photos": 7533,
+  "gpu_cost_cells_verified": 448,
+  "guarantee_established": false,
+  "historical_outputs_replaced": false,
+  "identity_join": "dataset_and_query_id",
+  "new_inference": false,
+  "numerical_audit_fractions_crosschecked": 42,
+  "positive_price_grid": {
+    "cpu_positive_modeled_saving": 0,
+    "gpu_positive_modeled_saving": 77,
+    "interpretation": "Declared scenario counts, not success probabilities",
+    "positive_price_scenarios": 168
+  },
+  "status": "passed",
+  "table_rows": {
+    "accuracy": 56,
+    "accuracy-workload-mixes": 175,
+    "agreement-risk-coverage": 20,
+    "cost-comparison": 224,
+    "fresh-reconciliation": 2,
+    "gpu-vs-frozen": 56,
+    "paired-differences": 28,
+    "routing": 2,
+    "synthetic-workload-mixes": 560
+  },
+  "truth_distances_recomputed": true
+}

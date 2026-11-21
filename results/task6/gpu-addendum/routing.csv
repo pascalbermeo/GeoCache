@@ -1,0 +1,3 @@
+workload,photos,photographers,largest_photographer_photos,retrieval_answers,retrieval_coverage,coverage_resample_p025,coverage_resample_p975,accepted_errors_gt25km,accepted_risk,risk_resample_p025,risk_resample_p975,risk_defined_resamples,guarantee_established
+im2gps3k,2997,198,235,573,0.19119119119119118,0.15855938798362307,0.22731170594083594,34,0.059336823734729496,0.037095652065559606,0.08463523131672597,1000,False
+yfcc4k_photographer_removed,4536,3481,26,391,0.08619929453262787,0.07744131826232394,0.09513231430410714,31,0.0792838874680307,0.05396710501737214,0.10639089805184519,1000,False

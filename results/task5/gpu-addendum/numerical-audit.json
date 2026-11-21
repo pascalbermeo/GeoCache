@@ -1,0 +1,742 @@
+{
+  "schema": "independent-gpu-numerical-audit-v1",
+  "datasets": {
+    "im2gps3k": {
+      "queries": 2997,
+      "query_embeddings_shape": [
+        2997,
+        2304
+      ],
+      "depth": 20,
+      "frozen_thresholds_preserved": [
+        7.0,
+        8.0
+      ],
+      "saved_vlm_answers_reused": 2997,
+      "all_query_identity_and_array_checks_passed": true,
+      "reference_chunks": 47,
+      "cpu_difference_counts": {
+        "deep_order": 19,
+        "top20_order": 19,
+        "retrieval_coordinates": 1,
+        "deep_set": 3,
+        "top20_set": 3
+      },
+      "cpu_mismatch_queries": 19,
+      "cpu_deep_score_max_abs_difference": 8.344650268554688e-06,
+      "cpu_accepted_retrieval_coordinate_changes": 0,
+      "cpu_final_geocache_prediction_changes": 0,
+      "frozen_difference_counts": {
+        "neighbor_scores": 2679,
+        "signal_top1_similarity": 1510,
+        "signal_distance_margin": 2727,
+        "ordered_neighbor_ids": 1780,
+        "retrieval_coordinates": 27,
+        "score": 29,
+        "signal_agreement": 29,
+        "route": 1
+      },
+      "frozen_mismatch_queries": 2944,
+      "frozen_final_geocache_prediction_changes": 6,
+      "frozen_both_accepted_coordinate_changes": 5,
+      "gpu_retrieval_count": 573,
+      "cpu_retrieval_count": 573,
+      "frozen_retrieval_count": 574,
+      "sample_batch_shape_order_changes": {
+        "1": {
+          "deep_order_vs_full_reference": 5,
+          "top20_order_vs_full_reference": 5
+        },
+        "2": {
+          "deep_order_vs_full_reference": 5,
+          "top20_order_vs_full_reference": 5
+        },
+        "4": {
+          "deep_order_vs_full_reference": 5,
+          "top20_order_vs_full_reference": 5
+        },
+        "8": {
+          "deep_order_vs_full_reference": 4,
+          "top20_order_vs_full_reference": 4
+        },
+        "16": {
+          "deep_order_vs_full_reference": 4,
+          "top20_order_vs_full_reference": 4
+        },
+        "32": {
+          "deep_order_vs_full_reference": 4,
+          "top20_order_vs_full_reference": 4
+        },
+        "64": {
+          "deep_order_vs_full_reference": 0,
+          "top20_order_vs_full_reference": 0
+        }
+      },
+      "sample_route_changes_all_repeats": 0,
+      "eligibility": {
+        "1": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        },
+        "2": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        },
+        "4": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        },
+        "8": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        },
+        "16": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        },
+        "32": {
+          "repeats": 4,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        },
+        "64": {
+          "repeats": 8,
+          "all_matched_membership": true,
+          "retrieval": 44,
+          "escalated": 212
+        }
+      },
+      "filtering": {
+        "all_top20_complete": true,
+        "queries_with_own_exclusion": 0,
+        "queries_with_photographer_exclusion": 0,
+        "max_own_exclusions": 0,
+        "max_photographer_exclusions": 0
+      },
+      "accepted_retrieval_at_25km": {
+        "count": 573,
+        "errors": 34
+      },
+      "accuracy_fixed_policy_saved_vlm_replay": {
+        "gpu_geocache": {
+          "1": {
+            "correct": 307,
+            "total": 2997,
+            "accuracy": 0.10243576910243576
+          },
+          "25": {
+            "correct": 967,
+            "total": 2997,
+            "accuracy": 0.322655989322656
+          },
+          "100": {
+            "correct": 1221,
+            "total": 2997,
+            "accuracy": 0.4074074074074074
+          },
+          "200": {
+            "correct": 1474,
+            "total": 2997,
+            "accuracy": 0.4918251584918252
+          },
+          "750": {
+            "correct": 2046,
+            "total": 2997,
+            "accuracy": 0.6826826826826827
+          },
+          "1500": {
+            "correct": 2311,
+            "total": 2997,
+            "accuracy": 0.7711044377711045
+          },
+          "2500": {
+            "correct": 2471,
+            "total": 2997,
+            "accuracy": 0.8244911578244911
+          }
+        },
+        "gpu_retrieval": {
+          "1": {
+            "correct": 399,
+            "total": 2997,
+            "accuracy": 0.13313313313313313
+          },
+          "25": {
+            "correct": 1022,
+            "total": 2997,
+            "accuracy": 0.34100767434100765
+          },
+          "100": {
+            "correct": 1212,
+            "total": 2997,
+            "accuracy": 0.4044044044044044
+          },
+          "200": {
+            "correct": 1367,
+            "total": 2997,
+            "accuracy": 0.4561227894561228
+          },
+          "750": {
+            "correct": 1846,
+            "total": 2997,
+            "accuracy": 0.6159492826159493
+          },
+          "1500": {
+            "correct": 2152,
+            "total": 2997,
+            "accuracy": 0.7180513847180514
+          },
+          "2500": {
+            "correct": 2338,
+            "total": 2997,
+            "accuracy": 0.7801134467801134
+          }
+        },
+        "paired_vlm": {
+          "1": {
+            "correct": 223,
+            "total": 2997,
+            "accuracy": 0.07440774107440774
+          },
+          "25": {
+            "correct": 842,
+            "total": 2997,
+            "accuracy": 0.2809476142809476
+          },
+          "100": {
+            "correct": 1145,
+            "total": 2997,
+            "accuracy": 0.3820487153820487
+          },
+          "200": {
+            "correct": 1420,
+            "total": 2997,
+            "accuracy": 0.4738071404738071
+          },
+          "750": {
+            "correct": 2033,
+            "total": 2997,
+            "accuracy": 0.678345011678345
+          },
+          "1500": {
+            "correct": 2303,
+            "total": 2997,
+            "accuracy": 0.7684351017684351
+          },
+          "2500": {
+            "correct": 2465,
+            "total": 2997,
+            "accuracy": 0.8224891558224892
+          }
+        },
+        "frozen_geocache": {
+          "1": {
+            "correct": 308,
+            "total": 2997,
+            "accuracy": 0.10276943610276944
+          },
+          "25": {
+            "correct": 968,
+            "total": 2997,
+            "accuracy": 0.32298965632298965
+          },
+          "100": {
+            "correct": 1222,
+            "total": 2997,
+            "accuracy": 0.4077410744077411
+          },
+          "200": {
+            "correct": 1475,
+            "total": 2997,
+            "accuracy": 0.49215882549215884
+          },
+          "750": {
+            "correct": 2047,
+            "total": 2997,
+            "accuracy": 0.6830163496830164
+          },
+          "1500": {
+            "correct": 2311,
+            "total": 2997,
+            "accuracy": 0.7711044377711045
+          },
+          "2500": {
+            "correct": 2471,
+            "total": 2997,
+            "accuracy": 0.8244911578244911
+          }
+        },
+        "cpu_fresh_geocache": {
+          "1": {
+            "correct": 307,
+            "total": 2997,
+            "accuracy": 0.10243576910243576
+          },
+          "25": {
+            "correct": 967,
+            "total": 2997,
+            "accuracy": 0.322655989322656
+          },
+          "100": {
+            "correct": 1221,
+            "total": 2997,
+            "accuracy": 0.4074074074074074
+          },
+          "200": {
+            "correct": 1474,
+            "total": 2997,
+            "accuracy": 0.4918251584918252
+          },
+          "750": {
+            "correct": 2046,
+            "total": 2997,
+            "accuracy": 0.6826826826826827
+          },
+          "1500": {
+            "correct": 2311,
+            "total": 2997,
+            "accuracy": 0.7711044377711045
+          },
+          "2500": {
+            "correct": 2471,
+            "total": 2997,
+            "accuracy": 0.8244911578244911
+          }
+        }
+      },
+      "paired_gpu_vs_frozen_accuracy_counts": {
+        "1": {
+          "both_correct": 307,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 1,
+          "both_wrong": 2689
+        },
+        "25": {
+          "both_correct": 967,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 1,
+          "both_wrong": 2029
+        },
+        "100": {
+          "both_correct": 1221,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 1,
+          "both_wrong": 1775
+        },
+        "200": {
+          "both_correct": 1474,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 1,
+          "both_wrong": 1522
+        },
+        "750": {
+          "both_correct": 2046,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 1,
+          "both_wrong": 950
+        },
+        "1500": {
+          "both_correct": 2311,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 686
+        },
+        "2500": {
+          "both_correct": 2471,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 526
+        }
+      }
+    },
+    "yfcc4k": {
+      "queries": 4536,
+      "query_embeddings_shape": [
+        4536,
+        2304
+      ],
+      "depth": 220,
+      "frozen_thresholds_preserved": [
+        7.0
+      ],
+      "saved_vlm_answers_reused": 4536,
+      "all_query_identity_and_array_checks_passed": true,
+      "reference_chunks": 71,
+      "cpu_difference_counts": {
+        "deep_order": 1470,
+        "deep_set": 15,
+        "top20_order": 23,
+        "top20_set": 1
+      },
+      "cpu_mismatch_queries": 1470,
+      "cpu_deep_score_max_abs_difference": 9.298324584960938e-06,
+      "cpu_accepted_retrieval_coordinate_changes": 0,
+      "cpu_final_geocache_prediction_changes": 0,
+      "frozen_difference_counts": {
+        "ordered_neighbor_ids": 19
+      },
+      "frozen_mismatch_queries": 19,
+      "frozen_final_geocache_prediction_changes": 0,
+      "frozen_both_accepted_coordinate_changes": 0,
+      "gpu_retrieval_count": 391,
+      "cpu_retrieval_count": 391,
+      "frozen_retrieval_count": 391,
+      "sample_batch_shape_order_changes": {
+        "1": {
+          "deep_order_vs_full_reference": 155,
+          "top20_order_vs_full_reference": 1
+        },
+        "2": {
+          "deep_order_vs_full_reference": 153,
+          "top20_order_vs_full_reference": 1
+        },
+        "4": {
+          "deep_order_vs_full_reference": 153,
+          "top20_order_vs_full_reference": 1
+        },
+        "8": {
+          "deep_order_vs_full_reference": 166,
+          "top20_order_vs_full_reference": 2
+        },
+        "16": {
+          "deep_order_vs_full_reference": 166,
+          "top20_order_vs_full_reference": 2
+        },
+        "32": {
+          "deep_order_vs_full_reference": 166,
+          "top20_order_vs_full_reference": 2
+        },
+        "64": {
+          "deep_order_vs_full_reference": 0,
+          "top20_order_vs_full_reference": 0
+        }
+      },
+      "sample_route_changes_all_repeats": 0,
+      "eligibility": {
+        "1": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        },
+        "2": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        },
+        "4": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        },
+        "8": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        },
+        "16": {
+          "repeats": 3,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        },
+        "32": {
+          "repeats": 4,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        },
+        "64": {
+          "repeats": 8,
+          "all_matched_membership": true,
+          "retrieval": 25,
+          "escalated": 231
+        }
+      },
+      "filtering": {
+        "all_top20_complete": true,
+        "queries_with_own_exclusion": 467,
+        "queries_with_photographer_exclusion": 2075,
+        "max_own_exclusions": 1,
+        "max_photographer_exclusions": 165
+      },
+      "accepted_retrieval_at_25km": {
+        "count": 391,
+        "errors": 31
+      },
+      "accuracy_fixed_policy_saved_vlm_replay": {
+        "gpu_geocache": {
+          "1": {
+            "correct": 240,
+            "total": 4536,
+            "accuracy": 0.05291005291005291
+          },
+          "25": {
+            "correct": 688,
+            "total": 4536,
+            "accuracy": 0.15167548500881833
+          },
+          "100": {
+            "correct": 971,
+            "total": 4536,
+            "accuracy": 0.2140652557319224
+          },
+          "200": {
+            "correct": 1271,
+            "total": 4536,
+            "accuracy": 0.2802028218694885
+          },
+          "750": {
+            "correct": 2163,
+            "total": 4536,
+            "accuracy": 0.47685185185185186
+          },
+          "1500": {
+            "correct": 2612,
+            "total": 4536,
+            "accuracy": 0.5758377425044092
+          },
+          "2500": {
+            "correct": 2883,
+            "total": 4536,
+            "accuracy": 0.6355820105820106
+          }
+        },
+        "gpu_retrieval": {
+          "1": {
+            "correct": 374,
+            "total": 4536,
+            "accuracy": 0.08245149911816578
+          },
+          "25": {
+            "correct": 777,
+            "total": 4536,
+            "accuracy": 0.1712962962962963
+          },
+          "100": {
+            "correct": 989,
+            "total": 4536,
+            "accuracy": 0.21803350970017638
+          },
+          "200": {
+            "correct": 1241,
+            "total": 4536,
+            "accuracy": 0.2735890652557319
+          },
+          "750": {
+            "correct": 2151,
+            "total": 4536,
+            "accuracy": 0.4742063492063492
+          },
+          "1500": {
+            "correct": 2715,
+            "total": 4536,
+            "accuracy": 0.5985449735449735
+          },
+          "2500": {
+            "correct": 3028,
+            "total": 4536,
+            "accuracy": 0.6675485008818343
+          }
+        },
+        "paired_vlm": {
+          "1": {
+            "correct": 131,
+            "total": 4536,
+            "accuracy": 0.028880070546737212
+          },
+          "25": {
+            "correct": 548,
+            "total": 4536,
+            "accuracy": 0.12081128747795414
+          },
+          "100": {
+            "correct": 874,
+            "total": 4536,
+            "accuracy": 0.19268077601410935
+          },
+          "200": {
+            "correct": 1199,
+            "total": 4536,
+            "accuracy": 0.26432980599647266
+          },
+          "750": {
+            "correct": 2119,
+            "total": 4536,
+            "accuracy": 0.4671516754850088
+          },
+          "1500": {
+            "correct": 2585,
+            "total": 4536,
+            "accuracy": 0.5698853615520282
+          },
+          "2500": {
+            "correct": 2860,
+            "total": 4536,
+            "accuracy": 0.6305114638447972
+          }
+        },
+        "frozen_geocache": {
+          "1": {
+            "correct": 240,
+            "total": 4536,
+            "accuracy": 0.05291005291005291
+          },
+          "25": {
+            "correct": 688,
+            "total": 4536,
+            "accuracy": 0.15167548500881833
+          },
+          "100": {
+            "correct": 971,
+            "total": 4536,
+            "accuracy": 0.2140652557319224
+          },
+          "200": {
+            "correct": 1271,
+            "total": 4536,
+            "accuracy": 0.2802028218694885
+          },
+          "750": {
+            "correct": 2163,
+            "total": 4536,
+            "accuracy": 0.47685185185185186
+          },
+          "1500": {
+            "correct": 2612,
+            "total": 4536,
+            "accuracy": 0.5758377425044092
+          },
+          "2500": {
+            "correct": 2883,
+            "total": 4536,
+            "accuracy": 0.6355820105820106
+          }
+        },
+        "cpu_fresh_geocache": {
+          "1": {
+            "correct": 240,
+            "total": 4536,
+            "accuracy": 0.05291005291005291
+          },
+          "25": {
+            "correct": 688,
+            "total": 4536,
+            "accuracy": 0.15167548500881833
+          },
+          "100": {
+            "correct": 971,
+            "total": 4536,
+            "accuracy": 0.2140652557319224
+          },
+          "200": {
+            "correct": 1271,
+            "total": 4536,
+            "accuracy": 0.2802028218694885
+          },
+          "750": {
+            "correct": 2163,
+            "total": 4536,
+            "accuracy": 0.47685185185185186
+          },
+          "1500": {
+            "correct": 2612,
+            "total": 4536,
+            "accuracy": 0.5758377425044092
+          },
+          "2500": {
+            "correct": 2883,
+            "total": 4536,
+            "accuracy": 0.6355820105820106
+          }
+        }
+      },
+      "paired_gpu_vs_frozen_accuracy_counts": {
+        "1": {
+          "both_correct": 240,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 4296
+        },
+        "25": {
+          "both_correct": 688,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 3848
+        },
+        "100": {
+          "both_correct": 971,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 3565
+        },
+        "200": {
+          "both_correct": 1271,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 3265
+        },
+        "750": {
+          "both_correct": 2163,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 2373
+        },
+        "1500": {
+          "both_correct": 2612,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 1924
+        },
+        "2500": {
+          "both_correct": 2883,
+          "new_correct_old_wrong": 0,
+          "new_wrong_old_correct": 0,
+          "both_wrong": 1653
+        }
+      }
+    }
+  },
+  "scope": "Archived arrays, routing records and saved VLM predictions; no new inference or GPU execution",
+  "limitations": [
+    "Full four-million-row metadata is not contained in the collected archive; geographic candidate and photographer semantics are bound to hashed runtime metadata/source and checked through saved filtering variants/receipts, not rebuilt independently from the absent metadata.",
+    "Shape-repeat raw arrays are retained for first repeats only; later shape stability is recorded by the executed unchanged helper and its zero discrepancy counts. Every repeat routing record is independently reconciled.",
+    "Fixed-policy accuracy replay reuses historical splits/cutoffs and paired VLM answers. It is descriptive, not new calibration or a formal guarantee."
+  ],
+  "input_evidence": {
+    "gpu_collection_manifest_sha256": "7aac59e0a58387b56df017e512240ee488a2b904f1f119679df9fee28a84e1ad",
+    "cpu_archive_sha256": "79153cae0df291cdd6c24df248e91eea6fb6be76fca0b53fa5cf599d2ba687b5",
+    "embedding_archive_sha256": "955e4a225054b96d61f380e48bfe35d9adb7ca9f6e7664c15aece2e761c79864",
+    "vlm_archive_sha256": "09b1b9b3bf2543389e53e151cf763a810b938ab596f813c624c4cc2c412df993",
+    "audit_code_sha256": "3343360ae7d804e69232f7cb2d9bce8566f0928c4ceadd74ee442645f2e6889a"
+  },
+  "selftest": {
+    "checks": 18,
+    "all_passed": true,
+    "faiss_tie_order_differences": 3,
+    "faiss_score_differences": 0
+  },
+  "sanity": {
+    "queries": 64,
+    "top1_row_agreement": 64,
+    "top1_score_max_abs_difference": 4.291534423828125e-06
+  },
+  "conditions_checked": 54,
+  "batches_checked": 6208,
+  "matched_per_photo_comparisons": 13824,
+  "matched_cost_eligibility_independently_reconciled": true
+}

@@ -1,0 +1,3 @@
+workload,photos,frozen_retrieval_answers,gpu_retrieval_answers,route_changes,retrieval_coordinate_changes,final_geocache_coordinate_changes,retrieval_to_vlm,vlm_to_retrieval,paired_vlm_answers_reused,cutoffs_unchanged
+im2gps3k,2997,574,573,1,27,6,1,0,2997,True
+yfcc4k_photographer_removed,4536,391,391,0,0,0,0,0,4536,True

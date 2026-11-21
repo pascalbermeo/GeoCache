@@ -1,0 +1,125 @@
+{
+  "accuracy": {
+    "accuracy_source": "Fresh GPU retrieval with frozen Task 4 cutoffs and its saved paired VLM answers",
+    "comparison_reference": "Frozen Task 4; original Task 4/6 tables remain separate",
+    "cost_interpretation": "Accuracy mixtures are synthetic full-population photo shares and do not establish cost savings",
+    "frozen_policy": true,
+    "identity_join": [
+      "dataset",
+      "query_id"
+    ],
+    "interpretation": "descriptive cluster-resampling sensitivity; not formal confidence or calibration guarantee",
+    "method": "global_photographer_poisson1_multipliers",
+    "mixture_axis": "fixed photo share of Im2GPS3k and photographer-removed YFCC; not scene classes",
+    "new_inference": false,
+    "numerical_audit_fractions_crosschecked": 42,
+    "oracle": "Per-photo minimum of fresh GPU retrieval and the same paired Task 4 VLM error; hindsight only",
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "population": "Both complete headline benchmark cohorts; not the matched256 timing samples",
+    "replicates": 1000,
+    "seed": 20261121,
+    "within_benchmark_normalization": true
+  },
+  "cost": {
+    "cpu_gpu_comparison_cells": 224,
+    "cpu_input_sha256": {
+      "ann-hypothetical-cost-sensitivity.csv": "e55be203c8cf69ad9c850a9b355649cd2653b806579786490044d77b219c8992",
+      "exact-cost-sensitivity.csv": "b10ccb3f65601318939a92e3b9b554ba262b1e7035da769a44f35f4f2647c9d6",
+      "index-resources.csv": "fa337899129526226393a8703e571edb8eb74af680c9322e48cebd2692c99ba7",
+      "matched-service.csv": "8e02e9236d8a6150b2d5629c34cb5043f0ca34a38a17b641883756fcb30cac4e",
+      "report.json": "67a0139f299363ede567b9c526ba2178a85a5327f04331990f531f4be23ea37b",
+      "startup-components.csv": "c6d8bbc8b7c8d074101ec4edef80328dfa227185e1cd3855991f0bc7eceabac6"
+    },
+    "cpu_startup_components_s": {
+      "embedding": 161.10035655926913,
+      "exact": 80.23592759296298,
+      "hnsw": 63.53025239799172,
+      "ivfpq": 19.72339770104736,
+      "vlm_shared": 410.586182798
+    },
+    "gpu_input_sha256": {
+      "cost-audit.json": "6d202960f9e9d59bae654b92ae7e654ec0de10e5225927b920e7fa8c3b003b24",
+      "cost-sensitivity.csv": "bcc2c21b00e2713b7b90c8e1e3a6d876f71357ffe84230b9f8bb69eb1e363770",
+      "matched-service.csv": "293dce98f599324f5aee0b04ccea3cd9df81d97610f4f2ffc1087784dec4a298",
+      "numerical-audit.json": "667ebfbf039cf4f0c14eeb86a4ca72768371f38f6db2f2946b334b21ab3c8c16"
+    },
+    "gpu_startup_components_s": {
+      "gpu_search": 60.12244267226197,
+      "pipelined_embedding": 23.80981303099543,
+      "sequential_embedding": 161.10035655926913,
+      "vlm_shared": 410.586182798
+    },
+    "im2_photo_shares": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "limitations": [
+      "Raw GPU evidence is audited by Task 5; this module rechecks published arithmetic and evidence bindings.",
+      "GPU primary embedding includes matched-prefix readiness/fill and iterator launch; not persistent-loader steady state.",
+      "Synthetic mixtures combine benchmark-homogeneous 256-image windows; within-batch mixed throughput is unmeasured.",
+      "No per-photo resampling: pipeline timing has shared waits, readiness and batch dependence.",
+      "Conditional VLM time is recomputed from mixture-weighted escalated wall and coverage; h* then holds it fixed.",
+      "Partial startup is charged once per shared service session; unmeasured bookkeeping/shutdown/model-switch gaps remain excluded.",
+      "CPU/GPU contrasts change allocation, placement and embedding scheduling; they do not isolate a GPU-kernel causal effect.",
+      "Resource slots are elastically released/reassigned; simultaneous residency, idle capacity and RAM/storage prices are unmeasured.",
+      "Illustrative price ratios are not PACE fees; no new accuracy or integrated-deployment claim."
+    ],
+    "ratios": [
+      0.0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "session_horizons": [
+      null,
+      1000,
+      10000,
+      1000000
+    ],
+    "source_scope": "published_aggregate_reanalysis",
+    "synthetic_mixture_cells": 560,
+    "verified_gpu_cost_cells": 448
+  },
+  "replicates": 1000,
+  "schema": "task6-gpu-follow-up-v1",
+  "scope": "Additive CPU analysis; fresh GPU fixed-policy accuracy and sampled modeled costs remain distinct",
+  "seed": 20261121,
+  "source_modules_sha256": {
+    "analysis/task5_audit_gpu_numerical.py": "3343360ae7d804e69232f7cb2d9bce8566f0928c4ceadd74ee442645f2e6889a",
+    "analysis/task5_full_report.py": "ff31bd6754579faf0d48f75511700ac4000b18a248a7ad545793a0404f94792b",
+    "analysis/task5_gpu_report.py": "d055c8ddf5736f8b0cde29eb000a9a6d88de19e437e5c5d627e2541b1d9bc73d",
+    "analysis/task6_accuracy.py": "8659f21f0eb225368bd893c2cb4e502a01b5609362a1f2edfc0084d4c08d9c63",
+    "analysis/task6_common.py": "2c3d4291429f566a00e999c0621b81af386f823f2c2201e0be02dfea103df507",
+    "analysis/task6_cost.py": "ce37f83b380c3bf0bcd13cf35b8ca5b5d86aa3efdf2820de1a1ca92f97c925de",
+    "analysis/task6_evidence.py": "c87b6e2697322b56f3dc3d5abcc966fc2d294075a321be0df26e028dd3c657d3",
+    "analysis/task6_gpu_accuracy.py": "5037c7900da6c928a499dc5d76832c71cd2aa7323b104b12b521d198b2db8828",
+    "analysis/task6_gpu_cost.py": "4f14d1fb7c76e8efcc0cf3715d9c99d76e5a5d3caee73c02d83024646933362c",
+    "analysis/task6_gpu_report.py": "0911b3fef26811b5b92fe55c1f49cf54871591d9113734eae7919ee2406197f5"
+  },
+  "source_receipts": {
+    "cpu_archive_sha256": "79153cae0df291cdd6c24df248e91eea6fb6be76fca0b53fa5cf599d2ba687b5",
+    "cpu_collection_manifest_sha256": "f71bf77377a1660b2c353bebd8e46b91632cd8a87f69ae8e69d59127a43e6fc5",
+    "frozen_photographer_split_sha256": "27ba341557b4fcde8565ccbfa6bdc9841bc7df9cd4d3111391549ac2c13d8979",
+    "gpu_collection_manifest_sha256": "7aac59e0a58387b56df017e512240ee488a2b904f1f119679df9fee28a84e1ad",
+    "headline_inputs_sha256": {
+      "im2gps3k": {
+        "gpu_fresh_records_sha256": "550c46d8f3630916b84cec5d3eeaf51bbb27309afeb252e7ea1a1af038aa2af6",
+        "paired_task4_records_sha256": "8e960f2cdcef5b28dbfb72d807e98d6e1b4f855fb82267b88670dd3948c4fc92",
+        "truth_csv_sha256": "0f243d1e23cbb4ab8f0a83fa045ebae642dac2458fb94a1540db6f5f5588031d"
+      },
+      "yfcc4k_photographer_removed": {
+        "gpu_fresh_records_sha256": "6d1ea926c50afad406fc32eac6c1569c97fbae6d6fea5f706a9930314b65205f",
+        "paired_task4_records_sha256": "8053570dd2b734bd3539f867037a239a35c03b1ee72275bc80dba46842fa2cb0",
+        "truth_csv_sha256": "7de78c5d013d99eefa2a970707942166d08f96b4f9da403b8c3c5cab33228d32"
+      }
+    },
+    "numerical_audit_sha256": "667ebfbf039cf4f0c14eeb86a4ca72768371f38f6db2f2946b334b21ab3c8c16",
+    "published_task4_audit_sha256": "8fd134904aad701ae8f3cb8c0b3d1047f446135a221ab460e2ea217dea0520ef"
+  }
+}
