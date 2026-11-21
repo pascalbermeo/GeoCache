@@ -430,3 +430,33 @@ merge, rename or branch deletion. Publication is identified by the containing
 commit; content/privacy/scope, parent/no-reply metadata and exact remote
 readbacks are checked. Draft helpfulness 4/5: precise ancestry explanation;
 no repository-wide history/privacy assurance.
+
+
+## Round 29 — completed GPU measurements and independent evidence audit
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit),
+[code contributions](code-contributions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit)
+and [revisions](revisions.md#round-29--completed-gpu-measurements-and-independent-evidence-audit).
+
+Created private audit/reproduction code: audit_archive.py, audit_runtime.py,
+audit_numerical.py and gpu_cost_report.py; scientific aggregate JSON/CSV, two
+SVG/PNG figures and a standalone HTML report embed the reviewed outputs. No
+archived benchmark code is imported or executed during the CPU audit. No
+measurement implementation changed in this round. Existing teammate source and
+Pascal-session private corrections remain separately attributed.
+
+Verified archive/source/provenance, complete reference and repeated matched
+membership, saved-answer fixed-policy accuracy, numerical embedding receipts,
+resource boundaries and all 448 conditional cost scenarios. Generic input paths,
+privacy scans and evidence fingerprints support later publication. Source/report
+files remain private and uncommitted; the containing commit publishes only these
+three linked AI records. No new PACE work, dependency change, merge or scientific
+result replacement. Draft helpfulness 4/5: reproducible evidence-based analysis;
+large-asset rehashes and integrated serving are outside the local audit.
+
+Publication tooling note: two expected-head Git-ref updates returned a GitHub
+GraphQL missing-object error; the branch remained at the inspected parent. The
+same reviewed three-record update uses the contents API as a sequential fallback,
+with current file-blob guards, parent/contact checks and exact readbacks. This
+changes no scientific file and does not use a force push or bypass an approval.
