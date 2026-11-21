@@ -29,6 +29,11 @@
 # Submit (private account/email on the command line, never in the repository):
 #   sbatch --account=<ACCOUNT> --mail-user=<EMAIL> task5_gpu_exact.sbatch
 # Two hours is an allocation cap, not a runtime forecast.
+#
+# Standalone mode (index-only smoke test, needs only env/ and data/g3/g3.index):
+#   GEO_TASK5_ROOT=/path/to/geocache bash task5_gpu_exact.sbatch standalone-preflight
+#   sbatch --account=<ACCOUNT> --mail-user=<EMAIL> task5_gpu_exact.sbatch standalone
+# See "BEGIN STANDALONE MODE" below for what it does and does not show.
 if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
     echo "Submit with sbatch; do not source this file."
     return 1
@@ -69,9 +74,10 @@ GEO_T5_REQUIRED=(
     "results/task5/exact-full-$GEO_T5_EXACT_JOB/yfcc4k/fresh-records.jsonl"
     "results/task5/exact-full-$GEO_T5_EXACT_JOB/yfcc4k/batches.jsonl"
 )
+GEO_T5_STANDALONE_REQUIRED=(env/bin/python data/g3/g3.index)
 geocache_gpu_exact_prerequisites() {
     local missing=0 item
-    for item in "${GEO_T5_REQUIRED[@]}"; do
+    for item in "$@"; do
         if [[ ! -e "$GEO_T5_ROOT/$item" ]]; then
             echo "MISSING: $item"
             missing=1
@@ -81,20 +87,80 @@ geocache_gpu_exact_prerequisites() {
         echo "STOP: prerequisites are missing under GEO_TASK5_ROOT=$GEO_T5_ROOT" >&2
         return 1
     fi
-    echo "All ${#GEO_T5_REQUIRED[@]} listed prerequisites exist (existence only; the job checks hashes)."
+    echo "All $# listed prerequisites exist (existence only; the job checks hashes)."
 }
 GEO_T5_MODE=job
 if [[ -z "${SLURM_JOB_ID:-}" ]]; then
-    if [[ "${1:-}" != "preflight" ]]; then
-        echo "Submit with: sbatch --account=<ACCOUNT> --mail-user=<EMAIL> task5_gpu_exact.sbatch"
-        echo "Check prerequisites first with: bash task5_gpu_exact.sbatch preflight"
-        exit 1
-    fi
-    GEO_T5_MODE=preflight
+    case "${1:-}" in
+        preflight) GEO_T5_MODE=preflight ;;
+        standalone-preflight) GEO_T5_MODE=standalone-preflight ;;
+        *)
+            echo "Submit with: sbatch --account=<ACCOUNT> --mail-user=<EMAIL> task5_gpu_exact.sbatch"
+            echo "Check prerequisites first with: bash task5_gpu_exact.sbatch preflight"
+            echo "Index-only smoke test: bash task5_gpu_exact.sbatch standalone-preflight, then"
+            echo "  sbatch --account=<ACCOUNT> --mail-user=<EMAIL> task5_gpu_exact.sbatch standalone"
+            exit 1 ;;
+    esac
+elif [[ "${1:-}" == standalone ]]; then
+    GEO_T5_MODE=standalone
+elif [[ -n "${1:-}" ]]; then
+    echo "STOP: unknown mode '$1'. Submit with no argument (full addendum) or with 'standalone'." >&2
+    exit 1
 fi
 set -euo pipefail
 umask 077
-geocache_gpu_exact_prerequisites
+
+# BEGIN STANDALONE MODE
+# Index-only smoke test (added 2026-11-20) for an account without the Task 4/5 job outputs.
+# It needs only the G3 environment and data/g3/g3.index. It runs the same Python file as the
+# full job, extracted below from this script, with rows of the index as queries. It times GPU
+# search on the real index and checks the results against FAISS reading the same file. It
+# cannot check routes, photographer exclusion, downstream time or embedding, so it is not the
+# addendum result. In these modes nothing after this block runs.
+if [[ "$GEO_T5_MODE" == standalone* ]]; then
+    geocache_gpu_exact_prerequisites "${GEO_T5_STANDALONE_REQUIRED[@]}"
+    # The full job writes this heredoc further down; copy it byte for byte from this file.
+    geocache_standalone_python() {
+        awk '$0 == "GPU_PY" {copy = 0} copy {print} /^cat > .*<<.GPU_PY.$/ {copy = 1}' "$0"
+    }
+    if [[ $(grep -c "^cat > .*<<'GPU_PY'\$" "$0") != 1 ]]; then
+        echo "STOP: expected exactly one embedded Python block in $0" >&2
+        exit 1
+    fi
+    if [[ "$GEO_T5_MODE" == standalone-preflight ]]; then
+        "$GEO_T5_ROOT/env/bin/python" -I -c 'import faiss, numpy, torch; print("Environment imports OK: torch", torch.__version__, "faiss", faiss.__version__)'
+        geocache_standalone_python | "$GEO_T5_ROOT/env/bin/python" -I -c 'import ast, sys; ast.parse(sys.stdin.read()); print("Embedded Python parses")'
+        for GEO_T5_PARENT in "$GEO_T5_ROOT/results/task5" "$GEO_T5_ROOT/results" "$GEO_T5_ROOT"; do
+            [[ -d "$GEO_T5_PARENT" ]] && break
+        done
+        if [[ ! -w "$GEO_T5_PARENT" ]]; then
+            echo "STOP: outputs go under $GEO_T5_ROOT/results/task5, but $GEO_T5_PARENT is not writable" >&2
+            exit 1
+        fi
+        echo "STANDALONE PREFLIGHT PASSED. Submit with: sbatch --account=<ACCOUNT> --mail-user=<EMAIL> task5_gpu_exact.sbatch standalone"
+        exit 0
+    fi
+    GEO_T5_OUT="$GEO_T5_ROOT/results/task5/gpu-standalone-${SLURM_JOB_ID}"
+    mkdir -p "$GEO_T5_ROOT/results/task5"
+    mkdir "$GEO_T5_OUT"
+    trap 'status=$?; echo "GPU STANDALONE STOPPED: exit=$status line=$LINENO; keep all outputs and inspect before retrying"; exit "$status"' ERR
+    cp "$0" "$GEO_T5_OUT/submitted.sbatch"
+    geocache_standalone_python > "$GEO_T5_OUT/task5_gpu_exact.py"
+    date -Is > "$GEO_T5_OUT/started.txt"
+    echo "Outputs: $GEO_T5_OUT"
+    unset PYTHONHOME PYTHONPATH
+    export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+    export CUBLAS_WORKSPACE_CONFIG=:4096:8
+    export TMPDIR="$GEO_T5_OUT/tmp"
+    mkdir "$TMPDIR"
+    "$GEO_T5_ROOT/env/bin/python" -I -B "$GEO_T5_OUT/task5_gpu_exact.py" "$GEO_T5_ROOT" "$GEO_T5_OUT" standalone
+    date -Is > "$GEO_T5_OUT/completed.txt"
+    echo "TASK5 GPU STANDALONE CHECK COMPLETE"
+    exit 0
+fi
+# END STANDALONE MODE
+
+geocache_gpu_exact_prerequisites "${GEO_T5_REQUIRED[@]}"
 GEO_T5_BASE=e491aaf5a466e613f0843c33d5b276bd1029dbb8
 # BEGIN TASK5 SOURCE RESOLUTION
 # Preserve the historical content reference; a verified HEAD can supply identical
@@ -200,6 +266,7 @@ import json
 import os
 from pathlib import Path
 import struct
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -858,12 +925,317 @@ def main(root, out):
     print("TASK5 GPU EXACT ADDENDUM COMPLETE", flush=True)
 
 
+# ----------------------------------------------------------------------------- standalone
+
+# Index-only smoke test (added 2026-11-20) for an account without the Task 4/5 job outputs.
+# It reuses the loader, GpuExactIP and summary helpers above, with rows of the index as
+# queries. Values copy the repository copy of job 7164446's module (task5_exact_full.py) and
+# scripts/pace/checksums.sha256. The two depths are that job's dataset-wide search depths.
+STANDALONE = {
+    "index_sha256": "e93b979c68091d1820b3713cc0d6bc842524def6841de7621dea7464258e8861",
+    "rows": 4122119, "dimension": 2304, "index_bytes": 37989448749, "norm_squared": 3.0,
+    "seed": 20261118, "sample_count": 512, "batch_sizes": (1, 2, 4, 8, 16, 32, 64),
+    "repeats": {1: 3, 2: 3, 4: 3, 8: 3, 16: 3, 32: 4, 64: 8}, "warmups": 2,
+    "reference_batch": 64, "depths": {"im2gps3k": 20, "yfcc4k": 220},
+    "faiss_queries": 128, "atol": 5e-5}
+
+
+def standalone_plan(config):
+    """Job 7164446's rotation/reversal plan, with its two datasets replaced by their search depths."""
+    base = [(name, size) for size in config["batch_sizes"] for name in config["depths"]]
+    plan = []
+    for repeat in range(max(config["repeats"].values())):
+        rotated = base[repeat % len(base):] + base[:repeat % len(base)]
+        if repeat % 2:
+            rotated.reverse()
+        for name, size in rotated:
+            if repeat < config["repeats"][size]:
+                plan.append({"condition_id": len(plan), "cpu_counterpart": name,
+                             "depth": config["depths"][name], "batch_size": size, "repeat": repeat})
+    return plan
+
+
+def read_index_rows(path, positions, rows, dimension):
+    payload = np.memmap(path, dtype="<f4", mode="r", offset=HEADER.size, shape=(rows, dimension))
+    selected = np.array(payload[np.asarray(positions)], dtype=np.float32)
+    del payload
+    return selected
+
+
+def search_all(index, queries, depth, batch):
+    """Works for GpuExactIP and a FAISS index alike."""
+    scores, rows = [], []
+    for first in range(0, len(queries), batch):
+        s, r = index.search(queries[first:first + batch], depth)
+        scores.append(s)
+        rows.append(r)
+    return np.concatenate(scores), np.concatenate(rows)
+
+
+def self_retrieval(positions, scores, rows, atol):
+    """Each query is an index row, so it should be its own best match unless an exact duplicate ties."""
+    counts = {"self_top1": 0, "self_tied_with_top1": 0, "self_within_depth": 0}
+    for i, row in enumerate(positions):
+        hits = np.flatnonzero(rows[i] == row)
+        if hits.size:
+            counts["self_within_depth"] += 1
+            counts["self_top1"] += int(hits[0] == 0)
+            counts["self_tied_with_top1"] += int(abs(float(scores[i, hits[0]]) - float(scores[i, 0])) <= atol)
+    return {"queries": len(positions), "depth": int(rows.shape[1]), **counts}
+
+
+def compare_rows(gpu_scores, gpu_rows, cpu_scores, cpu_rows, positions, atol):
+    mismatches = []
+    for i in range(len(gpu_rows)):
+        if not np.array_equal(gpu_rows[i], cpu_rows[i]):
+            mismatches.append({"sample_position": i, "query_row": int(positions[i]),
+                "same_set": set(gpu_rows[i].tolist()) == set(cpu_rows[i].tolist()),
+                "first_differing_rank": int(np.flatnonzero(gpu_rows[i] != cpu_rows[i])[0]),
+                "faiss_adjacent_near_ties": int(np.sum(np.abs(np.diff(cpu_scores[i])) <= atol))})
+    return {"queries": len(gpu_rows), "depth": int(gpu_rows.shape[1]),
+            "ordered_mismatch_queries": len(mismatches),
+            "set_mismatch_queries": sum(not m["same_set"] for m in mismatches),
+            "top1_mismatch_queries": int(np.sum(gpu_rows[:, 0] != cpu_rows[:, 0])),
+            "score_max_abs_difference": float(np.max(np.abs(gpu_scores - cpu_scores))),
+            "equivalent": not mismatches, "mismatches": mismatches}
+
+
+def standalone_gpu_phase(index_path, out, device, config, positions, queries):
+    started = time.perf_counter()
+    cuda = device.type == "cuda"
+    if cuda:
+        torch.cuda.reset_peak_memory_stats()
+    before = time.perf_counter()
+    chunks, valid_rows = load_to_device(index_path, config["rows"], config["dimension"], device)
+    load_s = time.perf_counter() - before
+    finite, worst = validate_device_index(chunks, valid_rows, config["norm_squared"])
+    if not finite:
+        raise RuntimeError("Non-finite values in the device index")
+    index = GpuExactIP(chunks, valid_rows, config["dimension"])
+    write_json(out / "index-load.json", {"device_load_wall_s": load_s, "dtype": "float32",
+        "chunk_rows": GPU_CHUNK_ROWS, "chunks": len(chunks), "valid_rows": valid_rows,
+        "padded_rows": len(chunks) * GPU_CHUNK_ROWS - sum(valid_rows), "tie_margin": TIE_MARGIN,
+        "norm_squared_expected": config["norm_squared"], "norm_squared_max_abs_deviation": worst,
+        "gpu_memory_after_load": gpu_memory() if cuda else None,
+        "load_cache_state": "Full index hash scan precedes the device load; not a cold-storage load"})
+    # Batch-64 reference pass first, as job 7164446 did; it also warms up cuBLAS.
+    references = {}
+    for name, depth in config["depths"].items():
+        before = time.perf_counter()
+        scores, rows = search_all(index, queries, depth, config["reference_batch"])
+        references[name] = {"scores": scores, "rows": rows, "wall_s": time.perf_counter() - before}
+    with (out / "gpu-reference.npz").open("xb") as stream:
+        np.savez(stream, index_rows=np.asarray(positions), **{name + "_" + key: references[name][key]
+                 for name in references for key in ("scores", "rows")})
+    retrieval = {name: self_retrieval(positions, ref["scores"], ref["rows"], config["atol"])
+                 for name, ref in references.items()}
+    write_json(out / "self-retrieval.json", retrieval)
+    differing = {name: 0 for name in config["depths"]}
+    for condition in standalone_plan(config):
+        name, depth, size = condition["cpu_counterpart"], condition["depth"], condition["batch_size"]
+        for warm in range(config["warmups"]):
+            index.search(queries[warm * size:(warm + 1) * size], depth)
+        total = 0.0
+        for first in range(0, len(queries), size):
+            batch = queries[first:first + size]
+            before = time.perf_counter()
+            _, rows = index.search(batch, depth)
+            search_s = time.perf_counter() - before
+            changed = int(np.sum(np.any(rows != references[name]["rows"][first:first + len(batch)], axis=1)))
+            differing[name] += changed
+            total += search_s
+            append_json(out / ("batches-" + name + ".jsonl"), {**condition, "sample_offset": first,
+                "count": int(len(batch)), "search_s": search_s, "rows_differ_from_batch64_reference": changed})
+        print("SEARCH CONDITION", condition["condition_id"], "depth", depth, "batch", size,
+              "%.6f s/query" % (total / len(queries)), flush=True)
+    timing = {name: grouped(out / ("batches-" + name + ".jsonl"), "sample_offset", ("search_s",))
+              for name in config["depths"]}
+    write_json(out / "timing-summary.json", {"depths": config["depths"], "gpu_search": timing,
+        "units": "seconds per query: summed search time divided by measured queries",
+        "scope": "GpuExactIP.search only: query upload, matrix products, top-k merge, tie order and "
+                 "result download; no exclusion, metadata, signals or routing"})
+    with (out / "search-timing.csv").open("x", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["cpu_counterpart", "depth", "batch_size", "scope", "queries", "gpu_search_s_per_query"])
+        for name, depth in config["depths"].items():
+            for size, scopes in timing[name].items():
+                for scope, _ in SCOPES:
+                    cell = scopes[scope]
+                    writer.writerow([name, depth, size, scope] + ([cell["queries"], cell["search_s"]] if cell else ["", ""]))
+    peak = gpu_memory() if cuda else None
+    del index, chunks
+    gc.collect()
+    if cuda:
+        torch.cuda.empty_cache()
+    return {"wall_s": time.perf_counter() - started, "device_load_wall_s": load_s,
+            "norm_squared_max_abs_deviation": worst, "gpu_memory_peak": peak,
+            "self_retrieval": retrieval, "rows_differ_from_batch64_reference": differing,
+            "timing": timing}, references
+
+
+# FAISS runs in a child process that never imports torch, as in job 7164446: torch and the
+# FAISS wheel each bundle an OpenMP runtime, and the two must not share a process.
+FAISS_CHILD = '''"""FAISS IndexFlatIP reference for the standalone check (no torch in this process)."""
+import json
+import sys
+import time
+
+import faiss
+import numpy as np
+
+index_path, request_path, output_path = sys.argv[1:4]
+with open(request_path) as stream:
+    request = json.load(stream)
+faiss.omp_set_num_threads(request["threads"])
+before = time.perf_counter()
+index = faiss.read_index(index_path)
+read_s = time.perf_counter() - before
+if (not isinstance(index, faiss.IndexFlatIP) or index.ntotal != request["rows"]
+        or index.d != request["dimension"] or index.metric_type != faiss.METRIC_INNER_PRODUCT):
+    raise SystemExit("FAISS did not read the expected IndexFlatIP")
+queries = np.ascontiguousarray(np.load(request["queries"], allow_pickle=False), dtype=np.float32)
+arrays, timing = {}, {}
+for name, depth in request["depths"].items():
+    scores, rows = [], []
+    before = time.perf_counter()
+    for first in range(0, len(queries), request["batch"]):
+        s, r = index.search(queries[first:first + request["batch"]], depth)
+        scores.append(s)
+        rows.append(r)
+    timing[name] = time.perf_counter() - before
+    arrays[name + "_scores"], arrays[name + "_rows"] = np.concatenate(scores), np.concatenate(rows)
+with open(output_path, "xb") as stream:
+    np.savez(stream, **arrays)
+print(json.dumps({"faiss_version": faiss.__version__, "faiss_threads": faiss.omp_get_max_threads(),
+                  "read_index_wall_s": read_s, "search_wall_s": timing}))
+'''
+
+
+def standalone_faiss_phase(index_path, out, config, positions, queries, references, threads):
+    started = time.perf_counter()
+    folder = out / "faiss"
+    folder.mkdir()
+    count = config["faiss_queries"]
+    with (folder / "queries.npy").open("xb") as stream:
+        np.save(stream, queries[:count])
+    with (folder / "faiss_reference.py").open("x") as stream:
+        stream.write(FAISS_CHILD)
+    write_json(folder / "request.json", {"queries": str(folder / "queries.npy"), "threads": threads,
+        "rows": config["rows"], "dimension": config["dimension"], "depths": config["depths"],
+        "batch": config["reference_batch"]})
+    completed = subprocess.run([sys.executable, "-I", "-B", str(folder / "faiss_reference.py"), str(index_path),
+                                str(folder / "request.json"), str(folder / "reference.npz")],
+                               stdout=subprocess.PIPE, text=True, check=True)
+    receipt = json.loads(completed.stdout.strip().splitlines()[-1])
+    with np.load(folder / "reference.npz", allow_pickle=False) as arrays:
+        cpu = {key: arrays[key] for key in arrays.files}
+    results = {}
+    for name in config["depths"]:
+        reference = references[name]
+        results[name] = {**compare_rows(reference["scores"][:count], reference["rows"][:count],
+                                        cpu[name + "_scores"], cpu[name + "_rows"], positions[:count],
+                                        config["atol"]),
+                         "faiss_search_wall_s": receipt["search_wall_s"][name]}
+    write_json(out / "faiss-comparison.json", {**receipt, "results": results,
+        "note": "Batch 64 on both sides. Ordered IDs are strict; near-tie reorderings are reported, not waived. "
+                "FAISS wall time uses this job's CPU allocation and is not comparable with job 7164446."})
+    return {"wall_s": time.perf_counter() - started, "faiss_version": receipt["faiss_version"],
+            "faiss_threads": receipt["faiss_threads"], "read_index_wall_s": receipt["read_index_wall_s"],
+            "results": {name: {k: v for k, v in result.items() if k != "mismatches"}
+                        for name, result in results.items()}}
+
+
+def standalone_check(index_path, out, device, config, threads):
+    header = read_header(index_path, config["rows"], config["dimension"], config["index_bytes"])
+    before = time.perf_counter()
+    actual = sha256_file(index_path)
+    index = {"header": header, "sha256": actual, "hash_wall_s": time.perf_counter() - before,
+             "matches_task5_index": actual == config["index_sha256"]}
+    print("INDEX SHA256", "matches the Task 5 index" if index["matches_task5_index"]
+          else "DIFFERS from the Task 5 index; results describe this file only", flush=True)
+    positions = np.random.default_rng(config["seed"]).choice(config["rows"], config["sample_count"], replace=False)
+    queries = read_index_rows(index_path, positions, config["rows"], config["dimension"])
+    write_json(out / "study-manifest.json", {**config, "condition_plan": standalone_plan(config),
+        "queries": "Rows of the index itself, chosen by numpy default_rng(seed).choice(rows, sample_count, "
+                   "replace=False); listed in gpu-reference.npz as index_rows",
+        "search": "torch.mm FP32 (TF32 disabled) over equal-shape device chunks; per-chunk top-(k+64) merged; "
+                  "exact ties keep the smallest rows and list them by descending row, as FAISS 1.13 IndexFlatIP",
+        "design_source": "Job 7164446's batch sizes, repeats, warmups, rotation and depths; no Task 4/5 inputs"})
+    phases = {}
+    try:
+        result, references = standalone_gpu_phase(index_path, out, device, config, positions, queries)
+        phases["gpu_search"] = {"status": "passed", **result}
+        print("PHASE PASSED gpu_search", flush=True)
+    except Exception as error:
+        phases["gpu_search"] = {"status": "failed", "error_class": type(error).__name__, "message": str(error)}
+        print("PHASE FAILED gpu_search", type(error).__name__, error, flush=True)
+    if phases["gpu_search"]["status"] != "passed":
+        phases["faiss_comparison"] = {"status": "skipped", "reason": "GPU search phase failed"}
+    else:
+        try:
+            result = standalone_faiss_phase(index_path, out, config, positions, queries, references, threads)
+            phases["faiss_comparison"] = {"status": "passed", **result}
+            print("PHASE PASSED faiss_comparison", flush=True)
+        except Exception as error:
+            phases["faiss_comparison"] = {"status": "failed", "error_class": type(error).__name__,
+                                          "message": str(error)}
+            print("PHASE FAILED faiss_comparison", type(error).__name__, error, flush=True)
+    return index, phases
+
+
+def standalone_main(root, out):
+    """Same environment checks and numerics as main(), with no Task 4/5 inputs."""
+    started = time.perf_counter()
+    if sys.version_info[:2] != (3, 9) or Path(sys.prefix).resolve() != (root / "env").resolve():
+        raise RuntimeError("Use the verified G3 Python 3.9 environment")
+    packages = {name: version(name) for name in PACKAGES}
+    if packages != PACKAGES:
+        raise RuntimeError("Packages differ from the verified Task 5 environment: " + json.dumps(packages))
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1 or "A40" not in torch.cuda.get_device_name(0):
+        raise RuntimeError("Expected exactly one visible A40")
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
+    torch.set_num_threads(1)
+    device = torch.device("cuda")
+    torch.zeros(1, device=device).add_(1)
+    sync(device)
+    threads = int(os.environ.get("SLURM_CPUS_PER_TASK", "0")) or len(os.sched_getaffinity(0))
+    cpu_model = next((line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
+                      if line.startswith("model name")), "unknown")
+    runtime = {"mode": "standalone", "python": sys.version.split()[0], "packages": packages,
+        "torch_cuda_build": torch.version.cuda, "gpu": torch.cuda.get_device_name(0),
+        "gpu_total_bytes": torch.cuda.get_device_properties(0).total_memory,
+        "gpu_identity_scope": "CUDA-visible device ordinal 0; no host GPU ordinal or UUID claim",
+        "cpu_model": cpu_model, "available_cpu_count": len(os.sched_getaffinity(0)),
+        "allocated_cpu_cores": int(os.environ.get("SLURM_CPUS_PER_TASK", "0")),
+        "allocated_host_memory_mib": int(os.environ.get("SLURM_MEM_PER_NODE", "0")),
+        "matmul_tf32": False, "float32_matmul_precision": "highest", "faiss_threads": threads,
+        "measurement_source_sha256": sha256_file(__file__)}
+    write_json(out / "runtime.json", runtime)
+    index, phases = standalone_check(root / "data/g3/g3.index", out, device, STANDALONE, threads)
+    write_json(out / "summary.json", {"mode": "standalone",
+        "label": "Index-only smoke test; not the Task 5 GPU exact addendum result",
+        "index": index, "phases": phases, "runtime": runtime,
+        "main_wall_s": time.perf_counter() - started, "utc": datetime.now(timezone.utc).isoformat(),
+        "limits": [
+            "Not the addendum result and not a replacement for it; frozen Task 2-5 results are unchanged",
+            "Queries are 512 rows of the index itself, not Im2GPS3k or YFCC4k photos, so each query's own row is in the index",
+            "Assumes search time depends on index size, depth and batch size rather than query content; not tested here",
+            "No photographer exclusion, metadata lookup, signals or routing: downstream time and route equivalence need the full job",
+            "FAISS comparison covers the first 128 sample queries per depth at batch 64",
+            "No embedding phase and no VLM",
+            "Allocated GPU time is not active GPU time; no PACE price or dollar saving is asserted"]})
+    if any(phase["status"] != "passed" for phase in phases.values()):
+        raise SystemExit("One or more standalone phases failed or were skipped; see summary.json")
+    print("TASK5 GPU STANDALONE CHECK COMPLETE", flush=True)
+
+
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        raise SystemExit("usage: task5_gpu_exact.py ROOT OUT")
+    if len(sys.argv) not in (3, 4) or sys.argv[3:] not in ([], ["standalone"]):
+        raise SystemExit("usage: task5_gpu_exact.py ROOT OUT [standalone]")
     root, out = (Path(value).resolve() for value in sys.argv[1:3])
     try:
-        main(root, out)
+        (standalone_main if sys.argv[3:] else main)(root, out)
     except Exception as error:
         if out.is_dir() and not (out / "failure.json").exists():
             write_json(out / "failure.json", {"status": "failed", "type": type(error).__name__,
