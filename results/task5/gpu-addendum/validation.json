@@ -1,0 +1,14 @@
+{
+  "scope": "Local CPU reproduction and analytical checks; no new GPU or VLM execution",
+  "raw_reproduction": "passed",
+  "cost_ledger_and_hstar_sign_checks": 448,
+  "python_39_grammar": "passed",
+  "wrong_evidence_numerical_audit_rejected_before_output": true,
+  "figures_visually_reviewed": "both readable; no clipping or identifier exposure",
+  "cost_report_code_sha256": "5f3dda2c4fca845614b050c69ee34df72db4338e459e7aa46a68b7582cd6529c",
+  "numerical_audit_sha256": "667ebfbf039cf4f0c14eeb86a4ca72768371f38f6db2f2946b334b21ab3c8c16",
+  "limitations": [
+    "VLM event stamps and elapsed group walls use separate clock reads; initial overly strict equality check was corrected after reading the source. Timed group walls remain the cost basis.",
+    "Numerical audit contains additional code fingerprint metadata; binding checks compare all four required input-evidence hashes, not whole-dictionary equality."
+  ]
+}
