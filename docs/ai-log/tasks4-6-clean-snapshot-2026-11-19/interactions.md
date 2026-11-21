@@ -1200,3 +1200,103 @@ GraphQL missing-object error; the branch remained at the inspected parent. The
 same reviewed three-record update uses the contents API as a sequential fallback,
 with current file-blob guards, parent/contact checks and exact readbacks. This
 changes no scientific file and does not use a force push or bypass an approval.
+
+
+
+## Round 30 — publish the audited GPU addendum for review
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-30--publish-the-audited-gpu-addendum-for-review),
+[code contributions](code-contributions.md#round-30--publish-the-audited-gpu-addendum-for-review) and
+[revisions](revisions.md#round-30--publish-the-audited-gpu-addendum-for-review).
+
+**User prompt (exact):**
+
+> Perfect, then publish the results and all complementary material that makes us follow consistently how the results for that other subtasks and tasks were published. By publishing I mean of course to make the changes using the branch we have put in place, this way I can verify the results and changes myself before merge the branch to main (which I will also do myself). Provide a brief confirmation when this is done (one sentence confirmation suffices).
+
+**Supplied context (summary):** project instructions require current-source review,
+three linked AI records, accurate attribution, evidence discipline, and applicable
+course deliverables. The existing privacy constraints and user-controlled merge
+remain in force; the prior round's scientific publication was explicitly pending.
+
+**Initial visible reply (exact):**
+
+> I’ll publish the audited results, supporting code, replication instructions and AI records on `docs/ai-log-clarifications-2026-11-19`, following the existing format and excluding private information. Main will stay unchanged.
+
+**Assistance and checks (summary):** refreshed the existing branch at
+`5384f7331eff26f0551a28a56a9768c4d30b88c4`; inspected its instructions, README,
+Task 4–6 findings/results, source-reproduction notes and team/AI records. Confirmed
+main and the separate GPU proposal branch as read-only reference points. Reused
+the completed scoped audits and measurements; no PACE job, inference, index build,
+query-embedding generation, dependency change or recalibration was requested.
+
+Prepared the GPU findings addendum, separate aggregate result directory, accuracy
+and timing/cost tables, two SVG plots, four generic audit/report scripts, source
+provenance and reproduction material. Added navigation and scoped earlier negative
+cost statements to their original CPU configuration, preserving historical results.
+The original frozen Task 4 accuracy remains separate from fresh CPU/GPU replay.
+The new report retains matched-conditional VLM costs, startup/amortization,
+allocation-versus-active-time, sampling and integrated-service limitations.
+
+Re-ran the copied archive, runtime, numerical and cost auditors locally. Integrity,
+runtime, numerical JSON and accuracy/timing/matched/cost CSV plus both SVG outputs
+reproduced byte-for-byte. Four scripts parse as Python 3.9. Evidence/code hash
+bindings survive publication renaming. Normal Python execution is required because
+some audit checks use assertions; documentation prohibits optimized mode. CPU
+reanalysis does not replay GPU measurement or rehash absent large assets.
+
+Independent review covers the new code, aggregate results, findings, instructions
+and changed text for scientific consistency and private-detail omissions. Original
+raw archives, terminal logs, per-query records, private delivery package and local
+operational identifiers remain outside the publication. The legacy Task 5 guide
+is unchanged; its historical operational examples are outside this publication's
+privacy-review scope. No history cleanup is performed.
+
+Published the scientific package through `6c198eaf1c5b3fc082fbe76e8a0ce27b91df209a`
+on `docs/ai-log-clarifications-2026-11-19`: exactly 28 scientific/code/navigation
+files, with exact GitHub content and blob-hash readbacks and no removed files.
+Used sequential contents updates on the existing branch, checking the current
+head before each write and the single expected parent and no-reply contact
+metadata after each commit. The three linked AI records accompany that package;
+their containing commits identify this record publication. Final handoff verifies
+all 31 intended files, prior-log prefix preservation, unchanged main/reference
+branch heads and no extra changes. No merge, force push or history rewrite.
+
+Publication source checks passed: eight NumPy-shim search/loader fixtures,
+15 matched-membership fixtures and two private-source AST parity checks. Parent
+verification independently ran the 23 ordinary checks (two parity skips), then
+both parity checks with retained private source. All 31 measurement definitions,
+seven eligibility functions and fixed scientific constants retain the recorded
+logic after explicit operational path/reference-label substitutions. The public
+modules have distinct fingerprints and are not claimed to be the executed bytes
+or a newly GPU-tested bootstrap package. The standalone source guide explains
+the preserved private runner, required staged context and duplicate guard.
+
+Corrected a draft reproduction command: numerical `--out` takes a JSON filename,
+not a directory; cost reproduction now reads that same filename. This affects
+instructions only. New/added text, source fingerprints, Python 3.9 grammar and
+relative links passed review. Transient bytecode and the unchanged legacy Task 5
+operational guide are excluded from the outgoing set.
+
+Draft helpfulness 4/5: publishes auditable results with consistent navigation,
+source provenance and privacy boundaries; the extracted public source has no new
+hardware execution, and integrated serving costs remain modeled. Pascal's own
+strategy, critique and final learning rating remain open.
+
+**Additional visible progress replies (exact):**
+
+> I’m preparing the publication package: findings, tables, plots, audit code and replication instructions. It will keep the new GPU results distinct from the original Task #4 accuracy and CPU measurements.
+
+> The published audit scripts reproduce the integrity, runtime, timing and cost results. I’m finishing the source and documentation checks, including a scan for private information, before updating the branch.
+
+> The regenerated tables and plots match the audited versions exactly. I’m checking the replication material and updating your three linked AI records; the raw archives and operational logs will remain outside GitHub.
+
+> The publication checks have found no private details in the new files or added text. No further PACE run is needed; the remaining steps are publishing to the existing branch and verifying the uploaded files.
+
+> The final review passed, including all 25 source and eligibility checks. I’m publishing the package to the existing review branch now, then checking that the uploaded files match the reviewed copies.
+
+> Each completed upload has passed the branch and commit checks. I’m finishing the remaining files and the final verification.
+
+**Final response scope:** a one-sentence confirmation linking the review branch,
+identifying the published results/supporting material/AI records and confirming
+that private details were omitted and main was not changed by this work.
