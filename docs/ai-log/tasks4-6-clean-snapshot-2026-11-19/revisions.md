@@ -420,3 +420,22 @@ checks support handoff. No source, scientific evidence, environment, job, main
 or GPU-branch edit; no history rewrite, merge, force push or teammate contact.
 The containing commit identifies publication. Draft helpfulness 4/5: preserves
 chronology and validation limits; the full GPU job is not yet audited.
+
+
+## Round 27 — privacy omissions and the documentation branch name
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-27--privacy-omissions-and-the-documentation-branch-name),
+[code contributions](code-contributions.md#round-27--privacy-omissions-and-the-documentation-branch-name)
+and [revisions](revisions.md#round-27--privacy-omissions-and-the-documentation-branch-name).
+
+Appended the exact clarification request, prepared reply and evidence for branch
+name reuse. Explained omission placeholders without adding actual private values.
+Preserved all previous content and scientific results. The name's November 19
+suffix is distinguished from the documented November 20 recreation and new GPU
+undertaking. No branch is renamed, created, deleted or merged. No job or experiment
+changes. Only these three linked records are updated under the standing logging
+instruction; publication is identified by the containing commit. Prior-prefix,
+complete-file privacy, links, parent/contact metadata, diff scope and remote
+readback checks support the handoff. Draft helpfulness 4/5: resolves terminology
+and chronology; earlier wording lacked clarity. Human critique/rating remain open.

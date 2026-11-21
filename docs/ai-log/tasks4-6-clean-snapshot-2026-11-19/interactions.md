@@ -971,3 +971,60 @@ verify the pending GPU outcome or make a repository-wide privacy guarantee.
 - Strategy:
 - Critique:
 - Final learning rating, 1–5:
+
+
+## Round 27 — privacy omissions and the documentation branch name
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-27--privacy-omissions-and-the-documentation-branch-name),
+[code contributions](code-contributions.md#round-27--privacy-omissions-and-the-documentation-branch-name)
+and [revisions](revisions.md#round-27--privacy-omissions-and-the-documentation-branch-name).
+
+User prompt, exact:
+
+```text
+Two clarification questions:
+
+- What do you mean by: "[...] redacting private information"? You are supposed to leave out private information with respect to PACE, etc. out of the results.
+- Why is the branch called: "docs/ai-log-clarifications-2026-11-19"? I deleted all old branches and just started working on this undertaking (subtack of Task #5) today (2026-11-20).
+```
+
+Visible progress reply, exact:
+
+> By “redacting,” I meant leaving private details out of the published records. I’ll check the branch history to explain its date accurately.
+
+Final reply, prepared for delivery:
+
+1. **“Redacting” means leaving private details out before publication.** Actual emails, PACE account details, private paths and job IDs were omitted; sometimes a label such as `[PRIVATE_EMAIL]` marks the omission. The same rule applies to results. The last update contained only the three AI records.
+
+2. **The November 19 date is a reused documentation-branch name.** Its records show that the branch was recreated on November 20, retaining that older name. I used it because it was the branch you specified. The GPU addendum’s source branch is `task5-gpu-exact-addendum-2026-11-20`.
+
+I should have made that distinction clearer.
+
+Reads/checks: refreshed the named documentation branch at
+`391c99bead89c5a9c7be9ab3c78e896f5c2950a0`, its six latest commits and three
+linked records. Reused the unchanged repository/log instructions read in Round 26.
+The prior documentation branch was merged on November 19; the Round 17 record
+states that it was recreated from main. Its new first commit
+`ce02618d9f723f80a1853f4b0fdcda0eb7ac5788` is dated November 20, following
+main `6b8e7b7a826632dd0aab9f792c9ddd72616e95f2`. Git branch names are labels;
+the old date is not evidence that the GPU undertaking started earlier. The creation
+explanation relies on the saved recreation record and commit chronology, not on
+an independently fetched branch-creation audit event. No branch rename is requested
+or performed.
+
+An independent read-only check of the preceding three-file addition confirms that
+actual private contacts/account/host/path/run details are omitted, with explicit
+labels where appropriate. It changed no scientific result file. This statement
+is scoped to that publication, not a repository-wide privacy guarantee. Future
+results remain subject to the same omission requirement and review. The submitted
+full-job results are still pending in the evidence supplied to this conversation.
+
+Only this clarification is appended to the same three records, under the standing
+record-maintenance instruction and prior authorization for the named branch.
+Checks cover prior-prefix preservation, complete outgoing privacy/links, three-file
+diff, parent/contact metadata and exact remote readbacks. No scientific code,
+results, PACE operation, rename, merge or force push. The containing commit records
+publication. Draft helpfulness 4/5: explains the actual omission process and the
+misleading retained branch label; the earlier wording should have been clearer.
+Human strategy, critique and final rating remain for Pascal.

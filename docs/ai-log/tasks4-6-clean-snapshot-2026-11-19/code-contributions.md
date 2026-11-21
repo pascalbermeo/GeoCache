@@ -395,3 +395,21 @@ branch; no merge, force push, PACE operation or new benchmark occurs.
 
 Draft helpfulness 4/5: records what was actually built and submitted without
 claiming audited GPU results; new outcome verification remains pending.
+
+
+## Round 27 — privacy omissions and the documentation branch name
+
+Date: 2026-11-20 (America/New_York). Tool: ChatGPT Work/Codex, GPT-6 family;
+exact deployed variant unavailable. Linked [interactions](interactions.md#round-27--privacy-omissions-and-the-documentation-branch-name),
+[code contributions](code-contributions.md#round-27--privacy-omissions-and-the-documentation-branch-name)
+and [revisions](revisions.md#round-27--privacy-omissions-and-the-documentation-branch-name).
+
+No implementation contribution. Clarified that redaction removes actual private
+values before publication and that the documentation branch retained an older
+name when recreated. Read Git history and the existing records; a read-only
+privacy check verified the prior three-file addition. No new scientific test,
+CUDA execution or result. Only the three linked records are appended on the
+previously authorized documentation branch. The containing commit identifies
+publication; parent/no-reply metadata, exact file scope and remote readbacks are
+checked. Draft helpfulness 4/5: concrete scope and naming explanation; no broader
+repository privacy guarantee or GPU outcome verification.
