@@ -1,0 +1,180 @@
+{
+  "audit_status": "passed_scoped_runtime_provenance_and_memory_checks",
+  "measurement_complete": true,
+  "scheduler": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_s": 1761,
+    "allocated_cpu_cores": 4,
+    "allocated_gpu_count": 1,
+    "allocated_host_memory_gib": 64,
+    "allocated_gpu_hours": 0.4891666666666667,
+    "allocated_cpu_core_hours": 1.9566666666666668,
+    "scheduler_reported_total_cpu_s": 2348.361,
+    "batch_max_rss_bytes_assuming_kib_suffix": 6539145216
+  },
+  "runtime": {
+    "python": "3.9.23",
+    "packages": {
+      "numpy": "1.26.4",
+      "faiss-cpu": "1.13.0",
+      "torch": "2.1.1+cu121",
+      "transformers": "4.42.0",
+      "pandas": "2.3.3",
+      "Pillow": "11.3.0"
+    },
+    "torch_cuda_build": "12.1",
+    "gpu": "NVIDIA A40",
+    "gpu_total_bytes": 47752937472,
+    "cpu_model": "AMD EPYC 7452 32-Core Processor",
+    "available_cpu_count": 4,
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "float32_matmul_precision": "highest",
+    "main_torch_threads": 1,
+    "embedding_loader_workers": 3
+  },
+  "provenance": {
+    "delivered_package_files_checked": 14,
+    "archived_package_files_matching_delivery": 13,
+    "not_archived_but_available_and_hash_verified_in_delivery": [
+      "local-validation.json"
+    ],
+    "source_git_objects_checked": 10,
+    "runtime_source_files_checked": 8,
+    "executed_program_matches_submitted_embedded_program": true,
+    "delivery_runner_bytes": 144911,
+    "delivery_runner_sha256": "a3c135594672d634ea2f69564c2eea9ac79d3f61203c6d32f7065582661e0446",
+    "executed_wrapper_sha256": "723c644179ca8895c81ecf243e4feada85f744004716e1bcb2041fe037786a23",
+    "executed_program_sha256": "ad81fd923b79328a307e530decbc87f0e8ec1e310776533dc4cf78742f3572a0",
+    "unchanged_exact_helper_sha256": "7037345db07b036466ca4e70246f489406d39fe6afe4eb50dfebfe91a76b7ee4",
+    "package_manifest_sha256": "bc83f65024524da16eb70a4071a61686cc0307b0a603fd2605029b1c96fa09e0"
+  },
+  "gpu_correctness_checks": {
+    "synthetic_cases": 18,
+    "synthetic_all_passed": true,
+    "synthetic_faiss_tie_order_differences": 3,
+    "synthetic_faiss_score_differences": 0,
+    "real_query_sanity": {
+      "queries": 64,
+      "top1_row_agreement": 64,
+      "top1_score_max_abs_difference": 4.291534423828125e-06
+    }
+  },
+  "embedding_numerical_receipts": {
+    "conditions": 54,
+    "warmup_checks": 54,
+    "measured_batch_checks": 6208,
+    "measured_image_evaluations": 27648,
+    "all_shape_matches_finite_consistent": true,
+    "actual_dtype_required_by_runtime_predicate": "float32",
+    "comparison": "numpy.allclose(actual, expected, atol=5e-5, rtol=1e-4), with expected as reference",
+    "atol": 5e-05,
+    "rtol": 0.0001,
+    "measured_max_abs_difference": 1.8924474716186523e-06,
+    "warmup_max_abs_difference": 1.6549602150917053e-06,
+    "executed_comparison_predicate_ast_verified": true,
+    "per_dataset": {
+      "im2gps3k": {
+        "measured_batches": 3104,
+        "warmup_checks": 27,
+        "measured_max_abs_difference": 1.8924474716186523e-06,
+        "warmup_max_abs_difference": 1.0244548320770264e-06
+      },
+      "yfcc4k": {
+        "measured_batches": 3104,
+        "warmup_checks": 27,
+        "measured_max_abs_difference": 1.6549602150917053e-06,
+        "warmup_max_abs_difference": 1.6549602150917053e-06
+      }
+    },
+    "scope": "Independent audit of complete per-batch numerical receipts and exact executed predicate. New output vectors are not archived; the vector comparisons ran in the GPU job and were not independently recomputed here."
+  },
+  "wall_boundaries_s": {
+    "allocation": 1761,
+    "main": 1634.4699514440726,
+    "search_phase": 624.8258523449767,
+    "embedding_phase": 981.6722784559242,
+    "index_hash": 30.093073247000575,
+    "index_load": 7.049770626006648,
+    "metadata_hash": 0.7447658930905163,
+    "metadata_load": 22.23483290616423,
+    "embedding_model_load": 22.03765031415969,
+    "clip_cache_hash": 1.7721627168357372
+  },
+  "memory": {
+    "successful_samples": 1541,
+    "failed_samples": 0,
+    "declared_interval_s": 1.0,
+    "actual_gap_median_s": 1.0016082915244624,
+    "actual_gap_mean_s": 1.0431994554895134,
+    "actual_gap_max_s": 4.046382936183363,
+    "gaps_above_2s": 3,
+    "per_phase": {
+      "search": {
+        "samples": 615,
+        "first_sample_s": 0.11241437611170113,
+        "last_sample_s": 624.0839381469414,
+        "sampled_max_bytes": {
+          "device_used_bytes": 39856570368,
+          "torch_allocated_bytes": 38829022720,
+          "torch_reserved_bytes": 39489372160,
+          "parent_process_rss_bytes": 3325603840
+        },
+        "sampled_lifetime_main_process_peak_rss_bytes": 3389624320,
+        "end_of_phase_cuda_counters": {
+          "torch_allocated_bytes": 38688260096,
+          "torch_reserved_bytes": 39489372160,
+          "torch_peak_allocated_bytes": 39216873472,
+          "torch_peak_reserved_bytes": 39489372160,
+          "device_free_bytes": 7896367104,
+          "device_total_bytes": 47752937472
+        }
+      },
+      "embedding": {
+        "samples": 926,
+        "first_sample_s": 625.2589653020259,
+        "last_sample_s": 1606.6395758299623,
+        "sampled_max_bytes": {
+          "device_used_bytes": 3884122112,
+          "torch_allocated_bytes": 2649232384,
+          "torch_reserved_bytes": 3477078016,
+          "parent_process_rss_bytes": 4760297472
+        },
+        "sampled_lifetime_main_process_peak_rss_bytes": 5046681600,
+        "torch_peak_allocated_bytes_max_over_conditions": 2919302144,
+        "torch_peak_reserved_bytes_max_over_conditions": 3477078016
+      }
+    }
+  },
+  "index": {
+    "chunks": 8,
+    "chunk_rows": 524288,
+    "padded_rows": 72185,
+    "payload_bytes": 37989448704,
+    "workspace_headroom_bytes": 4294967296,
+    "norm_squared_max_abs_deviation": 9.5367431640625e-07,
+    "load_cache_state": "Full index hash scan precedes the device load; not a cold-storage load"
+  },
+  "large_asset_receipts": {
+    "index_and_metadata_recorded_hashes_match_pinned_receipt": true,
+    "clip_cache_files_checked_on_compute_node": 8,
+    "clip_cache_bytes_hashed_on_compute_node": 1714256474,
+    "clip_cache_all_recorded_hashes_match": true
+  },
+  "limitations": [
+    "No new benchmark, PACE access or GPU code execution was performed by this audit.",
+    "Large corpus/model/image payloads are excluded from the archive; their content hashes were checked by executed code, not independently recomputed from those absent bytes here.",
+    "Eighteen synthetic CUDA cases are distinct from 54 measured conditions in each phase.",
+    "Synthetic tie-order differences from FAISS are diagnostic; deterministic independent oracle passed.",
+    "The 64-query sanity check is not full-study numerical or routing equivalence.",
+    "Embedding receipt flags and the exact executed FP32/allclose predicate were verified; newly computed output vectors are absent, so their comparisons were not independently replayed.",
+    "Memory peaks from periodic samples are lower bounds; sampling starts after initial GPU self-tests.",
+    "Parent RSS excludes worker RSS; Slurm batch MaxRSS has a different scheduler scope.",
+    "The memory sampler waited one second after each sample, so intervals were not exactly one second.",
+    "Index device load follows a full hash scan and is not a cold-storage measurement.",
+    "Search and embedding ran separately; combined index/model/VLM residency is unmeasured.",
+    "Allocated GPU time is not active GPU compute time. Reported TotalCPU is separate scheduler accounting.",
+    "The archive omits local-validation.json, but its intact delivered copy matches the manifest; no PACE rerun is needed."
+  ]
+}

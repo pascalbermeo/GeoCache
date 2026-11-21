@@ -4,6 +4,12 @@ These tables use audited evidence from seven completed full-study jobs. The
 plots describe measurements; the cost tables are explicitly modeled stage costs.
 No new model execution, calibration or accuracy evaluation is performed here.
 
+The [2026-11-20 GPU addendum](../gpu-addendum/README.md) separately measures
+full-index GPU exact retrieval and parallel image preparation, reconciles
+numerical/fixed-policy differences, and adds matched cost scenarios. The
+tables and exact-search cost conclusions below describe the original CPU
+configuration and remain unchanged; they are not conclusions about GPU search.
+
 ## Reproduce
 
 Use Python with NumPy and matplotlib, the five scientific audit JSONs under
@@ -66,7 +72,7 @@ GPU + four cores, VLM one GPU + eight cores, retrieval sixteen CPU cores.
     baseline = (1 + 8ρ) Vb
     GeoCache = (1 + 4ρ) E + 16ρ R + (1 + 8ρ) Vs
 
-`exact-cost-sensitivity.csv` is the primary matched-sample model. The ANN table
+`exact-cost-sensitivity.csv` is this original CPU study's primary matched-sample model. The ANN table
 is hypothetical: it holds exact-sample routing coverage and VLM workload fixed
 while substituting ANN measured retrieval time. It is not realized ANN-based
 system saving or a claim of maintained accuracy. Incompatible ANN diagnostic
@@ -98,3 +104,4 @@ Direct costs at the observed matched h are the primary comparison.
 Fresh exact full-population outputs differ from frozen Task 4 evidence. The
 matched timing/VLM subsets retain routing membership, which supports these cost
 samples, not unchanged coordinates, accuracy, or full-population savings.
+

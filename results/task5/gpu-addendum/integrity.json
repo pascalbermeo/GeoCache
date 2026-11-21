@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "4f03035fa6fe2929ce696361d1f0ad10e4508ce84869bf34f4c6109f1bfe6154",
+  "archive_bytes": 29357216,
+  "expanded_bytes": 49291652,
+  "archive_regular_members": 210,
+  "verified_payload_files": 209,
+  "manifest_sha256": "7aac59e0a58387b56df017e512240ee488a2b904f1f119679df9fee28a84e1ad",
+  "integrity_passed": true,
+  "collection_kind_reported": "completed_measurement",
+  "measurement_complete_reported": true,
+  "matched_cost_eligible_reported": true,
+  "scope": "Integrity only; scientific claims require independent audits."
+}
