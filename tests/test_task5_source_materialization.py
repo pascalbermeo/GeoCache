@@ -90,7 +90,7 @@ done
             self.assertEqual((output / "extracted" / name).read_bytes(), self.expected[name])
 
     def test_all_wrappers_cover_exact_inputs_and_parse(self):
-        self.assertEqual(len(WRAPPERS), 10)
+        self.assertEqual(len(WRAPPERS), 11)
         self.assertEqual(len(self.expected), 14)
         for wrapper in WRAPPERS:
             with self.subTest(wrapper=wrapper.name):

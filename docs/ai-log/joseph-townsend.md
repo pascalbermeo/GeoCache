@@ -2177,3 +2177,493 @@ description's summary line.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-19 to 2026-11-20: pulling Tasks 2–6, explaining the findings, and a GPU exact-search job
+
+- **Task:** cost, systems and ANN measurements and evaluation (Tasks 5–6); the last PACE changes
+  before the final deliverables
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** this repository, `main` fast-forwarded to `6b8e7b7` (PRs #8–#13 merged).
+  Claude read the following:
+  - `AGENTS.md` and `docs/ai-log/README.md`
+  - `docs/findings/tasks4-6-overview.md` and the Task 4, 5 and 6 findings documents
+  - `results/README.md`, plus `results/task2/README.md` and `results/task3/README.md`
+  - the Task 5 full-study CSVs (`matched-service.csv`, `component-timing.csv`)
+  - the Task 6 CSVs, and the Task 3 per-query files
+  - `scripts/pace/task5/task5_embed_full.sbatch`, `task5_exact_full.sbatch`,
+    `task5_exact_full.py` and `geocache/index/g3_search.py`
+  - Claude's own saved memory notes, kept outside the repository
+
+The conversation ran out of context after Round 3 and was summarized. Rounds 1–3 below are
+summaries of what Claude did; the prompts are word for word.
+
+### Round 1
+
+> look into the progress made in the git, pull it into local
+
+Claude fetched and fast-forwarded the local `main` from the Nov 13 state to `origin/main` at
+`6b8e7b7`. Merged since Nov 13:
+- **Nov 17:** #8 Task 1 decisions, #9 the ANN sweep job, #10 Zixuan's Task 2 VLM baseline,
+  #11 Zixuan's Task 3 router calibration
+- **Nov 19:** #12 Pascal's Tasks 4–6 clean snapshot, #13 Pascal's AI-log clarifications
+
+An untracked local copy of `docs/findings/remaining-work-2026-11-13.md` blocked the switch.
+Claude diffed it against `main`, found it was an older subset, and moved it to a backup outside
+the repository instead of deleting it. It then summarized the merged work. It noted:
+- The VLM actually run is Qwen3-VL-8B-Instruct, not the Qwen2.5-VL-7B chosen on Nov 13.
+- PR #12 was committed by Pascal, although Tasks 5–6 were Jay's role.
+
+It offered two things, both still unanswered:
+- deleting the three merged local branches (`ann-sweep-sbatch-2026-11-13`, `test-plan-rulings`,
+  `task1-decisions-2026-11-13`) and the last one's worktree
+- logging the session
+
+### Round 2
+
+> explain to me how the ANN and cpu-free options were only modeled scenarios.
+
+Claude explained:
+- **CPU-free** is the price scenario rho = 0 in the Task 5 cost formula, not a measurement.
+- **ANN cost rows** keep the exact-search routing and the measured VLM work, and swap in only
+  the ANN search time.
+- No ANN-routed VLM run or ANN accuracy evaluation was done, and recall@20 measures agreement
+  with exact search, not geolocation accuracy.
+
+### Round 3
+
+> explain all the current findings to me that have resulted from the progress made.
+
+Claude explained the findings task by task:
+- **Historical:** YFCC self-retrieval, and why YFCC is scored three ways.
+- **Task 2:** the VLM baseline, 27.83% (Im2GPS3k) and 11.88% (YFCC) within 25 km.
+- **Task 3:** router coverage 19.15% and 8.62%, with 5.92% and 7.93% accepted error, and no
+  formal guarantee.
+- **Task 4 accuracy:** GeoCache 32.30% versus VLM 28.09% and retrieval 34.03% on Im2GPS3k, and
+  15.17% / 12.08% / 17.13% on photographer-removed YFCC.
+- **Task 5 costs:** negative at every positive CPU price.
+- **Task 6:** mixtures, signals and the failure diagnosis, plus the remaining limits.
+
+Claude checked one cost cell by hand against `matched-service.csv`. For Im2GPS3k at batch 64
+and rho = 0.01, the baseline is 0.2792 and GeoCache 0.2916, a −4.44% saving, matching the
+Task 5 document. It recomputed nothing else.
+
+### Round 4
+
+> I have tonight  to make any changings or revisions to the experimentations on pace. Given the results identified may there be any fruit to trying to decrease cost or increase accruacy?
+
+Claude's recommendation, based on the Task 5 stage timings:
+
+- **Cost: two changes that leave routing and accuracy unchanged**
+  - Exact search on 16 CPU cores is the largest overhead.
+  - Half of the embedding time is CPU image decoding while the GPU waits. The script decodes
+    serially, with zero loader workers.
+- **Modeled effect of exact search on the GPU, plus background decoding** (rho = 0.01):
+
+  | Case | Now | With both changes |
+  |---|---:|---:|
+  | Im2GPS3k, one at a time | −19.4% | +10 to +13% |
+  | Im2GPS3k, batch 64 | −4.4% | about +13% |
+  | YFCC, one at a time | −31.4% | +4 to +7% |
+  | YFCC, batch 64 | −27.3% | about +2% |
+
+  The GPU search times in these figures were Claude's estimates from A40 memory bandwidth,
+  not measurements.
+- **Router cutoff replay** (a uniform cutoff, using the Task 3 per-query files and the Task 2
+  VLM predictions):
+  - On Im2GPS3k, cutoff 5 answers 26.4% of photos from retrieval with 9.6% wrong, and scores
+    34.83% at 25 km.
+  - On YFCC, cutoff 6 already has 13.2% wrong, so the extra coverage does not transfer.
+  - Claude advised against using this, since the cutoff is chosen after seeing the true
+    locations, and noted it needs no PACE time.
+- **Optional exploratory accuracy run:** give the VLM the retrieved neighbors' coordinates.
+- **Not worth PACE time:** ANN tuning, VLM image-size changes, and GEV or learned routers.
+- **Proposed job 1:** GPU exact search plus pipelined embedding, with an FP16 index as a
+  possible second variant.
+
+### Round 5
+
+> write the job1 sbatch script now on a new branch, adapted from teh task 5 embedding and exact-search scripts.
+
+On branch `task5-gpu-exact-addendum-2026-11-20`, Claude wrote two files, committed in Round 6
+as `40e811d`:
+- `scripts/pace/task5/task5_gpu_exact.sbatch`
+- `scripts/pace/task5/GPU_EXACT_ADDENDUM.md`, the run guide
+
+The job requests one A40, 4 CPUs, 64 GB and a two-hour cap. It has two phases:
+- **Search phase:**
+  - Loads the full 4,122,119 × 2,304 FP32 index onto the GPU.
+  - Reruns the Task 5 exact search sweep by importing CPU job 7164446's measurement module
+    unchanged, after checking its hash. Only `index.search` is replaced.
+  - Compares every route, agreement score and retrieval coordinate against job 7164446 and the
+    frozen Task 4 records.
+- **Embedding phase:**
+  - Re-times the unchanged FP32 G3 model with three background decode workers.
+  - Requires every vector to match job 7162800's saved arrays.
+
+A `preflight` mode lists missing prerequisites on a login node. Claude flagged that the Task 5
+inputs were produced under Pascal's PACE account, so Jay's account may not have them.
+
+### Round 6
+
+> commit and push the branch, and add the AI log entry
+
+Claude committed the two files as `40e811d`. It then added this entry, committed the log
+separately, and pushed the branch to `origin`. No pull request was opened.
+
+### Checked and corrected
+
+- **Checked locally, on CPU only:**
+  - `bash -n`, and Python 3.9 grammar
+  - the index-header parser and loader against a real FAISS-written `IndexFlatIP`
+  - GPU-search code against FAISS search at depths 20 and 220 and batches 1, 7 and 64:
+    identical ordered results
+  - the loader pipeline against sequential processing
+  - the summary and reconciliation helpers on synthetic records
+  - preflight on an empty root (exit 1, missing items listed) and on a complete mock root (exit 0)
+- **Corrected during the session:**
+  - **Tie order:** the first version ordered exact ties by ascending row. Testing against FAISS
+    showed that FAISS 1.13 keeps the smallest rows among ties at the cutoff and lists them by
+    descending row. The code now does the same. It keeps 64 extra candidates and pads the last
+    chunk so all chunks share one shape, and a 30-duplicate test then matched FAISS exactly.
+  - **FP16 variant dropped:** Round 4 proposed an FP16 index as a second variant, but the job
+    does not include it. Torch 2.1 offers no FP16-input, FP32-output matrix product, so scores
+    would be rounded to about 0.002 near 2.5, which would reorder neighbors.
+- **Not checked:**
+  - nothing has run on PACE
+  - the CUDA path, A40 timings and G3 model loading
+  - whether Jay's account can read the Task 5 inputs
+  - the 30–45 minute runtime, which is an estimate
+  - Round 4's modeled savings, which rest on estimated GPU search times until this job measures them
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-20: running the GPU job on PACE, a standalone smoke test and its results
+
+- **Task:** cost, systems and ANN measurements and evaluation (Tasks 5–6); the addendum from
+  the previous entry
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `task5-gpu-exact-addendum-2026-11-20` at `2c34ef7`. Claude read the
+  following:
+  - `scripts/pace/task5/task5_gpu_exact.sbatch` and `GPU_EXACT_ADDENDUM.md`
+  - CPU job 7164446's measurement design, as recorded in the script and in
+    `docs/findings/task5-full-exact-audit-2026-11-19.md`
+  - `results/task5/full-study/matched-service.csv`, `component-timing.csv` and
+    `exact-cost-sensitivity.csv`
+  - `analysis/task5_full_report.py` (`cost_model`) and `analysis/task6_cost.py`
+  - `tests/test_task5_source_materialization.py`
+  - the smoke-test job's output files, which Jay copied to his laptop; they are kept private
+  - Claude's own saved memory notes, kept outside the repository
+
+The conversation was summarized twice during this entry: after the previous entry's Round 6,
+and after Round 9 below. The prompts are word for word except where marked. The replies are
+summaries. Jay's PACE username, the PACE login host, a private page link and index row
+numbers are omitted.
+
+*Redaction, 2026-11-21:* the smoke-test job's Slurm ID was removed from this entry before the
+branch was merged into main. It appears as `[STANDALONE_GPU_JOB_ID]` in Round 13's prompt and
+is omitted from the heading and lists. The original text is in the branch's commit history.
+
+### Round 1
+
+> provide a step by step for me to run the script on pace
+
+Claude gave the steps:
+1. Copy the script to the project root on PACE.
+2. Run `preflight`.
+3. Submit it with `sbatch`.
+4. Watch the queue.
+5. Copy the small aggregate files back.
+
+It flagged that the run guide's line about `GEO_TASK5_ROOT` said "readable", which was wrong:
+outputs go under that root, so it must also be writable.
+
+### Round 2
+
+*Prompt not in the saved transcript (summary):* Jay reported that ssh to PACE failed with
+"Permission denied".
+
+Claude looked into it in a background side thread and reported:
+- The reply meant the server was reached and refused the login. The Mac has no SSH keys, so
+  only a password can sign in.
+- Likely causes: ssh run where it cannot show a password prompt, a lockout after failed tries,
+  an expired GT password, or lapsed ICE access.
+- Alternatives: PACE OnDemand's web shell, or having Pascal submit the job.
+
+### Round 3
+
+> git -C code fetch origin && git -C code checkout --detach origin/main
+
+The saved transcript has no reply to this before the next prompt.
+
+### Round 4
+
+> the preflight failed with fils MISSING, what do I need pascal to send over in order to run this myself? Is there a way to run this myself currently
+
+Claude answered: not tonight, unless Pascal acts first.
+- The search phase reuses job 7164446's checks unchanged.
+- Those checks read hash-pinned Task 4 feature files. These very likely record absolute paths
+  into Pascal's scratch, so a copy under another root would fail with "Frozen source path is
+  outside the project root". Claude had not seen the files and gave Pascal a one-line command
+  to confirm.
+- It recommended that Pascal submit the job himself.
+
+### Round 5
+
+> would there be any issue if I ran all the scripts that pascal ran tonight so I have everything up to date in my scratch for tomorrow?
+
+Claude advised against rerunning the measurement jobs. Rerunning setup and download is safe.
+- **New outputs would not connect:** later scripts find inputs by Pascal's job IDs and pinned
+  hashes, so reruns would get new IDs and different hashes.
+- **Two sets of results:** the VLM reruns would give a second, slightly different set of
+  accuracy and timing results just before the deliverables. The repo docs say to reuse
+  completed jobs.
+- **Time:** the chain of jobs cannot finish in one night.
+
+### Round 6
+
+*Pasted content (summary):* the preflight's 26 `MISSING:` lines.
+
+Claude sorted the 32 prerequisites:
+- **Six are already in Jay's scratch:** the environment, `g3-code`, the index, the checkpoint,
+  the MP16 metadata and the CLIP cache. Claude gave commands to check their package versions
+  and the G3 commit.
+- **Jay can fix one himself:** `code/.git`, by copying his local `.git` folder.
+- **The other 25 are Pascal's finished Task 4–5 outputs.**
+
+### Round 7
+
+> tell me exactly what I need pascal to do for me to have all the information avaialable to run modifications and revisions on the work we have
+
+Claude wrote a request Jay could forward:
+1. Send the six private evidence archives and their `.sha256` files, through the private
+   channel used before.
+2. Give Jay's account read access to the PACE project folder with `setfacl`.
+3. Send the output of two commands that show the real root path and the paths recorded in
+   the feature files.
+
+There was also a fallback in case access control lists don't work on ICE.
+
+### Round 8
+
+> make it a shareable page I can send pascal
+
+Claude published the request as a private page in Jay's voice, with a copy button on each
+command. *Link omitted.* The page includes Jay's PACE username, because the `setfacl`
+commands need it. It has no email and none of Pascal's paths.
+
+### Round 9
+
+> consider the case where I cannot reach pascal. Would it be okay to run the scripts myself, generate the results, and then use them to compare with the revision scripts I made for the router? What would be the issue for something like this?
+
+Claude said a rerun would mix two kinds of change: the router change and run-to-run noise of
+about the same size. The VLM scored 27.83% in Task 2 and 28.09% in Task 4 on Im2GPS3k.
+- **A clean paired comparison needs no PACE:** run old and new routers on the public
+  `results/task3/per-query-*.jsonl.gz` files, with `results/task2/full-predictions.jsonl.gz`
+  as needed.
+- **Check of those files:** from them the frozen router scores 32.23% and 15.01%, within 0.2
+  points of Task 4.
+- **Missing scripts:** Jay's router revision scripts are not in the repository.
+
+### Round 10
+
+> help me understand why is it that I need all of the results that pascal has accomplished to test out the script on this branch?
+
+Claude explained that the full job answers whether GPU search is cheaper *and gives exactly
+the same answers*. Timing needs only the index. Checking for the same answers needs Pascal's
+saved query vectors, measuring code and answer key. Claude offered an index-only standalone
+mode.
+
+### Round 11
+
+> yes add the standalone mode
+
+Claude added `standalone-preflight` and `standalone` modes to `task5_gpu_exact.sbatch`. They
+need only `env/` and `data/g3/g3.index`.
+- **Same Python:** the mode runs the same Python file as the full job, extracted byte for byte
+  from the script's heredoc. The full job's own path is unchanged.
+- **Measurement:** it uses 512 index rows as queries and job 7164446's batch sizes, repeats,
+  warmups, condition rotation and depths (20 and 220). It compares 128 queries per depth with
+  FAISS 1.13, run in a separate process without torch.
+- **Docs:** Claude documented the mode in `GPU_EXACT_ADDENDUM.md` and fixed the "readable"
+  line.
+
+### Round 12
+
+> commit this after the job is ran and the results are gathered. Give me the exact step by step to executing this gpu smoke test
+
+Claude held the commit and gave nine steps:
+1. Copy the script to PACE.
+2. Log in.
+3. Check the package versions.
+4. Run the standalone preflight.
+5. Submit the job.
+6. Watch the queue.
+7. Read the log's success lines.
+8. Copy the result files back.
+9. Report back.
+
+### Round 13
+
+> the job id is [STANDALONE_GPU_JOB_ID], put that into step 8 and give me the command to copy to terminal
+
+Claude gave a single `scp` command that copies the job's `.json` and `.csv` files and its log
+into a private folder on Jay's laptop, outside the repository.
+
+### Round 14
+
+> the files are there, analyze the results first and then commit the changes
+
+Claude read the results. The full figures are in `GPU_EXACT_ADDENDUM.md`, under "Results:
+standalone smoke test".
+- **Run:** it completed in 11 min 8 s, and the index hash matches Task 5's.
+- **Search time:** GPU search takes 2.39 ms per query at batch 64 and 66 ms at batch 1. The
+  16-core CPU took 232 ms and 2.6–2.8 s, so the GPU is 40–113× faster.
+- **Exactness:** at depth 20 the ordered results match FAISS for 128 of 128 queries. At depth
+  220 the neighbour sets and top-1 rows match, but 36 of 128 ordered lists differ.
+  - The swaps are between neighbours whose scores are within a few millionths of each other,
+    deep in the list.
+  - Route equivalence for YFCC4k is still unknown.
+- **Cost what-if** at ρ = 0.01, replacing the 16-core search with the measured GPU search:
+  - Im2GPS3k goes from −19.4% to −1.7% (depending on batch size) to +5.0% to +9.4%.
+  - YFCC4k improves but stays negative at batch sizes above 1. For example, batch 64 goes
+    from −27.3% to −3.4%.
+  - YFCC4k at batch 64 would need embedding to fall from 17.6 to 12.9 ms. That requires
+    pipelining to hide at least 81% of its 5.9 ms of preparation time.
+
+Claude then committed the standalone mode, the results section and the test fix, added this
+entry, and pushed the branch. No pull request was opened.
+
+### Checked and corrected
+
+- **Checked locally, on CPU only** (macOS, Python 3.13, torch 2.15, FAISS 1.16):
+  - **Build checks:** `bash -n`; the extracted Python is byte-identical to the heredoc; Python
+    3.9 grammar, including the FAISS child script.
+  - **Synthetic index:** a 5,003-row FAISS-written index with exact duplicates passed. Both
+    phases matched FAISS exactly, including tie order, and matched float64 brute-force
+    neighbour sets at every batch size.
+  - **Failure handling:** a wrong expected hash is labelled; a misread loader is caught by the
+    FAISS comparison; a GPU failure skips the FAISS phase; a header mismatch stops the run.
+  - **CLI modes:** each was run, including the job flow up to the environment check.
+- **Checked on PACE (the smoke-test job):**
+  - The Python that ran has the same SHA-256 as the committed heredoc (`74f89d2c…`).
+  - Both phases completed.
+  - Package versions, the A40 and the TF32 setting were as pinned.
+- **Checked in the analysis:** the cost script reproduced all 56 published exact-search cells
+  without amortization exactly before substituting the GPU times.
+- **Corrected during the session:**
+  - **OpenMP clash:** torch and FAISS bundle separate OpenMP runtimes. In one process they
+    crashed (on macOS), so FAISS runs in a child process, as in job 7164446.
+  - **Test count:** `tests/test_task5_source_materialization.py` expected 10 PACE wrappers. It
+    had failed since `40e811d` added this script, and the count is now 11.
+  - **Run guide:** the "readable" line now says "can write to".
+  - **Claude's own test commands:** a broken grammar-check one-liner and a wrong assertion on
+    the CSV's query counts were fixed.
+- **Not as expected:**
+  - **Depth 220:** ordered results are not identical to FAISS, and they also vary with batch
+    size on the GPU. The local synthetic test had not shown this.
+  - **Runtime:** 11 minutes, against the 20–30 minute estimate.
+  - **Log:** the completion line prints twice.
+- **Correction to the previous entry's Round 4:** those modeled savings combined estimated GPU
+  search times with pipelined embedding. The measured GPU search alone, without pipelining,
+  gives +7.9% (Im2GPS3k) and −3.4% (YFCC4k) at batch 64 and ρ = 0.01. Round 4 had about
+  +13% and +2% with both changes.
+- **Not checked:**
+  - route equivalence on the real photos, and YFCC4k reorderings after photographer exclusion
+  - downstream time on four cores
+  - pipelined embedding
+  - search time with real photo queries
+  - GPU memory left over for co-resident embedding
+  - Jay's router revision scripts, which are not in the repository
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-21: Pascal's GPU results, and merging the addendum branch into main
+
+- **Task:** cost, systems and ANN measurements and evaluation (Tasks 5–6); the GPU addendum
+  from the previous two entries
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `task5-gpu-exact-addendum-2026-11-20` at `8ca56f6`; local `main` at
+  `6b8e7b7`, then `3a6be09` after the pull. Claude read the following:
+  - Pascal's commits `6b8e7b7..3a6be09` (PR #14), in particular
+    `docs/findings/task5-gpu-addendum-2026-11-20.md` and
+    `docs/findings/task6-gpu-addendum-2026-11-20.md`
+  - `results/task5/gpu-addendum/cost-sensitivity.csv` and `matched-service.csv`, and
+    `results/task6/gpu-addendum/review-validation.json`
+  - the changes to `README.md`, `docs/findings/tasks4-6-overview.md` and
+    `results/task5/full-study/README.md`
+  - Rounds 18 and 24–26 of Pascal's record
+    `docs/ai-log/tasks4-6-clean-snapshot-2026-11-19/interactions.md`, and
+    `docs/ai-log/README.md`
+  - Claude's own saved memory notes, kept outside the repository
+
+The prompts are word for word. The replies are summaries.
+
+### Round 1
+
+> pull the newest changes made by pascal, what progress did he make?
+
+Claude fetched and fast-forwarded local `main` from `6b8e7b7` to `3a6be09` without switching
+branches, then reported:
+- **PR #14, merged 2026-11-20:** 43 commits by Pascal, made with ChatGPT/Codex according to
+  his records. He reviewed Jay's draft job at `2c34ef7`, corrected it outside the repository
+  and ran it as one A40 job (1,761 s). He then published the Task 5 GPU addendum and a Task 6
+  follow-up. His records credit the draft to Jay.
+- **His corrections to the draft:**
+  - GPU results compared separately with fresh CPU and with frozen Task 4
+  - a fuller preflight
+  - handling of tied scores
+  - a per-batch check that the matched VLM sample is unchanged
+- **Results:**
+  - GPU exact retrieval is 38–81× faster than the 16-core CPU run.
+  - GPU and fresh CPU give the same final prediction for all 7,533 queries.
+  - Im2GPS3k is 967/2,997 within 25 km, against frozen Task 4's 968. That change was
+    already in the CPU replay.
+- **Costs, large-session limit, ρ = 0.01:**
+  - Im2GPS3k saves 5.8% to 9.0% at every batch size.
+  - YFCC4k saves only at batch 1; batch 64 is −9.3%.
+  - Pipelined embedding was slower than sequential (YFCC4k batch 64: 25.0 vs 17.6 ms per
+    query). With sequential embedding, YFCC4k batch 64 is −3.95%, close to the −3.4%
+    projected in the previous entry.
+- **Jay's branch:** not in main. It merges cleanly and holds his Nov 19–20 log entries.
+
+### Round 2
+
+> open the PR and get the branch into main
+
+Claude:
+- merged `origin/main` into the branch, with no conflicts
+- added a dated status note to the top of `GPU_EXACT_ADDENDUM.md` that points to Pascal's
+  published addendum
+- added a dated correction under the guide's claim that matching CPU exact search means Task 4
+  accuracy carries over unchanged; Pascal's review had found it
+- replaced the smoke-test job's Slurm ID with `[STANDALONE_GPU_JOB_ID]` in the guide and the
+  previous entry, following the redaction rule for new records in `AGENTS.md`
+- added this entry, pushed the branch and opened a pull request to squash-merge, so that
+  main's history holds only the redacted text
+
+### Checked and corrected
+
+- **Tests:** `python3 -m unittest discover -s tests` on the merged tree (macOS, Python 3.13,
+  NumPy 2.4, no FAISS): 394 run, 15 failures or errors, 52 skipped.
+  - A detached copy of `origin/main` gives the same 15, so the merge adds none.
+  - They come from this Mac: some tests read Linux `/proc` files, and macOS reports `/var`
+    temporary paths as `/private/var`.
+  - `test_task5_source_materialization`, which expects 11 wrappers, passes.
+  - Pascal's receipt records 390 passed on his setup. That was not reproduced here.
+- **Not checked:** Pascal's private evidence and GPU job outputs, beyond the published files
+  listed above.
+- **Merge:** done after this entry was written, so its result is not recorded here.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
