@@ -17,16 +17,23 @@ coverage, evidence boundaries and reproduction paths.
 | Task | Completed work | Read first |
 |---|---|---|
 | 4: Integrated evaluation | Four PACE runs with saved retrieval, frozen routing and live paired VLM predictions; 16,605 workload records | [Task 4 results](results/task4/README.md) |
-| 5: Systems and costs | PACE embedding/search/VLM timing, full-index ANN construction/serving, memory and modeled break-even coverage | [Task 5 results](results/task5/full-study/README.md) |
+| 5: Systems and costs | PACE embedding/search/VLM timing, full-index ANN construction/serving, memory and modeled break-even coverage; GPU exact-search addendum | [Original study](results/task5/full-study/README.md), [GPU addendum](results/task5/gpu-addendum/README.md) |
 | 6: Evaluation and analysis | Local CPU verification, paired comparisons, photographer-aware synthetic mixtures, signal comparisons and failure diagnosis | [Task 6 results](results/task6/README.md) |
 
 At 25 km, frozen GeoCache scores **32.30%** on Im2GPS3k and **15.17%** on
 photographer-removed YFCC4k, versus paired always-VLM scores of **28.09%** and
 **12.08%**. Always-retrieval is more accurate at this radius: 34.03% and 17.13%.
-The exact-search model shows negative savings at every tested positive CPU/GPU
-price ratio. CPU-free and hypothetical ANN scenarios do not establish deployed
+The original CPU exact-search model shows negative savings at every tested
+positive CPU/GPU price ratio. CPU-free and hypothetical ANN scenarios do not establish deployed
 savings. [Task 6 findings](docs/findings/task6-evaluation-2026-11-19.md) explain
 where the hypothesis succeeds, fails and remains untested.
+
+The [Task 5 GPU addendum](docs/findings/task5-gpu-addendum-2026-11-20.md) measures
+38.3–80.7× faster exact retrieval on matched workloads. Its primary large-session
+cost model gives positive Im2 savings across sizes 1–64 at illustrative ρ=.05;
+photographer-removed YFCC is positive only at size 1. This does not establish
+deployed savings. Fresh GPU/CPU final predictions agree, while frozen Task 4
+remains a separate accuracy reference.
 
 ## Implemented system and fixed evaluation
 
@@ -95,3 +102,4 @@ are free of identifiers. It does not reassign team responsibilities or infer
 individual contribution from commit volume. Each member's AI assistance remains
 separately attributed in the [AI-use records](docs/ai-log/README.md). Final
 course submission packaging is a separate deliverable.
+
