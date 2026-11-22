@@ -2667,3 +2667,223 @@ Claude:
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-21 to 2026-11-22: first draft of the workshop slides
+
+- **Task:** Task 7 deliverables, the workshop presentation (15 minutes plus 3 minutes of questions)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `aea4714`, read only; the log branch `workshop-slides-2026-11-21` was
+  made from it for this entry. Claude read the following:
+  - the Canvas post "cs6220: Demo Preparation Instructions", saved by Jay as an MHTML file
+    outside the repository; Claude extracted its text
+  - `README.md`, `data/README.md` (first 80 lines), `docs/ai-log/README.md`, the proposal PDF
+    and `docs/findings/remaining-work-2026-11-13.md`; `AGENTS.md` was loaded into the session
+    automatically
+  - the findings `tasks4-6-overview.md`, `task4-full-evaluation-2026-11-18.md`,
+    `task5-full-study-2026-11-19.md`, `task5-gpu-addendum-2026-11-20.md`,
+    `task6-evaluation-2026-11-19.md` and the first 120 lines of `task6-gpu-addendum-2026-11-20.md`
+  - `results/task6/accuracy.csv`, `paired-differences.csv` and `agreement-risk-coverage.csv`,
+    and the first rows of the other Task 6 tables, including `routing.csv`;
+    `results/task6/gpu-addendum/cost-comparison.csv`; `results/task5/gpu-addendum/matched-service.csv`
+    and the column headers of the Task 5 timing tables
+  - `geocache/pipeline.py`, `contracts.py`, `router/signals.py`, `router/scoring.py`,
+    `router/calibration.py` and the first 60 lines of `index/g3_search.py`
+  - the headers of the Task 5 and Task 6 interaction records, `zixuan-weng.md` and the
+    previous entry in this file
+  - Claude's own saved memory notes, kept outside the repository
+  - for Round 8: `geocache/index/live.py`, the first 60 lines of `scripts/pace/task4/full.sbatch`,
+    the first 40 lines of `scripts/pace/README.md`, part of `geocache/vlm/client.py`, and
+    searches of `scripts/pace/task4/`
+
+The prompts are word for word, except the one redaction marked in Round 1. The replies are
+summaries.
+
+### Round 1
+
+> using '[local Downloads path omitted]/Topic_ cs6220_ Demo Preparation Instructions.mhtml' and the resources available to you in the geocache project, draft the first version of our worshop slides. if there are any questions, allow me to provide an answer.
+
+(Redaction: the local folder path is replaced, following `AGENTS.md`.)
+
+Claude read the demo instructions and the files above. The instructions describe the demo
+deck: due Nov 29 (grace period to 9am Nov 30) for a 15-minute demo meeting on Dec 1 or 3. They
+mention a separate workshop presentation. Claude asked four questions: which deck, how to show
+easy, average and hard examples without the private per-photo records, which format, and
+whether to log the session. Jay closed the questions to clarify instead.
+
+### Round 2
+
+> use the demo presentation instructions as a rough guideline, the instructions for the workshop presentation was as followed:
+>
+> Each group will prepare 15 minutes in-class presentation with 3 minutes additional QA session. Total 18 minutes.
+>
+> The groups presenting at the workshop in the earlier days will likely have not finished your project. In that case, you are encouraged to present the ideas and in what aspects your project is novel in the context of existing literature. You are also asked to present the system architecture, including the functional components of your project and the division of labor. Then each member of the group should present the design and the novelty and the lessons learned in your part and how your part contribute to the overall project of your group. If you are using the open source code and dataset, you need to present the URL to the open source and to the datasets and also the statistics to the datasets used in your project (training and testing).
+>
+> For groups that present in the later days of the workshop, you are encouraged to showcase your highlight of the project, including experimental measurement and the live demo made in video, in addition to those components for the groups presenting in earlier days.
+>
+> The group presentation file is due 2 days before your scheduled workshop presentation day.
+>
+> in addition, here were some notes on what the professor said last thursday
+>
+> - professor harsh on other presenters
+>     - cutting people off and what not, want the presenters to have split presentation times
+>     - wants to emphasize 3 points
+>         - where the innovation is, where is the novelty
+>         - results results results
+>             - should be easily interpretable (graphs, visual aids)
+>         - approach (summarized and intuitive)
+>             - pipeline, main ideas
+>             - next steps
+>             - where we made some assumptions, what went wrong
+>         - 15 - 20 minutes
+
+Claude saved these requirements to its memory notes and asked four questions again: how to
+split the presenter sections, how to show the examples, which format, and whether to log the
+session.
+
+### Round 3
+
+Jay's answers, chosen from the options Claude offered:
+
+> Presenters: "Unassigned placeholders"; Examples: "Counts only, no photos"; Format: "Claude Slides artifact"; AI log: "Yes, new branch, commit"
+
+Claude built a 26-slide deck as a private Claude Slides artifact (link omitted under
+`AGENTS.md`), with speaker notes and a time budget on each slide:
+- **Opening (6 slides):** cover, the idea and hypothesis, novelty against Img2Loc/G3,
+  GeoRouter, FrugalGPT/RouteLLM/GPTCache and selective prediction, an architecture diagram that
+  marks open-source parts and our code, datasets with statistics and open-source links, and a
+  division-of-labor table with `[Presenter]` placeholders
+- **Part 1, router and calibration (4):** the agreement signal, a coverage/error chart over
+  cutoffs 0–9, the AUROC comparison of signals, lessons
+- **Part 2, pipeline and accuracy (4):** 25 km accuracy, accuracy by distance, easy/average/hard
+  cases as counts, lessons
+- **Part 3, systems and cost (4):** retrieval time as a share of a VLM call on CPU and GPU, CPU
+  vs GPU modeled savings at ρ = 0.01, the proposal's five failure causes, lessons
+- **Wrap-up (4):** assumptions and changes from the proposal, takeaways and next steps, a demo
+  video placeholder, questions
+- **Appendix (4):** module map, code excerpts, accuracy at all seven distances, ANN recall and
+  memory
+
+The case counts at 25 km, recomputed from `accuracy.csv` and `paired-differences.csv`:
+
+| Case | Im2GPS3k | YFCC4k, photographer removed | GeoCache right |
+|---|---:|---:|---|
+| Both baselines right | 587 | 318 | all |
+| Only retrieval right | 433 | 459 | 134 / 141 |
+| Only the VLM right | 255 | 230 | 247 / 229 |
+| Both wrong | 1,722 | 3,529 | none |
+
+### Round 4
+
+> resend your message to try again
+
+Claude finished the remaining slides and wrote this entry. While Claude worked, the deck was
+edited in the browser from Jay's account, the only account that can open it. Claude compared
+the live slides with its own copies on 2026-11-22 and kept every change it found:
+- the `[Presenter]` tag was removed from the header line of 11 slides (problem, novelty,
+  architecture, data, all four Part 1 slides, the first and last Part 2 slides, and the first
+  Part 3 slide)
+- the architecture title was cut to "Architecture:", and its note "Every photo pays for steps
+  1–5." was removed
+- one line was removed from each of the novelty slide ("Plus a systems answer…"), the agenda
+  (the subtitle) and the data slide ("We train no models.")
+
+### Round 5 (a comment on the novelty slide, sent to Claude)
+
+> recenter with the information remaining
+
+Claude centered the novelty slide's header, title and table vertically. Nothing else on the
+slide changed. Claude replied in the comment thread, offering to center only the table
+instead so the title stays level with the other slides, and resolved the thread.
+
+### Round 6
+
+> remove all the [presenter] in the slides.
+
+Claude checked that its local copies matched the live deck, then removed all 35 `[Presenter]`
+placeholders across 21 slides:
+- 8 from slide header lines
+- 5 from the agenda's Presenter column, which now has blank cells for names
+- 22 from the start of the speaker notes; the agenda notes now say to fill in names in the
+  Presenter column
+
+A search afterward found none left. Nothing else changed.
+
+### Round 7
+
+> for a 15-20 minute presentation, 22 slides seem a bit long given how dense each slide is. summarize the information into 15 slides. Drop the least meaningful pieces of information if nessecary
+
+Claude cut the talk from 22 slides to 15. The four backup slides after Questions did not
+change.
+- **Merged:** the idea slide into the novelty slide; the agreement signal and the calibration
+  chart into one Part 1 slide; the failure diagnosis and the assumptions into one wrap-up slide
+  on what went wrong
+- **Moved onto other slides:** the CPU and GPU timing result onto the savings slide; the easy,
+  average and hard case counts onto the accuracy slide and its notes
+- **Dropped:** the signal-comparison chart (its AUROC numbers stay on the Part 1 lessons slide
+  and in the notes), the accuracy-by-distance chart (appendix C has every distance), the
+  "≈1 s" and "4.1 M" headline numbers, and the proposal's break-even formula
+- **Re-timed:** 3:00 per member part and 3:30 for the wrap-up, so the demo video fits in
+  15 minutes
+
+Claude kept copies of the removed slides outside the repository. The slides were not rendered,
+so Claude estimated by hand whether the merged slides fit.
+
+### Round 8
+
+> how am I supposed to record a video for the demo?
+
+Claude found no mention of video in the Canvas demo post. The workshop instructions only
+encourage a video for groups presenting on the later days. The repository has the live
+single-photo path (`GeoCache.predict` with `LiveG3Search` and the VLM client) but no demo
+command, and the frozen cutoffs, index and model servers are on PACE, not in the repository.
+Claude suggested:
+- an interactive A40 session on PACE ICE, recorded with the Mac's screen recorder
+- two photos the team took: one landmark and one generic scene
+- cutting the index and vLLM start-up from the recording
+- narrating live over a silent clip
+- putting a link and a still frame on the slide, since a PDF or .pptx export may drop an
+  embedded video
+
+Claude offered to write a short demo script. It has not been written or tested, and no files
+other than this log changed.
+
+### Checked and corrected
+
+- **Numbers:** every figure on the slides comes from the files listed above.
+  - The case counts were checked by adding them up: both right + kept retrieval wins + kept VLM
+    wins = 968 and 688, GeoCache's frozen correct counts.
+  - Percentages were rounded from the counts, not from rounded percentages.
+- **Claude's own errors, corrected during the session:**
+  - GPU savings on Im2GPS3k at ρ = 0.01 are 5.7–9.0%, not the 5.8–9.0% in Claude's first draft
+    of the savings slide's speaker notes; the low end is 5.746%.
+  - A first draft of this entry wrongly said the 5.8% figure came from the previous log entry,
+    listed `routing.csv` as fully read, and described the browser edits too narrowly. Claude
+    checked the entry against the session transcript and the live deck, and fixed all three
+    in this commit.
+  - CPU retrieval time is 0.8–2.8× a VLM call across batch sizes 1–64, not 0.9–2.8×; the first
+    draft looked only at batch sizes 1 and 64.
+  - Serial CPU retrieval is 2.6–2.8 s per photo across the two datasets, not 2.6 s.
+- **Not checked:**
+  - **Layout:** the slides were not rendered. There is no Playwright or Chromium install on
+    this Mac, so text fit was estimated by hand and some slides may overflow.
+  - **Possible lost edit:** one publish replaced the shared stylesheet and the savings slide less
+    than a minute after the page saved a version. Any edit Jay made to those two files in that
+    minute would be gone.
+- **Left open:** presenter names, the workshop date, the demo video (Round 8), and whether the
+  repository link on the last slides should stay (it only helps if the repository is public).
+- **Repository:** only this file changed. No tests were run; the change is to the log only.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:** it covers both sets of course instructions and the professor's three points,
+  every number traces to a file in the repository, and the speaker notes give each presenter a
+  script and a time budget.
+- **Limits:** the slides were not rendered. The first questions missed that the request was for
+  the workshop talk, not the demo deck. Twenty-two main slides in 15 minutes is a fast pace.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
