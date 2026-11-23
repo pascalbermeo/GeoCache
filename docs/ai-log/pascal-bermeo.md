@@ -3882,3 +3882,37 @@ Writes are limited to the requested separate presentation import and append-only
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 2: Questions about selected slide content
+
+**Exact user prompt:**
+
+> Is there a way I can hover over content in the slides and ask you clarifying questions? If so, please teach me, if not simply state that it is not possible.
+
+**Visible opening commentary, exact:**
+
+> I’ll check whether the slide artifact supports selecting content for a question.
+
+**Other visible status:** browser activity completed with the label “Checked presentation access controls.”
+
+**Final response text prepared for delivery, exact (source citation rendered separately):**
+
+The documented option uses **selection**:
+
+1. Open the presentation artifact.
+2. Click the text box, chart, or other element.
+3. Choose **Request edits**.
+4. Try: **“Explain this briefly. Do not edit the presentation.”**
+
+That control is documented for editing; using it for clarification is a workaround I haven’t verified. Hovering alone isn’t documented.
+
+**Sources and work:** Searched local presentation/Page guidance and relevant connector descriptions; no explicit hover-to-question instructions found. One read-only delegated agent found the official OpenAI Slides help article, which the parent opened independently: https://help.openai.com/en/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt , “Edit your slides.” It documents selecting an element and choosing Request edits. It describes edits rather than clarification-only prompts, so the answer identifies the proposed question use as an unverified workaround. No categorical unsupported claim that the feature is impossible was made.
+
+The attempted direct UI check of the existing private artifact reached a sign-in page, preventing verification of this account's live slide controls; no credentials were entered or authentication attempted. Private artifact URL and operational details omitted. A local guidance search also included an unavailable optional file glob, which produced a missing-path message; the relevant existing guidance searches succeeded. Retrieved the current three Pascal logs on the existing log branch, based on `8a601f1d7654d1d8d4aa7cf9018bdb5d2e16a882`, for append-only record maintenance. Log writes/readback belong to this same round. No slides, code, results or teammate records changed; no tests or experiments ran; no merge.
+
+**Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local shell, official web lookup, read-only browser attempt, GitHub connector and read-only delegated research.
+
+**Draft helpfulness 3/5:** identifies the documented selection control and supplies a bounded explanation prompt; cannot confirm clarification-only behavior in Pascal's interface. Pascal's own-word strategy, critique and rating remain blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
