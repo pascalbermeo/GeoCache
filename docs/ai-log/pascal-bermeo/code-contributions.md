@@ -1321,3 +1321,12 @@ No AI-generated or AI-modified runtime code was incorporated. Read-only PPTX ins
 Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only delegated inspection, GitHub/Pages connectors. Draft helpfulness 4/5: verified deck access and a discussion artifact; no substantive preparation or complete visual audit yet. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 2: Slide-selection UI clarification
+
+No implementation contribution. Researched the documented element-selection and Request edits control; proposed an explicitly non-editing explanation prompt as an unverified workaround. No code, slide or experiment changes. Only the three linked AI records are appended on `docs/presentation-prep-ai-log-2026-11-23`; actual publication appears in their commit history.
+
+Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local/official-source research, read-only browser attempt, delegated research and GitHub connector. Draft helpfulness 3/5: documented selection workflow found; clarification-only behavior remains unverified. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
