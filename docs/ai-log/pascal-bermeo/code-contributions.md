@@ -1330,3 +1330,12 @@ No implementation contribution. Researched the documented element-selection and 
 Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local/official-source research, read-only browser attempt, delegated research and GitHub connector. Draft helpfulness 3/5: documented selection workflow found; clarification-only behavior remains unverified. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 3: Explain G3 and FAISS
+
+No AI-generated or modified implementation code. Read-only slide/paper/code/documentation inspection supports an explanation of MP16-Pro geographic training, frozen CLIP backbone, reuse of the trained encoder, exact inner-product search, metadata lookup and filtering. Parent/delegate inspected baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`; no inference, tests or experiments ran. Only Pascal's three linked AI logs are appended on the existing presentation-preparation branch. Actual publication is recorded in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only local/connector/web/delegated inspection. Draft helpfulness 4/5: clear explanation grounded in sources; implementation not rerun. Pascal's assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
