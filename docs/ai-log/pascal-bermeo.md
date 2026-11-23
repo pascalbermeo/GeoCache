@@ -3916,3 +3916,48 @@ The attempted direct UI check of the existing private artifact reached a sign-in
 **Draft helpfulness 3/5:** identifies the documented selection control and supplies a bounded explanation prompt; cannot confirm clarification-only behavior in Pascal's interface. Pascal's own-word strategy, critique and rating remain blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 3: G3 training data and FAISS intuition
+
+**Exact user prompt:**
+
+```text
+Well, in that case I will just ask you for clarifications/explanations directly, given that you also know what our presentation slides look like. I want to become a subject matter expert in this intricate topic/project we built.
+
+Questions regarding slide #3:
+
+- Could you please remind/refresh which dataset is used to train the G3 Encoder?
+- How does the FAISS (similarity search) works in the context of out project in a simple and intuitive way?
+```
+
+**Exact opening commentary:**
+
+> I’ll check slide 3 and G3’s training details, then explain how our similarity search works.
+
+**Final response prepared for delivery (exact prose; private local source URL omitted and rendered web citation recorded below):**
+
+**G3’s geographic training used MP16-Pro:** Flickr photos paired with GPS coordinates and geographical descriptions, such as city and country names. About **4.12 million accessible images** were used. G3 builds on a frozen pretrained CLIP image encoder and trains additional layers to capture geographical information. **We reuse the trained model; we did not train it ourselves.** ([G3 paper, §§3.1 and 5]([PRIVATE_LOCAL_SOURCE_LINK_OMITTED]))
+
+**FAISS finds photos with similar numerical representations.** Think of each representation as a photo’s numerical “fingerprint”:
+
+1. **Encode:** G3 converts our query photo into **2,304 numbers**. The reference photos already have their vectors stored.
+2. **Compare:** Our exact FAISS index compares that vector against **all 4.12 million stored vectors**, ranks their similarity scores, and returns the strongest matches.
+3. **Look up locations:** Our code filters excluded photos and reads the remaining matches’ known GPS coordinates. It retrieves enough candidates to retain **20 eligible matches**.
+4. **Decide:** The router checks agreement among the top 10 locations, then either accepts the best match’s GPS or calls the VLM. ([Retrieval code](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/index/g3_search.py))
+
+**“Exact search” means finding the highest-scoring vectors; it does not guarantee the correct geographical location.**
+
+**Context, evidence and checks:** Read slide 3 XML directly from the supplied PPTX without altering it. Read supplied G3 paper §§3.1, 4–5 (pp.4–6) and Table 6 (p.15): geo-alignment trains on MP16-Pro, approximately 4.12M accessible Flickr images, building on a frozen pretrained CLIP backbone. An initially broad paper extraction produced truncated output; targeted extraction retrieved the needed dataset/training details. This explanation concerns G3's geographic alignment, not the original CLIP pretraining corpus.
+
+At repository baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, parent read `geocache/index/g3_search.py`. A read-only delegate inspected root `README.md`, `data/README.md`, `g3_search.py`, `geocache/index/live.py`, and searched IndexFlatIP. Attempt to read `geocache/index/README.md` returned 404; the existing root/data guides were used. Verified model loading in eval/no-gradient mode; three separately unit-normalized 768-dimensional vectors concatenated into 2304 dimensions; exact IndexFlatIP over 4,122,119 stored vectors; score/index-row output and subsequent metadata lookup; overretrieval before exclusion to retain 20 eligible matches. Root documentation and slide 3 support top-10 geographic-agreement routing and accepted top-1 versus VLM behavior. No fresh experiment, inference, code change or test ran.
+
+Opened official FAISS documentation: https://github.com/facebookresearch/faiss/wiki/Faiss-indexes , “Summary of methods” and “Flat indexes.” It confirms IndexFlatIP is exhaustive inner-product search. Final rendered citation supports the exact-search explanation. The concise reply deliberately leaves three-component score normalization detail for a follow-up; it does not call raw scores globally normalized cosine similarity. Slide 3's top20/filter ordering is explained as enough candidates to retain 20 after filtering, without modifying the slide. No result, calibration or accuracy claim changed.
+
+**Writes/status:** Append-only updates to Pascal's three AI records on `docs/presentation-prep-ai-log-2026-11-23`, starting from `684d92fbfb3846a2b00e21c0d2de08a9cec6124a`; publication and exact readback belong to this round. Only AI logs changed, no merge.
+
+**Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), local read-only Python/ZIP/XML/PDF extraction, GitHub connector, official web documentation, read-only delegated source review.
+
+**Draft helpfulness 4/5:** distinguishes geographic training from the frozen CLIP backbone and explains retrieval as vector comparison plus GPS lookup; intentionally concise and does not independently rerun model/search behavior. Pascal's own-word strategy, critique and rating remain blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
