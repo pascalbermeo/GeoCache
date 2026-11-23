@@ -1696,3 +1696,12 @@ The separately requested private presentation artifact was imported from the exi
 Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only delegated inspection, GitHub/Pages connectors. Draft helpfulness 4/5: preserves scope and audit trail; rehearsal and substantive slide checks remain outstanding. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 2: Record slide-question workflow and uncertainty
+
+Appended the new question, visible answer, official-source evidence and UI-verification limitation to Pascal's linked AI logs. The artifact import in Round 1 did not establish hover-to-question support. Official guidance documents element selection followed by Request edits; clarification-only use remains an explicitly qualified workaround. Direct browser verification stopped at sign-in without authenticating. Only AI-use records changed, with prior entries preserved; no source, slide, code, result, test or experiment changes, and no merge.
+
+Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local/official-source research, read-only browser attempt, delegated research and GitHub connector. Draft helpfulness 3/5: documented selection workflow found; clarification-only behavior remains unverified. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
