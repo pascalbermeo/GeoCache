@@ -1705,3 +1705,12 @@ Appended the new question, visible answer, official-source evidence and UI-verif
 Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local/official-source research, read-only browser attempt, delegated research and GitHub connector. Draft helpfulness 3/5: documented selection workflow found; clarification-only behavior remains unverified. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 3: Record slide 3 refresher
+
+Added the exact question, visible response, source/check inventory and limitations to the interaction record, with linked no-code-contribution status. Clarified G3's MP16-Pro geographic training versus its frozen CLIP backbone, and vector similarity versus geographic correctness. Explanation reflects overretrieval to retain 20 eligible neighbors after exclusions. No slide, project code, result, configuration or historical entry changed. Only Pascal's three AI logs are appended on the existing branch; no experiment, test or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only local/connector/web/delegated inspection. Draft helpfulness 4/5: accurate and concise source-based refresher; no independent runtime validation. Pascal's assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
