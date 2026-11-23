@@ -1339,3 +1339,12 @@ No AI-generated or modified implementation code. Read-only slide/paper/code/docu
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only local/connector/web/delegated inspection. Draft helpfulness 4/5: clear explanation grounded in sources; implementation not rerun. Pascal's assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 4: Precomputed reference vectors
+
+No implementation contribution. Clarified reuse of precomputed G3 reference vectors versus encoding each new query. Reused Round 3 source inspection; no code, slide, result, test or experiment changes. Only Pascal's linked AI records appended on the existing preparation branch; commit history records publication.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: concise distinction; no new binary-index verification. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
