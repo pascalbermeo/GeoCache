@@ -1312,3 +1312,12 @@ Date/tool: November 18, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 fam
 The [linked clean-snapshot record](../tasks4-6-clean-snapshot-2026-11-19/code-contributions.md) documents the privacy/merge
 clarifications and authorized Task 4–6 cleanup, its actual validation, remaining
 limits and publication boundary. It preserves separate team attribution.
+
+
+## 2026-11-23 — PB-2026-11-23-01, Round 1: Presentation access
+
+No AI-generated or AI-modified runtime code was incorporated. Read-only PPTX inspection confirmed 17 slides; the requested separate native presentation import was checked for slide count and first-slide text. Only Pascal's three linked AI-use records are updated in the repository, on `docs/presentation-prep-ai-log-2026-11-23`, based on main `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. No experiment or test ran, no project source/result changed, and no main merge occurred. Publication is recorded by this entry's commit history.
+
+Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only delegated inspection, GitHub/Pages connectors. Draft helpfulness 4/5: verified deck access and a discussion artifact; no substantive preparation or complete visual audit yet. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
