@@ -3965,3 +3965,26 @@ Opened official FAISS documentation: https://github.com/facebookresearch/faiss/w
 **Additional visible progress commentary, exact:**
 
 > The key distinction is that G3 produces features useful for geolocation, while FAISS compares those features; our code then looks up the matched photos’ GPS coordinates.
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 4: Precomputed reference vectors
+
+**Exact supplied selection:** “The reference photos already have their vectors stored.”
+
+**Exact request:** “What do you mean by this?”
+
+**Exact opening commentary:**
+
+> I’ll clarify what was computed ahead of time and record this exchange.
+
+**Final response prepared for delivery, exact:**
+
+It means **the database photos were encoded ahead of time**. G3’s released FAISS index already contains a 2,304-number vector for each of its roughly 4.12 million reference photos, and we reuse that index.
+
+For each new query, we encode **only the new photo**, then compare its vector with those saved vectors. We **do not re-encode all 4.12 million reference photos for every query**.
+
+**Evidence/work:** Reused Round 3's inspected evidence at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`: `data/README.md` describes the released G3 index; `geocache/index/g3_search.py` loads it and encodes query photos. Explained the distinction between precomputed reference vectors and newly encoded query vectors. No new scientific-source search or independent computation was necessary; no tests, inference, experiment, slide or implementation change. Refreshed the three linked logs and appended this exchange on `docs/presentation-prep-ai-log-2026-11-23`, based on `ff97832e3ddbccddb6f3aaf3e31d1eb4da9e59a9`. Publication/readback are part of this round; no merge.
+
+**Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. **Draft helpfulness 4/5:** directly clarifies advance computation versus per-query work; does not independently rebuild or inspect the large binary index. Pascal's own-word strategy, critique and rating remain blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
