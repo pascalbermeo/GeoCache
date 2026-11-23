@@ -3961,3 +3961,7 @@ Opened official FAISS documentation: https://github.com/facebookresearch/faiss/w
 **Draft helpfulness 4/5:** distinguishes geographic training from the frozen CLIP backbone and explains retrieval as vector comparison plus GPS lookup; intentionally concise and does not independently rerun model/search behavior. Pascal's own-word strategy, critique and rating remain blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+**Additional visible progress commentary, exact:**
+
+> The key distinction is that G3 produces features useful for geolocation, while FAISS compares those features; our code then looks up the matched photos’ GPS coordinates.
