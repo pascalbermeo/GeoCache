@@ -3831,3 +3831,54 @@ Linked [code contributions](pascal-bermeo/code-contributions.md) and [revisions]
 The [linked clean-snapshot record](tasks4-6-clean-snapshot-2026-11-19/interactions.md) documents the privacy/merge
 clarifications and authorized Task 4–6 cleanup, its actual validation, remaining
 limits and publication boundary. It preserves separate team attribution.
+
+
+## 2026-11-23 — PB-2026-11-23-01, Round 1: Presentation access and preparation scope
+
+- **Task:** Confirm access to `group11_GeoCache.pptx`, provide the requested slide artifact, and establish concise presentation preparation with repository writes limited to Pascal's AI-use records.
+- **Tool:** ChatGPT Work / Codex, GPT-6 family (exact deployed variant unavailable), https://chatgpt.com/; GitHub and Pages connectors, local read-only shell/ZIP/XML inspection, one read-only delegated agent.
+- **Inspected repository baseline:** `main` at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. New log-only branch: `docs/presentation-prep-ai-log-2026-11-23`; no merge requested or performed.
+- **Supplied context (summary, not transcript):** Pascal's project instructions require evidence-based explanations, accurate attribution and three linked AI records; project source attachments and historical context were supplied. Runtime/environment context was also supplied; private workspace and operational identifiers are omitted. No teammate's interaction is attributed to Pascal.
+
+### Exact user prompt
+
+```text
+We have created a presentation called "group11_GeoCache.pptx" that you can find in the sources of this project. The presentation was created to showcase the results from our project and our work. Tomorrow we will present to the entire class, including faculty staff and peers. Help me prepare through my parts of the presentation. Given that this project is so vast and was developed by multiple teammates throughout a long period of time you will also help me refresh on certain subjects: help me close the gaps so that I am an expert in the topics I present, can answer questions simply (showcasing mastery of the complex underlying knowledge), and refresh myself on where we stand in the project.
+For this preparation please make sure you log my interaction with the LLM/AI in the respective place; however, aside from that you can only inspect files (no changes allowed that are not my AI logs). 
+For now just make sure you have access to the "group11_GeoCache.pptx", my teammates told me there is a way to make an artifact out of it and ask you about specific questions I have directly from the slides of the presentation, if you know what I referring to then I would really like to use that tool.
+In your explanations/clarifications/refreshers always prioritize being simple, clear, and brief over long answers, I prefer efficient communication. Provide a brief one line sentence confirmation that you understand how you will assist me.
+```
+
+### Visible assistant replies
+
+Opening commentary, exact:
+
+> I’ll check access to the presentation and your AI-log location, then confirm how we can discuss specific slides.
+
+Progress commentary, exact:
+
+> The presentation opens successfully and contains 17 slides; I’m recording this preparation session in your AI logs.
+
+Final response text prepared for delivery, exact:
+
+> Confirmed—I’ve opened your presentation as the artifact below and logged this session; we’ll prepare slide by slide with concise explanations and Q&A, changing only your AI logs.
+
+The final response also displays the requested native presentation preview. Private artifact identifier/link omitted from this public log.
+
+### Assistance, checks and limits
+
+Confirmed the supplied PPTX opens as a ZIP/XML presentation and contains 17 slides. A read-only delegated agent inspected slide titles and presentation guidance without changing files. Imported the user-requested presentation artifact as a separate private native presentation, with no editorial changes to the source or slides. The Pages read-only inspection returned 17 slides and the expected GeoCache title/subtitle and contributor text. Import returned no warning; visual fidelity of every imported slide was not audited. The artifact is for slide discussion, not a revised project deliverable.
+
+Repository reads: `AGENTS.md`, root `README.md`, `docs/ai-log/README.md`, Pascal's three linked records, `docs/findings/tasks4-6-overview.md`, branch listing and current main commit metadata. Recent commit response also contained its existing diff; no new code review or verification of that implementation was performed. Read relevant presentation/Page workflow guidance. A local search found no project checkout outside the attached project sources. No experiments, inference, model runs, tests or scientific recalculations occurred.
+
+Writes are limited to the requested separate presentation import and append-only updates to Pascal's three AI logs. Repository code, results, configuration, source presentation and teammates' logs are unchanged. This round does not assess slide claims, assign Pascal's slides, or claim that project results were independently reverified. Log publication and final content/scope readbacks belong to this round; their commit history records actual publication status.
+
+**Draft helpfulness: 4/5, for Pascal to review.** Strength: verifies access and establishes a concrete slide-discussion artifact with explicit scope. Limit: only access/import were checked; substantive rehearsal and question preparation remain for subsequent rounds.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md)
+
+### In your own words (not written by AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
