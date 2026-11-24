@@ -4217,3 +4217,42 @@ Read-only delegate inspected `results/task3/im2gps3k_photographer_split.json`, `
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated verification. Draft helpfulness 4/5: verifies the actual balancing algorithm and distinguishes its objective from the resulting equal photographer counts; no fresh model run or calibration experiment. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 11: YFCC4k transfer refresher
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+Test transfer to another benchmark. We apply cutoff 7, calibrated on all Im2GPS3k, without retuning it on YFCC4k. Our headline results exclude reference photos belonging to the query’s photographer.
+
+## My request:
+Could you please refresh this for me about YFCC4k?
+```
+
+**Exact opening commentary:**
+
+> I’ll clarify what transfers to YFCC4k and what the photographer filter removes, and log this exchange.
+
+**Final response prepared for delivery, exact:**
+
+**YFCC4k tests whether our routing rule carries over to a different benchmark.**
+
+1. **Choose the cutoff using Im2GPS3k.** For this transfer experiment, calibration uses all 2,997 Im2GPS3k photos and selects **cutoff 7**.
+2. **Keep that cutoff fixed on YFCC4k.** Evaluate its **4,536 query photos** without adjusting the cutoff based on YFCC4k results. Sufficient agreement → return the top reference photo’s GPS; otherwise → call the VLM.
+3. **Exclude reference photos from the query’s photographer.** For each query, remove that photographer’s photos from the eligible MP16-Pro reference matches. This reduces leakage from the photographer’s own collection.
+
+**All 4,536 YFCC4k queries remain in the evaluation**; the filtering changes which reference photos can answer them.
+
+Source: [calibration and transfer setup](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md).
+
+**Evidence/work:** Reused current-session inspection of `results/task3/README.md`, `analysis/task3_calibration.py`, reference filtering/query contracts, Task 4 README and evaluation overview at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Full-Im2 cutoff 7 transfers unchanged to all YFCC variants; the headline photographer-excluded workload retains 4536 queries while excluding same-photographer reference candidates. Clarification does not claim filtering undoes pretrained-encoder exposure or proves IID. No new source-code read, test, model execution or experiment was needed for this refresher.
+
+**Records/status:** Append-only updates to Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `c06589b692439f9cc7c1e25da80d49ae95794fc2`. Publication and exact readback belong to this round. No code, results, slides, configuration, teammate record or prior log entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
