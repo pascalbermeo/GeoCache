@@ -4005,3 +4005,48 @@ Yes. **G3 uses FAISS to search image embeddings.** The **G3 encoder creates the 
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 6: Reference GPS and photographer filtering
+
+**Exact user prompt:**
+
+> Could you now explain more in depth what is meant in the 'Filter' component by "drop same photographer; read GPS"? I thought that we didn't not look at GPS till later...
+
+**Exact opening commentary:**
+
+> I’ll check which GPS coordinates the filter reads and how that differs from using the query photo’s true location.
+
+**Exact progress commentary:**
+
+> The filter uses the retrieved reference photos’ GPS, while the query’s true GPS stays separate. Photographer exclusion uses identities rather than coordinates.
+
+**Final response prepared for delivery, exact:**
+
+**“Read GPS” means looking up the retrieved reference photos’ coordinates—not revealing the query photo’s true location.** FAISS first finds matches using image vectors.
+
+| Whose GPS? | How we use it |
+|---|---|
+| **Reference photos in the database** | Known coordinates used to assess agreement and supply a possible answer. |
+| **Query photo being located** | Withheld from prediction; used afterward to measure prediction error. |
+
+The filter performs two operations:
+
+1. **Drop same photographer.** Using photographer IDs, we remove retrieved photos taken by the query’s photographer, including the query itself if present. This reduces overly easy matches from someone’s own collection, such as several photos from the same outing. **This filtering does not require GPS.**
+2. **Read GPS.** For the surviving matches, we look up their latitude and longitude in the reference metadata. The router then checks whether these locations agree geographically. ([Implementation](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/index/results.py))
+
+For example, the router asks: **“How many of the other nine top matches are within 25 km of the first match?”** It can answer that entirely from the reference photos’ coordinates, without knowing where the query was taken.
+
+One nuance in slide 3: **“image only” describes the visual model input; the benchmark filter also uses the query’s photographer identity.**
+
+**Source review and checks:** Read slides 3–5 directly from the supplied PPTX XML; no slide modification. At inspected repository baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, parent read `geocache/index/live.py` and `geocache/index/results.py`. Continued the existing read-only delegate, which searched `filter_policy` and inspected `results.py`, `geocache/contracts.py`, `analysis/framework_draft.py`, `geocache/pipeline.py`, `geocache/router/signals.py`.
+
+`Metadata.from_csv` loads reference photo IDs, photographer IDs and coordinates; `candidates` filters same-photo/same-photographer rows according to the experiment's filter policy and attaches surviving reference GPS. Metadata may be loaded during setup; the explanation's “read GPS” means candidate coordinate lookup, not a claim that no coordinates exist in memory earlier. `Query` has no lat/lon; `load_queries` separates truth; prediction receives no truth argument and evaluation compares with truth afterward. Router agreement counts candidates 2–10 within 25 km of the first candidate, a count from 0 to 9. The example is illustrative, not a new experimental result. Photographer exclusion refers to the enabled photographer-filter policy/headline transfer setting; diagnostic policies also exist.
+
+Explained the slide's “image only” simplification: visual model input is the image, while benchmark exclusion uses known query photographer identity. No query-truth lookup is used to choose matches or routes. This claim is scoped to prediction; labels are separately used in calibration/evaluation. No slide, code, configuration, result, calibration or team decision changed; no test, inference or experiment ran.
+
+**Record maintenance:** Read and appended Pascal's three linked AI records on `docs/presentation-prep-ai-log-2026-11-23`, starting at `acc3cb86b09dc51ef3a1d7b88e9c390714768538`. Publication/readback belong to this round. No merge.
+
+November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
