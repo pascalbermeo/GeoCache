@@ -4429,3 +4429,41 @@ Because actual coverage is below break-even, the model estimates **9.3% higher c
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 16: Why 19.2% appears on the YFCC row
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+I meant the original saved Task 4 evaluation over all 2,997 Im2GPS3k photos:
+
+## My request:
+But why is the 19.2% value on the YFCC4k row when it seems that it represents the full frozen evaluation?
+```
+
+**Exact opening commentary:**
+
+> I’ll clarify which 19.2% belongs to each result and record the correction to my wording.
+
+**Final response prepared for delivery, exact:**
+
+**The YFCC4k row is correct: its 19.2% is a break-even requirement, not the full-evaluation result.**
+
+- **Im2GPS3k, full evaluation:** retrieval actually handles **19.2%** of queries.
+- **YFCC4k, cost sample:** retrieval handles **9.8%**, but would need to handle **19.2%** to break even under that cost model.
+
+YFCC4k’s break-even value comes from **YFCC4k’s timing and cost calculations**. Its numerical match with Im2GPS3k’s coverage is coincidental.
+
+My earlier phrase “full frozen evaluation” referred only to **Im2GPS3k**. I should have made that distinction clearer.
+
+**Evidence/work:** Reused inspected slide 9 and Task 4–6/GPU cost evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Full-Im2 actual coverage and YFCC modeled break-even round to the same number but are different quantities. YFCC h* derives from matched YFCC costs under the specified scenario; it is not borrowed from Im2 coverage. Clarified that the earlier “full frozen evaluation” wording referred to Im2. No new source read, calculation, model execution, test or experiment. An optional lookup of the earlier in-session CSV cache yielded no result and supplied no new evidence.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `bc7fa65e0782f3421210a7f0ec78909ce27b862f`. Publication and exact readback belong to this round. No code, results, slides, configurations, teammate records or historical entries changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
