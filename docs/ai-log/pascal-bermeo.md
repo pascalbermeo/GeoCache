@@ -4511,3 +4511,125 @@ Sources: [Im2GPS3k counts](https://github.com/pascalbermeo/GeoCache/blob/aea4714
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 18: Intuitive systems-cost walkthrough and historical sample-size check
+
+**Exact user prompt:**
+
+```text
+You will need to help me understand what is going on behind all of this in an intuitive way, perhaps you can answer all of my questions by walking through what happens in the cost analysis. I need to be the subject matter expert for this section. Here are some questions that I need clarification:
+
+- What is the 256-photo cost sample used for?
+- What do you mean by 'matched' and 'component measurements' when you say "we use 256 matched Im2GPS3k photos across the component measurements"?
+- What does the "illustrative pricing (p = 0.01)" represent?
+- What are 'batches' here (batch 1, batch 64)?
+- What do you mean by "These are modeled savings from separately measured stages, not savings observed in one timed run of the complete cascade."?
+- When you say we evaluated "Repeated embedding/search timings" what do you make reference to? Why do we only use 512 per dataset?
+- Could you please expand on what you mean by 'seven concurrency settings' here: "Four repeats across seven concurrency settings produced 26,740 measured VLM responses—so this was much more work than 256 calls."?
+- Could you double check, if possible, even through our other Work Conversations for the completion of the Tasks as well as the documentation in the repository (without editing any of it) why we chose 256-photo sample specifically?
+```
+
+**Exact opening commentary:**
+
+> I’ll walk through how the measurements become a cost estimate, and check the original task records and prior conversations for why we chose exactly 256 photos.
+
+**Exact progress commentary 1:**
+
+> The key is that every photo pays the retrieval cost—even photos that then need the VLM. I also traced the 256 setting to the original benchmark code: the records explain why we sampled, but I still found no explicit justification for choosing exactly 256 rather than 512.
+
+**Exact progress commentary 2:**
+
+> There’s another important distinction: “64” means a 64-photo batch for embedding/search, but up to 64 outstanding VLM requests. The VLM server allowed only 12 active sequences, so that setting included queueing.
+
+**Final response prepared for delivery, exact:**
+
+GeoCache saves money only when **the VLM work it avoids costs more than the extra retrieval work it adds**. Here is how we measured that trade-off.
+
+1. **Start with the same 256 photos.**
+
+   For the Im2GPS3k cost sample, compare these alternatives:
+
+   | Alternative | Work needed |
+   |---|---|
+   | Always-VLM | VLM answers all **256** photos |
+   | GeoCache | Embed/search/route all **256**; retrieval answers **44**, and VLM answers the remaining **212** |
+
+   **“Matched” means the exact same photo identities**, not merely two samples of equal size. Every photo pays the retrieval overhead—including those that subsequently need the VLM.
+
+2. **Time the components separately.**
+
+   | Component | What we time |
+   |---|---|
+   | Embedding | Prepare the image and turn it into its G3 vector |
+   | Retrieval and routing | Search the full 4.12M-reference index, filter matches, look up GPS, calculate agreement and choose the route |
+   | VLM service | Send image requests and obtain coordinate answers |
+
+   We separately time VLM service for **all 256** and for the **212 escalated photos**. We do not assume that the escalated photos have the same average VLM cost as the whole sample.
+
+3. **Change how much work is submitted together.**
+
+   The seven settings are **1, 2, 4, 8, 16, 32 and 64**.
+
+   For embedding/search, **batch 1** processes one image/vector at a time; **batch 64** processes groups of up to 64 together.
+
+   For the VLM, these numbers mean **request concurrency**: submit a group of up to that many requests and wait for it to finish. At setting 64, the server still permits only **12 active sequences**; other requests can queue. It does **not** mean 64 simultaneous GPU inferences.
+
+4. **Repeat the timing measurements.**
+
+   Embedding/search timings use **512 fixed photos per dataset**, processed repeatedly at each batch size. Repeats range from three to eight; at batch 64, eight passes produce **8 batches per pass × 8 passes = 64 measured batches**.
+
+   This gives repeated timing observations while keeping computation manageable. It is inference timing, not retraining. The cost analysis takes the **matching first 256 photos’ timing records** from this larger sample.
+
+5. **Repeat the VLM comparison too.**
+
+   Each VLM workload runs **four times at each of the seven concurrency settings**:
+
+   | Dataset | Baseline workload | Escalated workload |
+   |---|---:|---:|
+   | Im2GPS3k | 256 | 212 |
+   | YFCC4k | 256 | 231 |
+
+   Therefore, **(256 + 212 + 256 + 231) × 7 × 4 = 26,740 measured responses**, excluding warmups. These are repeated executions of **512 unique baseline photos across both datasets**, not 26,740 distinct photos. [Measurement details](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/scripts/pace/task5/VLM_FULL_MEASUREMENTS.md).
+
+6. **Convert measured time into an assumed price.**
+
+   The symbol is **ρ (“rho”)**. **ρ = 0.01** means one CPU-core-second costs **1% of one A40 GPU-second**.
+
+   If a GPU-second costs one hypothetical unit:
+
+   | Stage allocation | Cost per second |
+   |---|---:|
+   | GPU embedding/search: 1 GPU + 4 CPU cores | **1.04 units** |
+   | VLM: 1 GPU + 8 CPU cores | **1.08 units** |
+   | Original CPU retrieval: 16 CPU cores | **0.16 units** |
+
+   We multiply stage time by its resource price. These are **illustrative relative prices**, not actual PACE charges or a claim of 1% savings.
+
+7. **Assemble the cost estimate.**
+
+   For our Im2 example, add **embedding/retrieval/routing costs for 256 photos + VLM costs for 212 photos**, then compare with **VLM costs for all 256**. Dividing either total by 256 gives cost per incoming photo.
+
+   This is what **“modeled from separately measured stages”** means: we timed the pieces and calculated their combined cost. We did not time one complete deployed cascade and directly observe its overall saving. Deployment overhead, resource idling and startup assumptions can change the outcome.
+
+   **Break-even coverage, h*, is the retrieval share needed for the avoided VLM work to cover the added overhead**, under the model’s conditional VLM-cost assumption. [Cost model](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/gpu-addendum/README.md).
+
+8. **Why exactly 256? The historical record has a gap.**
+
+   I checked the repository’s design documents, original implementation and AI logs, plus retrievable prior Work-conversation history. The design explicitly motivates **sampling to control repeated-computation cost**. The original VLM script already sets **SAMPLE_COUNT = 256**, and subsequent cost analysis matches that cohort.
+
+   I found **no recorded statistical calculation or explicit explanation for choosing 256 over 512**. Both numbers fit the tested batch sizes, so divisibility alone cannot explain that choice. We can justify the matched, repeated-sample design; we cannot claim that 256 was proven optimal or statistically sufficient. [Original script](https://github.com/pascalbermeo/GeoCache/blob/c4c6175841399442de05cfb680e45778b7d14d03/scripts/pace/task5/task5_vlm_full_client.py), [sampling rationale](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task5-study-design-2026-11-18.md).
+
+**Evidence/work:** Reused the already inspected Task 5 original/GPU findings, result guides, study design, cost model and matched timing outputs at baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Parent reread VLM guide lines 110–158 for deterministic selection, nested workloads, counts and max-num-seqs, and read `scripts/pace/task5/task5_vlm_full_client.py` lines 15–38 at its original creation commit `c4c6175841399442de05cfb680e45778b7d14d03`: SAMPLE_COUNT=256, REPEATS=4 and seven caps were present from creation. Only scientific settings needed for this explanation are recorded here; private per-photo and operational details are omitted.
+
+Two read-only delegates divided source checks. The first traced the original implementation and November 18 Round 12 interaction/code-contribution/revision records; relevant record names include `task5-full-measurements-conversation-2026-11-18.md` and the `task5-full-measurements-2026-11-18` companion records, plus the VLM wrapper, original VLM guide/client, study design and `task5-full-measurement-handoff-2026-11-18.md`. These establish the selected setting and documented expansion from pilot caps/datasets, but not an explicit 256-versus-512 justification. The second reviewed VLM measurement guide, Task 5 full-study findings, GPU result guide and study-design timing section for batch/concurrency, resource allocation, matching and repeats. Neither delegate edited files or ran a new experiment.
+
+**Prior-conversation search:** Requested targeted retrieval from Task 5 Part I, Task 5 Part II and Task 6 cleanup discussions for the exact 256-photo decision. Returned historical summaries confirm the selected nested sample and repeated service benchmark, but no original power calculation or explicit exact-size rationale. Retrieval included later recap material; that material was not treated as new independent evidence. The search does not establish exhaustive access to every prior message. Repository original-source checks support the limited conclusion that no exact-size rationale was found in the inspected/retrieved record. General runtime-budget motivation is documented; divisibility is a true convenience shared by both 256 and 512, and is not presented as a proven selection rationale. No private artifact identifiers or broad personal history are copied into this log.
+
+**Clarifications/checks:** Matched means identical photo identities, not equal counts alone. For Im2, both hypothetical alternatives have 256 incoming images: GeoCache pays embedding/retrieval/routing for all and VLM for 212, versus baseline VLM for all 256. YFCC baseline/escalated counts are 256/231. (256+212+256+231)*7*4=26740 measured VLM responses, excluding warmups. These use 512 unique baseline images total across datasets, distinct from embedding/search's 512 per dataset. Repeats are 3/3/3/3/3/4/8; batch64 has 8 batches/pass*8passes=64 measured groups. VLM cap64 is a group of up to64 requests with queueing behind 12 active sequences, not64 simultaneous GPU inferences. At rho .01 normalized rates are 1.04 for 1GPU+4cores, 1.08 for 1GPU+8cores and .16 for16CPUcores; these are illustrative resource prices, not PACE billing. Separate baseline and conditional escalated VLM measurements avoid an equal-per-request-cost assumption. Modeled component cost differs from timed integrated deployment performance. No code/test/model execution, fresh calibration, hardware run or new experiment this round.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `bcacedc57cc1c07389990331c049e4f5cf1d4ddd`. Existing authorization for AI-log maintenance remains the sole write exception; source documents, code, slides, results, teammate records and historical entries remain unchanged. Publication and exact readback belong to this round; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
