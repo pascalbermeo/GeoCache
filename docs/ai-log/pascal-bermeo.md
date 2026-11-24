@@ -4844,3 +4844,37 @@ November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatG
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
 
 **Independent check:** Read-only delegate agreed; emphasized total API input counts rather than visual-only counts and avoided a universal one-token/one-patch mapping. No additional file reads or changes by delegate.
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 23: Confirm GPU VLM in the CPU-search comparison
+
+**User prompt (exact):**
+
+> When slide #9 states "Exact search took 2.6 s per photo on 16 CPU cores, one at a time: 2.3× the VLM call it replaces", the VLM always uses GPU, right?
+
+**Visible progress reply (exact):**
+
+> I’ll verify which hardware the VLM used in that comparison and update your AI log.
+
+**Final response prepared for delivery (exact):**
+
+**Yes—in the slide 9 experiments, VLM inference ran on an NVIDIA A40 GPU**, including when retrieval ran on CPU. The VLM service also had eight CPU cores supporting it. [Experiment configuration](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/scripts/pace/task5/task5_vlm_full.sbatch#L5).
+
+That comparison is therefore:
+
+- **Exact retrieval:** 16 CPU cores.
+- **VLM:** an A40 GPU, with CPU support.
+
+“One at a time” describes the single-photo processing setting. **The 2.3× compares elapsed time, not monetary cost.**
+
+When the slide says **“GPU search turns savings positive,”** it means moving the **search stage** onto the GPU; the VLM was already using a GPU.
+
+**Evidence/checks:** Read `docs/findings/task5-full-study-2026-11-19.md` and `scripts/pace/task5/task5_vlm_full.sbatch` at implementation commit `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Findings identify Qwen3-VL-8B-Instruct on an A40 with vLLM 0.11.2. Script requests one A40 and eight CPU cores, validates CUDA/A40 visibility, and serves the model through vLLM. The original exact-search experiment uses 16 CPU threads. The recorded cost model charges baseline VLM at (1+8*rho) times VLM wall time and original CPU retrieval at 16*rho times its wall time. Reused the established GPU-search addendum distinction. Requested a brief independent read-only conceptual check.
+
+**Interpretation/limits:** “GPU VLM” describes model inference, not every service operation; CPU support remains present. The single-photo setting describes batching/concurrency, not CPU-only execution. The quoted 2.3x is a wall-time comparison between stages using different hardware, not a monetary ratio or same-hardware algorithm comparison. No fresh ratio recomputation, model run, test suite or new experiment.
+
+**Records/status:** Appended only Pascal's three linked AI-use records on `docs/presentation-prep-ai-log-2026-11-23`, following head `390057c8c8bb55d4b8def375a411af13ed7828ab`. Publication and exact readback belong to this round and are represented in commit history/checks. No code, results, slides, teammate records or earlier entries changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only conceptual cross-check request. Draft helpfulness 4/5: confirms hardware allocation and distinguishes the timing comparison from a monetary-cost ratio; no new benchmark or runtime verification. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
