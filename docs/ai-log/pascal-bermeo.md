@@ -4166,3 +4166,54 @@ If the score meets the cutoff, we return **photo 1’s GPS**; otherwise, we call
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector. Draft helpfulness 4/5: explains the threshold as a count, including the exclusion of neighbor 1 from that count; reuses inspected sources without a new runtime check. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 10: Why the photographer folds have balanced photo counts
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+We split photographers into two separate folds containing 1,499 and 1,498 photos.
+
+## My request:
+If we have 198 photographers, how is it that we are able to split them in almost two perfectly balanced sets (1,500 photos each)?
+```
+
+**Exact opening commentary:**
+
+> I’ll check how the folds were constructed so I can explain why their photo counts are so close.
+
+**Exact progress commentary:**
+
+> The code deliberately balances photo counts while keeping each photographer’s photos together. The saved split also matches that procedure exactly.
+
+**Final response prepared for delivery, exact:**
+
+The near-perfect balance was **deliberately constructed using photo counts**.
+
+Our splitting code:
+
+1. Keeps **all photos from each photographer together**.
+2. Processes photographers with the **most photos first**.
+3. Assigns each photographer’s entire group to the fold currently containing **fewer photos**.
+
+Small groups help fine-tune the balance: **30 photographers contributed just one photo each**.
+
+For this dataset, that produced **99 photographers per fold**, with **1,499 versus 1,498 photos**—the closest possible balance for 2,997 photos.
+
+The code aims to balance **photo totals**; having exactly 99 photographers on each side was an outcome, not a requirement.
+
+Sources: [splitting code](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/router/calibration.py), [recorded split](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/im2gps3k_photographer_split.json).
+
+**Evidence/work:** Parent inspected `results/task3/README.md`, `analysis/task3_calibration.py` and `geocache/router/calibration.py` at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. The function counts photos per photographer, sorts groups largest first (seeded SHA256 ordering breaks equal-size ties), and assigns each whole group to the currently lower photo load (fold 0 on equal loads). It uses group sizes rather than GPS or prediction outcomes. Task 3 checks this result against pinned membership and 1499/1498 totals.
+
+Read-only delegate inspected `results/task3/im2gps3k_photographer_split.json`, `analysis/im2gps3k_split.py` and the calibration function, and reported a successful in-memory reproduction of all 198 assignments from recorded counts: no shared photographer, 99 photographers per fold, 1499/1498 photos. Groups span 1–235 photos, including 30 one-photo groups. Equal photographer totals are an observed result, not an enforced objective. Delegate wrote no files. No new model execution, calibration run or scientific experiment; the check reproduced the recorded grouping only.
+
+**Records/status:** Append-only changes to Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `a654dcc931d21b5a0e6975b434ba0dfebd3786d5`. Publication and exact readback belong to this round. No code, results, slide, configuration, teammate record or prior log entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated verification. Draft helpfulness 4/5: verifies the actual balancing algorithm and distinguishes its objective from the resulting equal photographer counts; no fresh model run or calibration experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
