@@ -1438,3 +1438,12 @@ No implementation contribution. Explained all-query Task 4 evaluation, preservat
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: defines full versus frozen and ties 19.2% to the correct coverage denominator; reuses verified evidence without a fresh experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 15: Coverage and break-even terminology
+
+No implementation contribution. Explained YFCC matched coverage h=25/256, modeled break-even h*, extra modeled cost, and the coincidental 19.2% rounding shared with a different Im2 statistic. Reused inspected evidence; only Pascal's linked logs appended. No code, result, slide, test or experiment changes; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
