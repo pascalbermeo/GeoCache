@@ -1375,3 +1375,12 @@ No implementation contribution. Explained the separate roles of photographer exc
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 8: Dataset roles
+
+No implementation contribution. Prepared a source-based table distinguishing MP16-Pro reference/externally trained model use, Im2GPS3k photographer-fold calibration and evaluation, and fixed-cutoff YFCC4k transfer. Clarified that filtering changes reference candidates and both benchmarks also supplied timing queries. Only Pascal's three linked AI logs appended on the existing branch; no code, slide, result, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated source verification. Draft helpfulness 4/5: distinguishes reference data, cross-fitted calibration/evaluation and fixed-cutoff transfer with exact cohort sizes; no experiment or independent cohort audit rerun. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
