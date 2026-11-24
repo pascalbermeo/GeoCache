@@ -1732,3 +1732,12 @@ Appended the brief follow-up question and answer to Pascal's linked records. No 
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 6: Clarify the GPS boundary
+
+Appended the new question, source-based explanation and checks. Clarified that the filter attaches known reference coordinates, while query ground truth is separate from prediction; photographer exclusions use identity metadata. Explained the slide's image-only shorthand without editing it. No change to implementation behavior, results, calibration, prior entries or team responsibilities. No tests, experiments or merge.
+
+November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
