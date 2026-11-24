@@ -1465,3 +1465,12 @@ No implementation contribution. Read-only audit of saved counts, matched timing 
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 18: Explain the systems-cost methodology
+
+No implementation contribution. Prepared an eight-step explanation covering matched256 samples, independently timed components, actual embedding/search batches versus VLM request concurrency, repeated512 timing samples, 26740 VLM response accounting, normalized resource prices, modeled cascade cost and incomplete historical exact-size rationale. Read original VLM constants at creation commit and current documentation; targeted prior-conversation retrieval plus two read-only reviews. Only Pascal's linked logs appended; no code, slide, result, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
