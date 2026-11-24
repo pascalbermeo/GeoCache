@@ -4074,3 +4074,57 @@ Photos can still be dependent, so neither precaution guarantees i.i.d. sampling.
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 8: Dataset roles for the presentation
+
+**Exact user prompt:**
+
+```text
+Great, now help me refresh how we used the different types of datasets:
+
+- MP16-Pro
+- **Im2GPS3k**
+- YFCC4k
+
+
+
+I just want to make sure we are all on the same page and be as accurate as possible in tomorrow's presentation.
+```
+
+**Exact opening commentary:**
+
+> I’ll check each dataset’s role and the calibration/test split so the wording is accurate for your presentation.
+
+**Exact progress commentary:**
+
+> Im2GPS3k served both calibration and evaluation roles through alternating photographer-separated folds. YFCC4k tested transfer using a cutoff fixed from Im2GPS3k.
+
+**Final response prepared for delivery, exact:**
+
+We used **one reference dataset and two query benchmarks**:
+
+| Dataset | Size used | Role in our project |
+|---|---:|---|
+| **MP16-Pro** | **4,122,119 reference photos/vectors** | Supplies the searchable reference database and its known GPS coordinates. The **G3 authors also used it to train their geographic alignment**; we reuse their trained encoder and prebuilt index. |
+| **Im2GPS3k** | **2,997 query photos** | **Calibrate and evaluate the router.** We split photographers into two separate folds containing 1,499 and 1,498 photos. Calibrate on one fold, evaluate on the other, then reverse. Thus each photo is evaluated using a cutoff selected without its photographer’s photos. The resulting cutoffs were **7 and 8**. |
+| **YFCC4k** | **4,536 query photos** | **Test transfer to another benchmark.** We apply cutoff **7**, calibrated on **all Im2GPS3k**, without retuning it on YFCC4k. Our headline results exclude reference photos belonging to the query’s photographer. |
+
+Two details to remember:
+
+- **Filtering changes the reference matches, not the YFCC query set.** All three YFCC variants use the same 4,536 queries; unfiltered and own-image-removed versions are diagnostic comparisons.
+- **We calibrated routing thresholds; we did not retrain G3.** Both query benchmarks also supplied images for timing and cost measurements.
+
+Sources: [calibration setup](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md), [evaluation overview](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/tasks4-6-overview.md).
+
+**Evidence/work:** Parent read `data/README.md` and `results/task4/README.md` at inspected implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, reusing current-session Task 3 README, root README, Tasks 4–6 overview, slide 4 and G3 paper evidence. Data guide's old “In use now” GeoRanker section is historical and did not replace completed Task 4–6 evidence. Continued read-only delegate reused its decision-record rows 12–13/Nov 13, Task 3 and model-loader evidence, and read G3 paper pp.6/15 again to verify the authors' MP16-Pro training/database use.
+
+Confirmed 4,122,119 indexed vectors; 2,997 Im2 queries; two photographer-disjoint Im2 folds of 1,499/1,498 photos (99 photographers each); opposite-fold thresholds 7/8; threshold 7 calibrated on all Im2 and transferred unchanged to the 4,536 YFCC queries. Photographer-removed references define the headline YFCC workload; unfiltered and own-image-removed are diagnostics over the same queries. Both query benchmarks supply timing/cost work. The team reuses the pretrained encoder and index rather than training G3.
+
+The reply does not label YFCC as pristine/unseen to the externally trained encoder, claim that retrieval filtering reverses training exposure, or establish IID/formal risk guarantees. Earlier overlap/independence caveats remain. No new tests, model execution, data extraction, numerical experiment or scientific-result revision.
+
+**Records/status:** Append-only updates to Pascal's three linked AI logs on `docs/presentation-prep-ai-log-2026-11-23`, based on `0cc0d7fddd320fbdaa987ace4e01ac4bde2fe13e`; publication/readback belong to this round. No slides, source code, results, configurations or teammate records changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated source verification. Draft helpfulness 4/5: distinguishes reference data, cross-fitted calibration/evaluation and fixed-cutoff transfer with exact cohort sizes; no experiment or independent cohort audit rerun. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
