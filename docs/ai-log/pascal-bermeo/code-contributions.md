@@ -1411,3 +1411,12 @@ No implementation contribution. Explained calibration of cutoff 7 using all Im2G
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 12: Systems-and-cost interpretation
+
+No implementation contribution. Read-only explanation of slide 9 links cross-fitted Im2 thresholds to the matched 256-photo cost sample (44 accepted), and distinguishes full frozen evaluation coverage from sample coverage. Checked recorded CPU/GPU cost cells at the slide's rho .01 setting. Source/code inspection and arithmetic extraction only; no tests, hardware runs or new experiments. Only Pascal's three linked logs appended; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
