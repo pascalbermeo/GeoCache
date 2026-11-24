@@ -1474,3 +1474,12 @@ No implementation contribution. Prepared an eight-step explanation covering matc
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 19: Benchmark driver versus VLM client
+
+No implementation contribution. Clarified that SAMPLE_COUNT=256 belongs to the Task 5 measurement script and is not a Qwen model limit. The benchmark uses GeoCache's reusable VLM client. Reused source evidence; only linked AI logs appended. No code, slide, result, test or experiment changes; publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
