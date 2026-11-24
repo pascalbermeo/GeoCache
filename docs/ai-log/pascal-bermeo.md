@@ -4740,3 +4740,59 @@ Sources: [measured inputs](https://github.com/pascalbermeo/GeoCache/blob/aea4714
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 21: Explain the lower YFCC VLM baseline cost
+
+**User prompt (exact wording; selected table whitespace normalized):**
+
+```text
+# Selected text:
+
+## Selection 1
+\(B\): always-VLM 0.279203 0.144652
+
+## My request:
+Why is YFCC4k so low in this metric compared to Im2GPS3k? As I can notice from the seconr row (R: embedding + retrieval/rounting), the two have similar costs, which makes sense because they assess the same number of photos...
+```
+
+**Visible progress replies (exact):**
+
+> I’ll check whether the recorded VLM timings explain the gap, and separate what we measured from possible causes.
+
+> The records show a large input-size difference: about 762 input tokens per Im2GPS3k request versus 221 for YFCC4k, while output lengths are similar. That points to input-processing work as a contributor to the timing gap.
+
+**Final response prepared for delivery (exact):**
+
+**YFCC4k’s VLM workload ran faster, so its modeled cost per photo was lower.** Both samples contain 256 photos, but equal counts do not imply equal processing time per photo.
+
+At concurrency 64, the measurements show:
+
+| Measurement | Im2GPS3k | YFCC4k |
+|---|---:|---:|
+| Average input tokens per request | **762** | **221** |
+| Average output tokens per response | **30.3** | **29.2** |
+| Group wall time divided by requests | **0.259 s/photo** | **0.134 s/photo** |
+
+The last row measures amortized processing time under concurrency, rather than how long an individual request waits.
+
+With the same hardware-price multiplier of 1.08:
+
+- **Im2GPS3k:** \(B \approx 0.258521 \times 1.08 = 0.279203\).
+- **YFCC4k:** \(B \approx 0.133937 \times 1.08 = 0.144652\).
+
+**Why was YFCC4k faster?** Its much smaller input-token workload is a likely contributor. Both datasets use the same written prompt, so the difference points toward image-input processing. Output lengths are almost identical. However, these measurements do not isolate the exact cause of the speed difference. [Recorded timings and tokens](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/full-study/vlm-performance.csv).
+
+Your intuition about **R** needs one refinement: its similar **per-photo** costs make sense because G3 produces fixed-size vectors and retrieval searches the same index. VLM processing has more variable work across images.
+
+**Supplied context (summary):** Pascal is preparing slide 9 and questions why baseline B differs across datasets despite matched sample counts and similar retrieval-path R. Existing instruction limits modifications to Pascal's three AI-use records; explanations should be concise and evidence-based.
+
+**Evidence/checks:** Inspected implementation/results pinned to `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`: `results/task5/full-study/vlm-performance.csv`, `results/task5/gpu-addendum/matched-service.csv`, and `geocache/vlm/client.py`. Independent read-only delegate additionally checked `results/task5/vlm-full-7163423-audit.json`, `scripts/pace/task5/task5_vlm_full.sbatch` and `scripts/pace/task2/benchmark.py`. Both baseline cap-64 conditions contain 1,024 measured requests (256 unique photos, four passes). Im2 input/output totals 780,408/30,995 imply 762.1171875/30.2685546875 tokens per request; YFCC totals 225,944/29,947 imply 220.6484375/29.2451171875. Group wall/request .25852125760388844 versus .13393684051402488 multiplied by 1.08 gives B .27920295821219954 versus .1446517877551469. Same fixed Task 2 written prompt confirmed; image preprocessing preserves aspect ratio and caps longest side at 1024, without forcing all images to one shape. No retries/invalid responses in the inspected conditions. No original image-dimension distribution verified.
+
+**Interpretation/limits:** Lower measured time explains lower modeled cost under identical resource-price assumptions. Smaller input-token workload is a plausible contributor, not a controlled causal finding. Output lengths are similar; geographic difficulty or verified smaller original image dimensions were not claimed. Group wall/request is amortized throughput-oriented service time, not individual request latency. R is also per photo; its uniform vector/index work provides an intuitive explanation of similar costs. No new model/hardware experiment, test suite, calibration, or source modification.
+
+**Records/status:** Appending only Pascal's three linked records on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `1e61e4b20ef37d983cc56724d6e5bb4b632764d5`. Publication and exact readback belong to this round and are represented in commit history. No code, results, slides, teammate record or earlier entry changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
