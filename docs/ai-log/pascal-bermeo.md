@@ -4409,14 +4409,14 @@ Is this the same retrieval percentage that we are referring to: "YFCC4k: h 9.8% 
 
 **Final response prepared for delivery, exact:**
 
-Yes—**(h) means retrieval coverage**, the percentage of photos the router assigns to the index.
+Yes—**h means retrieval coverage**, the percentage of photos the router assigns to the index.
 
 For that YFCC4k example:
 
 | Quantity | Meaning |
 |---|---|
-| **(h = 9.8%)** | Actual sample coverage: **25 of 256 photos** are assigned to retrieval. |
-| **(h^* = 19.2%)** | Estimated coverage needed to **break even with always-VLM** under that cost model. |
+| **h = 9.8%** | Actual sample coverage: **25 of 256 photos** are assigned to retrieval. |
+| **h* = 19.2%** | Estimated coverage needed to **break even with always-VLM** under that cost model. |
 
 Because actual coverage is below break-even, the model estimates **9.3% higher cost** for the GPU batch-64 setting.
 
