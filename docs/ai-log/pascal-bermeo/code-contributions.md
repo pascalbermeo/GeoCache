@@ -1366,3 +1366,12 @@ No implementation contribution. Read-only inspection of slide and filter/query/r
 November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 7: IID clarification
+
+No implementation contribution. Explained the separate roles of photographer exclusion and grouped calibration/evaluation splits, and why they do not establish IID data or a formal risk guarantee. Read-only source inspection; no tests or experiments. Only Pascal's linked AI logs appended on the existing preparation branch; publication is reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
