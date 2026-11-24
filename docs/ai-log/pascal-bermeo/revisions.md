@@ -1795,3 +1795,12 @@ Appended the exact question, reply, evidence and limits. Refined the user's prop
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 13: Qualify cost-sample interpretation
+
+Appended selected text, question, exact explanation and evidence. Clarified the previous 256-photo statement without changing any result: it describes the matched cost cohort, not the total evaluation population. Distinguished documented general sampling rationale from an unestablished statistical justification of the exact size. Preserved historical results/entries; only Pascal's AI logs appended. No tests, experiments or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and delegated read-only verification. Draft helpfulness 4/5: checks the documented reason for sampling, separates measurement scopes and avoids inventing a statistical justification for 256; cannot establish population representativeness from inspected aggregate evidence. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
