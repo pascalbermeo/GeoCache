@@ -1501,3 +1501,12 @@ No implementation contribution. Read saved cap-64 baseline measurements and fixe
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 22: Explain input-token terminology
+
+No implementation contribution. Explained text/visual input units and output units, reusing saved workload evidence and checking official serving documentation. Only linked AI logs appended; no implementation, slides, results, tests or model execution changed. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and official vLLM documentation lookup. Draft helpfulness 4/5: explains text and visual input units with a direct link to the measured workload difference; remains a conceptual explanation, not a new causal experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
