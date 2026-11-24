@@ -1876,3 +1876,12 @@ Appended the selected table values/question, exact visible replies and quantitat
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 22: Clarify text and visual tokens
+
+Appended the exact prompt, visible progress reply and explanation. Clarified that 762/221 are combined average input-token counts, not written prompt lengths or visual-only counts. Preserved the distinction between measured input workloads and a causal explanation of timing. No earlier record or experimental result revised; only Pascal's linked logs changed, with no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and official vLLM documentation lookup. Draft helpfulness 4/5: explains text and visual input units with a direct link to the measured workload difference; remains a conceptual explanation, not a new causal experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
