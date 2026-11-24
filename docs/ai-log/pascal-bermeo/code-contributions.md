@@ -1420,3 +1420,12 @@ No implementation contribution. Read-only explanation of slide 9 links cross-fit
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 13: Explain cost-sample scope and rationale
+
+No implementation contribution. Read-only review clarifies full benchmark accuracy, 512-image stage timings and 256-image matched VLM/cost samples. Documented compute-budget motivation supports sampling; no statistical justification for exactly 256 was found. Explained representativeness limits and that repeat passes do not add unique photos. Only Pascal's linked logs appended; no code, slide, result, test, calibration or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and delegated read-only verification. Draft helpfulness 4/5: checks the documented reason for sampling, separates measurement scopes and avoids inventing a statistical justification for 256; cannot establish population representativeness from inspected aggregate evidence. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
