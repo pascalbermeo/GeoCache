@@ -4669,3 +4669,74 @@ By “original,” I meant **the first version of our benchmark script**. The nu
 November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 20: Calculate slide 9 break-even coverage
+
+**Exact user prompt:**
+
+```text
+Could you please explain how the h* 10.5% and the h* 19.2% are calculated and what they represent in Slide #9 of the presentation?
+```
+
+**Exact opening commentary:**
+
+> I’ll use the measured timings behind slide 9 to show what each break-even percentage means and how it is calculated.
+
+**Exact progress commentary:**
+
+> The retrieval overhead is similar for both datasets, but the measured VLM cost is lower on YFCC4k. That means YFCC4k must avoid a larger share of VLM calls to cover the retrieval overhead.
+
+**Final response prepared for delivery, exact:**
+
+**\(h^*\) is the retrieval coverage needed for GeoCache to break even with always-VLM.** Above it, the model predicts savings; below it, higher cost.
+
+Every photo pays the embedding/search/routing cost, \(R\). Only the fraction \(1-h\) sent to the VLM pays the additional VLM cost, \(V_e\). Therefore:
+
+\[
+C_{\text{GeoCache}}=R+(1-h)V_e
+\]
+
+If always-VLM costs \(B\) per photo, break-even occurs when:
+
+\[
+R+(1-h^*)V_e=B
+\quad\Rightarrow\quad
+\boxed{h^*=1-\frac{B-R}{V_e}}
+\]
+
+For slide 9’s **GPU batch 64, \(\rho=0.01\), large-session setting**, the measured timings give these costs:
+
+| Cost per photo, in normalized price units | Im2GPS3k | YFCC4k |
+|---|---:|---:|
+| \(B\): always-VLM | 0.279203 | 0.144652 |
+| \(R\): embedding + retrieval/routing | 0.032129 | 0.029503 |
+| \(V_e\): VLM cost per escalated photo | 0.276130 | 0.142511 |
+
+Substituting:
+
+- **Im2GPS3k:** \(1-(0.279203-0.032129)/0.276130 \approx 10.5\%\).
+- **YFCC4k:** \(1-(0.144652-0.029503)/0.142511 \approx 19.2\%\).
+
+**Why does YFCC4k need more coverage?** Retrieval overhead is similar for both datasets, but YFCC4k’s VLM calls were cheaper in these measurements. Avoiding each call saves less, so more calls must be avoided to recover that overhead.
+
+That explains the slide:
+
+- **Im2:** actual coverage **17.2% > 10.5% required** → **6.6% modeled savings**.
+- **YFCC:** actual coverage **9.8% < 19.2% required** → **9.3% higher modeled cost**.
+
+The calculation holds the measured VLM cost per escalated photo fixed as coverage changes. Baseline and escalated VLM costs were measured separately, which is why \(B\) and \(V_e\) differ.
+
+Sources: [measured inputs](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/gpu-addendum/matched-service.csv), [cost formula](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/analysis/task5_gpu_report.py).
+
+**Evidence/work:** Parent fetched `results/task5/gpu-addendum/matched-service.csv` and `results/task5/gpu-addendum/cost-sensitivity.csv` at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, and reused the inspected `analysis/task5_gpu_report.py::cost_model` and slide 9. Read-only delegate independently recomputed both scenarios from the same primary measured inputs and compared them with cost exports. Scenario is GPU batch/client setting64, rho=.01, primary pipelined embedding and large-session horizon; sample remains matched256 per dataset.
+
+**Arithmetic actually performed:** For each row, B=1.08*baseline VLM wall/original query; R=1.04*(embedding prefix wall including iterator launch + complete GPU retrieval wall)/original query; Ve=1.08*escalated VLM wall/original query divided by (1-observed coverage). Im2 B=.27920295821219954, R=.032128881013486536, Ve=.2761303196114681; h*=1-(B-R)/Ve=.10522655553956906. YFCC B=.1446517877551469, R=.029503066569359363, Ve=.1425110776588478; h*=.19200161084012035. At observed h=44/256 and25/256, modeled costs are .26079930194173356 and .1580970468005853, consistent with exported 6.5914975931% saving and9.2949138439% extra cost. Delegate results agree. Final substitutions use rounded inputs and approximation signs.
+
+**Interpretation/limits:** Every incoming photo incurs the retrieval path cost, while only the remaining fraction incurs VLM work. Break-even equates R+(1-h*)Ve with B. Similar retrieval overhead is harder to recover when the measured baseline/conditional VLM cost is lower. Baseline B is not assumed equal to Ve; the projection holds conditional Ve fixed. These are normalized resource-price costs, not measured deployment charges or a new formal guarantee. No new model/hardware experiment, calibration, test suite or source modification.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `0c40f09ff01a4bffa1574fcbe717cd59cc37d362`. Publication and exact readback belong to this round. No code, result, slide, configuration, teammate record or earlier entry changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
