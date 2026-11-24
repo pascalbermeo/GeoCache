@@ -4467,3 +4467,47 @@ My earlier phrase “full frozen evaluation” referred only to **Im2GPS3k**. I 
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 17: Independently verify the two rounded 19.2% figures
+
+**Exact user prompt:**
+
+```text
+So you are telling me that those two exact 19.2% values represent different things? This seems too coincidental for me, can you please look this up in more detail?
+```
+
+**Exact opening commentary:**
+
+> I’ll trace both percentages to their unrounded values and calculations to check whether the slide has a labeling or copying error.
+
+**Exact progress commentary:**
+
+> The unrounded values differ: 19.152486% for Im2GPS3k coverage and 19.200161% for YFCC4k break-even. Recalculating the latter from YFCC4k’s own timings reproduces both its threshold and the reported 9.3% extra cost.
+
+**Final response prepared for delivery, exact:**
+
+**I checked the saved results and recalculated the YFCC4k figure. They are not exactly equal—they both round to 19.2%.**
+
+| Quantity | Before rounding | Displayed |
+|---|---:|---:|
+| Im2GPS3k’s actual retrieval coverage: **574 ÷ 2,997** | **19.152486%** | **19.2%** |
+| YFCC4k’s modeled break-even coverage: **GPU batch 64, ρ = 0.01** | **19.200161%** | **19.2%** |
+
+I independently recalculated YFCC4k’s threshold using **its own embedding, search and VLM timings**. No Im2GPS3k coverage value enters that calculation. It also reproduces **9.2949% higher modeled cost**, which rounds to the slide’s **9.3%**.
+
+**There is no copying or labeling error in that row.** The matching displayed percentages are a rounding coincidence. I should have shown you these underlying numbers earlier.
+
+Sources: [Im2GPS3k counts](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task4-full-evaluation-2026-11-18.md), [YFCC4k timing inputs](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/gpu-addendum/matched-service.csv), [cost calculation](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/analysis/task5_gpu_report.py).
+
+**Evidence/work:** Parent fetched `results/task5/gpu-addendum/cost-sensitivity.csv`, `results/task5/gpu-addendum/matched-service.csv`, `results/task6/gpu-addendum/cost-comparison.csv`, `results/task3/task3-summary.json`, `docs/findings/task4-full-evaluation-2026-11-18.md` and the relevant `analysis/task5_gpu_report.py` code/documentation at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Reused inspected slide 9 text. Read-only delegate independently traced the same YFCC input/export rows and cost function, including explicit dataset/batch/rho/embedding/horizon labels.
+
+**Arithmetic actually performed:** Im2 574/2997 * 100 = 19.15248581915249%. For the YFCC matched256, size64, primary pipelined embedding, rho .01, large-session scenario, input seconds per original query are E=.025025887014408, G=.003342446225360618, Vb=.13393684051402488, Vs=.1190685002140981; h=25/256=.09765625. Independently computed retrieval cost R=1.04(E+G)=.029503066569359363; baseline B=1.08Vb=.1446517877551469; conditional escalated cost Ve=1.08Vs/(1-h)=.1425110776588478. Then h*=1-(B-R)/Ve=.19200161084012035 (19.200161084012034%), matching Task 5 and Task 6 exports. GeoCache cost R+(1-h)Ve=.1580970468005853 gives (GeoCache/B-1)*100=9.294913843856056% higher modeled cost. Both coverage percentages round to 19.2% at one decimal; their unrounded difference is about .0476753 percentage points. No Im2 coverage enters the YFCC cost function. Independent delegate arithmetic agrees. No dataset-row substitution or copying error found for the disputed row.
+
+**Limits:** This verifies recorded aggregates, scenario labels and arithmetic, not newly measured raw timings, a deployed service or a statistical generalization guarantee. No test suite, hardware run, model inference or recalibration. The response acknowledges that showing unrounded values earlier would have resolved ambiguity sooner.
+
+**Records/status:** Only Pascal's three linked AI logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `c8b5294278fd890f88efd538bacd167aff49f896`. Publication and exact readback belong to this round. No code, results, slides, configuration, teammate record or earlier entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
