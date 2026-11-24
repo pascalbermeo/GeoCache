@@ -3988,3 +3988,20 @@ For each new query, we encode **only the new photo**, then compare its vector wi
 **Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. **Draft helpfulness 4/5:** directly clarifies advance computation versus per-query work; does not independently rebuild or inspect the large binary index. Pascal's own-word strategy, critique and rating remain blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 5: Confirm G3 uses FAISS
+
+**Exact user prompt:** “So G3 uses FAISS?”
+
+**Exact opening commentary:** “I’ll record this clarification in your AI log.”
+
+**Final response prepared for delivery, exact:**
+
+Yes. **G3 uses FAISS to search image embeddings.** The **G3 encoder creates the vectors**, and **FAISS finds the most similar stored vectors**. GeoCache reuses both.
+
+**Evidence/work:** Reused the already-inspected G3 paper §5, p.6, which states that FAISS deploys the image database, and Round 3's repository inspection at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5` of `data/README.md` and `geocache/index/g3_search.py`. No additional source search, test, inference or experiment. Refreshed and appended Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on `f08eed0ccc712437b879dac89fc1f2b6d4af24e8`. Publication/readback belong to this round. Only AI logs changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
