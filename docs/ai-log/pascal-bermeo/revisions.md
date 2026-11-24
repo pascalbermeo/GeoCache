@@ -1741,3 +1741,12 @@ Appended the new question, source-based explanation and checks. Clarified that t
 November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 7: Preserve the empirical-guarantee distinction
+
+Appended the question and clarification that photographer filtering reduces retrieval overlap, while photographer-separated folds reduce cross-split dependence. Neither validates all IID assumptions. This reiterates existing documented limitations rather than changing the evaluation design or conclusions. Only Pascal's three AI logs changed; historical entries, code, slides and results preserved. No tests, experiments or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
