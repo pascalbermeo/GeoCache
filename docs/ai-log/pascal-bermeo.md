@@ -4796,3 +4796,51 @@ Your intuition about **R** needs one refinement: its similar **per-photo** costs
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 22: Explain VLM input tokens
+
+**User prompt (exact):**
+
+```text
+# Selected text:
+
+## Selection 1
+Its much smaller input-token workload is a likely contributor.
+
+## My request:
+What do you mean by 'input token' here?
+```
+
+**Visible progress reply (exact):**
+
+> I’ll clarify what the VLM counts as input tokens and record this explanation in your AI log.
+
+**Final response prepared for delivery (exact):**
+
+An **input token** is a small unit of information the VLM processes **before generating its answer**.
+
+For our VLM, the input includes:
+
+- **Text tokens:** pieces of the written instruction, such as “estimate this photo’s location.”
+- **Visual tokens:** numerical representations of parts of the image, produced by the model’s image-processing component.
+
+The reported input-token count includes both types, along with formatting tokens. genui{"citation":{"ref":"turn320174560search0"}}
+
+So **762 versus 221 does not mean we wrote longer instructions for Im2GPS3k**. The written prompt was identical, but images can require different numbers of visual tokens.
+
+Intuitively, **the model had more pieces of input to process per Im2GPS3k photo**, which could help explain the longer processing time.
+
+**Output tokens**, meanwhile, are the pieces of the answer it generates—for example, the predicted coordinates.
+
+**Supplied context/evidence (summary):** Follow-up to Round 21's recorded average API input-token counts of about 762 and 221. Reused pinned repository evidence from that round, including fixed Task 2 prompt and API usage parsing in `geocache/vlm/client.py`. Consulted official vLLM documentation, https://docs.vllm.ai/en/latest/api/vllm/entrypoints/serve/engine/protocol/ , which explicitly describes multimodal placeholder tokens as included in prompt_tokens, and https://docs.vllm.ai/en/stable/contributing/model/multimodal/ , which describes image feature tokens. These are general serving semantics, not a claim that a newly documented breakdown field was recorded in the historical run. Requested a brief independent conceptual check using already inspected evidence. No new model run, experiment, code test or image-dimension analysis.
+
+**Interpretation/limits:** Token counts combine text, image-related input positions and formatting. Images need not contribute equal token counts. The visual-token description is intuitive and does not assert a universal one-patch-to-one-token mapping. Larger input workload remains a plausible contributor to timing, not an isolated causal result.
+
+**Records/status:** Only Pascal's three linked AI-use records appended on `docs/presentation-prep-ai-log-2026-11-23`, following head `044986abca0661275add60c66bb8c127363d13e4`. Publication and exact readback are recorded by the resulting commits/checks. No implementation, results, slides, teammate records or earlier entries changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and official vLLM documentation lookup. Draft helpfulness 4/5: explains text and visual input units with a direct link to the measured workload difference; remains a conceptual explanation, not a new causal experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+**Independent check:** Read-only delegate agreed; emphasized total API input counts rather than visual-only counts and avoided a universal one-token/one-patch mapping. No additional file reads or changes by delegate.
