@@ -4878,3 +4878,58 @@ When the slide says **“GPU search turns savings positive,”** it means moving
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only conceptual cross-check request. Draft helpfulness 4/5: confirms hardware allocation and distinguishes the timing comparison from a monetary-cost ratio; no new benchmark or runtime verification. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 24: Explain slide 10 ANN tradeoffs
+
+**User prompt (exact):**
+
+> Great! Now the last part that you need to assist me refreshing what is meant, this time in slide #10. The following is mentioned: "ANN isn’t free accuracy (81× smaller) IVF-PQ index, but it keeps only about 38% of the exact neighbors. HNSW keeps 99.8% and needs 39 GB." Please also describe the terms used.
+
+**Visible progress replies (exact):**
+
+> I’ll check slide 10 against the saved index results, then explain the size–speed–accuracy tradeoff and each term.
+
+> The percentages measure agreement with exact search, not geolocation accuracy. I also confirmed that 99.8% is the Im2GPS3k result at the highest tested HNSW search setting, and “39 GB” is the index’s stored size.
+
+**Final response prepared for delivery (exact):**
+
+**The slide describes a tradeoff: making retrieval faster or the index smaller can change which reference photos you retrieve.** Here, “accuracy” means agreement with exact search—not correct GPS predictions.
+
+| Term | Simple meaning |
+|---|---|
+| **Index** | The data structure holding and organizing the reference-photo embeddings for search. |
+| **Exact neighbors** | The reference photos with the most similar embeddings, found by checking the full reference collection. “Neighbor” refers to embedding similarity, not geographic proximity. |
+| **ANN — Approximate Nearest Neighbor search** | Uses shortcuts or compressed representations to find similar photos more efficiently, potentially missing some exact neighbors. |
+| **IVF-PQ — Inverted File + Product Quantization** | **IVF** groups vectors into clusters and searches selected clusters. **PQ** compresses vectors into short codes, losing some numerical detail. |
+| **HNSW — Hierarchical Navigable Small World** | Connects vectors in a layered graph. Search follows shortcuts toward promising regions, then explores nearby connections. |
+
+These are alternative ways to organize and search the reference embeddings. genui{"citation":{"ref":"turn724679899view0"}}
+
+The slide’s numbers mean:
+
+| Method | Stored index size | Exact top-20 neighbors recovered, on average |
+|---|---:|---:|
+| Exact search | **38.0 GB** | **100%**, by definition |
+| IVF-PQ | **0.47 GB** | **About 38.5%** |
+| HNSW | **39.1 GB** | **About 99.8%** |
+
+Thus, **“81× smaller” means roughly 1/81 of the exact index’s storage**, while still indexing the reference collection. The 39 GB figure describes HNSW’s index size; total running memory can be higher. [Size measurements](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/full-study/index-resources.csv).
+
+**“Keeps 38%” is recall@20:** if exact search returns 20 photos, IVF-PQ retrieves roughly **8 of those same photos**; HNSW retrieves almost all 20. It does not mean IVF-PQ deletes 62% of the database.
+
+Those percentages describe **Im2GPS3k at the cited search settings**; HNSW’s 99.8% uses its highest tested search effort. Corresponding YFCC4k results are approximately **35.8% and 99.0%**. [Recall measurements](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/full-study/full-ann-recall.csv).
+
+For GeoCache, changed neighbors can change agreement scores and VLM routing. **These ANN measurements do not establish that final geolocation accuracy is preserved.**
+
+**Supplied context/evidence (summary):** Read slide 10's text from the supplied `group11_GeoCache.pptx` without modifying it. Read at repository implementation commit `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`: `results/task5/full-study/README.md`, `full-ann-recall.csv`, `index-resources.csv`, and relevant configuration lines from `docs/findings/task5-full-study-2026-11-19.md`. Consulted the supplied HNSW paper's abstract/introduction and FAISS paper's introductory discussion, and official FAISS index documentation (https://github.com/facebookresearch/faiss/wiki/Faiss-indexes). Delegate independently reviewed the result tables and recall-set calculation in `analysis/task5_audit_ann_serve.py`; an attempted full ANN audit JSON fetch failed, and no conclusion depended on it.
+
+**Numerical checks:** Serialized exact/PQ/HNSW index bytes are 37,989,448,749 / 468,841,356 / 39,111,161,782. Exact/PQ ratio = 81.0283654862; decimal GB = 37.989448749 / .468841356 / 39.111161782. Im2 HNSW efSearch=512 filtered top-20 recall = .9976142809476143; YFCC = .9900022045855379. Im2 IVF-PQ recall at nprobe=64 = .38538538538538536 and at 256 = .3853687020353687; corresponding YFCC = .35796957671957674 and .3579805996472663. Mean matching neighbors out of 20 are about 7.7077 and 19.9523 for the displayed Im2 examples. These are full-population recall results (2,997/4,536 queries), distinct from the cost sample. HNSW uses M=32/efConstruction=100; IVF-PQ nlist=4096, m=96, 8-bit codes. Percentages are configuration-dependent, not general properties of every HNSW/PQ deployment.
+
+**Interpretation/limits:** Recall@20 measures set overlap with fresh exact reference neighbors under applicable exclusions, not ranking equality, correct location rate or reference-corpus retention. IVF-PQ still indexes the corpus using compressed representations. The 81x claim concerns stored index bytes, not search speed. HNSW's index size is not total peak memory. ANN neighbor changes can affect downstream trust/routing; this study did not establish unchanged ANN geolocation accuracy or calibrate an ANN router. Slide 9's GPU saving is a separate exact-search result. No model run, new experiment, test suite, code/slide/result edit or recalibration.
+
+**Records/status:** Appending only Pascal's three linked AI records on `docs/presentation-prep-ai-log-2026-11-23`, following head `6f648c8ff57b7d09dbeac6f8117e4fe8ec8467ce`. Publication and exact readback belong to this round and are represented in commit history/checks. Earlier records and teammate records preserved; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
