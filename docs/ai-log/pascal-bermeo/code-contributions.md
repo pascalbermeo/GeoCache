@@ -1447,3 +1447,12 @@ No implementation contribution. Explained YFCC matched coverage h=25/256, modele
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 16: Distinguish coincident percentages
+
+No implementation contribution. Clarified that YFCC's 19.2% is its modeled break-even requirement, while Im2's 19.2% is full-evaluation actual coverage. Reused inspected evidence and acknowledged ambiguous earlier wording. Only Pascal's linked logs appended; no code, result, slide, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
