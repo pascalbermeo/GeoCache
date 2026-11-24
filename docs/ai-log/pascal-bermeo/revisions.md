@@ -1831,3 +1831,12 @@ Appended exact selected text, question and response. Clarified the referent of �
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 17: Substantiate the rounding explanation
+
+Appended exact prompt, response, source paths and independent arithmetic after the user challenged the earlier explanation. Replaced an unsupported-looking verbal reassurance with traceable unrounded numbers; the existing results and prior transcript remain unchanged. No error found in the disputed YFCC row. Only AI logs appended; no tests, model runs, scientific-result edits or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
