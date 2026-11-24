@@ -1483,3 +1483,12 @@ No implementation contribution. Clarified that SAMPLE_COUNT=256 belongs to the T
 November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 20: Explain break-even calculations
+
+No implementation contribution. Derived R+(1-h*)Ve=B and h*=1-(B-R)/Ve, then independently recomputed the slide's Im2/YFCC GPU64 thresholds from saved measured timing inputs and rho .01. Explained actual coverage versus required coverage, unequal baseline/conditional VLM cost and normalized price units. Only linked AI logs appended; no code, slide, result, model execution, new experiment or test-suite changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
