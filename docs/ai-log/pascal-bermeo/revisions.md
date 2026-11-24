@@ -1867,3 +1867,12 @@ Appended exact question, explanation and independent numerical checks. Expanded 
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 21: Clarify why baseline costs differ
+
+Appended the selected table values/question, exact visible replies and quantitative evidence. Refined the interpretation of equal sample counts: displayed costs are per photo, and VLM processing workload varies. Distinguished amortized group time from request latency and input-token evidence from proven causal attribution. No numerical result or historical entry revised. Only Pascal's linked AI logs appended; no implementation, slide, calibration or experiment change, and no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
