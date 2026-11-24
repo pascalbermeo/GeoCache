@@ -1786,3 +1786,12 @@ Appended the exact selected text, question and refresher. Distinguished fixing t
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 12: Clarify cost-study population
+
+Appended the exact question, reply, evidence and limits. Refined the user's proposed “testing portion” interpretation: both photographer folds are evaluated in turn; slide 9 cost estimates use a matched 256-photo sample retaining each query's opposite-fold cutoff. Explained modeled CPU-to-GPU savings without modifying slides, results, calibration, code or past entries. Only linked AI logs appended; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
