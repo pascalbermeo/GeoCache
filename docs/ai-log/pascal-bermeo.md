@@ -4393,3 +4393,39 @@ That percentage is **retrieval coverage**—the share routed to the index. It is
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: defines full versus frozen and ties 19.2% to the correct coverage denominator; reuses verified evidence without a fresh experiment. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 15: YFCC retrieval coverage versus break-even
+
+**Exact user prompt:**
+
+```text
+Is this the same retrieval percentage that we are referring to: "YFCC4k: h 9.8% < h* 19.2% → costs 9.3% more" (Slide #9)?
+```
+
+**Exact opening commentary:**
+
+> I’ll distinguish the measured retrieval share, \(h\), from the break-even share, \(h^*\), and log this clarification.
+
+**Final response prepared for delivery, exact:**
+
+Yes—**(h) means retrieval coverage**, the percentage of photos the router assigns to the index.
+
+For that YFCC4k example:
+
+| Quantity | Meaning |
+|---|---|
+| **(h = 9.8%)** | Actual sample coverage: **25 of 256 photos** are assigned to retrieval. |
+| **(h^* = 19.2%)** | Estimated coverage needed to **break even with always-VLM** under that cost model. |
+
+Because actual coverage is below break-even, the model estimates **9.3% higher cost** for the GPU batch-64 setting.
+
+**The earlier 19.2% was Im2GPS3k’s full-evaluation coverage.** Its numerical match with YFCC4k’s break-even percentage is coincidental—they describe different things.
+
+**Evidence/work:** Reused inspected slide 9, Task 5 original/GPU findings and result guides, and prior Task 4–6 coverage evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. In the slide's GPU batch-64, rho=.01 primary large-session scenario, YFCC matched coverage is 25/256=9.765625% (rounded 9.8%), break-even approximately 19.2%, and modeled extra cost approximately 9.3%. This YFCC h* is distinct from frozen full-Im2 retrieval coverage 574/2997=19.15% (rounded 19.2%). No new code/result read, experiment, calibration or test needed for this clarification; no equality of those statistics is claimed.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `80a3d93414deca15ed6b8390a89df80836605ec4`. Publication and exact readback belong to this round. No implementation, result, slide, configuration, teammate record or historical entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
