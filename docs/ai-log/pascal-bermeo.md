@@ -4633,3 +4633,39 @@ Two read-only delegates divided source checks. The first traced the original imp
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 19: Identify the VLM benchmark script
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+The original VLM script already sets SAMPLE_COUNT = 256
+
+## My request:
+What do you mean by this? Is this the script for the VLM in GeoCache?
+```
+
+**Exact opening commentary:**
+
+> I’ll distinguish the measurement script from GeoCache’s VLM client and log the clarification.
+
+**Final response prepared for delivery, exact:**
+
+**Yes—it belongs to GeoCache, specifically the Task 5 script used to measure VLM performance.**
+
+- The **[benchmark script](https://github.com/pascalbermeo/GeoCache/blob/c4c6175841399442de05cfb680e45778b7d14d03/scripts/pace/task5/task5_vlm_full_client.py)** selects photos and runs repeated timing experiments. **SAMPLE_COUNT = 256** tells it to select 256 photos per dataset.
+- GeoCache’s **[VLM client](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/vlm/client.py)** handles requests to the Qwen model served through vLLM.
+
+By “original,” I meant **the first version of our benchmark script**. The number 256 is **our measurement setting**, not a requirement or limitation of the Qwen model.
+
+**Evidence/work:** Reused Round 18 inspection of the original `scripts/pace/task5/task5_vlm_full_client.py` at `c4c6175841399442de05cfb680e45778b7d14d03`, including SAMPLE_COUNT=256 and import of VisionClient from `geocache.vlm.client`; reused the current-session VLM-client and vLLM measurement guide evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. “Original” referred to the initial version of the measurement driver, not external Qwen source or a model-imposed sample limit. No new source read, model call, test, environment command or experiment needed. The execution environment was initially starting but no local access was required; connector-based log maintenance remained available.
+
+**Records/status:** Only Pascal's three linked AI logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `9bd463880b9d96e1e601598d49d72a10ddf85737`. Publication and exact readback belong to this round. No code, results, slides, configurations, teammate records or historical entries changed; no merge.
+
+November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
