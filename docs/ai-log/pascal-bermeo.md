@@ -4355,3 +4355,41 @@ The design explicitly motivates timing sampling by the compute expense of repeat
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and delegated read-only verification. Draft helpfulness 4/5: checks the documented reason for sampling, separates measurement scopes and avoids inventing a statistical justification for 256; cannot establish population representativeness from inspected aggregate evidence. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 14: Meaning of full frozen evaluation
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+versus 19.2% in the full frozen evaluation.
+
+## My request:
+What do you mean by full frozen evaluation?
+```
+
+**Exact opening commentary:**
+
+> I’ll clarify what “full” and “frozen” mean here and record the explanation.
+
+**Final response prepared for delivery, exact:**
+
+I meant **the original saved Task 4 evaluation over all 2,997 Im2GPS3k photos**:
+
+- **Full:** it includes the entire benchmark, rather than the 256-photo cost sample.
+- **Frozen:** we preserve that experiment’s recorded results unchanged as a reference. Later experiments with fresh retrieval results are reported separately.
+
+In that original evaluation, the router selected retrieval for **574 of 2,997 photos ≈ 19.2%**.
+
+That percentage is **retrieval coverage**—the share routed to the index. It is not accuracy or the percentage of money saved.
+
+**Evidence/work:** Reused inspected `docs/findings/tasks4-6-overview.md`, Task 4 evidence, `docs/findings/task5-full-study-2026-11-19.md`, `docs/findings/task6-evaluation-2026-11-19.md` and GPU addendum evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Historical Task 4 Im2 routing coverage is 574/2997 (19.15%, rounded 19.2%); “full” refers to all queries and “frozen” to preservation of original results as a comparison reference. Fresh retrieval is reported separately. Coverage is a routing share, not accuracy or observed cost savings. No new source read, code change, test, model execution or experiment needed for this terminology clarification.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `a84c99a93031d0df0fc5ea3ef9dfdc30ab1a4597`. Publication and exact readback belong to this round. No implementation, results, slides, configuration, teammate record or historical entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: defines full versus frozen and ties 19.2% to the correct coverage denominator; reuses verified evidence without a fresh experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
