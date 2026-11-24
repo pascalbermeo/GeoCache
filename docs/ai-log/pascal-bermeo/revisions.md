@@ -1759,3 +1759,12 @@ Appended the question, exact answer, checks and limits. Clarified dataset roles 
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated source verification. Draft helpfulness 4/5: distinguishes reference data, cross-fitted calibration/evaluation and fixed-cutoff transfer with exact cohort sizes; no experiment or independent cohort audit rerun. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 9: Clarify cutoff terminology
+
+Appended the selected sentence, exact question and explanation of cutoff 7 versus 8. Clarifies existing behavior without changing calibration, thresholds, results or implementation. Prior entries preserved; only Pascal's three linked logs changed. No tests, experiments or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector. Draft helpfulness 4/5: explains the threshold as a count, including the exclusion of neighbor 1 from that count; reuses inspected sources without a new runtime check. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
