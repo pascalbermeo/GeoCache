@@ -1456,3 +1456,12 @@ No implementation contribution. Clarified that YFCC's 19.2% is its modeled break
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 17: Verify rounded percentages
+
+No implementation contribution. Read-only audit of saved counts, matched timing inputs, model code and cost exports establishes Im2 coverage 19.1524858192% and YFCC GPU64 break-even 19.2001610840%; both display as 19.2%. Parent and delegate independently reproduced YFCC threshold and 9.2949138439% higher modeled cost. Only Pascal's linked AI logs appended; no code, slide, result, model execution or experimental rerun. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
