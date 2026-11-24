@@ -1492,3 +1492,12 @@ No implementation contribution. Derived R+(1-h*)Ve=B and h*=1-(B-R)/Ve, then ind
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 21: Explain dataset-dependent VLM cost
+
+No implementation contribution. Read saved cap-64 baseline measurements and fixed-prompt client code, calculated average token counts and verified the baseline price conversion. Explained the lower YFCC baseline through measured timing, with a smaller input workload as a plausible contributor. Only linked AI logs appended; no code, slide, result, model execution, new experiment or test-suite changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
