@@ -4298,3 +4298,60 @@ Read-only delegate inspected Task 5/6 GPU findings, result README, `scripts/pace
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 13: Is the 256-photo cost sample sufficient?
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+The key refinement is that slide 9 uses a 256-photo cost sample, rather than one entire held-out fold.
+
+## My request:
+What do you mean by this? Is this an inaccuracy from our experiment in terms of the system's performance analysis? Should we have tested the system and cost on more images rather than 256? What is the reasoning behind using only a 256-photo sample?
+```
+
+**Exact opening commentary:**
+
+> I’ll check why 256 photos were used and what that sample lets us conclude about cost performance.
+
+**Exact progress commentary 1:**
+
+> The study evaluated accuracy on the full benchmarks and timed embedding/search on 512 photos per dataset. The 256-photo subset matched the separately timed VLM workload; it was not the total number of photos tested.
+
+**Exact progress commentary 2:**
+
+> The study design explicitly cites compute cost as the reason for sampling. I found no statistical calculation justifying exactly 256 photos, so we should keep the savings claim scoped to that measured sample.
+
+**Final response prepared for delivery, exact:**
+
+**Using 256 photos is a sampling limitation, not automatically an experimental error.** The project was evaluated more broadly:
+
+| What we evaluated | Images used |
+|---|---:|
+| Geolocation accuracy | All **2,997 Im2GPS3k** and **4,536 YFCC4k** queries |
+| Repeated embedding/search timings | **512 per dataset** |
+| Matched VLM timings and cost model | **256 per dataset** |
+
+Every retrieval query still searched the **full 4.12-million-photo reference index**.
+
+**Why use a sample?** The study design explicitly cites the computational expense of repeatedly processing every image across many settings. The VLM benchmark used 256 images per dataset, and the cost model used those **same images across all stages** for a fair comparison. Four repeats across seven concurrency settings produced **26,740 measured VLM responses**—so this was much more work than 256 calls. However, I found **no statistical sample-size calculation justifying exactly 256**. [Design rationale](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task5-study-design-2026-11-18.md).
+
+**Would more images have helped? Yes.** More unique, diverse images would strengthen confidence that the savings generalize. Repeating the same images measures timing variability; it does not establish representativeness.
+
+Your presentation can accurately say: **“We estimated costs using repeated measurements on a matched 256-image sample per benchmark.”** The reported savings remain conditional on that sample and the cost assumptions; they are not established full-benchmark or deployment savings. [Measurement scope](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/scripts/pace/task5/VLM_FULL_MEASUREMENTS.md).
+
+**Evidence/work:** Parent read `docs/findings/task5-full-study-2026-11-19.md`, `results/task5/full-study/README.md`, relevant sample/resampling passages of `docs/findings/task6-evaluation-2026-11-19.md`, historical sections of the already-fetched Pascal interaction log, `docs/findings/task5-study-design-2026-11-18.md` lines 45–81 and `scripts/pace/task5/VLM_FULL_MEASUREMENTS.md` lines 107–145, at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Reused full-query accuracy and GPU-addendum evidence. Delegate independently inspected relevant study design/VLM guide evidence and prior Task 5 sources; read-only, no files written.
+
+The design explicitly motivates timing sampling by the compute expense of repeating every query at every serial condition. Its old-rate arithmetic illustrates budgeting, not an actual runtime forecast. The VLM guide fixes first 256 per dataset under the same seed/hash ordering, independent of labels/routes; escalated images are the nested frozen-route subset. Four repeats across seven concurrency caps and both benchmarks yield 26740 measured responses (plus 4064 warmups). Full evaluation and 512-image repeated stage timings remain separate. Exact matched sample coverage differs from population coverage; the guide requires explicit assumptions for population projection. No power/sample-size calculation establishing exactly 256 as sufficient was found in inspected evidence. Batch divisibility is an engineering convenience, not asserted to be the documented reason for selecting exactly 256.
+
+**Interpretation/limits:** Sampling is not by itself an invalid measurement, but sample-scoped modeled savings do not establish a population/deployment saving. More unique and diverse images would strengthen generalization evidence; repeated timing passes do not increase unique-image count. Existing Task 6 resampling is conditional on observed groups, fixed policies and recorded timings, and does not establish out-of-distribution/run-to-run generalization. No new statistical guarantee, experiment, calibration, model call, hardware run or test suite execution. No mandatory rerun or claim of statistically sufficient sample size is made.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `13333fa0ade728948f766d02da923d1fc9caaff3`. Publication and exact readback belong to this round. No implementation, result, slide, configuration, teammate record or historical entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and delegated read-only verification. Draft helpfulness 4/5: checks the documented reason for sampling, separates measurement scopes and avoids inventing a statistical justification for 256; cannot establish population representativeness from inspected aggregate evidence. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
