@@ -1849,3 +1849,12 @@ Appended the exact multi-question prompt, visible explanation, source checks and
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 19: Clarify “original VLM script”
+
+Appended the exact selected sentence, question and answer. Clarified that “original” means the initial benchmark-script version and that 256 is an experiment setting, preserving earlier factual claims and historical entries. Only Pascal's linked logs changed; no implementation/result/slide change, tests, experiments or merge.
+
+November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
