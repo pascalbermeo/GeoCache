@@ -1348,3 +1348,12 @@ No implementation contribution. Clarified reuse of precomputed G3 reference vect
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: concise distinction; no new binary-index verification. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 5: Confirm G3 uses FAISS
+
+No code contribution. Confirmed from previously read sources that G3 creates embeddings and uses FAISS to search them; GeoCache reuses the encoder and index. Only linked AI logs appended on the existing branch. No implementation, slide, result, test or experiment changes; publication recorded in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
