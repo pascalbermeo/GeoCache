@@ -4050,3 +4050,27 @@ Explained the slide's “image only” simplification: visual model input is the
 November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 7: Photographer exclusions and IID assumptions
+
+**Exact user prompt:** “We drop photographers because of our iid claim, right?”
+
+**Exact opening commentary:** “I’ll check how our evaluation describes the independence assumption.”
+
+**Final response prepared for delivery, exact:**
+
+Related, but **we do not claim that this makes the data i.i.d.** Two separate precautions are involved:
+
+- **Removing same-photographer reference photos** reduces retrieval leakage: the system cannot rely on the photographer’s own nearby or duplicate photos.
+- **Splitting calibration and evaluation by photographer** prevents the same photographer’s photos from appearing on both sides of that split.
+
+Photos can still be dependent, so neither precaution guarantees i.i.d. sampling. Consequently, we report **observed error rates**, without claiming a formal 95% risk guarantee. ([Calibration notes](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md))
+
+**Evidence/checks:** Parent read `results/task3/README.md` at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Read-only delegate read that file and `docs/findings/decision-record-2026-11-03.md`, especially rows 12/13 and “Checks still owed under row 15.” Same-photographer reference exclusions address overly easy retrieval overlap; photographer-disjoint calibration/evaluation folds prevent same-photographer cross-split leakage. Repeated photos within photographer groups can remain dependent, and these precautions do not prove IID sampling or establish the formal risk guarantee. YFCC performance is empirical transfer. No new test, experiment, statistical audit or result modification.
+
+**Records/status:** Refreshed and appended Pascal's three linked records on `docs/presentation-prep-ai-log-2026-11-23`, starting at `583db0ad5eed878dd544d4de532f71056f2b6245`. Publication and readback are part of this request. Only AI logs changed; no slide/code/configuration/result edits or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
