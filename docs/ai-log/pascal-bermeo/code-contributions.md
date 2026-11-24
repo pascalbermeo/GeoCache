@@ -1519,3 +1519,12 @@ No implementation contribution. Verified the VLM's one-A40/eight-CPU allocation 
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only conceptual cross-check request. Draft helpfulness 4/5: confirms hardware allocation and distinguishes the timing comparison from a monetary-cost ratio; no new benchmark or runtime verification. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 24: Explain ANN terminology and measured tradeoffs
+
+No implementation contribution. Explained ANN, index, exact neighbors, IVF-PQ and HNSW; verified stored-size compression and neighbor-recall figures against saved full-study tables. Clarified dataset/settings and the difference from geolocation accuracy. Only linked AI logs appended; no implementation, slide, result, model execution, calibration or test changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
