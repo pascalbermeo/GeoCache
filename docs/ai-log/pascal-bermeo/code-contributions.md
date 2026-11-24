@@ -1402,3 +1402,12 @@ No implementation contribution. Explained the existing largest-first assignment 
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated verification. Draft helpfulness 4/5: verifies the actual balancing algorithm and distinguishes its objective from the resulting equal photographer counts; no fresh model run or calibration experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 11: Explain YFCC4k transfer
+
+No implementation contribution. Explained calibration of cutoff 7 using all Im2GPS3k, unchanged evaluation on 4536 YFCC4k queries, and same-photographer exclusion from reference matches. Reused current-session source evidence; no code, slide, result, test or experiment changes. Only Pascal's three linked logs appended on the existing preparation branch; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
