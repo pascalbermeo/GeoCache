@@ -4256,3 +4256,45 @@ Source: [calibration and transfer setup](https://github.com/pascalbermeo/GeoCach
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 12: Slide 9 cost sample versus held-out folds
+
+**Exact user prompt:**
+
+```text
+Now, let's dive deeper on refining the knowledge and understanding of the third section of the presentation: "Part 3: Systems & Cost".
+When my teammate made the slide (#9) and named it "GPU search turns Im2GPS3k savings positive" my guess is that this refers to the testing portion of Im2GPS3k, right? This is because the router was calibrated and tested on two folds (respectively) from Im2GPS3k. Refine my understanding if I am missing or misinterpreting something important.
+```
+
+**Exact opening commentary:**
+
+> I’ll check how slide 9 combines the held-out routing results with GPU timing measurements.
+
+**Exact progress commentary:**
+
+> Slide 9 uses a 256-photo timing sample. That explains its 17.2% retrieval coverage, compared with 19.2% in the full Im2GPS3k evaluation.
+
+**Final response prepared for delivery, exact:**
+
+You’re right that **the router is already calibrated when these queries are evaluated**. The key refinement is that **slide 9 uses a 256-photo cost sample**, rather than one entire held-out fold.
+
+- **For accuracy evaluation:** we calibrate on fold A and evaluate fold B, then reverse. Therefore, all **2,997 photos** receive an evaluation using a cutoff chosen from the other photographer fold. There is no permanent “testing half.”
+- **For slide 9’s cost analysis:** we use **256 matched Im2GPS3k photos** across the component measurements, retaining the original fold-specific cutoffs. The router accepts **44/256 = 17.2%** of this sample—hence the slide’s figure, versus **19.2%** in the full frozen evaluation.
+- **The title’s meaning:** GPU search reduces retrieval overhead enough that avoiding some VLM calls becomes worthwhile. At the slide’s illustrative pricing (ρ = 0.01) and large-session assumption, batch size 1 changes from **−19.4% modeled savings with CPU search to +7.3% with GPU search**.
+
+These are **modeled savings from separately measured stages**, not savings observed in one timed run of the complete cascade.
+
+Sources: [evaluation setup](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md), [GPU cost study](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task5-gpu-addendum-2026-11-20.md).
+
+**Evidence/work:** Parent read the unchanged local presentation's slides 8–11, `docs/findings/tasks4-6-overview.md`, `docs/findings/task5-gpu-addendum-2026-11-20.md`, `results/task5/gpu-addendum/README.md` and the cost-sensitivity CSV at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Reused previously inspected Task 3 crossfit code/README. Primary large-session Im2 GPU rows at rho .01 yield .07346773170772858 savings at size 1 and .06591497593116058 at size 64, with matched coverage .171875 and size-64 h* .10522655553956906.
+
+Read-only delegate inspected Task 5/6 GPU findings, result README, `scripts/pace/task5/task5_exact_full.py`, `analysis/task5_gpu_report.py`, GPU cost-sensitivity and Task 6 cost-comparison CSVs. It verified the timing code selects 512 rows by fixed hash over the full dataset; it preserves per-query opposite-fold thresholds 7/8; the first 256 timing identities match historical VLM timing identities. Cost comparison confirms CPU savings -19.373925%/-4.437068% and GPU +7.346773%/+6.591498% at sizes 1/64, rho .01, primary model, large-session limit. No exact count of each fold within the 256 sample was established or claimed. GPU/fresh/frozen accuracy remains distinct evidence; no new policy is fitted. The final explanation scopes full 19.2% coverage to the frozen evaluation and 17.2% to the matched cost sample.
+
+**Checks/limits:** Read-only source inspection and extraction of recorded cost cells; no model execution, hardware run, test suite, fresh calibration or new scientific experiment. Separately timed stages plus assumed resource prices establish modeled savings, not observed integrated-service savings. Slide title is interpreted in that documented scope; presentation bytes were not changed.
+
+**Records/status:** Only Pascal's three linked AI logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `1e5c478e82bc5e83d30d4300dc284f86435823bb`. Publication and exact readback belong to this round. No source code, result, configuration, slide, teammate record or prior log entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
