@@ -1777,3 +1777,12 @@ Appended the exact selected sentence, question and source-based answer. Clarifie
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated verification. Draft helpfulness 4/5: verifies the actual balancing algorithm and distinguishes its objective from the resulting equal photographer counts; no fresh model run or calibration experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 11: Clarify transfer and exclusion
+
+Appended the exact selected text, question and refresher. Distinguished fixing the router cutoff before YFCC evaluation from removing same-photographer reference candidates per query; all YFCC queries remain. No previous claim, implementation, calibration, result or presentation changed. Only linked AI logs appended; no tests, experiments or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
