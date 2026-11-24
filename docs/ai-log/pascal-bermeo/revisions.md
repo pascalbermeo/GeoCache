@@ -1813,3 +1813,12 @@ Appended exact selected sentence, question and plain-language clarification of �
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: defines full versus frozen and ties 19.2% to the correct coverage denominator; reuses verified evidence without a fresh experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 15: Distinguish the two 19.2% values
+
+Appended exact prompt and explanation separating measured routing coverage from the modeled break-even requirement. Clarified that full-Im2 coverage and YFCC break-even have coincident rounded values. No previous result or project behavior revised. Only linked AI logs appended; no tests, experiments or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
