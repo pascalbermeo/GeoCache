@@ -1357,3 +1357,12 @@ No code contribution. Confirmed from previously read sources that G3 creates emb
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 6: Filter and GPS explanation
+
+No implementation contribution. Read-only inspection of slide and filter/query/router/evaluator code supports explanation of reference GPS lookup, photographer-ID exclusion and withheld query truth. Scoped the image-only slide wording to visual model input. Only Pascal's linked AI records appended on the existing branch; no code, slide, result, test or experiment changes. Publication appears in commit history.
+
+November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
