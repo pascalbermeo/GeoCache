@@ -1894,3 +1894,12 @@ Appended the exact question, visible progress reply and answer. Clarified that t
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only conceptual cross-check request. Draft helpfulness 4/5: confirms hardware allocation and distinguishes the timing comparison from a monetary-cost ratio; no new benchmark or runtime verification. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 24: Clarify slide 10 ANN claims
+
+Appended the exact question, visible replies and explanation. Qualified “keeps” as recall@20 rather than database retention or geolocation accuracy; scoped the cited percentages to Im2 and relevant settings, included corresponding YFCC figures, and distinguished serialized index size from total running memory. No slide/result or historical entry changed. Only Pascal's linked AI logs appended; no new test/experiment or merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
