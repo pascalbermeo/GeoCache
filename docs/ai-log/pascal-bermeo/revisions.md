@@ -1723,3 +1723,12 @@ Recorded the selected sentence, exact follow-up question and explanation that re
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: resolves the terminology using prior evidence; no new binary-index verification. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 5: Record encoder/search confirmation
+
+Appended the brief follow-up question and answer to Pascal's linked records. No prior claim revised; clarified the division between encoding and similarity search using existing evidence. No slide, code, result or historical entry changed; no tests, experiments or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
