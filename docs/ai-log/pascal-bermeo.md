@@ -4128,3 +4128,41 @@ The reply does not label YFCC as pristine/unseen to the externally trained encod
 November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated source verification. Draft helpfulness 4/5: distinguishes reference data, cross-fitted calibration/evaluation and fixed-cutoff transfer with exact cohort sizes; no experiment or independent cohort audit rerun. Pascal's own-word assessment remains blank.
 
 [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 9: Meaning of cutoff
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+The resulting cutoffs were 7 and 8.
+
+## My request:
+Please remind me what is meant by "cutoff"...
+```
+
+**Exact opening commentary:**
+
+> I’ll explain the cutoff in terms of neighboring photos and record this exchange.
+
+**Final response prepared for delivery, exact:**
+
+A **cutoff is the minimum agreement score needed to trust retrieval**.
+
+We examine the top 10 retrieved photos and count how many of **photos 2–10 are within 25 km of photo 1**:
+
+- **Cutoff 7:** at least 7 of the other 9 must agree.
+- **Cutoff 8:** at least 8 of the other 9 must agree.
+
+If the score meets the cutoff, we return **photo 1’s GPS**; otherwise, we call the **VLM**. A higher cutoff makes the router more selective.
+
+**Evidence/work:** Reused inspected slide 5, `geocache/router/signals.py`, `geocache/pipeline.py` and `results/task3/README.md` at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Agreement counts neighbors 2–10 within 25 km of neighbor 1; accept at score >= cutoff and return top-1 coordinates, otherwise use VLM. No new code inspection, test or experiment required for this terminology clarification.
+
+**Records/status:** Append-only updates to Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `56f0be5fada5c6ac97747a3fc177135ce9825469`. Publication and exact readback belong to this round. No implementation, slides, results, configurations or teammate records changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector. Draft helpfulness 4/5: explains the threshold as a count, including the exclusion of neighbor 1 from that count; reuses inspected sources without a new runtime check. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
