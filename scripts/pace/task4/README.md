@@ -58,6 +58,40 @@ The batch defaults use Pascal's existing layout under `~/scratch/geocache`:
 | Verified CPU Conda environment | `task4-env/` (Python 3.9, NumPy 1.26.4, pandas 2.2.3) |
 | Verified server environment/model | `task4-vlm/` (Python 3.11, vLLM 0.11.2) |
 
+### Use rebuilt inputs (added November 29, 2026)
+
+The prepare, calibrate and image folders above are defaults. A scratch that
+rebuilt and verified its own copies can point the three wrappers at them without
+editing the tracked files, which the jobs refuse. Export these variables in the
+same shell as `GEO_TASK4_EXPECTED_COMMIT`, before each `sbatch`:
+
+```bash
+cd ~/scratch/geocache
+export GEO_TASK4_PREPARE_DIR="$PWD/results/task4/prepare-PREPARE_JOB_ID"
+export GEO_TASK4_CALIBRATE_DIR="$PWD/results/task4/calibrate-CALIBRATE_JOB_ID"
+export GEO_TASK4_IMAGES_DIR="$PWD/data/task4-images-STAGE_JOB_ID"
+```
+
+- **Unset means unchanged:** any variable left unset falls back to the default
+  folder in the table.
+- **Checked before any output:** each value must be an existing absolute directory.
+  Otherwise the job stops before it creates its output folder.
+- **Recorded:** the log's `Inputs:` line shows the three folders relative to
+  `~/scratch/geocache`. `pilot-plan.json` records the full paths.
+- **No checks are skipped:** the variables only choose folders. The Python
+  preflight still requires the calibration receipt to name the same prepare
+  folder, and checks the array and photo hashes and the frozen seed, cutoffs and
+  retrieval settings. Folders from different builds therefore fail.
+- **Environment:** `sbatch` passes the submitting shell's environment to the job by
+  default. If your account restricts that, add
+  `--export=ALL,GEO_TASK4_PREPARE_DIR=...` (and the other two) to `sbatch`.
+
+Evidence and limits: from November 25 to 28, Joseph rebuilt these inputs under his
+own scratch. Client setup, the pilot and a full Im2GPS3k rerun all passed, and the
+rerun matched the frozen Task 4 audit. Those runs used local copies of these
+wrappers with the three paths edited by hand. The variable version in this file
+has been syntax-checked and tested on a Mac only; it has not yet run on PACE.
+
 `client_setup.sbatch` creates `task4-client/env` as a Python 3.9 venv inheriting
 the verified CPU Conda environment, and installs only Pillow 11.3.0 into that
 venv. The existing CPU and server environments are not modified. Runtime guards
@@ -160,6 +194,7 @@ python -m unittest discover -s tests -p test_vlm_task2.py -v
 python -m unittest discover -s tests -p test_task4_pilot.py -v
 bash -n scripts/pace/task4/client_setup.sbatch
 bash -n scripts/pace/task4/pilot.sbatch
+bash -n scripts/pace/task4/full.sbatch
 ```
 
 The initial local test results and remaining limits are recorded in

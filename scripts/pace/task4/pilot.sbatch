@@ -31,7 +31,12 @@ GEO_TASK4_REPO="$GEO_TASK4_ROOT/code"
 GEO_TASK4_VLM="$GEO_TASK4_ROOT/task4-vlm"
 GEO_TASK4_PY="$GEO_TASK4_VLM/env/bin/python"
 GEO_TASK4_CLIENT_PY="$GEO_TASK4_ROOT/task4-client/env/bin/python"
-GEO_TASK4_IMAGES="$GEO_TASK4_ROOT/data/task4-images-7147482"
+# Frozen inputs. The defaults are Pascal's audited Task 4 folders. A scratch that
+# rebuilt and verified its own folders names them by exporting these variables
+# before sbatch, instead of editing this tracked file. See README.md.
+GEO_TASK4_PREPARE_DIR="${GEO_TASK4_PREPARE_DIR:-$GEO_TASK4_ROOT/results/task4/prepare-7146768}"
+GEO_TASK4_CALIBRATE_DIR="${GEO_TASK4_CALIBRATE_DIR:-$GEO_TASK4_ROOT/results/task4/calibrate-7147078}"
+GEO_TASK4_IMAGES_DIR="${GEO_TASK4_IMAGES_DIR:-$GEO_TASK4_ROOT/data/task4-images-7147482}"
 GEO_TASK4_OUT="$GEO_TASK4_ROOT/results/task4/pilot-${SLURM_JOB_ID}"
 GEO_TASK4_MODEL="Qwen/Qwen3-VL-8B-Instruct"
 
@@ -39,7 +44,14 @@ GEO_TASK4_MODEL="Qwen/Qwen3-VL-8B-Instruct"
 test "$(git -C "$GEO_TASK4_REPO" rev-parse HEAD)" = "$GEO_TASK4_EXPECTED_COMMIT"
 git -C "$GEO_TASK4_REPO" diff --exit-code HEAD -- geocache analysis scripts/pace/task4 tests
 test -x "$GEO_TASK4_CLIENT_PY"
-test -f "$GEO_TASK4_IMAGES/verified.json"
+# Paths are printed relative to the root so logs do not carry the home path.
+for GEO_TASK4_INPUT in "$GEO_TASK4_PREPARE_DIR" "$GEO_TASK4_CALIBRATE_DIR" "$GEO_TASK4_IMAGES_DIR"; do
+    if [[ "$GEO_TASK4_INPUT" != /* || ! -d "$GEO_TASK4_INPUT" ]]; then
+        echo "Task 4 input is not an existing absolute directory: ${GEO_TASK4_INPUT#"$GEO_TASK4_ROOT"/}"
+        exit 1
+    fi
+done
+test -f "$GEO_TASK4_IMAGES_DIR/verified.json"
 test -f "$GEO_TASK4_VLM/setup-manifest.json"
 test -x "$GEO_TASK4_VLM/env/bin/vllm"
 mkdir "$GEO_TASK4_OUT"
@@ -57,6 +69,7 @@ unset PYTHONHOME VLLM_USE_V1
 echo "Repository commit: $(git -C "$GEO_TASK4_REPO" rev-parse HEAD)"
 git -C "$GEO_TASK4_REPO" status --short
 sha256sum "$GEO_TASK4_REPO/geocache/vlm/client.py" "$GEO_TASK4_REPO/scripts/pace/task4/pilot.py" "$0"
+echo "Inputs: ${GEO_TASK4_PREPARE_DIR#"$GEO_TASK4_ROOT"/} ${GEO_TASK4_CALIBRATE_DIR#"$GEO_TASK4_ROOT"/} ${GEO_TASK4_IMAGES_DIR#"$GEO_TASK4_ROOT"/}"
 echo "Outputs: $GEO_TASK4_OUT"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv \
     | tee "$GEO_TASK4_OUT/results/gpu.txt"
@@ -172,8 +185,8 @@ printf '{"slurm_job_id":"%s","server_ready_wall_s":%d}\n' \
 echo "VLM SERVER READY; running saved-array/live-VLM integration pilot"
 
 "$GEO_TASK4_CLIENT_PY" -B -m scripts.pace.task4.pilot \
-    --prepare-dir "$GEO_TASK4_ROOT/results/task4/prepare-7146768" \
-    --calibrate-dir "$GEO_TASK4_ROOT/results/task4/calibrate-7147078" \
-    --photos-root "$GEO_TASK4_IMAGES" \
+    --prepare-dir "$GEO_TASK4_PREPARE_DIR" \
+    --calibrate-dir "$GEO_TASK4_CALIBRATE_DIR" \
+    --photos-root "$GEO_TASK4_IMAGES_DIR" \
     --vlm-url "$base" --vlm-model "$GEO_TASK4_MODEL" \
     --out-dir "$GEO_TASK4_OUT/results/pilot" --require-task4-settings

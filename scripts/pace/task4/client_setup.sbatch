@@ -28,6 +28,12 @@ GEO_TASK4_REPO="$GEO_TASK4_ROOT/code"
 GEO_TASK4_BASE_PY="$GEO_TASK4_ROOT/task4-env/bin/python"
 GEO_TASK4_CLIENT="$GEO_TASK4_ROOT/task4-client"
 GEO_TASK4_OUT="$GEO_TASK4_ROOT/results/task4/client-setup-${SLURM_JOB_ID}"
+# Frozen inputs. The defaults are Pascal's audited Task 4 folders. A scratch that
+# rebuilt and verified its own folders names them by exporting these variables
+# before sbatch, instead of editing this tracked file. See README.md.
+GEO_TASK4_PREPARE_DIR="${GEO_TASK4_PREPARE_DIR:-$GEO_TASK4_ROOT/results/task4/prepare-7146768}"
+GEO_TASK4_CALIBRATE_DIR="${GEO_TASK4_CALIBRATE_DIR:-$GEO_TASK4_ROOT/results/task4/calibrate-7147078}"
+GEO_TASK4_IMAGES_DIR="${GEO_TASK4_IMAGES_DIR:-$GEO_TASK4_ROOT/data/task4-images-7147482}"
 export PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 unset PYTHONHOME
@@ -36,6 +42,14 @@ unset PYTHONHOME
 test "$(git -C "$GEO_TASK4_REPO" rev-parse HEAD)" = "$GEO_TASK4_EXPECTED_COMMIT"
 git -C "$GEO_TASK4_REPO" diff --exit-code HEAD -- geocache analysis scripts/pace/task4 tests
 echo "Repository commit: $GEO_TASK4_EXPECTED_COMMIT"
+# Paths are printed relative to the root so logs do not carry the home path.
+for GEO_TASK4_INPUT in "$GEO_TASK4_PREPARE_DIR" "$GEO_TASK4_CALIBRATE_DIR" "$GEO_TASK4_IMAGES_DIR"; do
+    if [[ "$GEO_TASK4_INPUT" != /* || ! -d "$GEO_TASK4_INPUT" ]]; then
+        echo "Task 4 input is not an existing absolute directory: ${GEO_TASK4_INPUT#"$GEO_TASK4_ROOT"/}"
+        exit 1
+    fi
+done
+echo "Inputs: ${GEO_TASK4_PREPARE_DIR#"$GEO_TASK4_ROOT"/} ${GEO_TASK4_CALIBRATE_DIR#"$GEO_TASK4_ROOT"/} ${GEO_TASK4_IMAGES_DIR#"$GEO_TASK4_ROOT"/}"
 mkdir "$GEO_TASK4_OUT"
 echo "Outputs: $GEO_TASK4_OUT"
 
@@ -91,9 +105,9 @@ PY
 "$GEO_TASK4_PY" -B -m unittest discover -s tests -p test_vlm_task2.py -v
 "$GEO_TASK4_PY" -B -m unittest discover -s tests -p test_task4_pilot.py -v
 "$GEO_TASK4_PY" -B -m scripts.pace.task4.pilot \
-    --prepare-dir "$GEO_TASK4_ROOT/results/task4/prepare-7146768" \
-    --calibrate-dir "$GEO_TASK4_ROOT/results/task4/calibrate-7147078" \
-    --photos-root "$GEO_TASK4_ROOT/data/task4-images-7147482" \
+    --prepare-dir "$GEO_TASK4_PREPARE_DIR" \
+    --calibrate-dir "$GEO_TASK4_CALIBRATE_DIR" \
+    --photos-root "$GEO_TASK4_IMAGES_DIR" \
     --vlm-url "http://localhost:1/v1" --vlm-model "Qwen/Qwen3-VL-8B-Instruct" \
     --out-dir "$GEO_TASK4_OUT/preflight" --validate-only --require-task4-settings
 echo "TASK4 CLIENT READY"
