@@ -2667,3 +2667,925 @@ Claude:
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-23: checking local branches after the GPU runs and the slides
+
+*Retrospective entry, written 2026-11-29 from the saved Claude Code transcript.* The prompts
+are word for word. The replies are summaries. A local folder path is omitted.
+
+*Note on order:* the Nov 21–22 slides entry is not in this file on `main`. It is on the branch
+`workshop-slides-2026-11-21` (commit `8f312a8`), whose PR #16 was closed without merging on
+Nov 26. Entries from here on start from `main`.
+
+- **Task:** repository housekeeping after Tasks 5–6 and the workshop slides
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `workshop-slides-2026-11-21` at `8f312a8`, `main` at `aea4714`. Claude read
+  `git branch -vv`, the remote branches, the diffs of each local branch against `main`,
+  `docs/ai-log/README.md`, the `8f312a8` log entry, the worktree list and the `treehouse`
+  tool's state file, and its own saved memory notes, kept outside the repository.
+
+### Round 1
+
+> the progress with the gpu runs have been completed by pascal and slides have been made. Look into the local progress and the active branches I still have. Are any nessecary?
+
+Claude compared every local branch with `main`:
+- **Needed:** only `workshop-slides-2026-11-21`, one commit ahead with the Nov 21–22 slides
+  entry, and not pushed anywhere.
+- **Not needed:** `task5-gpu-exact-addendum-2026-11-20` (squash-merged as PR #15; files
+  identical to `main`, but still on GitHub), `ann-sweep-sbatch-2026-11-13`, `test-plan-rulings`
+  and `task1-decisions-2026-11-13` (all merged). The last was checked out in a second worktree
+  under `.claude/worktrees/` that held only Python cache files.
+- **Also found:** an old copy of `main` from Nov 13 made by the `treehouse` tool, and Pascal's
+  new remote branch `docs/presentation-prep-ai-log-2026-11-23`, which only changes his own log
+  files. Claude left Pascal's branch alone.
+
+It suggested pushing the slides branch with a PR and deleting the merged branches.
+
+### Round 2
+
+> follow the suggested next steps
+
+Claude pushed `workshop-slides-2026-11-21` and opened PR #16 for it. It removed the `task1`
+worktree, deleted the four merged local branches and deleted the GitHub copy of
+`task5-gpu-exact-addendum-2026-11-20`, after checking that its files matched `main`.
+
+### Round 3
+
+> delete the treehouse copy of main
+
+Claude checked again that the copy had no unsaved or ignored changes, ran `treehouse destroy`
+as a dry run, then removed it with that command so the tool's own records stayed correct.
+`git worktree list` then showed only the main checkout.
+
+### Checked and corrected
+
+- **Checked:** each deleted branch was merged or file-identical to `main`; the worktree and the
+  treehouse copy had nothing unsaved.
+- **Later:** Pascal closed PR #16 without merging on Nov 26, with no comment, and deleted the
+  branch on GitHub. The local branch still holds the entry.
+- **Not done at the time:** no log entry was written for this session until this one.
+- **Repository:** no files changed. Only branches and worktrees were removed.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:** every deletion was checked against `main` first, and the squash-merged branch
+  was compared by content rather than by history.
+- **Limits:** housekeeping only, with little to learn from. The PR it opened was later closed
+  without a recorded reason.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-23 to 2026-11-24: a study guide and a script for the workshop talk
+
+*Retrospective entry, written 2026-11-29 from the saved Claude Code transcript and the comment
+threads on the study-guide page.* The prompts are word for word, except the path redaction in
+Round 2. Rounds 4–10 were comments Jay left on the page and sent to Claude. The replies are
+summaries. Links to the private docs and page are omitted under `AGENTS.md`.
+
+- **Task:** Task 7 deliverables: understanding the submitted workshop slides; Jay presented
+  slides 7, 8, 11 and 12–13 (Part 2 and the wrap-up)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>;
+  Claude Docs for the study guide and script; a Claude Artifact page
+- **Context:** `main` at `aea4714`, read only. Claude read the following:
+  - the live Claude Slides deck and the submitted `.pptx`, as text and speaker notes
+  - `results/task4/full-evaluation-audit-2026-11-18.json`, `results/task6/agreement-risk-coverage.csv`,
+    `results/task6/gpu-addendum/cost-comparison.csv`, `results/task5/full-study/matched-service.csv`
+    and `results/task5/gpu-addendum/component-timing.csv`
+  - the findings `task4-full-evaluation-2026-11-18.md`, `task5-full-exact-audit-2026-11-19.md`,
+    `task5-full-study-2026-11-19.md`, `task6-evaluation-2026-11-19.md`,
+    `task6-gpu-addendum-2026-11-20.md`, `decision-record-2026-11-03.md` and
+    `project-review-2026-11-13.md`
+  - `analysis/task5_full_report.py` (`cost_model`), `analysis/task5_gpu_report.py` and parts of
+    `geocache/vlm/client.py`
+  - Claude's own saved memory notes, kept outside the repository
+
+### Round 1
+
+> The slides for our workshop presentation is submitted. I am now attempting to deeply understand all of the progress we have made. I will have many questions about visuals and wording of the slides themselves. What tools are available for me, or how can you process the slides, for me to most efficiently review them
+
+Claude read the live deck: 17 slides, 13 in the talk and 4 backup. It noted this was fewer than
+the 15 talk slides in earlier notes. It could read the wording, chart data and notes, but could
+not render slides on this Mac. It offered three routes: a PDF, screenshots, or the Chrome
+extension. It suggested a slide-by-slide study guide.
+
+### Round 2
+
+> [local Downloads path omitted]/group11.GeoCache.pptx here are the slides, create the study guide and let us go through the slides. Emphasize part 2 and wrap up slides first as I am presenting them.
+
+Claude extracted the `.pptx` text and notes, confirmed they matched the live deck, and wrote the
+study guide as a Claude doc: Jay's slides first, then likely questions, the other slides, the
+appendix and a glossary, with a chart of slide 7's photo breakdown. It traced each Part 2 and
+wrap-up number to the files above. It flagged three items before the talk: no demo video on any
+slide, the cover's `[workshop date]` placeholder, and the hardest likely question ("retrieval is
+cheaper and more accurate at 25 km, so why GeoCache?").
+
+### Round 3
+
+> generate the study guide into a lavish page
+
+Claude rebuilt the guide as an HTML Artifact page with five charts drawn from the repository's
+CSV and audit files, and checked the chart colours for colour-blind safety in both themes.
+
+### Round 4 (comment on "Coverage isn't savings", slide 8)
+
+> what lesson is this supposed to mean?
+
+An automatic reply answered first. Claude then rewrote the card: a high routing rate does not
+prove savings, because the evaluation still called the VLM on every photo, and skipping calls
+only pays above break-even coverage h\* (GPU search, batch 64: Im2GPS3k 17.2% vs 10.5% clears it;
+YFCC4k 9.8% vs 19.2% does not).
+
+### Round 5 (comment on slide 8's "How this part feeds the project")
+
+> elaborate on the reason why we had to freeze just one run. what is the benefit of doing so?
+
+Claude added a "Why freeze one run?" box and corrected the automatic reply. The repository never
+says runs were frozen because reruns drift. It says test results must not retune the frozen
+policies, and that any changed policy or model is a new experiment.
+
+### Round 6 (comment on slide 11's failure table)
+
+> I don't understand the importance between 1 and 64 batch sizes and how that affects compute
+
+Claude added a "What batch size changes" box: batch size sets both the search batch and how many
+VLM requests run together, and the VLM gets cheaper fastest (YFCC4k 1.00 s to 0.13 s per call),
+so YFCC4k's h\* rises from 9.0% to 19.2%. It corrected the automatic reply's guess at the cause
+and its reading of the 0.8–2.8× range.
+
+### Round 7 (comment on the batch-size box)
+
+> where does p play in the batch size equation?
+
+Claude explained ρ, the price of a CPU-core-second in A40-seconds, wrote out the three cost
+formulas from the code, and added a table of break-even h\* by ρ. ρ pushes CPU and GPU search in
+opposite directions. It corrected the automatic reply, which said ρ did not affect the VLM side.
+
+### Round 8 (comment on slide 11's "Costs combine separately measured stages")
+
+> why was that ratio nessecary?
+
+Claude explained that the stages hold different hardware, so their seconds need one unit before
+they are added. It corrected the automatic reply: the repository calls the ρ values
+"sensitivity scenarios", and never says they were swept because no real price was available.
+
+### Round 9 (comment on the next-steps row "Time one deployed cascade end to end")
+
+> is that not what we did?
+
+Claude answered no: Task 4 ran the VLM on every photo, and Task 5 timed each stage in a separate
+run, so the 5.7–9.0% saving is modelled. It corrected the automatic reply, which said the GPU
+addendum timed only search (it also timed embedding).
+
+### Round 10 (comment on "Validate every answer", slide 8)
+
+> where was this a problem in the project?
+
+Claude found that the Nov 13 project review rated a VLM-client crash on malformed responses as
+High, and that the Nov 17 update made those fail cleanly before the Task 4 runs. It corrected
+the automatic reply, which said strict validation was there from the start.
+
+### Round 11
+
+> i do not enjoy the artifact. translate the information into a lavish document
+
+Claude rebuilt the guide as a second Claude doc with the comment-thread corrections and seven
+drawings, each rendered and checked: the talk timeline, the accuracy chart, the kept wins, the
+pipeline diagram, the cutoff chart, the savings chart and an every-distance chart. It removed one sentence giving a reason for the 220-deep YFCC4k search
+that it had inferred itself.
+
+### Round 12
+
+> help me generate a script for the slides that I am responsible for
+
+Claude wrote a spoken script as a Claude doc for slides 7, 8, 11 and 12–13, sized to Jay's time
+slots at about 140 words a minute, with pointing cues and ten short answers to likely questions.
+It left gaps for Jay: the hand-off names and about 20 seconds on slide 8 in his own words. It
+noted that the cost model uses coverage from a 256-photo timing sample (17.2% and 9.8%), while
+slide 8 uses all photos (19.2% and 8.6%).
+
+### Checked and corrected
+
+- **Numbers:** every number on Jay's slides was checked against the files listed above. The 5.7–9.0%
+  savings range matches all seven batch sizes in the cost CSV.
+- **Claude's own error, corrected in the session:** its first slide 8 section gave a cause for
+  the fresh-vs-frozen difference (967 vs 968), but the repository says the cause was never
+  established.
+- **Automatic comment replies:** six of the seven needed corrections. Claude stated each one in
+  the thread and told Jay to rely on the checked follow-ups.
+- **Mistakes left in place:** Claude posted a stray "Wrong thread, ignore this one." comment in a
+  resolved thread and could not delete it. Another session edited the page at the same time;
+  Claude kept its correct changes and replaced one wrong paragraph about ρ.
+- **Not checked:** the `.pptx` was not rendered (no LibreOffice on this Mac), and the HTML page was
+  published without a preview.
+- **Repository:** no files changed.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:** it explains each of Jay's slides from the source files, it caught and corrected
+  wrong automatic replies before they reached the talk, and the script fits his time slots.
+- **Limits:** the format changed twice (doc, page, doc) and left an outdated copy behind. The
+  automatic replies were wrong often enough to need checking every time. The slides were never
+  seen as rendered.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-24 to 2026-11-26: what Jay's PACE scratch needs, and Pascal's handoff
+
+*Retrospective entry, written 2026-11-29 from the saved Claude Code transcript.* The prompts
+are word for word, except where marked. Rounds 3, 9 and 15 were side questions asked in a
+separate side thread of the same session. The replies are summaries. Jay's PACE username, home
+path and login host, Mac paths, and the contents of Pascal's private handoff and scratch
+listing are omitted.
+
+- **Task:** making Jay's PACE ICE scratch able to rebuild and change the pipeline on its own,
+  after the workshop talk
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `aea4714`. Claude read the following:
+  - `README.md`, `data/README.md`, `scripts/pace/README.md`, `scripts/pace/task2/README.md`,
+    `scripts/pace/task4/README.md` and its wrappers, `scripts/pace/task5/README.md`,
+    `task5_inventory.sh`, `task5_gpu_exact.sbatch`, `task5_g3_setup.sbatch` and
+    `scripts/pace/requirements.txt`
+  - `results/task3/README.md` and `task3-summary.json` (the recorded D/I hashes),
+    `results/task5/gpu-addendum/integrity.json`
+  - Pascal's records `docs/ai-log/pascal-bermeo/task4-review-conversation-2026-11-17.md` (his
+    `task4-env` setup script, Round 18) and `task5-inventory-conversation-2026-11-18.md`
+  - Jay's inventory output and the file listing of Pascal's scratch, both kept outside the
+    repository; and the handoff archive's file names, sizes and hashes, but not its contents
+  - Claude's own saved memory notes, kept outside the repository
+
+### Round 1
+
+> We have completed the workshop presentation and are now looking to improve on the project. What am I missing from pascal's scratch storage in pace?
+
+From the repository's records and the Nov 20 preflight (6 of 32 items present), Claude listed
+what was missing: a git checkout, the staged Task 4 images, the prepared and calibrated Task 4
+files, the Task 4 and Task 5 evidence archives, Pascal's full GPU-run archive, and the three
+Task 4 environments. It said what each kind of change would need: router changes need nothing
+from PACE; new experiments should be built fresh, not reruns of Pascal's jobs.
+
+### Round 2
+
+> I want my pace scratch to be ready for any improvements or changes i wish to make on the pipeline. What is nessecary for this to be the case.
+
+Claude's answer: rebuild the baseline in Jay's own folder rather than copy Pascal's job folders,
+because his saved Task 4 files record paths into his scratch. The steps were a git clone of
+`code/`, the existing G3 setup, the photos, the D/I arrays, Jay's own bind/prepare/calibrate
+runs checked against the frozen counts (574/2,997 and 391/4,536 accepted; 34 and 31 wrong), the
+VLM server, and the CPU and client environments. It listed what to ask Pascal for (his
+unpublished Task 4 wrappers, the Im2GPS3k D/I pair, the evidence archives) and suggested running
+the read-only inventory script first.
+
+### Round 3 (side question)
+
+> my global protect vpn is not showing up on the top of my mac tool bar, and I've just upgraded, but it does not appear. It also does not open my I double click it in my applications. what is the problem I am facing?
+
+Using read-only checks on the Mac, Claude found GlobalProtect running, with its menu-bar icon
+probably hidden by the crowded menu bar and its network extension not yet approved. It gave
+the settings to change.
+
+### Round 4
+
+> going back to the pace codes to check, running the bash command returned
+>
+> bash: [PACE home path omitted]/scratch/geocache/code/scripts/pace/task5/task5_inventory.sh: No such file or directory
+
+Claude explained that the rsync copy of `code/` predates the script (added in `3f01b1d`). It
+gave `scp` commands to run the one file and copy its output to Downloads.
+
+### Round 5
+
+> it's in Downloads now, read pace-inventory.txt
+
+Claude reported the base pipeline present and matching Task 5's pins: the G3 index, model and
+metadata, `env`, the CLIP cache, all 2,997 + 4,536 photos and the E/I/D arrays, with 49 of 300 GB
+used. Missing were `code/.git`, the three Task 4 environments, the staged image folder, and
+the prepare and calibrate outputs. It gave a `sha256sum -c` check of the D/I arrays and the
+metadata against Task 3's recorded hashes.
+
+### Round 6
+
+> results/D_g3_im2gps3k.npy: FAILED
+> results/I_g3_im2gps3k.npy: FAILED
+> results/D_g3_yfcc4k.npy: OK
+> results/I_g3_yfcc4k.npy: OK
+> results/D_g3_yfcc4k_own_removed.npy: OK
+> results/I_g3_yfcc4k_own_removed.npy: OK
+> results/D_g3_yfcc4k_photographer_removed.npy: OK
+> results/I_g3_yfcc4k_photographer_removed.npy: OK
+> data/mp16pro/metadata/MP16_Pro_filtered.csv: OK
+> sha256sum: WARNING: 2 computed checksums did NOT match
+> fatal: not a git repository (or any parent up to mount point /storage)
+> Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+
+Claude concluded that Jay's Im2GPS3k pair was not the one Tasks 3–4 used (job 7092748), so that
+pair was the one thing needed from Pascal. The git error was expected: `g3-code` comes from a
+tarball, not a clone. It gave a check against a fresh copy of G3 at `b4e3acf`.
+
+### Round 7
+
+> after running the command above, I recieved.
+>
+> Only in [PACE home path omitted]/scratch/geocache/g3-code/utils: __pycache__
+> Only in [PACE home path omitted]/scratch/geocache/g3-code/utils/rff: __pycache__
+
+Claude confirmed `g3-code` matches G3 commit `b4e3acf`; the only differences are Python cache
+folders.
+
+### Round 8
+
+> lets do the things i can do first, what are my next steps
+
+Claude gave two steps: an SSH key on PACE for GitHub and a git clone of `code/` (keeping the old
+copy as `code-rsync-old`), then `task4-env`. For the latter it adapted Pascal's Nov 17 setup
+script from his record, with pandas 2.2.3 (his fix) and Python pinned to 3.9.23.
+
+### Round 9 (side question, with three follow-ups)
+
+> am I pasting the key fingerprint, the key randmart image, or what is left after ssh-ed25519?
+
+> the key is pasted and saved, but after testing it says the authenticity host cannot be established
+
+> i typed in the fingerprint, and it says Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
+
+> the last line does have the aea4714 commit.
+
+Claude explained which line of the `.pub` file to paste and never to share the private key. It
+explained GitHub's first-connection host check and gave GitHub's published fingerprints. Once
+the clone showed `aea4714`, it gave the `task4-env` submission steps.
+
+### Round 10
+
+> I now have pascal on call. What is the best way to update my scratch to be able to properly work on the project now?
+
+Claude listed what to ask Pascal for, most important first: his six Task 4 wrappers, the
+Im2GPS3k D/I pair with its `SHA256SUMS`, his exact environment package lists, the run order,
+and two agreements: he keeps his Task 4 folders until Jay's rebuild matches, and Jay makes the
+branch that changes the hardcoded folder names.
+
+### Round 11
+
+> pascal's pace is very messy. would it be possible to zip the whole thing and for us to organize it?
+
+Claude advised against it: the environments and frozen outputs break when moved, Jay already
+had most of the data, the archive would be large and could carry personal data, and Pascal
+should not reorganize folders the frozen results point to. Instead it gave a read-only command
+for Pascal to list his scratch, skipping images, environments and caches.
+
+### Round 12
+
+> pascal ran the code but there is no response, how long does the code snippet above take to run?
+
+Claude said it prints nothing until it ends, usually within minutes, and gave a faster version
+that skips large folders when adding up sizes.
+
+### Round 13
+
+> what is the folder path for the generate text?
+
+Claude gave the file's location in Pascal's home folder and the `scp` command to copy it.
+
+### Round 14
+
+> it's in Downloads now, read pascal-scratch-listing.txt
+
+At Jay's request, Claude read the listing. It sorted Pascal's scratch into five groups:
+- already in Jay's scratch
+- rebuildable
+- only Pascal has it (about 15 MB)
+- evidence
+- junk
+
+It wrote one `tar` command for Pascal to pack the 15 MB: the six wrappers, a submission script,
+the Im2GPS3k pair, the environment lists, the Task 4 logs, and his prepare, calibrate and
+client-setup outputs for comparison.
+
+### Round 15 (side question)
+
+> (Jay quoted two cautions from Claude's previous reply, then asked:) I have the pascal-handoff file not. don't read it yet. How can I ensure absolute privacy for pascal?
+
+Claude checked only where the files were, without opening them. It advised keeping them in
+`~/Downloads` (Desktop and Documents sync to iCloud), locking file permissions, unpacking on
+PACE into a private folder, running only cleaned copies of his scripts, keeping them out of git
+and AI tools, and deleting the copies afterwards. It said to upload the archive unchanged so its
+checksum still works.
+
+### Round 16
+
+> check the pascal-hand off files in downloads. Is that everything I need?
+
+Claude checked only the archive's checksum, file names and sizes, and the hashes of the two
+arrays inside. It did not open the scripts, logs or results. The checksum passed, all 48
+requested files were present with sizes matching the listing, and the arrays matched Task 3's
+hashes (`89e00d44…`, `13667ae0…`).
+
+### Checked and corrected
+
+- **Checked:** the inventory against Task 5's pins; Jay's D/I arrays and metadata against Task 3's
+  hashes (Im2GPS3k failed, YFCC4k and metadata passed); `g3-code` against G3 `b4e3acf`; the
+  handoff archive's checksum, file list and array hashes.
+- **Claude's errors:**
+  - In Round 14, Claude told Jay that Pascal's wrappers contained his Slurm account and email.
+    It had not checked the files. On Nov 26, Jay's greps showed that the six wrappers contained
+    neither; only the submission script hard-codes his email (next entry).
+  - In Round 14, Claude also said nine of Pascal's Task 5 scripts differed in size because they
+    held his account and email. That was a guess, and it was never checked.
+  - In Round 1, Claude said the photos would mostly need to be downloaded. It corrected this
+    in Round 2: `download.sbatch` had probably already fetched them, which the inventory
+    confirmed.
+- **Noted for later:** the repository spells the Task 5 serving archive two ways
+  (`7171465-7171481` and `7171456-7171481`).
+- **Privacy:** the scratch listing's contents went to Anthropic when Claude read it, at Jay's
+  request. They are not reproduced here.
+- **Repository:** no files changed. The adapted `task4-env` script was kept outside the
+  repository.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:** it turned "what am I missing?" into a checked inventory, kept the plan to a
+  rebuild that the frozen hashes can verify, and reduced Pascal's 117 GB to a 15 MB handoff.
+- **Limits:** it could not see either scratch directly, and its unchecked claim that the
+  wrappers held Pascal's account and email made the next session longer than needed.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-26: what giving PACE an SSH key did
+
+*Retrospective entry, written 2026-11-29 from the saved Claude Code transcript.* The prompt is
+word for word. The reply is a summary.
+
+- **Task:** understanding the GitHub SSH key set up on PACE in the previous entry
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** Claude's own saved memory notes; `gh ssh-key list` and `gh repo deploy-key list`
+  were tried and returned errors
+
+### Round 1
+
+> I recently gave pace ice ssh access to my git. Can you explain to me what the benefits of this are? what did this action actually do?
+
+Claude explained the key pair: the private key stays on PACE, the public key is on Jay's GitHub
+account, and GitHub checks a signed challenge, so no secret is sent. Access works one way only:
+PACE can reach GitHub as Jay, and GitHub gets no access to PACE. It is almost certainly an
+account-level key, since a repository deploy key needs admin rights, so it covers every
+repository Jay can reach. The benefits: `code/` is a real checkout that can pull, switch
+branches and record its commit; `client_setup.sbatch` needs that; and no token is stored on a
+shared machine. It advised keeping `~/.ssh` private, checking the commit author settings on
+PACE, and removing the key when the course ends.
+
+### Checked and corrected
+
+- **Not checked:** which keys are on the account. Listing them needs the `admin:public_key` scope,
+  which Jay's `gh` login lacks, and listing deploy keys needs repository admin rights.
+- **Repository:** no files changed.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:** it explains the mechanism, its reach beyond this repository, and why the
+  pipeline needed it.
+- **Limits:** the account-level claim was inferred, not confirmed.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-26: keeping Pascal's handoff private, and cleaning the copied wrappers
+
+*Retrospective entry, written 2026-11-29 from the saved Claude Code transcripts of the session
+and its side threads.* The prompts are word for word, except where pasted command output is
+summarized. Rounds 3, 4, 6, 8 and 9 were side questions; follow-up messages sent into a side
+thread are listed under that round. The replies are summaries. Pascal's email, both members'
+PACE usernames and paths, and the handoff's contents are omitted.
+
+- **Task:** privacy handling for Pascal's private Task 4 handoff, and preparing Jay's copies of
+  his wrappers
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `aea4714`. Claude checked the Mac's FileVault, Time Machine and iCloud
+  settings and the file names in Downloads, without opening the handoff files. It read
+  `.gitignore`, `scripts/pace/task4/README.md` and its own memory notes. Jay ran every PACE
+  command himself and pasted selected output.
+
+### Round 1
+
+> I now have all the files avaialable for me to make progress on the project. But I need to ensure absolute privacy for the files pascal had sent me in his handoff, which sits in my downloads. Provide me a detailed step by step process on how to do so
+
+Claude found that FileVault was on, with no Time Machine and no third-party cloud clients, but
+that iCloud Desktop & Documents sync was on. That puts this repository and its gitignored
+`data/` folder in iCloud, while `~/Downloads` is not synced. It gave ten steps:
+- an encrypted disk image as a vault
+- checking the archive's paths before extracting
+- copying to PACE into a `chmod 700` folder
+- cleaned copies of the wrappers
+- keeping the files out of git and iCloud
+- a Claude Code deny rule
+- asking Pascal to delete his copies
+
+### Round 2
+
+> don't believe putting it into an encrypted valut is nessecary given it will be deleted from my mac anyways after the files are in pace. Remove the steps, and adjust the future steps accordingly.
+
+Claude removed the vault. Because PACE would then hold the only copy, it kept the archive there
+instead of deleting it, and moved the Mac deletion to after the PACE checksum passes.
+
+### Round 3 (side question)
+
+> Replace his account (--account/-A), email (--mail-user) and any paths into his scratch with your own, then check:
+>
+> How do I do this?
+
+Claude gave `grep` and `sed` steps to find and replace his values. It then corrected its side
+reply, which had used made-up usernames as examples.
+
+### Round 4 (side question, with two follow-ups)
+
+> how do I set the values of his path and emails as variables? Also, how do I find the full path to his scratch?
+
+> the checks do come back empty, but I'm afraid inside the scripts pascal will have informaiton on his email and path. If the grep comes back empty is that soemthing I don't need to worry abiout?
+
+> (Jay pasted the matches of a broader grep over the six copied wrappers. Excerpt omitted: the
+> lines are from Pascal's unpublished scripts.)
+
+Claude gave broader checks: any `@`, his name, written-out paths, and sourced files. It read the
+pasted matches as clean: `$HOME` paths, generic comments, and an `@` in bash list syntax. It
+said it had been wrong to say the wrappers held his account and email. It found one hard-coded
+job ID to change: Pascal's prepare run, 7146768, in calibrate.
+
+### Round 5
+
+> now that I've checked that no private information are in the files I am extracting into jay-task4, what are my next steps?
+
+Claude gave the build order:
+1. Privacy cleanup.
+2. Install the Im2GPS3k arrays.
+3. Build both environments.
+4. Prepare, calibrate, stage the images, VLM smoke test.
+5. A repository branch that makes the hardcoded folders environment variables.
+6. Client setup and the pilot.
+
+### Round 6 (side question, with seven follow-ups)
+
+> provide me the code to complete step 1
+
+> (Jay pasted the grep matches for `submit_task4_full.sh`. Summary: line 9 sets a variable to
+> Pascal's email, which lines 35 and 50 pass to `--mail-user`. The address is omitted.)
+
+> after running the lines to switch out pascal's email, do I continue with the previous steps, starting with cp "$SUBMIT" ~/scratch/geocache/jay-task4/?
+
+> for block 4, is the notification email just my gatech email?
+
+> why is the point of setting my notification email to only last a single session?
+
+> I would like to save the email in a private file ini PACE home and have the shell load it automatically. How do I do so?
+
+> done, the command printed set
+
+> ensure that in future script constructions, the slurm email is always set this way to avoid private informaiton pushed to git.
+
+Claude:
+- gave a `sed` line that makes line 9 read `${GEO_SLURM_EMAIL:?…}` and told Jay not to rerun the
+  `cp`, which would restore the original
+- explained that keeping the address out of files means scripts can be shared without checking
+- gave commands for a private `~/.geocache_slurm_env` file that every login loads
+- saved a memory rule: any Slurm script it writes takes the email from `GEO_SLURM_EMAIL` on the
+  `sbatch` command line, and never contains the address itself
+
+It noted that Jay's paste had put Pascal's email into the conversation.
+
+### Round 7
+
+> my gt email is set in bash to be loaded in for future scripts. there is no private info in teh scripts that pascal has handed me left in the jay-task4 folder. What are my next steps?
+
+Claude gave step 2 (check the Im2GPS3k pair against Task 3's hashes, find where the prepare
+wrapper reads it, copy it there) and step 3 (check the pandas pin, `sbatch --test-only`, submit
+both environment jobs, compare with Pascal's package lists).
+
+### Round 8 (side question)
+
+> (Jay pasted 12 matching lines from Pascal's prepare wrapper, then asked:) this is the results after running grep -nE -- '--scores|--rows|\.npy|handoffs' jay-task4/geocache_task4_prepare.sbatch. what should i gather from this?
+
+Claude read the matches as: the wrapper reads all eight D/I arrays from
+`data/handoffs/im2gps3k/` and `data/handoffs/yfcc4k/g3_yfcc4k_DI_2026-11-10/`, so Jay's own
+YFCC arrays had to be placed in the dated folder too.
+
+### Round 9 (side question, with two follow-ups)
+
+> after runnign step 1, the im2gps3k folder turned up. not the yfcc4k one
+
+> (Jay pasted `find` output listing seven YFCC array paths on his scratch. The paths are omitted
+> because they contain his username.)
+
+> done, the 8 files are in, and no no file found error occured when running the final ls command. what's next
+
+Claude explained that the handoff holds only the Im2GPS3k pair, since the YFCC arrays are Jay's
+own. Jay's first `find` had missed them because `~/scratch` is a symlink. Claude had Jay check
+the six hashes and copy, not move, them into the dated folder. It told him to leave out a
+seventh file from G3's release download. Then it gave step 3 again.
+
+### Checked and corrected
+
+- **Checked:** the Mac's sync and backup settings; Jay's greps of the copied wrappers and the
+  submission script; that all eight arrays were where the prepare wrapper looks.
+- **Claude's errors, corrected in the session:**
+  - the claim from the previous entry that the wrappers held Pascal's account and email
+  - made-up example usernames in a side reply
+  - "your YFCC arrays aren't on your Mac" (they are, from Jay's Nov 10 run)
+- **Privacy:** Jay's grep paste in Round 6 sent Pascal's email to the conversation. It is not
+  recorded here or in Claude's notes.
+- **Left open at the end of the session:** deleting the three files from Downloads, the Claude
+  Code deny rule, and asking Pascal to delete his copies. Jay chose to defer these on Nov 27. The
+  first two were done on Nov 29.
+- **Repository:** no files changed.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 3 of 5.**
+- **Strengths:** it found the non-obvious leak path (iCloud syncing the repository), kept the
+  email out of every script it wrote from then on, and checked each step before the next.
+- **Limits:** the first plan was heavier than needed, and two corrections came from Claude's
+  own earlier unchecked claims. Some questions had to wait on side threads that answered out of
+  order.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-27 to 2026-11-28: rebuilding Task 4 on Jay's scratch, and why retrieval beats the router
+
+*Retrospective entry, written 2026-11-29 from the saved Claude Code transcript.* The prompts
+are word for word, except where pasted output is summarized. The replies are summaries. Jay's
+own Slurm job IDs, PACE username, login host and paths are omitted. Pascal's job IDs already
+published in this repository are kept.
+
+- **Task:** reproducing Task 4 end to end from Jay's own scratch (Tasks 4 and 6), then an
+  analysis of the retrieval-vs-GeoCache gap
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `aea4714`. Claude read the following:
+  - `scripts/pace/task4/` (wrappers, `pilot.py`, `full.py`, README), `scripts/pace/task2/stage_data.py`,
+    `analysis/framework_draft.py` and `geocache/vlm/client.py`
+  - `results/task3/task3-summary.json` and `results/task4/full-evaluation-audit-2026-11-18.json`
+  - Pascal's records for his Task 4 setup jobs
+  - Pascal's prepare and calibrate wrappers, which Jay pasted in Round 9 (not reproduced here)
+  - Jay's own full-run records and photos, copied to his Mac outside the repository
+  - Claude's own saved memory notes, kept outside the repository
+
+### Round 1
+
+> I have returned after a break. remind me my current progress with regards to setting everything up, and what my next steps are.
+
+Claude summarized what was done and what was new: PR #16 had been closed without merging. It
+listed the build steps still to do.
+
+### Round 2
+
+> ignore the remaining issues about the handoff. begin the pace build. what is my first step.
+
+Claude gave step 1: install Pascal's Im2GPS3k pair under `data/handoffs/im2gps3k/` and check it
+against Task 3's hashes, as a `bash <<'EOF'` block that stops on the first failed check.
+
+### Round 3
+
+> (Jay pasted the step 1 output. Summary: both arrays passed the handoff's `SHA256SUMS` and Task
+> 3's recorded hashes.)
+
+Claude confirmed step 1. It gave step 2: build `task4-env` from Pascal's exact package list
+(`env-7142916-packages.txt`) with no re-solve, in a job that compares its package list with his.
+
+### Round 4
+
+> the job is complete, compact this session, and let us move to the next step.
+
+Claude said it could not compact the session itself, saved progress to memory, and pointed out
+that "complete" did not show the package lists matched. It gave step 3: rebuild `task4-vlm`
+from Pascal's explicit conda list, pip freeze and setup manifest (job 7148243), downloading
+only the model files in his manifest at revision `0c351dd` and checking each file's size and
+hash.
+
+### Round 5
+
+> this is the output
+>
+> (Pasted output, summarized: the environment job ended `COMPLETED 0:0` in 1:59 and printed
+> `Python 3.9.23 | NumPy 1.26.4 | pandas 2.2.3`, `PACKAGE SET IDENTICAL to job 7142916` and
+> `TASK4 ENV READY`. The pre-check found one non-PyPI line in Pascal's pip freeze.)
+
+Claude confirmed step 2 and held step 3, because the job would stop on that line. It asked for
+the package name only, hiding the rest of the path.
+
+### Round 6
+
+> packaging @ file:///[rest hidden]
+> conda entries for packaging:
+> packaging-26.3-pyhc364b38_0.conda
+
+Claude identified the harmless case: `packaging` came from the conda list. It gave an edit that
+leaves the line out of pip's install list and keeps the final comparison unchanged.
+
+### Round 7
+
+> job is complete, here is the last part of the output
+>
+> No broken requirements found.
+> == 3. Compare package sets with Pascal's
+> CONDA BASE IDENTICAL to job 7148243
+> PIP PACKAGES IDENTICAL to job 7148243
+> == 4. Model files at Pascal's recorded revision
+> Model files checked: 14; weight shards: 4
+> Python: 3.11.18 | packages: {"vllm": "0.11.2", "transformers": "4.57.3", "torch": "2.9.0", "huggingface-hub": "0.36.2"}
+> MODEL FILES MATCH job 7148243
+> TASK4 VLM SETUP COMPLETE
+> (one further line omitted)
+
+Claude confirmed step 3. For step 4 it found that Pascal's staging job (7147482) ran the
+repository's unchanged `scripts/pace/task2/stage_data.py`. It wrote a job running that file,
+reusing Jay's verified photo archives, and comparing `verified.json` byte for byte with Pascal's.
+
+### Round 8
+
+> (Pasted output, summarized: `COMPLETED 0:0`; 2,997 and 4,536 photos matched; `verified.json`
+> identical to Pascal's. One line printed the archive's full path; omitted.)
+>
+> check the output. if it is correct begin the next step
+
+Claude confirmed step 4. It said its own echo line had printed the full archive path, including
+Jay's username, and should not be copied anywhere. For step 5 it checked that bind, prepare and
+crossfit are unchanged between Pascal's commit (`816f7dc`) and `aea4714`, and asked to see
+Pascal's prepare and calibrate wrappers so it could adapt them rather than write new ones.
+
+### Round 9
+
+> (Jay pasted Pascal's prepare and calibrate wrappers, about 330 lines. Contents omitted: they are
+> Pascal's unpublished scripts.)
+
+Claude found no email, account, username or scratch path in them. Prepare needed no edits.
+Calibrate needed only its hard-coded `prepare-7146768` changed. It gave commands to copy Jay's
+six YFCC arrays into the dated handoff folder by hash, run prepare unchanged, and chain a copy
+of calibrate after it.
+
+### Round 10
+
+> TASK4 calibration verified is outputted. move onto the next step
+
+Claude noted that the calibrate wrapper prints this only after checking every count against
+Task 3. It gave step 6, client setup, run from a copy with Jay's three folders swapped in,
+because the job refuses edits to tracked files in `code/`.
+
+### Round 11
+
+> all A, B, and C pass. move onto the next step
+>
+> (Pasted output, summarized: client setup ended `COMPLETED 0:0` in 3:31 at commit `aea4714`,
+> installed Pillow 11.3.0, ran 15 and 8 tests with `OK`, and printed `TASK4 PILOT INPUTS
+> VERIFIED` and `TASK4 CLIENT READY`.)
+
+Claude explained that the `pilot FAIL` lines come from tests that feed in a deliberately failing
+fake model. It gave step 7, the GPU pilot, from a copy in the same way: 16 queries, 2 per route
+per workload.
+
+### Round 12
+
+> the pilot passes
+
+Claude noted that it had not seen the pilot output. It proposed an optional step 8: one full
+Im2GPS3k rerun to compare with the audited results, submitted directly with `sbatch` to skip
+Pascal's submission script and its hard-coded email.
+
+### Round 13
+
+> This is what I got for step 8 part c
+>
+> (Pasted output, summarized: commit `aea4714`, one A40, the wrapper's unit tests, then the full
+> run of 2,997 queries with 0 VLM failures and 0 unresolved answers, ending `TASK4 FULL BATCH
+> COMPLETED: im2gps3k`. A `SyntaxError` followed from the comparison script.)
+
+Claude explained that the "6 full queries" lines are the unit tests' sample. The `SyntaxError`
+came from the terminal merging two pasted lines. It rewrote the comparison as short
+`;`-terminated statements and tested that every possible merge still runs.
+
+### Round 14
+
+> the comparison matches, the final FULL IM2GPS3K MATCHES FROZEN TASK 4 line is returned.
+
+Claude summarized: the scratch now reproduces Task 4 end to end. Jay's full Im2GPS3k run matched
+the frozen audit on all 10 checks. The run scripts are the copies in `jay-task4/` on PACE, and
+`code/` must stay clean at `aea4714`.
+
+### Round 15
+
+> I need to collect more imformation on the runs, and potentially alter the pipeline. Do I have all the tools in place now to make progress on the project?
+
+Claude said mostly yes. What gets in the way of changes:
+- edits must be committed first
+- the frozen settings are hard-coded checks (`pilot.py`), so changes need variant scripts
+- the folder paths are hard-coded
+- the VLM's raw text answer is not saved
+- YFCC4k records did not exist yet
+- the Task 5 serving index is only in Pascal's scratch
+
+### Round 16
+
+> I wish to compare the accuracies of using just the retrieval index, vs using just the router, and figure out through comparing the photos that each gets accurate why it is that retrieval out performs router by such an extent. It seems like since pure retrival out performs the router, that the entire pipeline may fall short to much simpler algorithms, and I wish to find an explanation as to why.
+
+From the frozen counts, Claude showed that retrieval leads only at fine scale: it leads at 1 km
+and 25 km, ties at 100 km, and trails from 200 km up. The 25 km loss comes from the photos
+handed to the VLM:
+
+| Router decision | Both right | Only retrieval right | Only VLM right | Both wrong |
+|---|---:|---:|---:|---:|
+| Kept the retrieval answer (574) | 406 | 134 | 8 | 26 |
+| Sent to the VLM (2,423) | 181 | 299 | 247 | 1,696 |
+
+It gave commands to copy Jay's run records and Im2GPS3k photos to his Mac, outside the
+repository and iCloud.
+
+### Round 17
+
+> (Jay pasted the copy attempt. Summary: it ran on PACE instead of the Mac, so the connection was
+> refused and nothing was copied.)
+
+Claude explained that the copy has to run from a Mac terminal with the VPN on, and repeated it.
+
+### Round 18
+
+> the copy finished on the Mac, begin the analysis
+
+Claude checked that the records reproduce the frozen counts, then analysed them at 25 km:
+- **The cutoff answers a different question.** The cutoffs (7/8) keep at most 10% of accepted
+  retrieval answers wrong; they do not ask whether retrieval beats the VLM on a photo. At
+  agreement 2–6 (558 photos, all sent to the VLM), retrieval is right 57.3% of the time against
+  the VLM's 30.6%. At agreement 0 (1,461 photos) the VLM wins, 11.7% vs 3.4%.
+- **Photo grids:** 16 random photos per group. Retrieval-only wins are mostly lesser-known
+  tourist sites; VLM-only wins are mostly city scenes with signs or script; landmarks the router
+  keeps are right for both.
+- **Precision:** retrieval is either very close or far off (13.3% within 1 km, 21.9% beyond
+  2,500 km; VLM 7.4% and 17.8%), so it wins below about 100 km.
+- **Ruled out:** index leakage (no shared photographers; 8 answers within 10 m) and VLM default
+  answers (New York coordinates 126 times, 7 right).
+- **An exploratory rule:** "use retrieval if agreement ≥ 1, otherwise the VLM". The cutoff was
+  chosen on one frozen photographer half and tested on the other, and both halves picked 1. It
+  gets 1,142 correct (38.1%), against 1,020 for always-retrieval, 968 for GeoCache and 1,275 for
+  the oracle. It makes 1,461 VLM calls against 2,423, but 565 of its 1,536 retrieval answers are
+  wrong, so it gives up the 10% risk bound.
+
+### Round 19
+
+> Run the three YFCC4k workloads next
+
+Claude wrote a comparison script for those runs and tested it on the Im2GPS3k records. It gave a
+pre-check (`code/` clean at `aea4714`, `sbatch --test-only`) and one command to submit all three
+YFCC4k workloads from `jay-task4/task4_full.sbatch`, with the email taken from `GEO_SLURM_EMAIL`.
+Their results arrived after this entry's period.
+
+### Checked and corrected
+
+- **Checked on PACE, by the jobs themselves:**
+  - both environments package-identical to Pascal's (jobs 7142916 and 7148243)
+  - 14 model files and 4 shards matching his manifest
+  - `verified.json` byte-identical
+  - calibration counts checked against Task 3 by Pascal's calibrate wrapper
+  - client setup with 23 tests
+  - the full Im2GPS3k rerun matching the frozen audit on 10 checks
+- **Not seen by Claude:** the calibration counts and the pilot output, which Jay reported but
+  did not paste, and the Slurm accounting line for the full run.
+- **Claude's errors:**
+  - its staging echo printed Jay's PACE username
+  - its first comparison script broke when the terminal merged pasted lines
+  - it gave a Mac command that Jay ran on PACE without noticing the prompt
+- **Analysis limits:** the rule in Round 18 was chosen after seeing the agreement table, so it is
+  exploratory. The result flips on the 10 largest photographers (VLM 35.5% vs retrieval 33.3%).
+  It covers Im2GPS3k only.
+- **Repository:** no files changed. The run scripts are copies in `jay-task4/` on PACE, and the
+  analysis scripts and photo grids are on Jay's Mac outside the repository and iCloud.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:** every stage was rebuilt from Pascal's exact specifications and checked by
+  hash or package list, ending in a bit-for-bit reproduction of the audited run. The analysis
+  explains the gap with a mechanism, shown in photos, not just a number.
+- **Limits:** the fix for hard-coded folders was deferred, so the reproduction depends on local
+  copies. Two of Claude's own commands leaked a username or failed on paste. The new rule has
+  no risk guarantee and was found after looking at the data.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
