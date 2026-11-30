@@ -3831,3 +3831,1105 @@ Linked [code contributions](pascal-bermeo/code-contributions.md) and [revisions]
 The [linked clean-snapshot record](tasks4-6-clean-snapshot-2026-11-19/interactions.md) documents the privacy/merge
 clarifications and authorized Task 4–6 cleanup, its actual validation, remaining
 limits and publication boundary. It preserves separate team attribution.
+
+
+## 2026-11-23 — PB-2026-11-23-01, Round 1: Presentation access and preparation scope
+
+- **Task:** Confirm access to `group11_GeoCache.pptx`, provide the requested slide artifact, and establish concise presentation preparation with repository writes limited to Pascal's AI-use records.
+- **Tool:** ChatGPT Work / Codex, GPT-6 family (exact deployed variant unavailable), https://chatgpt.com/; GitHub and Pages connectors, local read-only shell/ZIP/XML inspection, one read-only delegated agent.
+- **Inspected repository baseline:** `main` at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. New log-only branch: `docs/presentation-prep-ai-log-2026-11-23`; no merge requested or performed.
+- **Supplied context (summary, not transcript):** Pascal's project instructions require evidence-based explanations, accurate attribution and three linked AI records; project source attachments and historical context were supplied. Runtime/environment context was also supplied; private workspace and operational identifiers are omitted. No teammate's interaction is attributed to Pascal.
+
+### Exact user prompt
+
+```text
+We have created a presentation called "group11_GeoCache.pptx" that you can find in the sources of this project. The presentation was created to showcase the results from our project and our work. Tomorrow we will present to the entire class, including faculty staff and peers. Help me prepare through my parts of the presentation. Given that this project is so vast and was developed by multiple teammates throughout a long period of time you will also help me refresh on certain subjects: help me close the gaps so that I am an expert in the topics I present, can answer questions simply (showcasing mastery of the complex underlying knowledge), and refresh myself on where we stand in the project.
+For this preparation please make sure you log my interaction with the LLM/AI in the respective place; however, aside from that you can only inspect files (no changes allowed that are not my AI logs). 
+For now just make sure you have access to the "group11_GeoCache.pptx", my teammates told me there is a way to make an artifact out of it and ask you about specific questions I have directly from the slides of the presentation, if you know what I referring to then I would really like to use that tool.
+In your explanations/clarifications/refreshers always prioritize being simple, clear, and brief over long answers, I prefer efficient communication. Provide a brief one line sentence confirmation that you understand how you will assist me.
+```
+
+### Visible assistant replies
+
+Opening commentary, exact:
+
+> I’ll check access to the presentation and your AI-log location, then confirm how we can discuss specific slides.
+
+Progress commentary, exact:
+
+> The presentation opens successfully and contains 17 slides; I’m recording this preparation session in your AI logs.
+
+Final response text prepared for delivery, exact:
+
+> Confirmed—I’ve opened your presentation as the artifact below and logged this session; we’ll prepare slide by slide with concise explanations and Q&A, changing only your AI logs.
+
+The final response also displays the requested native presentation preview. Private artifact identifier/link omitted from this public log.
+
+### Assistance, checks and limits
+
+Confirmed the supplied PPTX opens as a ZIP/XML presentation and contains 17 slides. A read-only delegated agent inspected slide titles and presentation guidance without changing files. Imported the user-requested presentation artifact as a separate private native presentation, with no editorial changes to the source or slides. The Pages read-only inspection returned 17 slides and the expected GeoCache title/subtitle and contributor text. Import returned no warning; visual fidelity of every imported slide was not audited. The artifact is for slide discussion, not a revised project deliverable.
+
+Repository reads: `AGENTS.md`, root `README.md`, `docs/ai-log/README.md`, Pascal's three linked records, `docs/findings/tasks4-6-overview.md`, branch listing and current main commit metadata. Recent commit response also contained its existing diff; no new code review or verification of that implementation was performed. Read relevant presentation/Page workflow guidance. A local search found no project checkout outside the attached project sources. No experiments, inference, model runs, tests or scientific recalculations occurred.
+
+Writes are limited to the requested separate presentation import and append-only updates to Pascal's three AI logs. Repository code, results, configuration, source presentation and teammates' logs are unchanged. This round does not assess slide claims, assign Pascal's slides, or claim that project results were independently reverified. Log publication and final content/scope readbacks belong to this round; their commit history records actual publication status.
+
+**Draft helpfulness: 4/5, for Pascal to review.** Strength: verifies access and establishes a concrete slide-discussion artifact with explicit scope. Limit: only access/import were checked; substantive rehearsal and question preparation remain for subsequent rounds.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md)
+
+### In your own words (not written by AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 2: Questions about selected slide content
+
+**Exact user prompt:**
+
+> Is there a way I can hover over content in the slides and ask you clarifying questions? If so, please teach me, if not simply state that it is not possible.
+
+**Visible opening commentary, exact:**
+
+> I’ll check whether the slide artifact supports selecting content for a question.
+
+**Other visible status:** browser activity completed with the label “Checked presentation access controls.”
+
+**Final response text prepared for delivery, exact (source citation rendered separately):**
+
+The documented option uses **selection**:
+
+1. Open the presentation artifact.
+2. Click the text box, chart, or other element.
+3. Choose **Request edits**.
+4. Try: **“Explain this briefly. Do not edit the presentation.”**
+
+That control is documented for editing; using it for clarification is a workaround I haven’t verified. Hovering alone isn’t documented.
+
+**Sources and work:** Searched local presentation/Page guidance and relevant connector descriptions; no explicit hover-to-question instructions found. One read-only delegated agent found the official OpenAI Slides help article, which the parent opened independently: https://help.openai.com/en/articles/20001605-creating-and-collaborating-on-slides-in-chatgpt , “Edit your slides.” It documents selecting an element and choosing Request edits. It describes edits rather than clarification-only prompts, so the answer identifies the proposed question use as an unverified workaround. No categorical unsupported claim that the feature is impossible was made.
+
+The attempted direct UI check of the existing private artifact reached a sign-in page, preventing verification of this account's live slide controls; no credentials were entered or authentication attempted. Private artifact URL and operational details omitted. A local guidance search also included an unavailable optional file glob, which produced a missing-path message; the relevant existing guidance searches succeeded. Retrieved the current three Pascal logs on the existing log branch, based on `8a601f1d7654d1d8d4aa7cf9018bdb5d2e16a882`, for append-only record maintenance. Log writes/readback belong to this same round. No slides, code, results or teammate records changed; no tests or experiments ran; no merge.
+
+**Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local shell, official web lookup, read-only browser attempt, GitHub connector and read-only delegated research.
+
+**Draft helpfulness 3/5:** identifies the documented selection control and supplies a bounded explanation prompt; cannot confirm clarification-only behavior in Pascal's interface. Pascal's own-word strategy, critique and rating remain blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 3: G3 training data and FAISS intuition
+
+**Exact user prompt:**
+
+```text
+Well, in that case I will just ask you for clarifications/explanations directly, given that you also know what our presentation slides look like. I want to become a subject matter expert in this intricate topic/project we built.
+
+Questions regarding slide #3:
+
+- Could you please remind/refresh which dataset is used to train the G3 Encoder?
+- How does the FAISS (similarity search) works in the context of out project in a simple and intuitive way?
+```
+
+**Exact opening commentary:**
+
+> I’ll check slide 3 and G3’s training details, then explain how our similarity search works.
+
+**Final response prepared for delivery (exact prose; private local source URL omitted and rendered web citation recorded below):**
+
+**G3’s geographic training used MP16-Pro:** Flickr photos paired with GPS coordinates and geographical descriptions, such as city and country names. About **4.12 million accessible images** were used. G3 builds on a frozen pretrained CLIP image encoder and trains additional layers to capture geographical information. **We reuse the trained model; we did not train it ourselves.** ([G3 paper, §§3.1 and 5]([PRIVATE_LOCAL_SOURCE_LINK_OMITTED]))
+
+**FAISS finds photos with similar numerical representations.** Think of each representation as a photo’s numerical “fingerprint”:
+
+1. **Encode:** G3 converts our query photo into **2,304 numbers**. The reference photos already have their vectors stored.
+2. **Compare:** Our exact FAISS index compares that vector against **all 4.12 million stored vectors**, ranks their similarity scores, and returns the strongest matches.
+3. **Look up locations:** Our code filters excluded photos and reads the remaining matches’ known GPS coordinates. It retrieves enough candidates to retain **20 eligible matches**.
+4. **Decide:** The router checks agreement among the top 10 locations, then either accepts the best match’s GPS or calls the VLM. ([Retrieval code](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/index/g3_search.py))
+
+**“Exact search” means finding the highest-scoring vectors; it does not guarantee the correct geographical location.**
+
+**Context, evidence and checks:** Read slide 3 XML directly from the supplied PPTX without altering it. Read supplied G3 paper §§3.1, 4–5 (pp.4–6) and Table 6 (p.15): geo-alignment trains on MP16-Pro, approximately 4.12M accessible Flickr images, building on a frozen pretrained CLIP backbone. An initially broad paper extraction produced truncated output; targeted extraction retrieved the needed dataset/training details. This explanation concerns G3's geographic alignment, not the original CLIP pretraining corpus.
+
+At repository baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, parent read `geocache/index/g3_search.py`. A read-only delegate inspected root `README.md`, `data/README.md`, `g3_search.py`, `geocache/index/live.py`, and searched IndexFlatIP. Attempt to read `geocache/index/README.md` returned 404; the existing root/data guides were used. Verified model loading in eval/no-gradient mode; three separately unit-normalized 768-dimensional vectors concatenated into 2304 dimensions; exact IndexFlatIP over 4,122,119 stored vectors; score/index-row output and subsequent metadata lookup; overretrieval before exclusion to retain 20 eligible matches. Root documentation and slide 3 support top-10 geographic-agreement routing and accepted top-1 versus VLM behavior. No fresh experiment, inference, code change or test ran.
+
+Opened official FAISS documentation: https://github.com/facebookresearch/faiss/wiki/Faiss-indexes , “Summary of methods” and “Flat indexes.” It confirms IndexFlatIP is exhaustive inner-product search. Final rendered citation supports the exact-search explanation. The concise reply deliberately leaves three-component score normalization detail for a follow-up; it does not call raw scores globally normalized cosine similarity. Slide 3's top20/filter ordering is explained as enough candidates to retain 20 after filtering, without modifying the slide. No result, calibration or accuracy claim changed.
+
+**Writes/status:** Append-only updates to Pascal's three AI records on `docs/presentation-prep-ai-log-2026-11-23`, starting from `684d92fbfb3846a2b00e21c0d2de08a9cec6124a`; publication and exact readback belong to this round. Only AI logs changed, no merge.
+
+**Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), local read-only Python/ZIP/XML/PDF extraction, GitHub connector, official web documentation, read-only delegated source review.
+
+**Draft helpfulness 4/5:** distinguishes geographic training from the frozen CLIP backbone and explains retrieval as vector comparison plus GPS lookup; intentionally concise and does not independently rerun model/search behavior. Pascal's own-word strategy, critique and rating remain blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+**Additional visible progress commentary, exact:**
+
+> The key distinction is that G3 produces features useful for geolocation, while FAISS compares those features; our code then looks up the matched photos’ GPS coordinates.
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 4: Precomputed reference vectors
+
+**Exact supplied selection:** “The reference photos already have their vectors stored.”
+
+**Exact request:** “What do you mean by this?”
+
+**Exact opening commentary:**
+
+> I’ll clarify what was computed ahead of time and record this exchange.
+
+**Final response prepared for delivery, exact:**
+
+It means **the database photos were encoded ahead of time**. G3’s released FAISS index already contains a 2,304-number vector for each of its roughly 4.12 million reference photos, and we reuse that index.
+
+For each new query, we encode **only the new photo**, then compare its vector with those saved vectors. We **do not re-encode all 4.12 million reference photos for every query**.
+
+**Evidence/work:** Reused Round 3's inspected evidence at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`: `data/README.md` describes the released G3 index; `geocache/index/g3_search.py` loads it and encodes query photos. Explained the distinction between precomputed reference vectors and newly encoded query vectors. No new scientific-source search or independent computation was necessary; no tests, inference, experiment, slide or implementation change. Refreshed the three linked logs and appended this exchange on `docs/presentation-prep-ai-log-2026-11-23`, based on `ff97832e3ddbccddb6f3aaf3e31d1eb4da9e59a9`. Publication/readback are part of this round; no merge.
+
+**Date/tool:** November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. **Draft helpfulness 4/5:** directly clarifies advance computation versus per-query work; does not independently rebuild or inspect the large binary index. Pascal's own-word strategy, critique and rating remain blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 5: Confirm G3 uses FAISS
+
+**Exact user prompt:** “So G3 uses FAISS?”
+
+**Exact opening commentary:** “I’ll record this clarification in your AI log.”
+
+**Final response prepared for delivery, exact:**
+
+Yes. **G3 uses FAISS to search image embeddings.** The **G3 encoder creates the vectors**, and **FAISS finds the most similar stored vectors**. GeoCache reuses both.
+
+**Evidence/work:** Reused the already-inspected G3 paper §5, p.6, which states that FAISS deploys the image database, and Round 3's repository inspection at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5` of `data/README.md` and `geocache/index/g3_search.py`. No additional source search, test, inference or experiment. Refreshed and appended Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on `f08eed0ccc712437b879dac89fc1f2b6d4af24e8`. Publication/readback belong to this round. Only AI logs changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 6: Reference GPS and photographer filtering
+
+**Exact user prompt:**
+
+> Could you now explain more in depth what is meant in the 'Filter' component by "drop same photographer; read GPS"? I thought that we didn't not look at GPS till later...
+
+**Exact opening commentary:**
+
+> I’ll check which GPS coordinates the filter reads and how that differs from using the query photo’s true location.
+
+**Exact progress commentary:**
+
+> The filter uses the retrieved reference photos’ GPS, while the query’s true GPS stays separate. Photographer exclusion uses identities rather than coordinates.
+
+**Final response prepared for delivery, exact:**
+
+**“Read GPS” means looking up the retrieved reference photos’ coordinates—not revealing the query photo’s true location.** FAISS first finds matches using image vectors.
+
+| Whose GPS? | How we use it |
+|---|---|
+| **Reference photos in the database** | Known coordinates used to assess agreement and supply a possible answer. |
+| **Query photo being located** | Withheld from prediction; used afterward to measure prediction error. |
+
+The filter performs two operations:
+
+1. **Drop same photographer.** Using photographer IDs, we remove retrieved photos taken by the query’s photographer, including the query itself if present. This reduces overly easy matches from someone’s own collection, such as several photos from the same outing. **This filtering does not require GPS.**
+2. **Read GPS.** For the surviving matches, we look up their latitude and longitude in the reference metadata. The router then checks whether these locations agree geographically. ([Implementation](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/index/results.py))
+
+For example, the router asks: **“How many of the other nine top matches are within 25 km of the first match?”** It can answer that entirely from the reference photos’ coordinates, without knowing where the query was taken.
+
+One nuance in slide 3: **“image only” describes the visual model input; the benchmark filter also uses the query’s photographer identity.**
+
+**Source review and checks:** Read slides 3–5 directly from the supplied PPTX XML; no slide modification. At inspected repository baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, parent read `geocache/index/live.py` and `geocache/index/results.py`. Continued the existing read-only delegate, which searched `filter_policy` and inspected `results.py`, `geocache/contracts.py`, `analysis/framework_draft.py`, `geocache/pipeline.py`, `geocache/router/signals.py`.
+
+`Metadata.from_csv` loads reference photo IDs, photographer IDs and coordinates; `candidates` filters same-photo/same-photographer rows according to the experiment's filter policy and attaches surviving reference GPS. Metadata may be loaded during setup; the explanation's “read GPS” means candidate coordinate lookup, not a claim that no coordinates exist in memory earlier. `Query` has no lat/lon; `load_queries` separates truth; prediction receives no truth argument and evaluation compares with truth afterward. Router agreement counts candidates 2–10 within 25 km of the first candidate, a count from 0 to 9. The example is illustrative, not a new experimental result. Photographer exclusion refers to the enabled photographer-filter policy/headline transfer setting; diagnostic policies also exist.
+
+Explained the slide's “image only” simplification: visual model input is the image, while benchmark exclusion uses known query photographer identity. No query-truth lookup is used to choose matches or routes. This claim is scoped to prediction; labels are separately used in calibration/evaluation. No slide, code, configuration, result, calibration or team decision changed; no test, inference or experiment ran.
+
+**Record maintenance:** Read and appended Pascal's three linked AI records on `docs/presentation-prep-ai-log-2026-11-23`, starting at `acc3cb86b09dc51ef3a1d7b88e9c390714768538`. Publication/readback belong to this round. No merge.
+
+November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 7: Photographer exclusions and IID assumptions
+
+**Exact user prompt:** “We drop photographers because of our iid claim, right?”
+
+**Exact opening commentary:** “I’ll check how our evaluation describes the independence assumption.”
+
+**Final response prepared for delivery, exact:**
+
+Related, but **we do not claim that this makes the data i.i.d.** Two separate precautions are involved:
+
+- **Removing same-photographer reference photos** reduces retrieval leakage: the system cannot rely on the photographer’s own nearby or duplicate photos.
+- **Splitting calibration and evaluation by photographer** prevents the same photographer’s photos from appearing on both sides of that split.
+
+Photos can still be dependent, so neither precaution guarantees i.i.d. sampling. Consequently, we report **observed error rates**, without claiming a formal 95% risk guarantee. ([Calibration notes](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md))
+
+**Evidence/checks:** Parent read `results/task3/README.md` at `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Read-only delegate read that file and `docs/findings/decision-record-2026-11-03.md`, especially rows 12/13 and “Checks still owed under row 15.” Same-photographer reference exclusions address overly easy retrieval overlap; photographer-disjoint calibration/evaluation folds prevent same-photographer cross-split leakage. Repeated photos within photographer groups can remain dependent, and these precautions do not prove IID sampling or establish the formal risk guarantee. YFCC performance is empirical transfer. No new test, experiment, statistical audit or result modification.
+
+**Records/status:** Refreshed and appended Pascal's three linked records on `docs/presentation-prep-ai-log-2026-11-23`, starting at `583db0ad5eed878dd544d4de532f71056f2b6245`. Publication and readback are part of this request. Only AI logs changed; no slide/code/configuration/result edits or merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 8: Dataset roles for the presentation
+
+**Exact user prompt:**
+
+```text
+Great, now help me refresh how we used the different types of datasets:
+
+- MP16-Pro
+- **Im2GPS3k**
+- YFCC4k
+
+
+
+I just want to make sure we are all on the same page and be as accurate as possible in tomorrow's presentation.
+```
+
+**Exact opening commentary:**
+
+> I’ll check each dataset’s role and the calibration/test split so the wording is accurate for your presentation.
+
+**Exact progress commentary:**
+
+> Im2GPS3k served both calibration and evaluation roles through alternating photographer-separated folds. YFCC4k tested transfer using a cutoff fixed from Im2GPS3k.
+
+**Final response prepared for delivery, exact:**
+
+We used **one reference dataset and two query benchmarks**:
+
+| Dataset | Size used | Role in our project |
+|---|---:|---|
+| **MP16-Pro** | **4,122,119 reference photos/vectors** | Supplies the searchable reference database and its known GPS coordinates. The **G3 authors also used it to train their geographic alignment**; we reuse their trained encoder and prebuilt index. |
+| **Im2GPS3k** | **2,997 query photos** | **Calibrate and evaluate the router.** We split photographers into two separate folds containing 1,499 and 1,498 photos. Calibrate on one fold, evaluate on the other, then reverse. Thus each photo is evaluated using a cutoff selected without its photographer’s photos. The resulting cutoffs were **7 and 8**. |
+| **YFCC4k** | **4,536 query photos** | **Test transfer to another benchmark.** We apply cutoff **7**, calibrated on **all Im2GPS3k**, without retuning it on YFCC4k. Our headline results exclude reference photos belonging to the query’s photographer. |
+
+Two details to remember:
+
+- **Filtering changes the reference matches, not the YFCC query set.** All three YFCC variants use the same 4,536 queries; unfiltered and own-image-removed versions are diagnostic comparisons.
+- **We calibrated routing thresholds; we did not retrain G3.** Both query benchmarks also supplied images for timing and cost measurements.
+
+Sources: [calibration setup](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md), [evaluation overview](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/tasks4-6-overview.md).
+
+**Evidence/work:** Parent read `data/README.md` and `results/task4/README.md` at inspected implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, reusing current-session Task 3 README, root README, Tasks 4–6 overview, slide 4 and G3 paper evidence. Data guide's old “In use now” GeoRanker section is historical and did not replace completed Task 4–6 evidence. Continued read-only delegate reused its decision-record rows 12–13/Nov 13, Task 3 and model-loader evidence, and read G3 paper pp.6/15 again to verify the authors' MP16-Pro training/database use.
+
+Confirmed 4,122,119 indexed vectors; 2,997 Im2 queries; two photographer-disjoint Im2 folds of 1,499/1,498 photos (99 photographers each); opposite-fold thresholds 7/8; threshold 7 calibrated on all Im2 and transferred unchanged to the 4,536 YFCC queries. Photographer-removed references define the headline YFCC workload; unfiltered and own-image-removed are diagnostics over the same queries. Both query benchmarks supply timing/cost work. The team reuses the pretrained encoder and index rather than training G3.
+
+The reply does not label YFCC as pristine/unseen to the externally trained encoder, claim that retrieval filtering reverses training exposure, or establish IID/formal risk guarantees. Earlier overlap/independence caveats remain. No new tests, model execution, data extraction, numerical experiment or scientific-result revision.
+
+**Records/status:** Append-only updates to Pascal's three linked AI logs on `docs/presentation-prep-ai-log-2026-11-23`, based on `0cc0d7fddd320fbdaa987ace4e01ac4bde2fe13e`; publication/readback belong to this round. No slides, source code, results, configurations or teammate records changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated source verification. Draft helpfulness 4/5: distinguishes reference data, cross-fitted calibration/evaluation and fixed-cutoff transfer with exact cohort sizes; no experiment or independent cohort audit rerun. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 9: Meaning of cutoff
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+The resulting cutoffs were 7 and 8.
+
+## My request:
+Please remind me what is meant by "cutoff"...
+```
+
+**Exact opening commentary:**
+
+> I’ll explain the cutoff in terms of neighboring photos and record this exchange.
+
+**Final response prepared for delivery, exact:**
+
+A **cutoff is the minimum agreement score needed to trust retrieval**.
+
+We examine the top 10 retrieved photos and count how many of **photos 2–10 are within 25 km of photo 1**:
+
+- **Cutoff 7:** at least 7 of the other 9 must agree.
+- **Cutoff 8:** at least 8 of the other 9 must agree.
+
+If the score meets the cutoff, we return **photo 1’s GPS**; otherwise, we call the **VLM**. A higher cutoff makes the router more selective.
+
+**Evidence/work:** Reused inspected slide 5, `geocache/router/signals.py`, `geocache/pipeline.py` and `results/task3/README.md` at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Agreement counts neighbors 2–10 within 25 km of neighbor 1; accept at score >= cutoff and return top-1 coordinates, otherwise use VLM. No new code inspection, test or experiment required for this terminology clarification.
+
+**Records/status:** Append-only updates to Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `56f0be5fada5c6ac97747a3fc177135ce9825469`. Publication and exact readback belong to this round. No implementation, slides, results, configurations or teammate records changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector. Draft helpfulness 4/5: explains the threshold as a count, including the exclusion of neighbor 1 from that count; reuses inspected sources without a new runtime check. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 10: Why the photographer folds have balanced photo counts
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+We split photographers into two separate folds containing 1,499 and 1,498 photos.
+
+## My request:
+If we have 198 photographers, how is it that we are able to split them in almost two perfectly balanced sets (1,500 photos each)?
+```
+
+**Exact opening commentary:**
+
+> I’ll check how the folds were constructed so I can explain why their photo counts are so close.
+
+**Exact progress commentary:**
+
+> The code deliberately balances photo counts while keeping each photographer’s photos together. The saved split also matches that procedure exactly.
+
+**Final response prepared for delivery, exact:**
+
+The near-perfect balance was **deliberately constructed using photo counts**.
+
+Our splitting code:
+
+1. Keeps **all photos from each photographer together**.
+2. Processes photographers with the **most photos first**.
+3. Assigns each photographer’s entire group to the fold currently containing **fewer photos**.
+
+Small groups help fine-tune the balance: **30 photographers contributed just one photo each**.
+
+For this dataset, that produced **99 photographers per fold**, with **1,499 versus 1,498 photos**—the closest possible balance for 2,997 photos.
+
+The code aims to balance **photo totals**; having exactly 99 photographers on each side was an outcome, not a requirement.
+
+Sources: [splitting code](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/router/calibration.py), [recorded split](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/im2gps3k_photographer_split.json).
+
+**Evidence/work:** Parent inspected `results/task3/README.md`, `analysis/task3_calibration.py` and `geocache/router/calibration.py` at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. The function counts photos per photographer, sorts groups largest first (seeded SHA256 ordering breaks equal-size ties), and assigns each whole group to the currently lower photo load (fold 0 on equal loads). It uses group sizes rather than GPS or prediction outcomes. Task 3 checks this result against pinned membership and 1499/1498 totals.
+
+Read-only delegate inspected `results/task3/im2gps3k_photographer_split.json`, `analysis/im2gps3k_split.py` and the calibration function, and reported a successful in-memory reproduction of all 198 assignments from recorded counts: no shared photographer, 99 photographers per fold, 1499/1498 photos. Groups span 1–235 photos, including 30 one-photo groups. Equal photographer totals are an observed result, not an enforced objective. Delegate wrote no files. No new model execution, calibration run or scientific experiment; the check reproduced the recorded grouping only.
+
+**Records/status:** Append-only changes to Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `a654dcc931d21b5a0e6975b434ba0dfebd3786d5`. Publication and exact readback belong to this round. No code, results, slide, configuration, teammate record or prior log entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated verification. Draft helpfulness 4/5: verifies the actual balancing algorithm and distinguishes its objective from the resulting equal photographer counts; no fresh model run or calibration experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 11: YFCC4k transfer refresher
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+Test transfer to another benchmark. We apply cutoff 7, calibrated on all Im2GPS3k, without retuning it on YFCC4k. Our headline results exclude reference photos belonging to the query’s photographer.
+
+## My request:
+Could you please refresh this for me about YFCC4k?
+```
+
+**Exact opening commentary:**
+
+> I’ll clarify what transfers to YFCC4k and what the photographer filter removes, and log this exchange.
+
+**Final response prepared for delivery, exact:**
+
+**YFCC4k tests whether our routing rule carries over to a different benchmark.**
+
+1. **Choose the cutoff using Im2GPS3k.** For this transfer experiment, calibration uses all 2,997 Im2GPS3k photos and selects **cutoff 7**.
+2. **Keep that cutoff fixed on YFCC4k.** Evaluate its **4,536 query photos** without adjusting the cutoff based on YFCC4k results. Sufficient agreement → return the top reference photo’s GPS; otherwise → call the VLM.
+3. **Exclude reference photos from the query’s photographer.** For each query, remove that photographer’s photos from the eligible MP16-Pro reference matches. This reduces leakage from the photographer’s own collection.
+
+**All 4,536 YFCC4k queries remain in the evaluation**; the filtering changes which reference photos can answer them.
+
+Source: [calibration and transfer setup](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md).
+
+**Evidence/work:** Reused current-session inspection of `results/task3/README.md`, `analysis/task3_calibration.py`, reference filtering/query contracts, Task 4 README and evaluation overview at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Full-Im2 cutoff 7 transfers unchanged to all YFCC variants; the headline photographer-excluded workload retains 4536 queries while excluding same-photographer reference candidates. Clarification does not claim filtering undoes pretrained-encoder exposure or proves IID. No new source-code read, test, model execution or experiment was needed for this refresher.
+
+**Records/status:** Append-only updates to Pascal's three linked logs on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `c06589b692439f9cc7c1e25da80d49ae95794fc2`. Publication and exact readback belong to this round. No code, results, slides, configuration, teammate record or prior log entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 12: Slide 9 cost sample versus held-out folds
+
+**Exact user prompt:**
+
+```text
+Now, let's dive deeper on refining the knowledge and understanding of the third section of the presentation: "Part 3: Systems & Cost".
+When my teammate made the slide (#9) and named it "GPU search turns Im2GPS3k savings positive" my guess is that this refers to the testing portion of Im2GPS3k, right? This is because the router was calibrated and tested on two folds (respectively) from Im2GPS3k. Refine my understanding if I am missing or misinterpreting something important.
+```
+
+**Exact opening commentary:**
+
+> I’ll check how slide 9 combines the held-out routing results with GPU timing measurements.
+
+**Exact progress commentary:**
+
+> Slide 9 uses a 256-photo timing sample. That explains its 17.2% retrieval coverage, compared with 19.2% in the full Im2GPS3k evaluation.
+
+**Final response prepared for delivery, exact:**
+
+You’re right that **the router is already calibrated when these queries are evaluated**. The key refinement is that **slide 9 uses a 256-photo cost sample**, rather than one entire held-out fold.
+
+- **For accuracy evaluation:** we calibrate on fold A and evaluate fold B, then reverse. Therefore, all **2,997 photos** receive an evaluation using a cutoff chosen from the other photographer fold. There is no permanent “testing half.”
+- **For slide 9’s cost analysis:** we use **256 matched Im2GPS3k photos** across the component measurements, retaining the original fold-specific cutoffs. The router accepts **44/256 = 17.2%** of this sample—hence the slide’s figure, versus **19.2%** in the full frozen evaluation.
+- **The title’s meaning:** GPU search reduces retrieval overhead enough that avoiding some VLM calls becomes worthwhile. At the slide’s illustrative pricing (ρ = 0.01) and large-session assumption, batch size 1 changes from **−19.4% modeled savings with CPU search to +7.3% with GPU search**.
+
+These are **modeled savings from separately measured stages**, not savings observed in one timed run of the complete cascade.
+
+Sources: [evaluation setup](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task3/README.md), [GPU cost study](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task5-gpu-addendum-2026-11-20.md).
+
+**Evidence/work:** Parent read the unchanged local presentation's slides 8–11, `docs/findings/tasks4-6-overview.md`, `docs/findings/task5-gpu-addendum-2026-11-20.md`, `results/task5/gpu-addendum/README.md` and the cost-sensitivity CSV at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Reused previously inspected Task 3 crossfit code/README. Primary large-session Im2 GPU rows at rho .01 yield .07346773170772858 savings at size 1 and .06591497593116058 at size 64, with matched coverage .171875 and size-64 h* .10522655553956906.
+
+Read-only delegate inspected Task 5/6 GPU findings, result README, `scripts/pace/task5/task5_exact_full.py`, `analysis/task5_gpu_report.py`, GPU cost-sensitivity and Task 6 cost-comparison CSVs. It verified the timing code selects 512 rows by fixed hash over the full dataset; it preserves per-query opposite-fold thresholds 7/8; the first 256 timing identities match historical VLM timing identities. Cost comparison confirms CPU savings -19.373925%/-4.437068% and GPU +7.346773%/+6.591498% at sizes 1/64, rho .01, primary model, large-session limit. No exact count of each fold within the 256 sample was established or claimed. GPU/fresh/frozen accuracy remains distinct evidence; no new policy is fitted. The final explanation scopes full 19.2% coverage to the frozen evaluation and 17.2% to the matched cost sample.
+
+**Checks/limits:** Read-only source inspection and extraction of recorded cost cells; no model execution, hardware run, test suite, fresh calibration or new scientific experiment. Separately timed stages plus assumed resource prices establish modeled savings, not observed integrated-service savings. Slide title is interpreted in that documented scope; presentation bytes were not changed.
+
+**Records/status:** Only Pascal's three linked AI logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `1e5c478e82bc5e83d30d4300dc284f86435823bb`. Publication and exact readback belong to this round. No source code, result, configuration, slide, teammate record or prior log entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 13: Is the 256-photo cost sample sufficient?
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+The key refinement is that slide 9 uses a 256-photo cost sample, rather than one entire held-out fold.
+
+## My request:
+What do you mean by this? Is this an inaccuracy from our experiment in terms of the system's performance analysis? Should we have tested the system and cost on more images rather than 256? What is the reasoning behind using only a 256-photo sample?
+```
+
+**Exact opening commentary:**
+
+> I’ll check why 256 photos were used and what that sample lets us conclude about cost performance.
+
+**Exact progress commentary 1:**
+
+> The study evaluated accuracy on the full benchmarks and timed embedding/search on 512 photos per dataset. The 256-photo subset matched the separately timed VLM workload; it was not the total number of photos tested.
+
+**Exact progress commentary 2:**
+
+> The study design explicitly cites compute cost as the reason for sampling. I found no statistical calculation justifying exactly 256 photos, so we should keep the savings claim scoped to that measured sample.
+
+**Final response prepared for delivery, exact:**
+
+**Using 256 photos is a sampling limitation, not automatically an experimental error.** The project was evaluated more broadly:
+
+| What we evaluated | Images used |
+|---|---:|
+| Geolocation accuracy | All **2,997 Im2GPS3k** and **4,536 YFCC4k** queries |
+| Repeated embedding/search timings | **512 per dataset** |
+| Matched VLM timings and cost model | **256 per dataset** |
+
+Every retrieval query still searched the **full 4.12-million-photo reference index**.
+
+**Why use a sample?** The study design explicitly cites the computational expense of repeatedly processing every image across many settings. The VLM benchmark used 256 images per dataset, and the cost model used those **same images across all stages** for a fair comparison. Four repeats across seven concurrency settings produced **26,740 measured VLM responses**—so this was much more work than 256 calls. However, I found **no statistical sample-size calculation justifying exactly 256**. [Design rationale](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task5-study-design-2026-11-18.md).
+
+**Would more images have helped? Yes.** More unique, diverse images would strengthen confidence that the savings generalize. Repeating the same images measures timing variability; it does not establish representativeness.
+
+Your presentation can accurately say: **“We estimated costs using repeated measurements on a matched 256-image sample per benchmark.”** The reported savings remain conditional on that sample and the cost assumptions; they are not established full-benchmark or deployment savings. [Measurement scope](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/scripts/pace/task5/VLM_FULL_MEASUREMENTS.md).
+
+**Evidence/work:** Parent read `docs/findings/task5-full-study-2026-11-19.md`, `results/task5/full-study/README.md`, relevant sample/resampling passages of `docs/findings/task6-evaluation-2026-11-19.md`, historical sections of the already-fetched Pascal interaction log, `docs/findings/task5-study-design-2026-11-18.md` lines 45–81 and `scripts/pace/task5/VLM_FULL_MEASUREMENTS.md` lines 107–145, at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Reused full-query accuracy and GPU-addendum evidence. Delegate independently inspected relevant study design/VLM guide evidence and prior Task 5 sources; read-only, no files written.
+
+The design explicitly motivates timing sampling by the compute expense of repeating every query at every serial condition. Its old-rate arithmetic illustrates budgeting, not an actual runtime forecast. The VLM guide fixes first 256 per dataset under the same seed/hash ordering, independent of labels/routes; escalated images are the nested frozen-route subset. Four repeats across seven concurrency caps and both benchmarks yield 26740 measured responses (plus 4064 warmups). Full evaluation and 512-image repeated stage timings remain separate. Exact matched sample coverage differs from population coverage; the guide requires explicit assumptions for population projection. No power/sample-size calculation establishing exactly 256 as sufficient was found in inspected evidence. Batch divisibility is an engineering convenience, not asserted to be the documented reason for selecting exactly 256.
+
+**Interpretation/limits:** Sampling is not by itself an invalid measurement, but sample-scoped modeled savings do not establish a population/deployment saving. More unique and diverse images would strengthen generalization evidence; repeated timing passes do not increase unique-image count. Existing Task 6 resampling is conditional on observed groups, fixed policies and recorded timings, and does not establish out-of-distribution/run-to-run generalization. No new statistical guarantee, experiment, calibration, model call, hardware run or test suite execution. No mandatory rerun or claim of statistically sufficient sample size is made.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `13333fa0ade728948f766d02da923d1fc9caaff3`. Publication and exact readback belong to this round. No implementation, result, slide, configuration, teammate record or historical entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and delegated read-only verification. Draft helpfulness 4/5: checks the documented reason for sampling, separates measurement scopes and avoids inventing a statistical justification for 256; cannot establish population representativeness from inspected aggregate evidence. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 14: Meaning of full frozen evaluation
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+versus 19.2% in the full frozen evaluation.
+
+## My request:
+What do you mean by full frozen evaluation?
+```
+
+**Exact opening commentary:**
+
+> I’ll clarify what “full” and “frozen” mean here and record the explanation.
+
+**Final response prepared for delivery, exact:**
+
+I meant **the original saved Task 4 evaluation over all 2,997 Im2GPS3k photos**:
+
+- **Full:** it includes the entire benchmark, rather than the 256-photo cost sample.
+- **Frozen:** we preserve that experiment’s recorded results unchanged as a reference. Later experiments with fresh retrieval results are reported separately.
+
+In that original evaluation, the router selected retrieval for **574 of 2,997 photos ≈ 19.2%**.
+
+That percentage is **retrieval coverage**—the share routed to the index. It is not accuracy or the percentage of money saved.
+
+**Evidence/work:** Reused inspected `docs/findings/tasks4-6-overview.md`, Task 4 evidence, `docs/findings/task5-full-study-2026-11-19.md`, `docs/findings/task6-evaluation-2026-11-19.md` and GPU addendum evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Historical Task 4 Im2 routing coverage is 574/2997 (19.15%, rounded 19.2%); “full” refers to all queries and “frozen” to preservation of original results as a comparison reference. Fresh retrieval is reported separately. Coverage is a routing share, not accuracy or observed cost savings. No new source read, code change, test, model execution or experiment needed for this terminology clarification.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `a84c99a93031d0df0fc5ea3ef9dfdc30ab1a4597`. Publication and exact readback belong to this round. No implementation, results, slides, configuration, teammate record or historical entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: defines full versus frozen and ties 19.2% to the correct coverage denominator; reuses verified evidence without a fresh experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 15: YFCC retrieval coverage versus break-even
+
+**Exact user prompt:**
+
+```text
+Is this the same retrieval percentage that we are referring to: "YFCC4k: h 9.8% < h* 19.2% → costs 9.3% more" (Slide #9)?
+```
+
+**Exact opening commentary:**
+
+> I’ll distinguish the measured retrieval share, \(h\), from the break-even share, \(h^*\), and log this clarification.
+
+**Final response prepared for delivery, exact:**
+
+Yes—**h means retrieval coverage**, the percentage of photos the router assigns to the index.
+
+For that YFCC4k example:
+
+| Quantity | Meaning |
+|---|---|
+| **h = 9.8%** | Actual sample coverage: **25 of 256 photos** are assigned to retrieval. |
+| **h* = 19.2%** | Estimated coverage needed to **break even with always-VLM** under that cost model. |
+
+Because actual coverage is below break-even, the model estimates **9.3% higher cost** for the GPU batch-64 setting.
+
+**The earlier 19.2% was Im2GPS3k’s full-evaluation coverage.** Its numerical match with YFCC4k’s break-even percentage is coincidental—they describe different things.
+
+**Evidence/work:** Reused inspected slide 9, Task 5 original/GPU findings and result guides, and prior Task 4–6 coverage evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. In the slide's GPU batch-64, rho=.01 primary large-session scenario, YFCC matched coverage is 25/256=9.765625% (rounded 9.8%), break-even approximately 19.2%, and modeled extra cost approximately 9.3%. This YFCC h* is distinct from frozen full-Im2 retrieval coverage 574/2997=19.15% (rounded 19.2%). No new code/result read, experiment, calibration or test needed for this clarification; no equality of those statistics is claimed.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `80a3d93414deca15ed6b8390a89df80836605ec4`. Publication and exact readback belong to this round. No implementation, result, slide, configuration, teammate record or historical entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 16: Why 19.2% appears on the YFCC row
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+I meant the original saved Task 4 evaluation over all 2,997 Im2GPS3k photos:
+
+## My request:
+But why is the 19.2% value on the YFCC4k row when it seems that it represents the full frozen evaluation?
+```
+
+**Exact opening commentary:**
+
+> I’ll clarify which 19.2% belongs to each result and record the correction to my wording.
+
+**Final response prepared for delivery, exact:**
+
+**The YFCC4k row is correct: its 19.2% is a break-even requirement, not the full-evaluation result.**
+
+- **Im2GPS3k, full evaluation:** retrieval actually handles **19.2%** of queries.
+- **YFCC4k, cost sample:** retrieval handles **9.8%**, but would need to handle **19.2%** to break even under that cost model.
+
+YFCC4k’s break-even value comes from **YFCC4k’s timing and cost calculations**. Its numerical match with Im2GPS3k’s coverage is coincidental.
+
+My earlier phrase “full frozen evaluation” referred only to **Im2GPS3k**. I should have made that distinction clearer.
+
+**Evidence/work:** Reused inspected slide 9 and Task 4–6/GPU cost evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Full-Im2 actual coverage and YFCC modeled break-even round to the same number but are different quantities. YFCC h* derives from matched YFCC costs under the specified scenario; it is not borrowed from Im2 coverage. Clarified that the earlier “full frozen evaluation” wording referred to Im2. No new source read, calculation, model execution, test or experiment. An optional lookup of the earlier in-session CSV cache yielded no result and supplied no new evidence.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `bc7fa65e0782f3421210a7f0ec78909ce27b862f`. Publication and exact readback belong to this round. No code, results, slides, configurations, teammate records or historical entries changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 17: Independently verify the two rounded 19.2% figures
+
+**Exact user prompt:**
+
+```text
+So you are telling me that those two exact 19.2% values represent different things? This seems too coincidental for me, can you please look this up in more detail?
+```
+
+**Exact opening commentary:**
+
+> I’ll trace both percentages to their unrounded values and calculations to check whether the slide has a labeling or copying error.
+
+**Exact progress commentary:**
+
+> The unrounded values differ: 19.152486% for Im2GPS3k coverage and 19.200161% for YFCC4k break-even. Recalculating the latter from YFCC4k’s own timings reproduces both its threshold and the reported 9.3% extra cost.
+
+**Final response prepared for delivery, exact:**
+
+**I checked the saved results and recalculated the YFCC4k figure. They are not exactly equal—they both round to 19.2%.**
+
+| Quantity | Before rounding | Displayed |
+|---|---:|---:|
+| Im2GPS3k’s actual retrieval coverage: **574 ÷ 2,997** | **19.152486%** | **19.2%** |
+| YFCC4k’s modeled break-even coverage: **GPU batch 64, ρ = 0.01** | **19.200161%** | **19.2%** |
+
+I independently recalculated YFCC4k’s threshold using **its own embedding, search and VLM timings**. No Im2GPS3k coverage value enters that calculation. It also reproduces **9.2949% higher modeled cost**, which rounds to the slide’s **9.3%**.
+
+**There is no copying or labeling error in that row.** The matching displayed percentages are a rounding coincidence. I should have shown you these underlying numbers earlier.
+
+Sources: [Im2GPS3k counts](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task4-full-evaluation-2026-11-18.md), [YFCC4k timing inputs](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/gpu-addendum/matched-service.csv), [cost calculation](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/analysis/task5_gpu_report.py).
+
+**Evidence/work:** Parent fetched `results/task5/gpu-addendum/cost-sensitivity.csv`, `results/task5/gpu-addendum/matched-service.csv`, `results/task6/gpu-addendum/cost-comparison.csv`, `results/task3/task3-summary.json`, `docs/findings/task4-full-evaluation-2026-11-18.md` and the relevant `analysis/task5_gpu_report.py` code/documentation at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Reused inspected slide 9 text. Read-only delegate independently traced the same YFCC input/export rows and cost function, including explicit dataset/batch/rho/embedding/horizon labels.
+
+**Arithmetic actually performed:** Im2 574/2997 * 100 = 19.15248581915249%. For the YFCC matched256, size64, primary pipelined embedding, rho .01, large-session scenario, input seconds per original query are E=.025025887014408, G=.003342446225360618, Vb=.13393684051402488, Vs=.1190685002140981; h=25/256=.09765625. Independently computed retrieval cost R=1.04(E+G)=.029503066569359363; baseline B=1.08Vb=.1446517877551469; conditional escalated cost Ve=1.08Vs/(1-h)=.1425110776588478. Then h*=1-(B-R)/Ve=.19200161084012035 (19.200161084012034%), matching Task 5 and Task 6 exports. GeoCache cost R+(1-h)Ve=.1580970468005853 gives (GeoCache/B-1)*100=9.294913843856056% higher modeled cost. Both coverage percentages round to 19.2% at one decimal; their unrounded difference is about .0476753 percentage points. No Im2 coverage enters the YFCC cost function. Independent delegate arithmetic agrees. No dataset-row substitution or copying error found for the disputed row.
+
+**Limits:** This verifies recorded aggregates, scenario labels and arithmetic, not newly measured raw timings, a deployed service or a statistical generalization guarantee. No test suite, hardware run, model inference or recalibration. The response acknowledges that showing unrounded values earlier would have resolved ambiguity sooner.
+
+**Records/status:** Only Pascal's three linked AI logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `c8b5294278fd890f88efd538bacd167aff49f896`. Publication and exact readback belong to this round. No code, results, slides, configuration, teammate record or earlier entry changed; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 18: Intuitive systems-cost walkthrough and historical sample-size check
+
+**Exact user prompt:**
+
+```text
+You will need to help me understand what is going on behind all of this in an intuitive way, perhaps you can answer all of my questions by walking through what happens in the cost analysis. I need to be the subject matter expert for this section. Here are some questions that I need clarification:
+
+- What is the 256-photo cost sample used for?
+- What do you mean by 'matched' and 'component measurements' when you say "we use 256 matched Im2GPS3k photos across the component measurements"?
+- What does the "illustrative pricing (p = 0.01)" represent?
+- What are 'batches' here (batch 1, batch 64)?
+- What do you mean by "These are modeled savings from separately measured stages, not savings observed in one timed run of the complete cascade."?
+- When you say we evaluated "Repeated embedding/search timings" what do you make reference to? Why do we only use 512 per dataset?
+- Could you please expand on what you mean by 'seven concurrency settings' here: "Four repeats across seven concurrency settings produced 26,740 measured VLM responses—so this was much more work than 256 calls."?
+- Could you double check, if possible, even through our other Work Conversations for the completion of the Tasks as well as the documentation in the repository (without editing any of it) why we chose 256-photo sample specifically?
+```
+
+**Exact opening commentary:**
+
+> I’ll walk through how the measurements become a cost estimate, and check the original task records and prior conversations for why we chose exactly 256 photos.
+
+**Exact progress commentary 1:**
+
+> The key is that every photo pays the retrieval cost—even photos that then need the VLM. I also traced the 256 setting to the original benchmark code: the records explain why we sampled, but I still found no explicit justification for choosing exactly 256 rather than 512.
+
+**Exact progress commentary 2:**
+
+> There’s another important distinction: “64” means a 64-photo batch for embedding/search, but up to 64 outstanding VLM requests. The VLM server allowed only 12 active sequences, so that setting included queueing.
+
+**Final response prepared for delivery, exact:**
+
+GeoCache saves money only when **the VLM work it avoids costs more than the extra retrieval work it adds**. Here is how we measured that trade-off.
+
+1. **Start with the same 256 photos.**
+
+   For the Im2GPS3k cost sample, compare these alternatives:
+
+   | Alternative | Work needed |
+   |---|---|
+   | Always-VLM | VLM answers all **256** photos |
+   | GeoCache | Embed/search/route all **256**; retrieval answers **44**, and VLM answers the remaining **212** |
+
+   **“Matched” means the exact same photo identities**, not merely two samples of equal size. Every photo pays the retrieval overhead—including those that subsequently need the VLM.
+
+2. **Time the components separately.**
+
+   | Component | What we time |
+   |---|---|
+   | Embedding | Prepare the image and turn it into its G3 vector |
+   | Retrieval and routing | Search the full 4.12M-reference index, filter matches, look up GPS, calculate agreement and choose the route |
+   | VLM service | Send image requests and obtain coordinate answers |
+
+   We separately time VLM service for **all 256** and for the **212 escalated photos**. We do not assume that the escalated photos have the same average VLM cost as the whole sample.
+
+3. **Change how much work is submitted together.**
+
+   The seven settings are **1, 2, 4, 8, 16, 32 and 64**.
+
+   For embedding/search, **batch 1** processes one image/vector at a time; **batch 64** processes groups of up to 64 together.
+
+   For the VLM, these numbers mean **request concurrency**: submit a group of up to that many requests and wait for it to finish. At setting 64, the server still permits only **12 active sequences**; other requests can queue. It does **not** mean 64 simultaneous GPU inferences.
+
+4. **Repeat the timing measurements.**
+
+   Embedding/search timings use **512 fixed photos per dataset**, processed repeatedly at each batch size. Repeats range from three to eight; at batch 64, eight passes produce **8 batches per pass × 8 passes = 64 measured batches**.
+
+   This gives repeated timing observations while keeping computation manageable. It is inference timing, not retraining. The cost analysis takes the **matching first 256 photos’ timing records** from this larger sample.
+
+5. **Repeat the VLM comparison too.**
+
+   Each VLM workload runs **four times at each of the seven concurrency settings**:
+
+   | Dataset | Baseline workload | Escalated workload |
+   |---|---:|---:|
+   | Im2GPS3k | 256 | 212 |
+   | YFCC4k | 256 | 231 |
+
+   Therefore, **(256 + 212 + 256 + 231) × 7 × 4 = 26,740 measured responses**, excluding warmups. These are repeated executions of **512 unique baseline photos across both datasets**, not 26,740 distinct photos. [Measurement details](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/scripts/pace/task5/VLM_FULL_MEASUREMENTS.md).
+
+6. **Convert measured time into an assumed price.**
+
+   The symbol is **ρ (“rho”)**. **ρ = 0.01** means one CPU-core-second costs **1% of one A40 GPU-second**.
+
+   If a GPU-second costs one hypothetical unit:
+
+   | Stage allocation | Cost per second |
+   |---|---:|
+   | GPU embedding/search: 1 GPU + 4 CPU cores | **1.04 units** |
+   | VLM: 1 GPU + 8 CPU cores | **1.08 units** |
+   | Original CPU retrieval: 16 CPU cores | **0.16 units** |
+
+   We multiply stage time by its resource price. These are **illustrative relative prices**, not actual PACE charges or a claim of 1% savings.
+
+7. **Assemble the cost estimate.**
+
+   For our Im2 example, add **embedding/retrieval/routing costs for 256 photos + VLM costs for 212 photos**, then compare with **VLM costs for all 256**. Dividing either total by 256 gives cost per incoming photo.
+
+   This is what **“modeled from separately measured stages”** means: we timed the pieces and calculated their combined cost. We did not time one complete deployed cascade and directly observe its overall saving. Deployment overhead, resource idling and startup assumptions can change the outcome.
+
+   **Break-even coverage, h*, is the retrieval share needed for the avoided VLM work to cover the added overhead**, under the model’s conditional VLM-cost assumption. [Cost model](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/gpu-addendum/README.md).
+
+8. **Why exactly 256? The historical record has a gap.**
+
+   I checked the repository’s design documents, original implementation and AI logs, plus retrievable prior Work-conversation history. The design explicitly motivates **sampling to control repeated-computation cost**. The original VLM script already sets **SAMPLE_COUNT = 256**, and subsequent cost analysis matches that cohort.
+
+   I found **no recorded statistical calculation or explicit explanation for choosing 256 over 512**. Both numbers fit the tested batch sizes, so divisibility alone cannot explain that choice. We can justify the matched, repeated-sample design; we cannot claim that 256 was proven optimal or statistically sufficient. [Original script](https://github.com/pascalbermeo/GeoCache/blob/c4c6175841399442de05cfb680e45778b7d14d03/scripts/pace/task5/task5_vlm_full_client.py), [sampling rationale](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/docs/findings/task5-study-design-2026-11-18.md).
+
+**Evidence/work:** Reused the already inspected Task 5 original/GPU findings, result guides, study design, cost model and matched timing outputs at baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Parent reread VLM guide lines 110–158 for deterministic selection, nested workloads, counts and max-num-seqs, and read `scripts/pace/task5/task5_vlm_full_client.py` lines 15–38 at its original creation commit `c4c6175841399442de05cfb680e45778b7d14d03`: SAMPLE_COUNT=256, REPEATS=4 and seven caps were present from creation. Only scientific settings needed for this explanation are recorded here; private per-photo and operational details are omitted.
+
+Two read-only delegates divided source checks. The first traced the original implementation and November 18 Round 12 interaction/code-contribution/revision records; relevant record names include `task5-full-measurements-conversation-2026-11-18.md` and the `task5-full-measurements-2026-11-18` companion records, plus the VLM wrapper, original VLM guide/client, study design and `task5-full-measurement-handoff-2026-11-18.md`. These establish the selected setting and documented expansion from pilot caps/datasets, but not an explicit 256-versus-512 justification. The second reviewed VLM measurement guide, Task 5 full-study findings, GPU result guide and study-design timing section for batch/concurrency, resource allocation, matching and repeats. Neither delegate edited files or ran a new experiment.
+
+**Prior-conversation search:** Requested targeted retrieval from Task 5 Part I, Task 5 Part II and Task 6 cleanup discussions for the exact 256-photo decision. Returned historical summaries confirm the selected nested sample and repeated service benchmark, but no original power calculation or explicit exact-size rationale. Retrieval included later recap material; that material was not treated as new independent evidence. The search does not establish exhaustive access to every prior message. Repository original-source checks support the limited conclusion that no exact-size rationale was found in the inspected/retrieved record. General runtime-budget motivation is documented; divisibility is a true convenience shared by both 256 and 512, and is not presented as a proven selection rationale. No private artifact identifiers or broad personal history are copied into this log.
+
+**Clarifications/checks:** Matched means identical photo identities, not equal counts alone. For Im2, both hypothetical alternatives have 256 incoming images: GeoCache pays embedding/retrieval/routing for all and VLM for 212, versus baseline VLM for all 256. YFCC baseline/escalated counts are 256/231. (256+212+256+231)*7*4=26740 measured VLM responses, excluding warmups. These use 512 unique baseline images total across datasets, distinct from embedding/search's 512 per dataset. Repeats are 3/3/3/3/3/4/8; batch64 has 8 batches/pass*8passes=64 measured groups. VLM cap64 is a group of up to64 requests with queueing behind 12 active sequences, not64 simultaneous GPU inferences. At rho .01 normalized rates are 1.04 for 1GPU+4cores, 1.08 for 1GPU+8cores and .16 for16CPUcores; these are illustrative resource prices, not PACE billing. Separate baseline and conditional escalated VLM measurements avoid an equal-per-request-cost assumption. Modeled component cost differs from timed integrated deployment performance. No code/test/model execution, fresh calibration, hardware run or new experiment this round.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `bcacedc57cc1c07389990331c049e4f5cf1d4ddd`. Existing authorization for AI-log maintenance remains the sole write exception; source documents, code, slides, results, teammate records and historical entries remain unchanged. Publication and exact readback belong to this round; no merge.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 19: Identify the VLM benchmark script
+
+**Exact user prompt:**
+
+```text
+# Selected text:
+
+## Selection 1
+The original VLM script already sets SAMPLE_COUNT = 256
+
+## My request:
+What do you mean by this? Is this the script for the VLM in GeoCache?
+```
+
+**Exact opening commentary:**
+
+> I’ll distinguish the measurement script from GeoCache’s VLM client and log the clarification.
+
+**Final response prepared for delivery, exact:**
+
+**Yes—it belongs to GeoCache, specifically the Task 5 script used to measure VLM performance.**
+
+- The **[benchmark script](https://github.com/pascalbermeo/GeoCache/blob/c4c6175841399442de05cfb680e45778b7d14d03/scripts/pace/task5/task5_vlm_full_client.py)** selects photos and runs repeated timing experiments. **SAMPLE_COUNT = 256** tells it to select 256 photos per dataset.
+- GeoCache’s **[VLM client](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/geocache/vlm/client.py)** handles requests to the Qwen model served through vLLM.
+
+By “original,” I meant **the first version of our benchmark script**. The number 256 is **our measurement setting**, not a requirement or limitation of the Qwen model.
+
+**Evidence/work:** Reused Round 18 inspection of the original `scripts/pace/task5/task5_vlm_full_client.py` at `c4c6175841399442de05cfb680e45778b7d14d03`, including SAMPLE_COUNT=256 and import of VisionClient from `geocache.vlm.client`; reused the current-session VLM-client and vLLM measurement guide evidence at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. “Original” referred to the initial version of the measurement driver, not external Qwen source or a model-imposed sample limit. No new source read, model call, test, environment command or experiment needed. The execution environment was initially starting but no local access was required; connector-based log maintenance remained available.
+
+**Records/status:** Only Pascal's three linked AI logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `9bd463880b9d96e1e601598d49d72a10ddf85737`. Publication and exact readback belong to this round. No code, results, slides, configurations, teammate records or historical entries changed; no merge.
+
+November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 20: Calculate slide 9 break-even coverage
+
+**Exact user prompt:**
+
+```text
+Could you please explain how the h* 10.5% and the h* 19.2% are calculated and what they represent in Slide #9 of the presentation?
+```
+
+**Exact opening commentary:**
+
+> I’ll use the measured timings behind slide 9 to show what each break-even percentage means and how it is calculated.
+
+**Exact progress commentary:**
+
+> The retrieval overhead is similar for both datasets, but the measured VLM cost is lower on YFCC4k. That means YFCC4k must avoid a larger share of VLM calls to cover the retrieval overhead.
+
+**Final response prepared for delivery, exact:**
+
+**\(h^*\) is the retrieval coverage needed for GeoCache to break even with always-VLM.** Above it, the model predicts savings; below it, higher cost.
+
+Every photo pays the embedding/search/routing cost, \(R\). Only the fraction \(1-h\) sent to the VLM pays the additional VLM cost, \(V_e\). Therefore:
+
+\[
+C_{\text{GeoCache}}=R+(1-h)V_e
+\]
+
+If always-VLM costs \(B\) per photo, break-even occurs when:
+
+\[
+R+(1-h^*)V_e=B
+\quad\Rightarrow\quad
+\boxed{h^*=1-\frac{B-R}{V_e}}
+\]
+
+For slide 9’s **GPU batch 64, \(\rho=0.01\), large-session setting**, the measured timings give these costs:
+
+| Cost per photo, in normalized price units | Im2GPS3k | YFCC4k |
+|---|---:|---:|
+| \(B\): always-VLM | 0.279203 | 0.144652 |
+| \(R\): embedding + retrieval/routing | 0.032129 | 0.029503 |
+| \(V_e\): VLM cost per escalated photo | 0.276130 | 0.142511 |
+
+Substituting:
+
+- **Im2GPS3k:** \(1-(0.279203-0.032129)/0.276130 \approx 10.5\%\).
+- **YFCC4k:** \(1-(0.144652-0.029503)/0.142511 \approx 19.2\%\).
+
+**Why does YFCC4k need more coverage?** Retrieval overhead is similar for both datasets, but YFCC4k’s VLM calls were cheaper in these measurements. Avoiding each call saves less, so more calls must be avoided to recover that overhead.
+
+That explains the slide:
+
+- **Im2:** actual coverage **17.2% > 10.5% required** → **6.6% modeled savings**.
+- **YFCC:** actual coverage **9.8% < 19.2% required** → **9.3% higher modeled cost**.
+
+The calculation holds the measured VLM cost per escalated photo fixed as coverage changes. Baseline and escalated VLM costs were measured separately, which is why \(B\) and \(V_e\) differ.
+
+Sources: [measured inputs](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/gpu-addendum/matched-service.csv), [cost formula](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/analysis/task5_gpu_report.py).
+
+**Evidence/work:** Parent fetched `results/task5/gpu-addendum/matched-service.csv` and `results/task5/gpu-addendum/cost-sensitivity.csv` at implementation baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`, and reused the inspected `analysis/task5_gpu_report.py::cost_model` and slide 9. Read-only delegate independently recomputed both scenarios from the same primary measured inputs and compared them with cost exports. Scenario is GPU batch/client setting64, rho=.01, primary pipelined embedding and large-session horizon; sample remains matched256 per dataset.
+
+**Arithmetic actually performed:** For each row, B=1.08*baseline VLM wall/original query; R=1.04*(embedding prefix wall including iterator launch + complete GPU retrieval wall)/original query; Ve=1.08*escalated VLM wall/original query divided by (1-observed coverage). Im2 B=.27920295821219954, R=.032128881013486536, Ve=.2761303196114681; h*=1-(B-R)/Ve=.10522655553956906. YFCC B=.1446517877551469, R=.029503066569359363, Ve=.1425110776588478; h*=.19200161084012035. At observed h=44/256 and25/256, modeled costs are .26079930194173356 and .1580970468005853, consistent with exported 6.5914975931% saving and9.2949138439% extra cost. Delegate results agree. Final substitutions use rounded inputs and approximation signs.
+
+**Interpretation/limits:** Every incoming photo incurs the retrieval path cost, while only the remaining fraction incurs VLM work. Break-even equates R+(1-h*)Ve with B. Similar retrieval overhead is harder to recover when the measured baseline/conditional VLM cost is lower. Baseline B is not assumed equal to Ve; the projection holds conditional Ve fixed. These are normalized resource-price costs, not measured deployment charges or a new formal guarantee. No new model/hardware experiment, calibration, test suite or source modification.
+
+**Records/status:** Only Pascal's three linked logs appended on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `0c40f09ff01a4bffa1574fcbe717cd59cc37d362`. Publication and exact readback belong to this round. No code, result, slide, configuration, teammate record or earlier entry changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 21: Explain the lower YFCC VLM baseline cost
+
+**User prompt (exact wording; selected table whitespace normalized):**
+
+```text
+# Selected text:
+
+## Selection 1
+\(B\): always-VLM 0.279203 0.144652
+
+## My request:
+Why is YFCC4k so low in this metric compared to Im2GPS3k? As I can notice from the seconr row (R: embedding + retrieval/rounting), the two have similar costs, which makes sense because they assess the same number of photos...
+```
+
+**Visible progress replies (exact):**
+
+> I’ll check whether the recorded VLM timings explain the gap, and separate what we measured from possible causes.
+
+> The records show a large input-size difference: about 762 input tokens per Im2GPS3k request versus 221 for YFCC4k, while output lengths are similar. That points to input-processing work as a contributor to the timing gap.
+
+**Final response prepared for delivery (exact):**
+
+**YFCC4k’s VLM workload ran faster, so its modeled cost per photo was lower.** Both samples contain 256 photos, but equal counts do not imply equal processing time per photo.
+
+At concurrency 64, the measurements show:
+
+| Measurement | Im2GPS3k | YFCC4k |
+|---|---:|---:|
+| Average input tokens per request | **762** | **221** |
+| Average output tokens per response | **30.3** | **29.2** |
+| Group wall time divided by requests | **0.259 s/photo** | **0.134 s/photo** |
+
+The last row measures amortized processing time under concurrency, rather than how long an individual request waits.
+
+With the same hardware-price multiplier of 1.08:
+
+- **Im2GPS3k:** \(B \approx 0.258521 \times 1.08 = 0.279203\).
+- **YFCC4k:** \(B \approx 0.133937 \times 1.08 = 0.144652\).
+
+**Why was YFCC4k faster?** Its much smaller input-token workload is a likely contributor. Both datasets use the same written prompt, so the difference points toward image-input processing. Output lengths are almost identical. However, these measurements do not isolate the exact cause of the speed difference. [Recorded timings and tokens](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/full-study/vlm-performance.csv).
+
+Your intuition about **R** needs one refinement: its similar **per-photo** costs make sense because G3 produces fixed-size vectors and retrieval searches the same index. VLM processing has more variable work across images.
+
+**Supplied context (summary):** Pascal is preparing slide 9 and questions why baseline B differs across datasets despite matched sample counts and similar retrieval-path R. Existing instruction limits modifications to Pascal's three AI-use records; explanations should be concise and evidence-based.
+
+**Evidence/checks:** Inspected implementation/results pinned to `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`: `results/task5/full-study/vlm-performance.csv`, `results/task5/gpu-addendum/matched-service.csv`, and `geocache/vlm/client.py`. Independent read-only delegate additionally checked `results/task5/vlm-full-7163423-audit.json`, `scripts/pace/task5/task5_vlm_full.sbatch` and `scripts/pace/task2/benchmark.py`. Both baseline cap-64 conditions contain 1,024 measured requests (256 unique photos, four passes). Im2 input/output totals 780,408/30,995 imply 762.1171875/30.2685546875 tokens per request; YFCC totals 225,944/29,947 imply 220.6484375/29.2451171875. Group wall/request .25852125760388844 versus .13393684051402488 multiplied by 1.08 gives B .27920295821219954 versus .1446517877551469. Same fixed Task 2 written prompt confirmed; image preprocessing preserves aspect ratio and caps longest side at 1024, without forcing all images to one shape. No retries/invalid responses in the inspected conditions. No original image-dimension distribution verified.
+
+**Interpretation/limits:** Lower measured time explains lower modeled cost under identical resource-price assumptions. Smaller input-token workload is a plausible contributor, not a controlled causal finding. Output lengths are similar; geographic difficulty or verified smaller original image dimensions were not claimed. Group wall/request is amortized throughput-oriented service time, not individual request latency. R is also per photo; its uniform vector/index work provides an intuitive explanation of similar costs. No new model/hardware experiment, test suite, calibration, or source modification.
+
+**Records/status:** Appending only Pascal's three linked records on `docs/presentation-prep-ai-log-2026-11-23`, based on prior head `1e61e4b20ef37d983cc56724d6e5bb4b632764d5`. Publication and exact readback belong to this round and are represented in commit history. No code, results, slides, teammate record or earlier entry changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 22: Explain VLM input tokens
+
+**User prompt (exact):**
+
+```text
+# Selected text:
+
+## Selection 1
+Its much smaller input-token workload is a likely contributor.
+
+## My request:
+What do you mean by 'input token' here?
+```
+
+**Visible progress reply (exact):**
+
+> I’ll clarify what the VLM counts as input tokens and record this explanation in your AI log.
+
+**Final response prepared for delivery (exact):**
+
+An **input token** is a small unit of information the VLM processes **before generating its answer**.
+
+For our VLM, the input includes:
+
+- **Text tokens:** pieces of the written instruction, such as “estimate this photo’s location.”
+- **Visual tokens:** numerical representations of parts of the image, produced by the model’s image-processing component.
+
+The reported input-token count includes both types, along with formatting tokens. genui{"citation":{"ref":"turn320174560search0"}}
+
+So **762 versus 221 does not mean we wrote longer instructions for Im2GPS3k**. The written prompt was identical, but images can require different numbers of visual tokens.
+
+Intuitively, **the model had more pieces of input to process per Im2GPS3k photo**, which could help explain the longer processing time.
+
+**Output tokens**, meanwhile, are the pieces of the answer it generates—for example, the predicted coordinates.
+
+**Supplied context/evidence (summary):** Follow-up to Round 21's recorded average API input-token counts of about 762 and 221. Reused pinned repository evidence from that round, including fixed Task 2 prompt and API usage parsing in `geocache/vlm/client.py`. Consulted official vLLM documentation, https://docs.vllm.ai/en/latest/api/vllm/entrypoints/serve/engine/protocol/ , which explicitly describes multimodal placeholder tokens as included in prompt_tokens, and https://docs.vllm.ai/en/stable/contributing/model/multimodal/ , which describes image feature tokens. These are general serving semantics, not a claim that a newly documented breakdown field was recorded in the historical run. Requested a brief independent conceptual check using already inspected evidence. No new model run, experiment, code test or image-dimension analysis.
+
+**Interpretation/limits:** Token counts combine text, image-related input positions and formatting. Images need not contribute equal token counts. The visual-token description is intuitive and does not assert a universal one-patch-to-one-token mapping. Larger input workload remains a plausible contributor to timing, not an isolated causal result.
+
+**Records/status:** Only Pascal's three linked AI-use records appended on `docs/presentation-prep-ai-log-2026-11-23`, following head `044986abca0661275add60c66bb8c127363d13e4`. Publication and exact readback are recorded by the resulting commits/checks. No implementation, results, slides, teammate records or earlier entries changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and official vLLM documentation lookup. Draft helpfulness 4/5: explains text and visual input units with a direct link to the measured workload difference; remains a conceptual explanation, not a new causal experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+**Independent check:** Read-only delegate agreed; emphasized total API input counts rather than visual-only counts and avoided a universal one-token/one-patch mapping. No additional file reads or changes by delegate.
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 23: Confirm GPU VLM in the CPU-search comparison
+
+**User prompt (exact):**
+
+> When slide #9 states "Exact search took 2.6 s per photo on 16 CPU cores, one at a time: 2.3× the VLM call it replaces", the VLM always uses GPU, right?
+
+**Visible progress reply (exact):**
+
+> I’ll verify which hardware the VLM used in that comparison and update your AI log.
+
+**Final response prepared for delivery (exact):**
+
+**Yes—in the slide 9 experiments, VLM inference ran on an NVIDIA A40 GPU**, including when retrieval ran on CPU. The VLM service also had eight CPU cores supporting it. [Experiment configuration](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/scripts/pace/task5/task5_vlm_full.sbatch#L5).
+
+That comparison is therefore:
+
+- **Exact retrieval:** 16 CPU cores.
+- **VLM:** an A40 GPU, with CPU support.
+
+“One at a time” describes the single-photo processing setting. **The 2.3× compares elapsed time, not monetary cost.**
+
+When the slide says **“GPU search turns savings positive,”** it means moving the **search stage** onto the GPU; the VLM was already using a GPU.
+
+**Evidence/checks:** Read `docs/findings/task5-full-study-2026-11-19.md` and `scripts/pace/task5/task5_vlm_full.sbatch` at implementation commit `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. Findings identify Qwen3-VL-8B-Instruct on an A40 with vLLM 0.11.2. Script requests one A40 and eight CPU cores, validates CUDA/A40 visibility, and serves the model through vLLM. The original exact-search experiment uses 16 CPU threads. The recorded cost model charges baseline VLM at (1+8*rho) times VLM wall time and original CPU retrieval at 16*rho times its wall time. Reused the established GPU-search addendum distinction. Requested a brief independent read-only conceptual check.
+
+**Interpretation/limits:** “GPU VLM” describes model inference, not every service operation; CPU support remains present. The single-photo setting describes batching/concurrency, not CPU-only execution. The quoted 2.3x is a wall-time comparison between stages using different hardware, not a monetary ratio or same-hardware algorithm comparison. No fresh ratio recomputation, model run, test suite or new experiment.
+
+**Records/status:** Appended only Pascal's three linked AI-use records on `docs/presentation-prep-ai-log-2026-11-23`, following head `390057c8c8bb55d4b8def375a411af13ed7828ab`. Publication and exact readback belong to this round and are represented in commit history/checks. No code, results, slides, teammate records or earlier entries changed; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only conceptual cross-check request. Draft helpfulness 4/5: confirms hardware allocation and distinguishes the timing comparison from a monetary-cost ratio; no new benchmark or runtime verification. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 24: Explain slide 10 ANN tradeoffs
+
+**User prompt (exact):**
+
+> Great! Now the last part that you need to assist me refreshing what is meant, this time in slide #10. The following is mentioned: "ANN isn’t free accuracy (81× smaller) IVF-PQ index, but it keeps only about 38% of the exact neighbors. HNSW keeps 99.8% and needs 39 GB." Please also describe the terms used.
+
+**Visible progress replies (exact):**
+
+> I’ll check slide 10 against the saved index results, then explain the size–speed–accuracy tradeoff and each term.
+
+> The percentages measure agreement with exact search, not geolocation accuracy. I also confirmed that 99.8% is the Im2GPS3k result at the highest tested HNSW search setting, and “39 GB” is the index’s stored size.
+
+**Final response prepared for delivery (exact):**
+
+**The slide describes a tradeoff: making retrieval faster or the index smaller can change which reference photos you retrieve.** Here, “accuracy” means agreement with exact search—not correct GPS predictions.
+
+| Term | Simple meaning |
+|---|---|
+| **Index** | The data structure holding and organizing the reference-photo embeddings for search. |
+| **Exact neighbors** | The reference photos with the most similar embeddings, found by checking the full reference collection. “Neighbor” refers to embedding similarity, not geographic proximity. |
+| **ANN — Approximate Nearest Neighbor search** | Uses shortcuts or compressed representations to find similar photos more efficiently, potentially missing some exact neighbors. |
+| **IVF-PQ — Inverted File + Product Quantization** | **IVF** groups vectors into clusters and searches selected clusters. **PQ** compresses vectors into short codes, losing some numerical detail. |
+| **HNSW — Hierarchical Navigable Small World** | Connects vectors in a layered graph. Search follows shortcuts toward promising regions, then explores nearby connections. |
+
+These are alternative ways to organize and search the reference embeddings. genui{"citation":{"ref":"turn724679899view0"}}
+
+The slide’s numbers mean:
+
+| Method | Stored index size | Exact top-20 neighbors recovered, on average |
+|---|---:|---:|
+| Exact search | **38.0 GB** | **100%**, by definition |
+| IVF-PQ | **0.47 GB** | **About 38.5%** |
+| HNSW | **39.1 GB** | **About 99.8%** |
+
+Thus, **“81× smaller” means roughly 1/81 of the exact index’s storage**, while still indexing the reference collection. The 39 GB figure describes HNSW’s index size; total running memory can be higher. [Size measurements](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/full-study/index-resources.csv).
+
+**“Keeps 38%” is recall@20:** if exact search returns 20 photos, IVF-PQ retrieves roughly **8 of those same photos**; HNSW retrieves almost all 20. It does not mean IVF-PQ deletes 62% of the database.
+
+Those percentages describe **Im2GPS3k at the cited search settings**; HNSW’s 99.8% uses its highest tested search effort. Corresponding YFCC4k results are approximately **35.8% and 99.0%**. [Recall measurements](https://github.com/pascalbermeo/GeoCache/blob/aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5/results/task5/full-study/full-ann-recall.csv).
+
+For GeoCache, changed neighbors can change agreement scores and VLM routing. **These ANN measurements do not establish that final geolocation accuracy is preserved.**
+
+**Supplied context/evidence (summary):** Read slide 10's text from the supplied `group11_GeoCache.pptx` without modifying it. Read at repository implementation commit `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`: `results/task5/full-study/README.md`, `full-ann-recall.csv`, `index-resources.csv`, and relevant configuration lines from `docs/findings/task5-full-study-2026-11-19.md`. Consulted the supplied HNSW paper's abstract/introduction and FAISS paper's introductory discussion, and official FAISS index documentation (https://github.com/facebookresearch/faiss/wiki/Faiss-indexes). Delegate independently reviewed the result tables and recall-set calculation in `analysis/task5_audit_ann_serve.py`; an attempted full ANN audit JSON fetch failed, and no conclusion depended on it.
+
+**Numerical checks:** Serialized exact/PQ/HNSW index bytes are 37,989,448,749 / 468,841,356 / 39,111,161,782. Exact/PQ ratio = 81.0283654862; decimal GB = 37.989448749 / .468841356 / 39.111161782. Im2 HNSW efSearch=512 filtered top-20 recall = .9976142809476143; YFCC = .9900022045855379. Im2 IVF-PQ recall at nprobe=64 = .38538538538538536 and at 256 = .3853687020353687; corresponding YFCC = .35796957671957674 and .3579805996472663. Mean matching neighbors out of 20 are about 7.7077 and 19.9523 for the displayed Im2 examples. These are full-population recall results (2,997/4,536 queries), distinct from the cost sample. HNSW uses M=32/efConstruction=100; IVF-PQ nlist=4096, m=96, 8-bit codes. Percentages are configuration-dependent, not general properties of every HNSW/PQ deployment.
+
+**Interpretation/limits:** Recall@20 measures set overlap with fresh exact reference neighbors under applicable exclusions, not ranking equality, correct location rate or reference-corpus retention. IVF-PQ still indexes the corpus using compressed representations. The 81x claim concerns stored index bytes, not search speed. HNSW's index size is not total peak memory. ANN neighbor changes can affect downstream trust/routing; this study did not establish unchanged ANN geolocation accuracy or calibrate an ANN router. Slide 9's GPU saving is a separate exact-search result. No model run, new experiment, test suite, code/slide/result edit or recalibration.
+
+**Records/status:** Appending only Pascal's three linked AI records on `docs/presentation-prep-ai-log-2026-11-23`, following head `6f648c8ff57b7d09dbeac6f8117e4fe8ec8467ce`. Publication and exact readback belong to this round and are represented in commit history/checks. Earlier records and teammate records preserved; no merge.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md).

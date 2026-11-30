@@ -1312,3 +1312,219 @@ Date/tool: November 18, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 fam
 The [linked clean-snapshot record](../tasks4-6-clean-snapshot-2026-11-19/code-contributions.md) documents the privacy/merge
 clarifications and authorized Task 4–6 cleanup, its actual validation, remaining
 limits and publication boundary. It preserves separate team attribution.
+
+
+## 2026-11-23 — PB-2026-11-23-01, Round 1: Presentation access
+
+No AI-generated or AI-modified runtime code was incorporated. Read-only PPTX inspection confirmed 17 slides; the requested separate native presentation import was checked for slide count and first-slide text. Only Pascal's three linked AI-use records are updated in the repository, on `docs/presentation-prep-ai-log-2026-11-23`, based on main `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`. No experiment or test ran, no project source/result changed, and no main merge occurred. Publication is recorded by this entry's commit history.
+
+Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only delegated inspection, GitHub/Pages connectors. Draft helpfulness 4/5: verified deck access and a discussion artifact; no substantive preparation or complete visual audit yet. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 2: Slide-selection UI clarification
+
+No implementation contribution. Researched the documented element-selection and Request edits control; proposed an explicitly non-editing explanation prompt as an unverified workaround. No code, slide or experiment changes. Only the three linked AI records are appended on `docs/presentation-prep-ai-log-2026-11-23`; actual publication appears in their commit history.
+
+Date/tool: November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), local/official-source research, read-only browser attempt, delegated research and GitHub connector. Draft helpfulness 3/5: documented selection workflow found; clarification-only behavior remains unverified. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 3: Explain G3 and FAISS
+
+No AI-generated or modified implementation code. Read-only slide/paper/code/documentation inspection supports an explanation of MP16-Pro geographic training, frozen CLIP backbone, reuse of the trained encoder, exact inner-product search, metadata lookup and filtering. Parent/delegate inspected baseline `aea4714bf52f48f43ec9d2a6f54aeeb619a44dc5`; no inference, tests or experiments ran. Only Pascal's three linked AI logs are appended on the existing presentation-preparation branch. Actual publication is recorded in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), read-only local/connector/web/delegated inspection. Draft helpfulness 4/5: clear explanation grounded in sources; implementation not rerun. Pascal's assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 4: Precomputed reference vectors
+
+No implementation contribution. Clarified reuse of precomputed G3 reference vectors versus encoding each new query. Reused Round 3 source inspection; no code, slide, result, test or experiment changes. Only Pascal's linked AI records appended on the existing preparation branch; commit history records publication.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: concise distinction; no new binary-index verification. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 5: Confirm G3 uses FAISS
+
+No code contribution. Confirmed from previously read sources that G3 creates embeddings and uses FAISS to search them; GeoCache reuses the encoder and index. Only linked AI logs appended on the existing branch. No implementation, slide, result, test or experiment changes; publication recorded in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable). Draft helpfulness 4/5: confirms the encoder/search distinction directly; no new execution check. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 6: Filter and GPS explanation
+
+No implementation contribution. Read-only inspection of slide and filter/query/router/evaluator code supports explanation of reference GPS lookup, photographer-ID exclusion and withheld query truth. Scoped the image-only slide wording to visual model input. Only Pascal's linked AI records appended on the existing branch; no code, slide, result, test or experiment changes. Publication appears in commit history.
+
+November 23, 2026 (America/New_York), ChatGPT Work / Codex (GPT-6 family; exact variant unavailable), read-only local/connector inspection and delegated review. Draft helpfulness 4/5: resolves reference GPS versus query truth and explains identity filtering; no runtime experiment executed. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 7: IID clarification
+
+No implementation contribution. Explained the separate roles of photographer exclusion and grouped calibration/evaluation splits, and why they do not establish IID data or a formal risk guarantee. Read-only source inspection; no tests or experiments. Only Pascal's linked AI logs appended on the existing preparation branch; publication is reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated review. Draft helpfulness 4/5: distinguishes retrieval leakage controls from independence assumptions without endorsing an unsupported guarantee; no fresh statistical audit. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 8: Dataset roles
+
+No implementation contribution. Prepared a source-based table distinguishing MP16-Pro reference/externally trained model use, Im2GPS3k photographer-fold calibration and evaluation, and fixed-cutoff YFCC4k transfer. Clarified that filtering changes reference candidates and both benchmarks also supplied timing queries. Only Pascal's three linked AI logs appended on the existing branch; no code, slide, result, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated source verification. Draft helpfulness 4/5: distinguishes reference data, cross-fitted calibration/evaluation and fixed-cutoff transfer with exact cohort sizes; no experiment or independent cohort audit rerun. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 9: Router cutoff explanation
+
+No implementation contribution. Explained the cutoff as the minimum count of neighbors 2–10 within 25 km of neighbor 1 required to accept top-1 GPS instead of calling the VLM. Reused inspected evidence. Only Pascal's three linked logs appended on the existing preparation branch; no code, slide, result, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector. Draft helpfulness 4/5: explains the threshold as a count, including the exclusion of neighbor 1 from that count; reuses inspected sources without a new runtime check. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 10: Photographer fold balancing
+
+No implementation contribution. Explained the existing largest-first assignment of whole photographer groups to the fold with fewer photos. Read-only code and pinned-record inspection, plus delegated in-memory reproduction, support all 198 assignments, 1499/1498 photo totals, 99/99 photographers and zero shared photographers. Only Pascal's three linked logs appended; no source, result, slide or configuration changes, and no model/calibration experiment. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only delegated verification. Draft helpfulness 4/5: verifies the actual balancing algorithm and distinguishes its objective from the resulting equal photographer counts; no fresh model run or calibration experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 11: Explain YFCC4k transfer
+
+No implementation contribution. Explained calibration of cutoff 7 using all Im2GPS3k, unchanged evaluation on 4536 YFCC4k queries, and same-photographer exclusion from reference matches. Reused current-session source evidence; no code, slide, result, test or experiment changes. Only Pascal's three linked logs appended on the existing preparation branch; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: separates fixed-cutoff transfer, query evaluation and photographer filtering using already inspected implementation evidence; no new experiment or source audit. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 12: Systems-and-cost interpretation
+
+No implementation contribution. Read-only explanation of slide 9 links cross-fitted Im2 thresholds to the matched 256-photo cost sample (44 accepted), and distinguishes full frozen evaluation coverage from sample coverage. Checked recorded CPU/GPU cost cells at the slide's rho .01 setting. Source/code inspection and arithmetic extraction only; no tests, hardware runs or new experiments. Only Pascal's three linked logs appended; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, local read-only slide extraction and delegated read-only source verification. Draft helpfulness 4/5: distinguishes cross-fitted accuracy evaluation, matched timing samples and modeled savings, and checks the slide's numerical scenario; no new hardware execution or integrated service experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 13: Explain cost-sample scope and rationale
+
+No implementation contribution. Read-only review clarifies full benchmark accuracy, 512-image stage timings and 256-image matched VLM/cost samples. Documented compute-budget motivation supports sampling; no statistical justification for exactly 256 was found. Explained representativeness limits and that repeat passes do not add unique photos. Only Pascal's linked logs appended; no code, slide, result, test, calibration or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and delegated read-only verification. Draft helpfulness 4/5: checks the documented reason for sampling, separates measurement scopes and avoids inventing a statistical justification for 256; cannot establish population representativeness from inspected aggregate evidence. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 14: Define full frozen evaluation
+
+No implementation contribution. Explained all-query Task 4 evaluation, preservation of original recorded results and retrieval coverage 574/2997. Reused source evidence; no code, result, slide, test or experiment changes. Only linked AI logs appended on existing preparation branch; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: defines full versus frozen and ties 19.2% to the correct coverage denominator; reuses verified evidence without a fresh experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 15: Coverage and break-even terminology
+
+No implementation contribution. Explained YFCC matched coverage h=25/256, modeled break-even h*, extra modeled cost, and the coincidental 19.2% rounding shared with a different Im2 statistic. Reused inspected evidence; only Pascal's linked logs appended. No code, result, slide, test or experiment changes; publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes actual routing coverage from modeled break-even and resolves the coincident rounded 19.2% figures; no new numerical experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 16: Distinguish coincident percentages
+
+No implementation contribution. Clarified that YFCC's 19.2% is its modeled break-even requirement, while Im2's 19.2% is full-evaluation actual coverage. Reused inspected evidence and acknowledged ambiguous earlier wording. Only Pascal's linked logs appended; no code, result, slide, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: directly resolves the ambiguous reference and separates independently defined percentages; no new experiment or calculation. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 17: Verify rounded percentages
+
+No implementation contribution. Read-only audit of saved counts, matched timing inputs, model code and cost exports establishes Im2 coverage 19.1524858192% and YFCC GPU64 break-even 19.2001610840%; both display as 19.2%. Parent and delegate independently reproduced YFCC threshold and 9.2949138439% higher modeled cost. Only Pascal's linked AI logs appended; no code, slide, result, model execution or experimental rerun. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent delegated read-only verification. Draft helpfulness 4/5: verifies the challenged claim numerically rather than repeating an assertion, tracing both statistics and the YFCC calculation; checks published aggregate inputs without rerunning raw timing experiments. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-23 — PB-2026-11-23-01, Round 18: Explain the systems-cost methodology
+
+No implementation contribution. Prepared an eight-step explanation covering matched256 samples, independently timed components, actual embedding/search batches versus VLM request concurrency, repeated512 timing samples, 26740 VLM response accounting, normalized resource prices, modeled cascade cost and incomplete historical exact-size rationale. Read original VLM constants at creation commit and current documentation; targeted prior-conversation retrieval plus two read-only reviews. Only Pascal's linked logs appended; no code, slide, result, test or experiment changes. Publication reflected in commit history.
+
+November 23, 2026 (America/New_York); ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, prior-conversation context retrieval and two read-only delegated reviews. Draft helpfulness 4/5: walks through the measurement-to-cost pipeline, separates sample/batch/concurrency/repetition concepts and explicitly identifies the missing exact-size rationale; historical retrieval is not an exhaustive transcript search and no new deployment experiment was performed. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 19: Benchmark driver versus VLM client
+
+No implementation contribution. Clarified that SAMPLE_COUNT=256 belongs to the Task 5 measurement script and is not a Qwen model limit. The benchmark uses GeoCache's reusable VLM client. Reused source evidence; only linked AI logs appended. No code, slide, result, test or experiment changes; publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing presentation-preparation session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector for log maintenance. Draft helpfulness 4/5: distinguishes the benchmark driver from the reusable VLM client and external model; no new runtime verification. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 20: Explain break-even calculations
+
+No implementation contribution. Derived R+(1-h*)Ve=B and h*=1-(B-R)/Ve, then independently recomputed the slide's Im2/YFCC GPU64 thresholds from saved measured timing inputs and rho .01. Explained actual coverage versus required coverage, unequal baseline/conditional VLM cost and normalized price units. Only linked AI logs appended; no code, slide, result, model execution, new experiment or test-suite changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: derives the actual break-even equation with both measured cost inputs and explains the dataset difference intuitively; calculations remain conditional on the existing sampled cost model. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 21: Explain dataset-dependent VLM cost
+
+No implementation contribution. Read saved cap-64 baseline measurements and fixed-prompt client code, calculated average token counts and verified the baseline price conversion. Explained the lower YFCC baseline through measured timing, with a smaller input workload as a plausible contributor. Only linked AI logs appended; no code, slide, result, model execution, new experiment or test-suite changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, in-memory arithmetic and independent read-only delegated verification. Draft helpfulness 4/5: identifies concrete timing and input-token differences, clarifies per-photo normalization and separates measured facts from causal inference; no controlled experiment isolates the cause. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 22: Explain input-token terminology
+
+No implementation contribution. Explained text/visual input units and output units, reusing saved workload evidence and checking official serving documentation. Only linked AI logs appended; no implementation, slides, results, tests or model execution changed. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and official vLLM documentation lookup. Draft helpfulness 4/5: explains text and visual input units with a direct link to the measured workload difference; remains a conceptual explanation, not a new causal experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 23: Confirm VLM hardware
+
+No implementation contribution. Verified the VLM's one-A40/eight-CPU allocation in the Task 5 script and findings. Explained CPU retrieval versus GPU VLM, serial setting and wall-time versus monetary comparison. Only linked AI logs appended; no implementation, result, slide, model execution or test changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector and read-only conceptual cross-check request. Draft helpfulness 4/5: confirms hardware allocation and distinguishes the timing comparison from a monetary-cost ratio; no new benchmark or runtime verification. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+
+### 2026-11-24 — PB-2026-11-23-01, Round 24: Explain ANN terminology and measured tradeoffs
+
+No implementation contribution. Explained ANN, index, exact neighbors, IVF-PQ and HNSW; verified stored-size compression and neighbor-recall figures against saved full-study tables. Clarified dataset/settings and the difference from geolocation accuracy. Only linked AI logs appended; no implementation, slide, result, model execution, calibration or test changes. Publication reflected in commit history.
+
+November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
