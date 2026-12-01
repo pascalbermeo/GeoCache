@@ -80,7 +80,7 @@ class RetrievalStageTests(unittest.TestCase):
         self.metadata = Metadata(ids, authors, gps)
         self.spec = RetrievalSpec("synthetic-index")
         targets = {"q0": self.x[30], "q1": self.x[50],
-                   "q2": self.x[0] + 0.9 * self.x[1], "q3": self.x[45], "q4": self.x[5] + self.x[45]}
+                   "q2": self.x[0] + 0.9 * self.x[1], "q3": self.x[45], "q4": self.x[5] + 0.8 * self.x[45]}
         self.vectors = {name: unit(v).astype(np.float32) for name, v in targets.items()}
         self.queries = [Query("1_a.jpg", "alice", "q0"), Query("777_b.jpg", "bob", "q1"),
                         Query("3_c.jpg", "carol", "q2"), Query("4_d.jpg", "dan", "q3"),
@@ -124,6 +124,13 @@ class RetrievalStageTests(unittest.TestCase):
         self.assertNotEqual(records[1]["retrieval"], list(self.metadata.gps[50]))  # own photo removed
         self.assertEqual(records[2]["route"], "retrieval")  # two cluster rows lead
         self.assertEqual(records[3]["route"], "vlm")        # isolated far row leads
+
+    def test_fixture_has_no_near_ties(self):
+        # An exact tie (q4 was once x5 + x45) lets BLAS rounding pick either row, so the
+        # batch-size test passed with Apple Accelerate and failed with OpenBLAS on PACE.
+        for name, vector in self.vectors.items():
+            scores = np.sort(self.x.astype(np.float64) @ vector.astype(np.float64))[::-1][:31]
+            self.assertGreater(float(np.min(-np.diff(scores))), 1e-5, name)
 
     def test_batch_size_does_not_change_routes(self):
         # float32 products vary slightly with batch shape (as in Task 5), so scores use a tolerance.
