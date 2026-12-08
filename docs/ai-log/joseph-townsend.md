@@ -2726,14 +2726,6 @@ as a dry run, then removed it with that command so the tool's own records stayed
 - **Not done at the time:** no log entry was written for this session until this one.
 - **Repository:** no files changed. Only branches and worktrees were removed.
 
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:** every deletion was checked against `main` first, and the squash-merged branch
-  was compared by content rather than by history.
-- **Limits:** housekeeping only, with little to learn from. The PR it opened was later closed
-  without a recorded reason.
-
 ### In your own words (not written by the AI)
 
 - **Strategy:**
@@ -2883,15 +2875,6 @@ slide 8 uses all photos (19.2% and 8.6%).
 - **Not checked:** the `.pptx` was not rendered (no LibreOffice on this Mac), and the HTML page was
   published without a preview.
 - **Repository:** no files changed.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:** it explains each of Jay's slides from the source files, it caught and corrected
-  wrong automatic replies before they reached the talk, and the script fits his time slots.
-- **Limits:** the format changed twice (doc, page, doc) and left an outdated copy behind. The
-  automatic replies were wrong often enough to need checking every time. The slides were never
-  seen as rendered.
 
 ### In your own words (not written by the AI)
 
@@ -3109,14 +3092,6 @@ hashes (`89e00d44…`, `13667ae0…`).
 - **Repository:** no files changed. The adapted `task4-env` script was kept outside the
   repository.
 
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:** it turned "what am I missing?" into a checked inventory, kept the plan to a
-  rebuild that the frozen hashes can verify, and reduced Pascal's 117 GB to a 15 MB handoff.
-- **Limits:** it could not see either scratch directly, and its unchecked claim that the
-  wrappers held Pascal's account and email made the next session longer than needed.
-
 ### In your own words (not written by the AI)
 
 - **Strategy:**
@@ -3151,13 +3126,6 @@ PACE, and removing the key when the course ends.
 - **Not checked:** which keys are on the account. Listing them needs the `admin:public_key` scope,
   which Jay's `gh` login lacks, and listing deploy keys needs repository admin rights.
 - **Repository:** no files changed.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:** it explains the mechanism, its reach beyond this repository, and why the
-  pipeline needed it.
-- **Limits:** the account-level claim was inferred, not confirmed.
 
 ### In your own words (not written by the AI)
 
@@ -3311,15 +3279,6 @@ seventh file from G3's release download. Then it gave step 3 again.
   Code deny rule, and asking Pascal to delete his copies. Jay chose to defer these on Nov 27. The
   first two were done on Nov 29.
 - **Repository:** no files changed.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 3 of 5.**
-- **Strengths:** it found the non-obvious leak path (iCloud syncing the repository), kept the
-  email out of every script it wrote from then on, and checked each step before the next.
-- **Limits:** the first plan was heavier than needed, and two corrections came from Claude's
-  own earlier unchecked claims. Some questions had to wait on side threads that answered out of
-  order.
 
 ### In your own words (not written by the AI)
 
@@ -3574,16 +3533,6 @@ Their results arrived after this entry's period.
 - **Repository:** no files changed. The run scripts are copies in `jay-task4/` on PACE, and the
   analysis scripts and photo grids are on Jay's Mac outside the repository and iCloud.
 
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:** every stage was rebuilt from Pascal's exact specifications and checked by
-  hash or package list, ending in a bit-for-bit reproduction of the audited run. The analysis
-  explains the gap with a mechanism, shown in photos, not just a number.
-- **Limits:** the fix for hard-coded folders was deferred, so the reproduction depends on local
-  copies. Two of Claude's own commands leaked a username or failed on paste. The new rule has
-  no risk guarantee and was found after looking at the data.
-
 ### In your own words (not written by the AI)
 
 - **Strategy:**
@@ -3674,17 +3623,6 @@ It noted two other points:
   Nov 21 "stages" session and this session were not logged.
 - **Claude's limits:** its first answer relied partly on memory notes rather than rechecked PACE
   state, and it said so.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - The review tied each action to its reason, which makes the build easier to defend.
-  - The wrapper change keeps the defaults identical to `main`. It was tested against `main`'s
-    behavior, not only for syntax.
-- **Limits:**
-  - The wrappers were tested only with stand-ins on the Mac.
-  - The log backfill had to be rebuilt from transcripts after the fact.
 
 ### In your own words (not written by the AI)
 
@@ -3799,17 +3737,6 @@ It reran the retrieval-vs-router breakdown on photographer-removed YFCC4k (corre
 - **Repository:** no files changed. The scripts and rebuilt records are on the Mac, outside the
   repository.
 
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - The diagnosis avoided two blind 4-hour GPU reruns.
-  - The offline rebuild was checked against a real GPU run before it was trusted.
-  - The YFCC4k analysis tested whether the Im2GPS3k explanation transfers, instead of assuming it.
-- **Limits:**
-  - The own-photo finding comes from the unfiltered version, which is not the reported setting.
-  - None of the analysis reached the repository.
-
 ### In your own words (not written by the AI)
 
 - **Strategy:**
@@ -3916,18 +3843,6 @@ It listed what needed Jay:
 - **The deleted branch** removed the only written copy of the Nov 21–22 entry. That was Jay's
   choice, made after Claude's warning.
 - **Repository:** only the local branch deletion. The deck lives outside the repository.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 3 of 5.**
-- **Strengths:**
-  - A full deck under deadline that reused already-checked charts.
-  - Exploratory results were labeled as such.
-  - The example photos were prepared with privacy in mind.
-- **Limits:**
-  - It missed the newer requirements email.
-  - A code slide showed a prompt that never ran.
-  - It could not render the slides.
 
 ### In your own words (not written by the AI)
 
@@ -4169,18 +4084,6 @@ Claude could not see the output. It asked for it, with a command that labels eac
     for Dec 1 and Dec 7).
   - The results page was left uncommitted, at Jay's request.
 
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - It turned modeled savings into measured ones, and reported the −2.7% result.
-  - It found the pilot failure by reproducing PACE's software environment.
-  - It checked the numbers typed in from pasted output against the source files.
-- **Limits:**
-  - The fixture tie should have been caught before anything was sent to PACE.
-  - The density script was not saved anywhere durable.
-  - Some explanations were stated before they were checked.
-
 ### In your own words (not written by the AI)
 
 - **Strategy:**
@@ -4296,17 +4199,6 @@ Claude rendered the changed slides with the real photos. Nothing needed changing
 - **Not reviewed by teammates:** the new numbers on slides 16–18 come from analysis that is not in
   the repository.
 - **Repository:** no changes.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - Before submission, the adversarial reading caught three missing requirements and a code slide
-    showing a prompt that never ran.
-  - The fixes were rendered and checked.
-- **Limits:**
-  - Several fixes repaired Claude's own earlier mistakes.
-  - The screenshot requirement was met only partly.
 
 ### In your own words (not written by the AI)
 
@@ -4628,17 +4520,6 @@ of mostly landscape photos?"
   Claude made. On Dec 1 Jay asked for no further slide changes.
 - **Repository:** no changes.
 
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - Questions were answered with exact numbers and their limits.
-  - The practice questions caught factual slips before the meeting.
-- **Limits:**
-  - Long answers to short questions; Jay often had to ask for a one-paragraph version.
-  - One stale note was repeated.
-  - Some figures were rough arithmetic rather than measurements.
-
 ### In your own words (not written by the AI)
 
 - **Strategy:**
@@ -4690,16 +4571,6 @@ word for word. The replies are summaries.
     `d2c5f05`.
 - **Review:** on Jay's instruction, Claude opened and merged the PRs itself. No teammate reviewed
   them before the merge. The remote branches were left in place.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - Merge commits kept the hashes the PACE runs recorded.
-  - The tests and the privacy scan ran before the merge.
-- **Limits:**
-  - Merged without a teammate review.
-  - Tested only on the Mac.
 
 ### In your own words (not written by the AI)
 
@@ -4921,18 +4792,6 @@ wrote this entry and the seven before it in a separate worktree, on branch
     router.
 - **Repository:** only this log backfill. The copied job files stay on Jay's Mac, outside the
   repository and iCloud.
-
-### Draft helpfulness assessment (written by the AI, for Jay to review)
-
-- **Draft rating: 4 of 5.**
-- **Strengths:**
-  - It turned a garbled spoken transcript into a concrete list of deliverables, checked against
-    the deck that was actually presented.
-  - It verified the copied data with the repository's own code.
-- **Limits:**
-  - It overstated Jay's approval.
-  - The novelty framing rests on Claude's reading of related work, which Jay should check against
-    the papers.
 
 ### In your own words (not written by the AI)
 
