@@ -3589,3 +3589,1353 @@ Their results arrived after this entry's period.
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-11-29: reviewing the open issues, then configurable Task 4 inputs, privacy cleanup and the Nov 23–28 backfill
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word. The replies are summaries. Dates in this and the following entries are UTC, taken
+from the transcript timestamps. Jay's own Slurm job IDs, PACE username, login host, node names,
+private artifact links and home-folder paths are omitted. This session began on Nov 26; its earlier
+rounds are in the 2026-11-26 entry.
+
+- **Task:** housekeeping for Tasks 4 and 7: putting Jay's Task 4 reproduction into git, finishing
+  the handoff-privacy cleanup, and the AI log
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `workshop-slides-2026-11-21` at `8f312a8`, `main` at `aea4714`. Claude read:
+  - its own saved memory notes, kept outside the repository
+  - `scripts/pace/task4/` (`client_setup.sbatch`, `pilot.sbatch`, `full.sbatch`, README) and the
+    Task 4 preflight checks
+  - `docs/ai-log/README.md`, recent entries of this log, and the saved Claude Code transcripts for
+    Nov 23–28
+  - the user-level Claude Code settings file, and the checksum file of the handoff tarball on
+    Jay's Mac
+
+### Round 1
+
+> reference the current progress made on this branch. Help me review the issues we are currently addressing, and why we chose the specifci actions we have to address them.
+
+Claude worked from git, the PR state and its memory notes. It could not reach PACE, so it said the
+PACE state was not rechecked.
+- **The branch:** it holds only the Nov 21–22 slides log entry (`8f312a8`). Pascal closed PR #16
+  without merging on Nov 26.
+- **Issue 1, reproducing Task 4 on Jay's scratch:** why each stage was rebuilt from Pascal's
+  exact package lists and checked by hash, and the result (the full Im2GPS3k rerun matched the
+  frozen audit). The trade-off: the run scripts are edited copies in `jay-task4/` on PACE, not in
+  git.
+- **Issue 2, handoff privacy:** the files stay on PACE only, and the email comes from
+  `GEO_SLURM_EMAIL`. Still open: the copies in Downloads, and no deny rule.
+- **Issue 3, why always-retrieval beats GeoCache:** the cutoff targets a 10% error rate, not
+  accuracy. The exploratory "agreement ≥ 1" rule gets 1,142 correct, with its caveats.
+- **Issue 4, record-keeping:** PR #16, and no log entries for Nov 23–28.
+- **Five numbered next steps:**
+  1. the demo deck
+  2. configurable folder paths on a fresh branch
+  3. the privacy cleanup
+  4. PR #16 and the log backfill
+  5. the YFCC4k runs
+
+### Round 2
+
+> the second bullet point is greenlit, begin it's construction. 3. delete the downloads copies and add the deny rul. 4. backfill the Nov 23-28 log entries on a separate branch and push it to git. 5. the three yfcc4k workloads are currently being run, I will update you on progress when it is complete.
+
+Claude did three things:
+- **Configurable inputs** (branch `task4-configurable-inputs-2026-11-29`, commit `716c874`, local
+  only):
+  - `client_setup`, `pilot` and `full.sbatch` read `GEO_TASK4_PREPARE_DIR`,
+    `GEO_TASK4_CALIBRATE_DIR` and `GEO_TASK4_IMAGES_DIR`, and default to Pascal's folders.
+  - A missing or relative path stops the job before any output folder exists.
+  - The log prints the folders without the home path.
+  - A dated README section explains the variables.
+- **Privacy cleanup:**
+  - It checked the Mac tarball against its checksum, then deleted the three handoff files from
+    Downloads.
+  - It added a deny rule to the user-level Claude Code settings. The rule blocked a test read, and
+    also a shell command that tried to write to the same path.
+- **Log backfill** (branch `ai-log-joseph-2026-11-23-to-28`, commit `95ff58a`, pushed with no PR):
+  six retrospective, redacted entries, each with a blank "In your own words" section.
+
+It noted two other points:
+- A parallel session had already found that the photographer-removed YFCC4k run matched (see the
+  next entry).
+- `code/` on PACE must stay at `aea4714` while the YFCC jobs run.
+
+### Checked and corrected
+
+- **Checked on the Mac:**
+  - `bash -n` on the three wrappers
+  - a stub harness with stand-ins for Python, vLLM and the GPU, showing three things:
+    - with no variables set, the wrappers make the same calls as `main`;
+    - overrides reach the Python steps;
+    - missing or relative paths stop the job.
+  - the 16 Task 4 unit tests
+  - a privacy search of the diff
+- **Not checked:** the configurable wrappers were not run on PACE.
+- **Gaps left:** the backfill branched from `main`, so it lacks the Nov 21–22 slides entry. The
+  Nov 21 "stages" session and this session were not logged.
+- **Claude's limits:** its first answer relied partly on memory notes rather than rechecked PACE
+  state, and it said so.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - The review tied each action to its reason, which makes the build easier to defend.
+  - The wrapper change keeps the defaults identical to `main`. It was tested against `main`'s
+    behavior, not only for syntax.
+- **Limits:**
+  - The wrappers were tested only with stand-ins on the Mac.
+  - The log backfill had to be rebuilt from transcripts after the fact.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-29: the YFCC4k reruns, a stalled GPU node, and rebuilding the missing workloads offline
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word, except where pasted output is summarized. The replies are summaries. This session
+began on Nov 27; its earlier rounds are in the "2026-11-27 to 2026-11-28" entry, which ends with
+the YFCC4k submission.
+
+- **Task:** reproducing Task 4's three YFCC4k workloads on Jay's scratch, and extending the
+  retrieval-vs-router analysis to YFCC4k (Tasks 4 and 6)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `aea4714`. Claude read:
+  - Jay's YFCC4k run records and prepare-step feature files, copied to his Mac outside the
+    repository and iCloud
+  - `results/task4/full-evaluation-audit-2026-11-18.json`
+  - `scripts/pace/task4/full.sbatch` as it was at the run commit
+  - its own comparison and analysis scripts from the previous entry, on the Mac outside the
+    repository
+
+### Round 1
+
+> the results are copied into mac
+
+Claude compared the photographer-removed run with the frozen audit, and it matched on all 13
+checks. The unfiltered and own-image-removed runs had not come across, probably because their
+folders didn't exist yet. Claude gave a status command for PACE.
+
+It reran the retrieval-vs-router breakdown on photographer-removed YFCC4k (correct within 25 km):
+
+| Agreement | Photos | Router sends to | Retrieval right | VLM right |
+|---|---:|---|---:|---:|
+| 0 | 2,892 | VLM | 3.1% | 5.4% |
+| 1–6 | 1,253 | VLM | 26.0% | 13.7% |
+| 7–9 | 391 | retrieval | 92.1% | 56.3% |
+
+- **The agreement ≥ 1 rule:** with the cutoff carried over unchanged from Im2GPS3k, it gets 842
+  correct (18.6%). The others: always-retrieval 777, GeoCache 688, always-VLM 548, and the
+  best-case oracle 1,007. But 958 of its 1,644 retrieval answers are wrong.
+- **The VLM's default answers:**
+  - It answered New York 792 times, San Francisco 318 times and (0, 0) 194 times. Only 54 of
+    those 1,304 answers were right.
+  - 45 of its 230 solo wins are lucky defaults.
+- **Photo grids:**
+  - Retrieval wins on signs, landscapes and events where many people took photos.
+  - The VLM wins on readable text.
+
+### Round 2
+
+> (Pasted output, summarized: the photographer-removed job completed in 1:26. The unfiltered and
+> own-image-removed jobs both ended `TIMEOUT` after 4 hours, and their logs held nothing printed by
+> the job itself. Job IDs omitted.)
+>
+> Here were the other 2 jobs, they both timed out. diagnose the problem. Is it worth to rerun the two failed jobs?
+
+- **Diagnosis:** both jobs stalled before the script's first output line, so they didn't run
+  slowly. The third job used the same script and inputs and finished, so Claude suspected the node
+  rather than the setup. It asked for the node list and raw logs, through a filter that replaces
+  the home and scratch paths.
+- **Rerun:** not needed for the analysis. The VLM answers are identical across the three YFCC4k
+  versions; only retrieval differs, and that comes from the saved prepare outputs. Claude proposed
+  rebuilding the two missing versions on the Mac, after first checking the rebuild method against
+  the GPU run. It gave a copy command for the prepare outputs.
+
+### Round 3
+
+> (Pasted output, summarized: both failed jobs ran on the same node, and each log held only
+> Slurm's time-limit line. Job IDs and the node name omitted.)
+>
+> The above is the pace output, and I have just rand the prepared outputs on the Mac terminal, the copy is done
+
+- **Diagnosis:** a faulty node, not Jay's setup.
+- **Offline rebuild:**
+  - Rebuilding photographer-removed the same way reproduced the GPU run exactly: 0 of 4,536
+    queries differ in route, score, predictions or errors.
+  - The rebuilt unfiltered and own-image-removed versions matched the frozen audit's accuracy,
+    routing and gained/lost checks.
+- **New finding, the router throws away exact matches:**
+  - In the unfiltered version, 430 photos retrieve their own copy at exact coordinates. The router
+    kept only 55 of them, and 238 had agreement 0.
+  - The router scores agreement only and ignores how similar the top match is.
+- **The agreement ≥ 1 rule wins only when the index doesn't overlap the test photos** (correct
+  within 25 km):
+
+  | Version | Always-retrieval | Agreement ≥ 1 rule |
+  |---|---:|---:|
+  | Unfiltered | 1,611 | 1,320 |
+  | Own image removed | 1,294 | 1,218 |
+  | Photographer removed | 777 | 842 |
+  | Im2GPS3k | 1,020 | 1,142 |
+
+- **Optional GPU rerun:** a command that excludes the node, with a shorter time limit and a
+  10-minute progress check.
+
+### Checked and corrected
+
+- **Checked by Claude on the Mac:**
+  - the photographer-removed run against the frozen audit (13 checks)
+  - the rebuild method against the GPU run (0 differences)
+  - the two rebuilt versions against the audit's counts
+- **Checks that pass trivially:** the token and identical-VLM checks pass for the rebuilt versions
+  only because the VLM answers were copied in.
+- **The node diagnosis** started as a hypothesis. The node list then showed both failures on one
+  node.
+- **Analysis limits:** the YFCC4k result reuses the Im2GPS3k cutoff unchanged. But the rule itself
+  was found after looking at the Im2GPS3k results, so it is still exploratory.
+- **Repository:** no files changed. The scripts and rebuilt records are on the Mac, outside the
+  repository.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - The diagnosis avoided two blind 4-hour GPU reruns.
+  - The offline rebuild was checked against a real GPU run before it was trusted.
+  - The YFCC4k analysis tested whether the Im2GPS3k explanation transfers, instead of assuming it.
+- **Limits:**
+  - The own-photo finding comes from the unfiltered version, which is not the reported setting.
+  - None of the analysis reached the repository.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-29: branch review, deleting the slides-log branch, and building the demo deck
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word, except the pasted course announcement, which is summarized. The replies are
+summaries.
+
+- **Task:** project status, and the demo deck (Task 7, deliverables)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>,
+  using its Claude Slides artifact tools for the deck
+- **Context:** branch `ai-log-joseph-2026-11-23-to-28`, `main` at `aea4714`. Claude read:
+  - the remote branches, PRs and branch diffs, and `docs/ai-log/README.md`
+  - `README.md` and `docs/findings/tasks4-6-overview.md`
+  - the repository's search, router, VLM-client and pipeline code
+  - the workshop deck (artifact link omitted)
+  - Jay's photo grids and analysis outputs on his Mac
+  - its own memory notes
+
+### Round 1
+
+> assess the progress of the project, what are the current open branches, and what are they responsible for?
+
+- **On `main`:** nothing new since Nov 21. Tasks 1–6 are done.
+- **Headline results at 25 km:** GeoCache 32.30% / 15.17%, always-VLM 28.09% / 12.08% and
+  always-retrieval 34.03% / 17.13% (Im2GPS3k / YFCC4k).
+- **Open:** the demo deck, the final report and the AI documentation.
+- **Branches:**
+  - the backfill branch (pushed, no PR)
+  - configurable inputs (local only)
+  - `workshop-slides-2026-11-21` (local only; PR #16 closed)
+  - Pascal's presentation-prep log branch
+- **Warnings:** Jay's two log branches conflict at the end of this file. Claude also found a spare
+  checkout made by the `treehouse` tool, pinned to `aea4714`.
+
+### Round 2
+
+> Does the workshop slides branch create any meaningful progress to the progression of the project other than the slides? If not, delete it, it is unnessecary. Does that also fix the merge conflict?
+
+- **What the branch held:** one commit with only the 220-line log entry for the Nov 21–22 slides
+  session; no code or results.
+- **Asking first:** that commit was the only written copy of the entry. So Claude asked in a
+  question dialog whether to delete the branch outright or move the entry into the backfill
+  branch. Jay chose to delete it.
+- **Deletion:** Claude deleted the local branch with `git branch -D`, then checked that the
+  backfill branch merges cleanly into `main`.
+- **Recovery:** the entry can be recovered from the raw transcript, or from the commit until Git
+  prunes it.
+
+### Round 3
+
+> begin creating the demo slides with the current findings, a reminder of the requirements below
+>
+> (Pasted course announcement, about 500 words, summarized: the demo deck must show
+> - the system architecture, with data and control flows and open-source URLs;
+> - a code walkthrough of the team's own code;
+> - at least three experimental figures or tables;
+> - easy, average and hard visual examples, with insight.
+>
+> It is due at midnight on Nov 29, with grace until 9am Nov 30. Demo meetings are on Dec 1 and
+> Dec 3.)
+
+Claude read the workshop deck, the code and the analysis outputs. It ran the analysis script on
+the Im2GPS3k records and chose example photos. The turn ended with a connection error ("Can't
+reach the API server") before the deck was published.
+
+### Round 4
+
+> resume
+
+Claude finished the deck as a new Claude Slides artifact (link omitted): 19 slides, each mapped
+to a requirement.
+- **Architecture (slides 3–4):** data and control flows, with open-source parts marked and links
+  to G3, FAISS, vLLM, Qwen3-VL and MP16-Pro.
+- **Code walkthrough (5–8):** a code map, plus excerpts of the photographer filter, the router and
+  the VLM client.
+- **Figures (9–13):** the workshop deck's checked charts, plus a new chart of retrieval vs the VLM
+  by agreement score.
+- **Examples (14–18):** easy, average win, average loss and hard, then a summary table. The photos
+  are public Im2GPS3k images, cropped, with their metadata stripped and generic names given, and
+  without people as the main subject.
+
+It listed what needed Jay:
+- the private-repo placeholder
+- the unconfirmed team roles
+- new numbers the teammates hadn't seen, marked exploratory
+- a visual check by eye, because no headless browser was available to render previews
+
+### Checked and corrected
+
+- **Checked:**
+  - the analysis numbers in the deck against Jay's local run records, according to Claude's reply
+  - the clean merge after the deletion
+- **Not checked:** rendering. The layouts were sized by hand. The review session in a later entry
+  rendered the deck with headless Chrome.
+- **Errors found later, in the review session:**
+  - The deck followed an older requirements list, not the instructor's newer email.
+  - The code slide showed the `generic` VLM prompt, which no evaluation run used.
+  - A speaker note claimed the VLM could abstain.
+- **The deleted branch** removed the only written copy of the Nov 21–22 entry. That was Jay's
+  choice, made after Claude's warning.
+- **Repository:** only the local branch deletion. The deck lives outside the repository.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 3 of 5.**
+- **Strengths:**
+  - A full deck under deadline that reused already-checked charts.
+  - Exploratory results were labeled as such.
+  - The example photos were prepared with privacy in mind.
+- **Limits:**
+  - It missed the newer requirements email.
+  - A code slide showed a prompt that never ran.
+  - It could not render the slides.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-29 to 2026-12-02: why retrieval wins, then measuring the agreement ≥ 1 cascade end to end
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word, except where pasted PACE output is summarized. The replies are summaries.
+
+- **Task:** explaining the retrieval-vs-VLM gap, then an end-to-end cascade run with measured cost
+  (follow-up to Tasks 4–6)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `aea4714`, then the new branch `cascade-e2e-2026-11-29`. Claude read:
+  - its memory notes and `README.md`
+  - the MP16-Pro metadata CSV and Jay's run records on his Mac
+  - the Task 5 GPU addendum's results and timing tables
+  - the `geocache/` package (contracts, index lookup, router signals, pipeline, VLM client, G3
+    search and CPU exact search)
+  - `scripts/pace/task4/full.py` and `full.sbatch`, and the Task 5 GPU measurement scripts and VLM
+    server settings
+  - the existing tests, and the job output Jay pasted
+
+### Round 1
+
+> The analysis made is good, but it I still have questions. Why is it that retrieval in this context has been able to answer the test sets so well compared to the VLM, even after the exact pictures were removed?
+
+For each test photo, Claude counted the other photographers with index photos near its true
+location, from the MP16-Pro metadata. The script lived in a temporary session folder.
+- **The place almost always survives the exclusion:**
+  - About 99% of test photos have another photographer's index photo within 25 km, and about 86%
+    within 1 km.
+  - The median photo has about 480 other photographers within 25 km.
+- **Retrieval's lead comes from places that are popular but not famous** (correct within 25 km):
+
+  | Other photographers within 25 km | Im2: retrieval / VLM | YFCC-PR: retrieval / VLM |
+  |---|---|---|
+  | 0–49 | 5.8% / 3.1% | 3.1% / 0.4% |
+  | 50–199 | 14.8% / 6.1% | 7.0% / 1.5% |
+  | 200–999 | 31.8% / 21.0% | 14.6% / 6.8% |
+  | 1000+ | 56.3% / 54.5% | 29.7% / 26.8% |
+
+- **The 50–999 bands:** they hold 146 of retrieval's 178-photo lead on Im2GPS3k, and 167 of 229
+  on YFCC4k.
+- **Precision:** within 1 km, retrieval gets 13.3% against the VLM's 7.4% on Im2GPS3k, and 8.2%
+  against 2.9% on YFCC4k.
+- **Leakage through other accounts is rare:** 8 Im2GPS3k and 14 YFCC4k answers are within 10 m.
+- **A prediction, not tested:** the advantage should shrink on street-view data such as OSV-5M.
+
+### Round 2
+
+> To have a renewed final result, create a router with the appropriate agreement score (I believe for both Im2gps3k and YFCC4k it was \geq 1), and run the entire cascade end to end so there is a concrete number on accuracy and cost savings to compare to, instead of an assumption from adding the costs of every step. Use the GPU path we most recently decided on. Before construction, how long would this take to run?
+
+- **The cutoff:** Claude confirmed cutoff 1. Cross-fitting picked it on both Im2GPS3k photographer
+  halves, and it was carried to YFCC4k unchanged.
+- **Estimates, from the Task 5 A40 measurements:** about 1.5 hours on PACE plus queue time, and
+  2–3 hours to build.
+- **A layout decision:** the 37 GiB index and the VLM don't fit on one A40 together. Claude asked
+  Jay to choose among three layouts:
+  1. one A40, in stages (recommended)
+  2. two A40s running at the same time
+  3. one 80 GB GPU holding both
+
+  It also offered an optional one-request-at-a-time run.
+
+### Round 3
+
+> layout 1, and yes to the one-at-a-time run as well
+
+Claude built `scripts/pace/cascade/` on a new local branch, `cascade-e2e-2026-11-29` (commit
+`6ecff58`):
+- **`retrieve.py`:**
+  - embeds each photo and searches on the GPU, using the audited Task 5 search code, which it
+    loads only if the file's hash is unchanged
+  - removes the photographer's own photos and routes with agreement ≥ 1
+  - then exits, so the GPU is free for the VLM
+- **`vlm_passes.py`:** runs the cascade and always-VLM passes at the same concurrency. Throughput
+  mode runs them in the order cascade, baseline, baseline, cascade.
+- **`evaluate.py`:** reads the true locations only at this stage. It reports accuracy at 7
+  distances, and cost both per photo and for the whole run.
+- **Also new:** `cascade.sbatch`, a README and `tests/test_cascade.py`.
+
+The faulty node from the previous entry goes on the command line, not in the repository. Claude's
+estimates:
+- pilot: about 20–25 minutes
+- throughput jobs: about 50 minutes each
+- one-at-a-time jobs: about 1.8 and 2.4 hours
+
+### Round 4
+
+> do not push yet, provide the command to run all the scripts
+
+Claude packed the branch into a git bundle and wrote a submit script. Both are in a folder on
+Jay's Mac, outside the repository. The script:
+- installs the branch into `code/`, and refuses if jobs are queued or `code/` has changes
+- submits two 128-photo pilots
+- holds the four full jobs until both pilots succeed
+- excludes the faulty node
+- takes the email from `GEO_SLURM_EMAIL`
+- records the job IDs
+
+Claude dry-ran it on the Mac with stand-in Slurm commands.
+
+### Round 5
+
+> slurm gave me a lot of emails on failure and cancel, provide me a command to use to find out what happened
+
+Claude explained that the cancellations were probably knock-on effects, because the full jobs
+depend on the pilots. It gave paste-safe diagnosis commands.
+
+### Round 6
+
+> (Pasted output, about 11,600 characters, summarized: both pilots failed after about 1.5 minutes,
+> at the unit-test step, and the four full jobs were cancelled as dependents. Job IDs, username and
+> paths omitted.)
+
+- **Cause: Claude's own test fixture.** A synthetic photo sat exactly halfway between two index
+  photos, so their scores tied to within 0.00000003. The Mac's math library broke the tie the same
+  way every time; OpenBLAS on PACE did not.
+- **Fix:** Claude moved the photo and added a test that fails on near-ties.
+- **Reproducing PACE's environment:** it recreated PACE's software on the Mac (Python 3.9, numpy
+  1.26.4 with OpenBLAS, torch 2.1.1). The old test failed there the same way, and all 20 tests
+  passed with the fix, including the GPU-kernel test.
+- **Commit:** `d2c5f05`, still unpushed.
+- **Submit script:** Claude also fixed the update step, which would have failed now that `code/`
+  was already on the branch.
+
+### Round 7
+
+> (Pasted output, summarized:
+> - `CASCADE TESTS PASSED`
+> - GPU memory with the index and G3 model resident: 38.05 of 44.47 GiB
+> - the YFCC4k one-at-a-time pilot completed, with 0 route mismatches against the saved features
+> - the full Im2GPS3k throughput job completed)
+
+- **Fit:** the index and G3 fit on the A40. Peak use was 38.72 GiB in throughput mode.
+- **Retrieval speed:** 40 ms per photo batched, 125 ms one at a time.
+- **Routes:** 1,540 photos went to retrieval, against 1,536 offline.
+- **Route changes:** 12 Im2GPS3k photos changed route compared with the saved Task 4 features.
+  Claude explained them as borderline cases.
+
+### Round 8
+
+> (Pasted output, summarized: the queue, and the Im2GPS3k throughput report, in which the cascade
+> with agreement ≥ 1 got 1,141 correct within 25 km. Three jobs were still queued.)
+
+- **Accuracy:**
+  - The cascade got 1,141 correct, against 1,022 for always-retrieval and 836 for always-VLM. It
+    was the best at every distance.
+  - 568 of its 1,540 retrieval answers were wrong.
+- **Cost:** 36.7% less GPU time than always-VLM in steady state, and 18.2% less over one session
+  including start-up.
+- **Agreement changes:** 29 photos changed agreement score, the same count as the Task 5 GPU audit.
+- **Repeatability:** only about 64% of repeated VLM answers were digit-for-digit identical at
+  concurrency 64.
+
+### Round 9
+
+> cat ~/scratch/geocache/results/cascade/*-[0-9]*/report/report.md; was ran, all slurm jobs have now ended
+
+Claude could not see the output. It asked for it, with a command that labels each report.
+
+### Round 10
+
+> (Pasted output, summarized: all four full jobs `COMPLETED`, and their four reports.)
+
+**GPU time saved vs always-VLM:**
+
+| Run | Steady state | One session |
+|---|---:|---:|
+| Im2GPS3k, one at a time | 40.6% | 35.5% |
+| Im2GPS3k, throughput | 36.7% | 18.2% |
+| YFCC4k, one at a time | 24.4% | 21.1% |
+| YFCC4k, throughput | 11.3% | −2.7% |
+
+- **Accuracy:** 1,141 on Im2GPS3k (1,142 offline) and 842 on YFCC4k (842 offline).
+- **Repeatability:** one at a time, the VLM gave identical answers in both passes.
+- **Corrections to Round 8:** Claude said it had not isolated the effect of the 12 route changes,
+  and that its explanation of the large agreement jumps had not been checked.
+- **Before quoting 11.3%:** it asked for the per-pass timings.
+
+### Round 11
+
+> (Pasted output, summarized: the wall time of each VLM pass.)
+
+- **Repeat passes:** close enough to quote.
+  - Steady-state savings range over 36.5–36.8% (Im2GPS3k) and 10.7–11.9% (YFCC4k).
+  - The YFCC4k one-session loss holds for every pairing of passes.
+- **Draft results page:** Claude drafted `results/cascade/README.md`, `accuracy.csv`, `cost.csv`
+  and one row in `results/README.md`, marked exploratory and left uncommitted. A privacy search
+  found nothing.
+- **Compared with the frozen router, accuracy only:** 1,141 vs 968 on Im2GPS3k, and 842 vs 688 on
+  YFCC4k.
+- **Backup:** it asked Jay to copy the original reports from PACE.
+
+### Round 12
+
+> (Jay pasted the two-line copy command Claude had given, which copies only the summary reports to
+> his Mac. Login host and folders omitted.)
+>
+> the line above has been run. review first, do not bother with commits at the moment.
+
+- **Check against the copied `report.json` files:** 112 accuracy counts and 28 cost and routing
+  values, with no mismatches.
+- **Updates to the draft:**
+  - `cost.csv` is now built from the JSON.
+  - A likely, untested reason why YFCC4k's VLM calls are cheaper: 227 prompt tokens per photo
+    against 753.
+- **Review points for Jay:**
+  - how prominent the −2.7% result should be
+  - the exploratory wording
+  - the accuracy-only comparison with the frozen router
+  - the missing photographer-resampled intervals
+
+### Checked and corrected
+
+- **Checked:**
+  - The density count reproduces the frozen totals (Im2GPS3k 1,020 / 842, YFCC4k 777 / 548).
+  - First 19, then 20 cascade tests pass. The GPU-kernel test was run in a PACE-like environment
+    on the Mac.
+  - Stub-harness runs of the job script.
+  - The results page's numbers against `report.json` (0 mismatches).
+- **Claude's errors:**
+  - The tied test fixture failed both pilots on PACE, which cost a day in the queue.
+  - Two claims in Round 8 had not been checked. Claude corrected them itself in Round 10.
+  - In Round 11, it typed the numbers in from pasted output. They were verified in Round 12.
+- **Not examined:** two earlier cascade jobs from Nov 29 also failed within two minutes.
+- **Lost work:** the density script stayed in a temporary session folder and was later lost. It
+  must be rewritten before the report can cite it, as found on Dec 7.
+- **Limits:**
+  - The rule is exploratory and has no error bound: 37% and 58% of the retrieval answers it keeps
+    are wrong.
+  - Retrieval and start-up ran once per job.
+  - There are no uncertainty intervals.
+- **Repository:**
+  - Commits `6ecff58` and `d2c5f05` on `cascade-e2e-2026-11-29`, merged on Dec 7 (see the entry
+    for Dec 1 and Dec 7).
+  - The results page was left uncommitted, at Jay's request.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - It turned modeled savings into measured ones, and reported the −2.7% result.
+  - It found the pilot failure by reproducing PACE's software environment.
+  - It checked the numbers typed in from pasted output against the source files.
+- **Limits:**
+  - The fixture tie should have been caught before anything was sent to PACE.
+  - The density script was not saved anywhere durable.
+  - Some explanations were stated before they were checked.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-29 to 2026-11-30: an adversarial review of the demo deck, and its fixes
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word, except the pasted course email, which is summarized, and the private artifact link,
+which is omitted. The replies are summaries.
+
+- **Task:** reviewing the demo deck against the instructor's submission email, and fixing it
+  (Task 7)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>,
+  with its Claude Slides artifact tools. Headless Chrome was used for rendering.
+- **Context:** the demo deck and `main` at `aea4714`. Claude read:
+  - `README.md`, the Task 4–6 results and findings
+  - `scripts/pace/task4/full.py`
+  - the Task 5 timing and ANN tables
+  - Jay's run records and the Im2GPS3k scene-label CSV on his Mac
+
+### Round 1
+
+> An artifact exists for the demo presentation under the link [private artifact link omitted]. Generate an adverserial review of the demo with respect to the submission requirements below
+>
+> (Pasted course email, about 550 words, summarized:
+> - **Deadlines:** slides due at 10am Nov 30, with updates until midnight Dec 3; peer reviews due
+>   Dec 4.
+> - **The demo must show:**
+>   - screenshots or video of the workflow
+>   - the input data, with URLs, sizes and structure, plus training examples and the train:test
+>     ratio if a model is trained
+>   - the team's own components, with a code walkthrough
+>   - latency and throughput, and confidence for the top-1 and other classes
+>   - the architecture, with download links and acknowledgements
+>   - what the project added on top of open source, including test data the team made.)
+
+- **Coverage table:** three requirements were missing: screenshots or video, confidence, and the
+  team's own test data.
+- **Wrong list:** slide 2 mapped the older Canvas list, not this email.
+- **Code that never ran:**
+  - Slide 8 showed the `generic` prompt. Every Task 4 run used `profile="task2"`: "Give your best
+    guess even if uncertain", a JSON schema enforced through vLLM structured outputs, seed
+    20261114 and max_tokens 96.
+  - So slide 17's note that the VLM can abstain was false.
+- **Deadline:** 10am, not the midnight or 9am Claude had recorded.
+
+### Round 2
+
+> address all the fixes that you can. Provide a list of the fixes that need my involvement afterwards
+
+Claude rebuilt the deck to 25 slides.
+- **New slides:**
+  - **Input data:** the sources and sizes; scene classes (indoor 545, natural 845, urban 1,607);
+    "no model trained"; the 1,499 : 1,498 fold split; and calibration rows.
+  - **The system running:** one photo's recorded output line.
+  - **Latency and throughput:** time per stage.
+  - **Confidence:** the top-10 neighbours' vote shares for three photos. Agreement is mapped to the
+    observed accuracy at that score (92.8%, 18.8%, 3.4%), and the slide says the VLM gives no
+    confidence.
+  - **Easy vs hard test data:** the scene classes and the three YFCC4k versions. Natural scenes
+    have 16.9% of index answers wrong.
+  - **Acknowledgements.**
+- **Corrections:**
+  - the requirement map
+  - real code on slides 8–10, including the VLM request every run sent
+  - slide 12 retitled "GeoCache beats always-VLM, not always-retrieval"
+  - slide 11: coverage at each cutoff
+  - slide 15: the cost setting stated, and 5.7 corrected to 5.8
+  - slide 16 marked exploratory
+  - the abstain claim removed
+- **Rendering:** the Chrome extension wasn't connected, so Claude rendered every slide with
+  headless Chrome. Nothing overflowed, and it fixed two wrapped labels.
+- **Needs Jay:**
+  - a screenshot
+  - repo access
+  - the team slide
+  - photos of the team's own
+  - teammate review of the new numbers
+  - sharing the deck and uploading the PDF
+
+### Round 3
+
+> resume
+
+Claude rendered the changed slides with the real photos. Nothing needed changing.
+
+### Round 4
+
+> (A comment Jay left on the deck, delivered as an artifact-comment notification. On slide 5, "One
+> photo through the system, as recorded", word for word: "center the components of this slide")
+
+- **The change:** Claude centered slide 5 and resolved the comment thread.
+- **Numbering:** it fixed the slide-number references that moved when Jay deleted the
+  requirement-map slide.
+- **A publishing slip:** Claude published over a newer version Jay had saved, without re-reading
+  every file first. Comparing afterwards, Jay's only other change (a nudged label) was intact.
+- **Side effect:** the deleted slide had also held the requirement map and the planned walkthrough
+  route. Claude pointed this out.
+
+### Checked and corrected
+
+- **Checked:**
+  - the deck's numbers against `main` and the run records
+  - the code excerpts against the source
+  - which VLM profile the runs actually used
+  - headless renders of every slide
+- **Errors this review found:** the build session's errors (previous entry), and the wrong deadline
+  in Claude's notes.
+- **Claude's process slip:** it published without re-reading a newer version first. Nothing was
+  lost.
+- **Not reviewed by teammates:** the new numbers on slides 16–18 come from analysis that is not in
+  the repository.
+- **Repository:** no changes.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - Before submission, the adversarial reading caught three missing requirements and a code slide
+    showing a prompt that never ran.
+  - The fixes were rendered and checked.
+- **Limits:**
+  - Several fixes repaired Claude's own earlier mistakes.
+  - The screenshot requirement was met only partly.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-11-29 to 2026-12-01: checking my understanding of the findings, last deck additions, and demo rehearsal
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word. The replies are summaries; private artifact links are omitted.
+
+- **Task:** understanding the analysis, the last demo-deck edits, and preparing for the Dec 1 demo
+  meeting (Tasks 6–7)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>,
+  with its Claude Slides artifact tools
+- **Context:** the demo deck, and Claude's memory notes. Claude also read:
+  - Jay's run records, density data and analysis scripts on his Mac
+  - `results/task3/task3-summary.json`
+  - `results/task5/full-study/full-ann-recall.csv`
+  - `results/task5/embed-full-7162800-audit.json`
+  - `results/task5/gpu-addendum/cost-sensitivity.csv`
+  - `scripts/pace/task4/full.sbatch`
+  - `geocache/index/g3_search.py`
+
+### Round 1
+
+> let's go through the last couple day's progress on the project to make sure I understand what the analysis has shown, and that my confusions are solved. Give me a 2 paragraph summary of all the findings discovered in the last 2-3 days.
+
+Claude summarized in two paragraphs:
+- The reruns confirmed the frozen results.
+- The cutoff targets a 10% error rate, so photos with agreement 2–6 go to the VLM even though
+  retrieval is right on 57% of them.
+- Retrieval's lead comes from index density, not leakage.
+- The caveats: the rule is exploratory and fragile across photographers.
+
+### Round 2
+
+> in your analysis, is there any subset of photos where the retrieval excels, and conversely where the vlm excels?
+
+- **Retrieval excels:**
+  - agreement 2–6 on Im2GPS3k: 57.3% vs 30.6%
+  - within 1 km: 400 vs 223 right on Im2GPS3k, 374 vs 131 on YFCC4k
+  - places with 50–999 other photographers
+  - natural and urban scenes
+  - photographers outside the 10 largest
+- **The VLM excels:**
+  - agreement 0: 11.7% vs 3.4% on Im2GPS3k, 5.4% vs 3.1% on YFCC4k
+  - 200 km and beyond, on Im2GPS3k only
+  - the 10 largest photographers: 35.5% vs 33.3%
+- **What a router can use:** of these, only agreement and scene type are known when a new photo
+  arrives.
+
+### Round 3
+
+> Summarize the findings above in a paragraph
+
+Claude gave a one-paragraph version.
+
+### Round 4
+
+> are these findings included in the demo slides?
+
+Claude checked all 23 slides. Most findings were there. Missing:
+- index density
+- the photographer caveat
+- the YFCC4k long-distance difference
+
+A speaker note also pointed to a questions slide that had been deleted.
+
+### Round 5
+
+> yes, add density and the photographer caveat, i removed the questions slide.
+
+- **Slide 20:** a density line on the insight card: 61% of the 299 retrieval-only wins sit where
+  50–999 other photographers shot within 25 km (Tikal 110, Yerevan 63). Its bottom band now gives
+  the exact count: the agreement ≥ 1 rule would keep 256 of the 299.
+- **Slide 15:** density and the photographer caveat in the speaker notes.
+- **Stale reference:** removed.
+- **Check:** rendered with headless Chrome.
+
+### Round 6
+
+> I don't see anything in the demo about how turning agreement score from 10% error to 2-6 beats retrival and vlm, did I overlook the slides?
+
+- **Where the deck covers it:** only in text, on slides 15 and 22.
+- **"2–6" is a group of photos, not a cutoff.**
+- **The full cutoff sweep, cutoffs 1–7 on both datasets:**
+  - Only cutoffs 1–3 beat both baselines on both datasets.
+  - Cutoff 5 stays under 10% wrong and wins on Im2GPS3k, but loses on YFCC4k (743 vs 777).
+  - Only cutoff 1 was chosen by cross-fitting.
+- Claude offered to add a slide.
+
+### Round 7
+
+> what about the coc;usion on what pictures the index excels at and the vlm?
+
+- **Already in the deck:** examples on slides 18–22.
+- **Missing:** a one-line conclusion, the density contrast, and the precision point.
+- **Proposal:** two lines on the summary slide.
+
+### Round 8
+
+> yes, do both
+
+- **New slide 16, "Figure 5b · Exploratory":** correct answers at each cutoff for both datasets,
+  with the baselines as dashed lines and the error rate under each point.
+- **Summary slide:** two lines, "Index excels: …" and "VLM excels: …".
+- **References:** renumbered.
+- **Check:** both slides rendered.
+
+### Round 9
+
+> begin monitoring the artifact once again, I am going through the slides to ensure I am prepared for the demo
+
+- **Watching:** the deck is watched again.
+- **How comments arrive:** they reach the session only if the deck's link is pasted into one of
+  Jay's own messages.
+- **Before any edit:** Claude would start from Jay's newer version, so none of his changes get
+  overwritten.
+
+### Round 10
+
+> in slide 11, how is geocache more accurate than retrieval at 25km? elaborate on the text present in the slide, I understand the visual component
+
+- **The slide says the opposite:** always-retrieval is more accurate than GeoCache at 25 km.
+- **Line by line:**
+  - GeoCache gets +126 / +140 more correct than always-VLM (Im2GPS3k / YFCC4k).
+  - It loses a net 52 / 89 against always-retrieval on the photos it escalates.
+  - It leads from 100 km up, on Im2GPS3k only.
+  - The oracle is an upper bound, not a usable method.
+
+### Round 11
+
+> elaborate on slide 13 for me, my understanding is that although ANN has not been checked for accuracy, it is much more cost efficient and seems to be relatively accurate.
+
+- **HNSW is nearly as accurate as exact search:**
+  - 98.8% recall@20.
+  - Its top match equals exact search's on 99.1% of Im2GPS3k photos and 98.9% of YFCC4k photos.
+    So always-retrieval's accuracy can differ by at most 27 / 51 photos.
+- **IVF-PQ fails.**
+- **The HNSW index is not smaller:** 39.1 GB against 38.0 GB.
+- **Its effect on total cost is modest.**
+- **Not checked:** GeoCache's routing with HNSW neighbours.
+
+### Round 12
+
+> I do not wish you to change then slides from here on out. so the search is just about optimized. you mention the embedding, is that the only unoptimzed part of geocache now?
+
+- **The no-edits rule:** Claude saved it to memory.
+- **The VLM is about 90% of GeoCache's time.** The levers, largest first:
+  1. calling the VLM less often
+  2. cheaper VLM calls (the conservative vLLM settings)
+  3. the embedding
+  4. GPU memory
+  5. never having run as one system
+- **A stale note:** the fifth point repeated an out-of-date memory note. The cascade had in fact
+  run on a GPU earlier that day (previous-but-one entry).
+
+### Round 13
+
+> given that we are attempting to beat the always vlm base line, is embedding then the largest unoptimized part of the pipeline?
+
+- **Mostly yes:** among the costs GeoCache adds on top of always-VLM, the embedding is the largest
+  in most setups. The exception is one at a time with GPU exact search.
+- **The cutoff is the bigger lever:** about +32 points of saving for the agreement ≥ 1 rule.
+- These are Claude's rough calculations from Table 4.
+
+### Round 14
+
+> could you give me a hypothesized solution to reduce embedding time?
+
+- **Where the time goes:** decode 3.9 ms, CLIP preprocessing 9.1 ms, and the encoder 17.3 ms one
+  at a time or 11.7 ms per photo in batches of 64.
+- **Three fixes:**
+  1. TF32 or bf16 tensor cores for the encoder
+  2. persistent loader workers
+  3. decoding at reduced size
+- **A test plan** that needs no new VLM runs.
+- **A guess:** YFCC4k at batch 64 could turn from a loss into a saving.
+- All of it was labeled a hypothesis.
+
+### Round 15
+
+> let's move onto slides 14 and 15, give me a yes no expectation of whether geocache beats always vlm in yfcc4k when agreement cut off is /geq 1
+
+- **Yes, projected.**
+- **Accuracy:** already shown offline: 842 vs 548.
+- **Cost at batch 64,** after adjusting for the measured Im2GPS3k run: about +8–10% in steady state,
+  and about −5% to +1% over one session.
+- **The measurement, a day later:** 11.3% and −2.7% (previous-but-one entry).
+
+### Round 16
+
+> what are the expected error rates for when geocache has agreement score \geq 1?
+
+- **Index answers more than 25 km wrong:** 36.8% [34.4–39.3] on Im2GPS3k and 58.3% [55.8–60.7] on
+  YFCC4k.
+- **Most of the error is at low agreement:** at agreement 1, 81% wrong on Im2GPS3k and 89% on
+  YFCC4k.
+- **Still the fewest wrong answers overall** of all the methods.
+- **The intervals are too narrow,** because photos cluster by photographer and location.
+
+### Round 17
+
+> elaborate on slides 17 for me
+
+- **Seoul:** agreement 8, where the index was right 92.8% of the time.
+- **Venice:** agreement 1, 18.8%. It would be 1,027 km off under the agreement ≥ 1 rule.
+- **Clouds:** agreement 0, even though its top-1 similarity (2.93) beats Seoul's (2.90).
+- **AUROC:** agreement 0.93 / 0.90, top-1 similarity 0.71 / 0.62, margin 0.60 / 0.60.
+- **The VLM gives no confidence.**
+- **Caveats:** the percentages are rates by score, measured on the calibration photos.
+
+### Round 18
+
+> give me a one paragraph summary of the slide
+
+Claude gave a one-paragraph summary.
+
+### Round 19
+
+> elaborate on the idea that agreement separates right from wrong, what is AUROC, and what is the idea on similarity. Provide one paragraph
+
+One paragraph explaining:
+- how accuracy rises with agreement (3.4% at score 0 to 96.5% at score 9)
+- what AUROC measures
+- why top-1 similarity misleads on generic scenes
+
+### Round 20
+
+> to summarize, slide 17 is finding that agreement is better than similarity matching, proven by AUROC score. is this correct. keep your response to 1 paragraph
+
+Mostly. Three refinements:
+- The slide's job is to meet the confidence requirement.
+- "Shown on our data" is safer than "proven".
+- AUROC measures ranking only, not whether the percentages are calibrated.
+
+### Round 21
+
+> elaborate on slide 18
+
+- **Scene type sets the difficulty.** The labels come from a Places365 classifier.
+- **The 10% target holds overall, but not for natural scenes:** 16.9%, interval about 9.8–26.3%.
+- **The YFCC4k rows show leakage inflating retrieval:** 35.5% → 28.5% → 17.1%.
+- **Not on the slide:** the agreement ≥ 1 rule beats every method in every scene type.
+
+### Round 22
+
+> give me a one paragraph summary
+
+Claude gave a one-paragraph summary.
+
+### Round 23
+
+> what dose the answered percentage wrong on the righ side relate to?
+
+- **"Answered":** the share of photos the index answers, 574 of 2,997 (19.2%).
+- **"(Wrong)":** the share of those answers more than 25 km off, 34 (5.9%).
+- These are the coverage and the risk from the earlier slides.
+
+### Round 24
+
+> I have finished reviewing the slides I am responsible for (11-18), provide me a most likely question my professor will ask about the content of those slides, and let me answer it.
+
+Claude asked: "Your own results show always-retrieval beats GeoCache at 25 km … So what does
+GeoCache's router add? Why not just use retrieval for every photo?" The question deliberately
+quoted the leaky YFCC4k figure (35.5% vs 17.2%).
+
+### Round 25
+
+> The progress we made on geocache for the workshop presentation focused on keeping our error rates below 10%. What we found after the fact is that this was way too restrictive, and playing around with the agreement score we have actually found variations where geocache achieves better results than both retrieval and always-vlm, while being more efficient.
+
+- **Strong:** Jay named the cause, that the cutoff targets error, not accuracy.
+- **To tighten:**
+  - "More efficient" holds against always-VLM only, not against retrieval.
+  - "Playing around" invites a question about tuning on the test set. Cite the cross-fitting
+    instead.
+  - Frame it as a trade-off, not "way too restrictive": no cutoff meets the target and beats
+    retrieval on both datasets.
+- **The trap he missed:** 35.5% vs 17.2% is the leaky YFCC4k row.
+- Claude gave a tighter version to say aloud.
+
+### Round 26
+
+> yes, give me another question
+
+Claude asked: "On slide 18, the index answers for natural scenes are 16.9% wrong, well above your
+10% target. Doesn't that mean the error guarantee fails? … would you trust GeoCache on a dataset
+of mostly landscape photos?"
+
+### Round 27
+
+> the error bound is one that concerns the entire dataset, not one that gaurentees a bound for different types of photos. I would still trust geocache, as the erorr rate is still below always vlm and retrieval for the images we tested.
+
+- **Right:** the bound covers the whole set, not each scene type.
+- **Wrong:** "below always-VLM and retrieval". On natural scenes retrieval gets 20.9%, GeoCache
+  16.7% and the VLM 14.2%, and the answer mixed an error rate with accuracy.
+- **A new check:** on the 89 natural photos the index answered, the index got 15 wrong and the VLM
+  would have got 36 wrong.
+- **Missing:** the change in photo mix for a landscape-heavy dataset, which calls for
+  recalibrating.
+- Claude gave a tighter version.
+
+### Checked and corrected
+
+- **Rechecked against the records:** in Rounds 2, 7 and 21, Claude rechecked the numbers it gave
+  and said so.
+- **Claude's errors:**
+  - Round 12 repeated a stale memory note.
+  - Round 15's projection for YFCC4k at batch 64 was close but not exact (measured: 11.3% steady
+    state, −2.7% over one session).
+- **Corrections to Jay:**
+  - his misreading of slide 11
+  - two practice answers, each corrected with specific numbers
+- **Analysis limits:** the subset findings use the test labels and are exploratory. Several cost
+  figures are Claude's arithmetic from Table 4, not measurements.
+- **Deck:** the Nov 30 edits (the density line, Figure 5b, the summary lines) were the last ones
+  Claude made. On Dec 1 Jay asked for no further slide changes.
+- **Repository:** no changes.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - Questions were answered with exact numbers and their limits.
+  - The practice questions caught factual slips before the meeting.
+- **Limits:**
+  - Long answers to short questions; Jay often had to ask for a one-paragraph version.
+  - One stale note was repeated.
+  - Some figures were rough arithmetic rather than measurements.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-12-01 and 2026-12-07: what still needed pushing, and merging the two code branches
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word. The replies are summaries.
+
+- **Task:** repository state and integration (Tasks 4 and 7)
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** branch `cascade-e2e-2026-11-29` at `d2c5f05`. `origin/main` was at `58cb5cc`, then
+  `a265a60`. Claude read the remote branches, the PRs, the branch diffs and its memory notes.
+
+### Round 1
+
+> check all the progress i have made locally, are there anything that still needs to be pushed to remote main?
+
+- **Already merged:** Pascal merged PRs #17 and #18 on Nov 30 (log files only), so `origin/main`
+  was at `58cb5cc`.
+- **Unpushed:** two code branches, the cascade and the configurable inputs. Both merge cleanly.
+- **Also open:** the log gaps; local `main` was 77 commits behind.
+- Claude offered three options.
+
+### Round 2
+
+> ignore the gap and ai log, push the two untracked branches to main
+
+- **Merged:** Claude pushed both branches, opened PRs #19 and #20, and merged them with merge
+  commits rather than squashes. So `716c874` and `d2c5f05` keep their hashes in `main`'s history:
+  - #19 → `1b29d8a`
+  - #20 → `a265a60`
+- **Local `main`:** fast-forwarded.
+- **Not touched:** the uncommitted `results/cascade/` draft. Claude asked whether to commit it.
+
+### Checked and corrected
+
+- **Checked before merging:**
+  - a privacy scan of both diffs
+  - cascade tests: 20 OK, 1 skipped (needs torch)
+  - Task 4 tests: 16 OK
+  - `bash -n` on the wrappers
+  - the merged `main` passing both test sets
+- **Not checked:**
+  - The repository has no CI.
+  - Neither branch was run on PACE from GitHub. The cascade code had run on PACE from the bundle at
+    `d2c5f05`.
+- **Review:** on Jay's instruction, Claude opened and merged the PRs itself. No teammate reviewed
+  them before the merge. The remote branches were left in place.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - Merge commits kept the hashes the PACE runs recorded.
+  - The tests and the privacy scan ran before the merge.
+- **Limits:**
+  - Merged without a teammate review.
+  - Tested only on the Mac.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
+
+## 2026-12-07 to 2026-12-08: turning the professor's final-report feedback into a plan, and collecting the run data
+
+*Retrospective entry, written 2026-12-08 from the saved Claude Code transcript.* The prompts are
+word for word, including Jay's pasted transcript of the professor's feedback. The replies are
+summaries. The session began in one Claude Code session and continued, from Round 2 on, in a
+background copy (fork) of it.
+
+- **Task:** planning the final report deck (Task 7): the deliverables, novelties and limitations,
+  open decisions, copying run data and versions from PACE, and this log backfill
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `a265a60`. The main checkout was on `cascade-e2e-2026-11-29`, with the
+  uncommitted results draft. Claude read:
+  - the demo deck, without changing it
+  - `README.md`, `scripts/pace/requirements.txt` and `data/README.md`
+  - the draft `results/cascade/` page, and the Task 3, 5 and 6 results
+  - `scripts/pace/cascade/` (`cascade.sbatch`, `retrieve.py`, `vlm_passes.py`)
+  - `geocache/index/results.py` and `geocache/router/signals.py`
+  - `scripts/pace/setup.sbatch`, `download.sbatch` and `common.sh`
+  - its memory notes
+  - Jay's run records and copied job files on his Mac
+  - for Round 8: the saved Claude Code transcripts for Nov 29 – Dec 7
+
+### Round 1
+
+> Things to add to final report slide 10
+>
+> extend the examples slides 19-22
+> - add to 10 examples
+> - explain hard cases where always-vlm and retrieval both fail
+> - cases where one fail and the other okay
+> - easy examples where both are doing well
+> - ideally find good illustrations of the ideas we have
+>
+> for average case, find cases where we have both succeed and both one succeed and one fail and then both fail, therefore the average case of total 10 examples allocate 2 or 3 hard 2 to 3 easy and 4 average case, just find cool examples
+>
+> with those examples put them in the table as a row and then examples query 1 - 10 and put then on the next side where you have image query then ground truth, so the table would display always vlm and always retrieval and compare that, because then we’re comparing retrieval with vlm and have accuracy and time
+>
+> so with this table we then want to illustrate 3 novelty and 3 limitations of the project, use the 10 examples to explain
+>
+> then if we come up with 3 novelty our example should show, why this is novel, because it is illustrated by the examples,
+>
+> then limitations hard, we fail, here is the reasons why we fail, we can speculate failure on not doing enough study, or other reasons,
+>
+> when we ar telling people what you did ,here are three projects, novelty and failures, and these are the examples that illustrate that, and here is what we learned from it.
+>
+> for the slides we put in here, the reason we put it here is because we are doing analysis, but the analysis is hard to understand, if you gave example then the analysis will be much easier to understand, if it is problem them problem, if success what your approach made landmark successful, the summary is good but so abstract hat no one would appreciate that, if you put the graph after the example there would be appreciation after than
+>
+> give number after illustrations to make the number believable
+>
+> slide 6:
+>
+> I just need you to put into url for all open source piece and tools to use
+> so you could add another slide to add those, because this is what you have, but you should provide all the open source tools and version
+>
+> The demo presentation is complete. Only the final project report is due. This is a transcript of what the professor asked us to include in the final report in addition to what was presented on the slides. Digest the transcript and turn it into a list of deliverables to be completed. Let me assess the deliverables that you create before the final report is made.
+
+Claude mapped the slide numbers by reading the demo deck: slide 6 is the code map, slide 10 is
+Figure 1, and slides 19–22 are the examples.
+- **Three readings for Jay to confirm:**
+  - slide 10 means "examples before graphs"
+  - the garbled average-case sentence
+  - "three projects" means three novelties and three limitations
+- **Deliverables:**
+  - D1: ten examples, split 3 easy / 4 average / 3 hard
+  - D2: a table with rows Query 1–10, comparing always-retrieval and always-VLM on accuracy and
+    time, with an optional route column
+  - D3: each query image next to its ground truth
+  - D4: optional maps of the neighbours
+  - D5–D7: novelties, limitations and lessons
+  - D8: examples before numbers
+  - D9: an open-source table with URLs and versions
+- **Gaps:**
+  - per-photo times
+  - place names for the ground truth
+  - numbers that aren't committed
+  - older documents naming Qwen2.5-VL-7B, though every run used Qwen3-VL-8B-Instruct
+- **Decisions:** Claude listed the ones that needed Jay.
+
+### Round 2
+
+> generate the most impressive novelties and most realistic limitations for me
+
+Each item came with its example rows and the numbers to show after them. Numbers not yet in the
+repository were marked †.
+- **N1:** routing before the VLM with a free agreement score. Claude framed it as building and
+  testing an idea GeoRouter's limitations section suggests but does not test.
+  - AUROC 0.93 / 0.90 for agreement, against 0.71 / 0.62 for similarity and 0.60 / 0.60 for the
+    margin.
+  - A median of 32 µs per photo for the router, against a 1.15 s VLM call.
+- **N2:** cheaper and more accurate than both baselines, measured end to end. This uses the
+  agreement ≥ 1 rule, so it is exploratory.
+- **N3:** the leakage-proof evaluation. Alternate N3: the IVF-PQ and HNSW systems study.
+- **L1:** the error-bounded router loses to always-retrieval.
+- **L2:** the savings are conditional.
+- **L3:** some photos can't be located, and the VLM cannot abstain.
+
+### Round 3
+
+> I do not care for N3 or it's alternative, describe another novelty to me
+
+- **New N3:** index density predicts which method wins.
+  - 50–999 other photographers within 25 km: retrieval wins.
+  - The busiest places: the VLM catches up.
+  - Sparse places: both fail.
+- **Caveats:**
+  - The density count uses the true location, so it can't drive routing.
+  - It is exploratory.
+  - Its script was lost with an old session's temporary folder and must be rewritten.
+- **A correction to Round 2:** Venice and the Bay Area bus have agreement 1. The agreement ≥ 1
+  rule would wrongly answer them from the index, so they illustrate N1, not N2.
+
+### Round 4
+
+> your novelty and limitation suggestions are approved. What other questions remain unanswered?
+
+- **Saved:** Claude recorded the approval in its memory notes.
+- **The error:** it also wrote that the example split, reusing the demo photos and dropping the
+  YFCC4k inset were "settled by your approval".
+- **Open questions:** it listed 12.
+
+### Round 5
+
+> the only question I have answered currently is the selection on novelties. I did not approve of the other questions. Give me the chance to answe rthem
+
+Claude corrected its notes and asked the open questions in five question dialogs. Jay's choices,
+word for word as the option labels (the "(Recommended)" tags were Claude's):
+
+| Question | Jay's choice |
+|---|---|
+| Report format | "Slide deck" |
+| What slide 10 means | "Examples before graphs" |
+| Which router the report calls GeoCache | "7/8 router; ≥1 as follow-up (Recommended)" |
+| Easy / average / hard split | "3 / 4 / 3 (Recommended)" |
+| Who builds the deck | "Claude builds a new deck" |
+| Example photos | "Reuse demo photos (Recommended)" |
+| Venice | "Keep Venice (Recommended)" |
+| Route column | "Two route columns (Recommended)" |
+| Time column | "Copy per-photo times from PACE (Recommended)" |
+| Uncommitted evidence | "Commit on a branch + PR (Recommended)" |
+| Density script | "analysis/ on a new branch (Recommended)" |
+| Neighbour maps | "Yes, one easy + one hard row" |
+| Teammate sign-off | "Not needed" |
+| Repository URL | "List it as private" |
+| Missing versions | "I'll run it; give me commands" |
+| AI-log backfill | "Backfill now" |
+| Roles slide | "No roles slide" |
+| Due date | "Within 3 days" |
+
+Claude recorded the answers and proposed an order:
+1. PACE commands
+2. this log backfill
+3. the evidence branch
+4. the new deck
+
+### Round 6
+
+> begin task 1
+
+Claude wrote paste-safe Mac commands, syntax-checked them, and dry-ran the copy step against a
+fake job folder.
+- **First command:** one `ssh … tar` stream that copies the serial Im2GPS3k cascade job's
+  retrieval and VLM records, stage timings, GPU details and VLM runtime. It leaves out the server
+  log, which contains paths with the username.
+- **Second command:** lists the packages of the three environments, and the Slurm version.
+- **Already known:** most model and code revisions were in the repository or the Mac's download
+  records.
+
+### Round 7
+
+> done
+
+Claude checked the copied files:
+- **Record counts:** 2,997 retrieval records, and 4,462 VLM requests (8 warm-up, 1,457 cascade and
+  2,997 always-VLM).
+- **Neighbour data:** Claude recomputed every photo's agreement score from the copied neighbour
+  rows and the MP16-Pro metadata, using the repository's own `Metadata.candidates` and
+  `trust_signals`. 0 of 2,997 agreement scores or top-1 coordinates differed.
+- **Per-photo medians, one request at a time:** retrieval 0.134 s, always-VLM 1.15 s, and the
+  cascade's VLM step 1.13 s.
+- **Versions:**
+  - retrieval: Python 3.9.23, torch 2.1.1+cu121, faiss-cpu 1.13.0, transformers 4.42.0
+  - VLM server: Python 3.11.18, vLLM 0.11.2, torch 2.9.0 (CUDA 12.8), transformers 4.57.3,
+    xformers 0.0.33.post1, flashinfer-python 0.5.2
+  - client: pandas 2.2.3
+  - A40 driver 615.71.09, Slurm 26.05.4
+
+### Round 8
+
+> start on task 2
+
+Claude read the saved Claude Code transcripts for Nov 29 – Dec 7 and Jay's dialog answers. It
+wrote this entry and the seven before it in a separate worktree, on branch
+`ai-log-joseph-2026-11-29-to-12-07` from `main` at `a265a60`.
+
+### Checked and corrected
+
+- **Claude's error:** in Round 4 it treated the example split, the photo reuse and the inset as
+  approved along with the novelties. Jay corrected this in Round 5. Claude rewrote its notes and
+  asked each question.
+- **Self-correction:** the Venice and Bay Area bus row mapping, in Round 3.
+- **Checked:**
+  - The copied neighbour data reproduces the job's agreement scores exactly.
+  - The commands were dry-run before they were sent.
+  - Before committing this backfill, Claude searched the new text for usernames, hosts, node
+    names, job IDs, artifact links and home paths.
+- **Not checked:** Claude's descriptions of G3, Img2Loc and GeoRouter in Round 2 were not rechecked
+  against the papers in this session.
+- **Still to do:**
+  - The density script is still lost.
+  - The numbers marked † are not in the repository yet.
+  - N2's measured savings use the agreement ≥ 1 rule, while the Task 5 cost model uses the 7/8
+    router.
+- **Repository:** only this log backfill. The copied job files stay on Jay's Mac, outside the
+  repository and iCloud.
+
+### Draft helpfulness assessment (written by the AI, for Jay to review)
+
+- **Draft rating: 4 of 5.**
+- **Strengths:**
+  - It turned a garbled spoken transcript into a concrete list of deliverables, checked against
+    the deck that was actually presented.
+  - It verified the copied data with the repository's own code.
+- **Limits:**
+  - It overstated Jay's approval.
+  - The novelty framing rests on Claude's reading of related work, which Jay should check against
+    the papers.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
