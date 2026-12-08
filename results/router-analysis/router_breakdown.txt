@@ -1,0 +1,147 @@
+
+im2gps3k: records sha256 0f72af70eaaee26a9bf5742ee982d166fa09d8359d2fdc3c3498b42761031e90
+
+=== im2gps3k: 2997 photos
+VLM answers without coordinates (counted wrong): 0
+
+## A. Photos correct at each distance (km)
+method                1     25    100    200    750   1500   2500
+retrieval           400   1020   1209   1364   1845   2153   2340
+VLM                 223    842   1145   1420   2033   2303   2465
+frozen router       308    968   1222   1475   2047   2311   2471
+agreement >= 1      407   1142   1355   1563   2078   2332   2482
+oracle              516   1275   1556   1784   2312   2551   2688
+router decision time (records' timings.router_s): median 32 us over 2997 photos
+
+## B. Who is right within 25 km, by the frozen router's decision
+route             n      both  ret_only  vlm_only   neither
+retrieval       574       406       134         8        26
+vlm            2423       181       299       247      1696
+all            2997       587       433       255      1722
+
+## C. By agreement score (neighbours 2-10 within 25 km of neighbour 1)
+agr     n  router-kept  ret@25  VLM@25  ret-VLM  ret@200 VLM@200  ret@750 VLM@750
+  0  1461         0.0%    3.4%   11.7%     -122    15.2%   28.8%    36.4%   52.4%
+  1   357         0.0%   18.8%   17.4%       +5    36.4%   38.1%    64.1%   65.8%
+  2   171         0.0%   43.3%   18.1%      +43    61.4%   48.0%    78.4%   73.1%
+  3   128         0.0%   46.9%   25.8%      +27    69.5%   58.6%    83.6%   77.3%
+  4    90         0.0%   62.2%   37.8%      +22    70.0%   60.0%    77.8%   77.8%
+  5    84         0.0%   75.0%   36.9%      +32    88.1%   59.5%    94.0%   83.3%
+  6    85         0.0%   78.8%   49.4%      +25    90.6%   70.6%    92.9%   82.4%
+  7    95        50.5%   86.3%   53.7%      +31    93.7%   80.0%    96.8%   93.7%
+  8   152       100.0%   92.8%   63.8%      +44    96.7%   82.2%    98.7%   96.1%
+  9   374       100.0%   96.5%   77.5%      +71    98.4%   91.2%    99.7%   97.3%
+
+## D. Error distance, all 2997 photos
+method             <1       1-25     25-100    100-200    200-750   750-2500      >2500   median
+retrieval       13.3%      20.7%       6.3%       5.2%      16.0%      16.5%      21.9%      308
+vlm              7.4%      20.7%      10.1%       9.2%      20.5%      14.4%      17.8%      240
+errors under 10 m: retrieval 8, VLM 0
+
+## E. Scene type (Places365 top level), correct within 25 km and at 750 km
+scene        n   ret@25  VLM@25  frz@25   ret@750 VLM@750 frz@750  router-kept
+indoor     545    20.9%   19.4%   21.8%    40.0%   45.1%   45.9%         7.9%
+natural    845    20.9%   14.2%   16.7%    56.6%   60.7%   60.9%        10.5%
+urban     1607    45.4%   38.3%   44.1%    71.5%   79.3%   79.8%        27.5%
+
+## F. Photographer concentration (198 photographers)
+10 largest  n= 978  ret@25  33.3%  VLM@25  35.5%  frozen@25  38.5%
+all others  n=2019  ret@25  34.4%  VLM@25  24.5%  frozen@25  29.3%
+photos whose exact true coordinates match another test photo: 1532 ( 51.1%)
+
+## G. Most reused VLM answers
+distinct VLM coordinates: 2395 for 2997 photos
+    126 x (40.7128, -74.006): 7 correct within 25 km
+     58 x (37.7749, -122.419): 4 correct within 25 km
+     13 x (39.9042, 116.407): 3 correct within 25 km
+     13 x (34.0522, -118.244): 0 correct within 25 km
+     12 x (40.4167, -3.7033): 1 correct within 25 km
+
+## H. Rule: retrieval if agreement >= t, else VLM (t = 1 is the exploratory rule)
+t         1     25    100    200    750   1500   2500  VLM calls  wrong kept retrieval
+ 0      400   1020   1209   1364   1845   2153   2340          0  1977 of 2997
+ 1      407   1142   1355   1563   2078   2332   2482       1461  565 of 1536
+ 2      400   1137   1361   1569   2084   2329   2485       1818  275 of 1179
+ 3      384   1094   1326   1546   2075   2324   2479       1989  178 of 1008
+ 4      363   1067   1303   1532   2067   2318   2473       2117  110 of 880
+ 5      347   1045   1285   1523   2067   2321   2477       2207  76 of 790
+ 6      333   1013   1257   1499   2058   2314   2473       2291  55 of 706
+ 7      318    988   1234   1482   2049   2310   2470       2376  37 of 621
+ 8      307    957   1214   1469   2046   2311   2471       2471  24 of 526
+ 9      283    913   1184   1447   2042   2308   2469       2623  13 of 374
+10      223    842   1145   1420   2033   2303   2465       2997  0 of 0
+t chosen on this run's own labels (in-sample): 1
+
+## I. Cross-fit on the frozen photographer halves
+fit on half 0 (1499 photos): t = 1; on half 1 (1498 photos): 524 correct within 25 km
+fit on half 1 (1498 photos): t = 1; on half 0 (1499 photos): 618 correct within 25 km
+cross-fit total: 1142 of 2997 photos in the halves ( 38.1%)
+
+yfcc4k_photographer_removed: records sha256 f676e485db3a9f5e53cefd45df018ddff1fcc0d342fe085af063fd177f7b78d7
+
+=== yfcc4k_photographer_removed: 4536 photos
+VLM answers without coordinates (counted wrong): 0
+
+## A. Photos correct at each distance (km)
+method                1     25    100    200    750   1500   2500
+retrieval           374    777    989   1241   2151   2715   3028
+VLM                 131    548    874   1199   2119   2585   2860
+frozen router       240    688    971   1271   2163   2612   2883
+agreement >= 1      349    842   1116   1391   2279   2751   3005
+oracle              436   1007   1382   1742   2779   3297   3571
+router decision time (records' timings.router_s): median 32 us over 4536 photos
+
+## B. Who is right within 25 km, by the frozen router's decision
+route             n      both  ret_only  vlm_only   neither
+retrieval       391       219       141         1        30
+vlm            4145        99       318       229      3499
+all            4536       318       459       230      3529
+
+## C. By agreement score (neighbours 2-10 within 25 km of neighbour 1)
+agr     n  router-kept  ret@25  VLM@25  ret-VLM  ret@200 VLM@200  ret@750 VLM@750
+  0  2892         0.0%    3.1%    5.4%      -65    11.9%   17.1%    33.1%   37.5%
+  1   561         0.0%   11.4%    8.0%      +19    28.2%   26.4%    53.5%   49.6%
+  2   248         0.0%   17.7%   10.5%      +18    33.5%   26.2%    60.1%   50.0%
+  3   168         0.0%   38.7%   14.9%      +40    56.5%   36.3%    78.6%   61.9%
+  4   100         0.0%   47.0%   25.0%      +22    67.0%   46.0%    81.0%   67.0%
+  5    96         0.0%   59.4%   27.1%      +31    71.9%   49.0%    86.5%   70.8%
+  6    80         0.0%   61.2%   31.2%      +24    70.0%   51.2%    87.5%   72.5%
+  7    67       100.0%   77.6%   34.3%      +29    82.1%   56.7%    88.1%   74.6%
+  8    99       100.0%   87.9%   51.5%      +36    90.9%   73.7%    97.0%   84.8%
+  9   225       100.0%   98.2%   64.9%      +75    99.1%   82.2%    99.6%   89.3%
+
+## D. Error distance, all 4536 photos
+method             <1       1-25     25-100    100-200    200-750   750-2500      >2500   median
+retrieval        8.2%       8.9%       4.7%       5.6%      20.1%      19.3%      33.2%      879
+vlm              2.9%       9.2%       7.2%       7.2%      20.3%      16.3%      36.9%      943
+errors under 10 m: retrieval 14, VLM 0
+
+## E. Scene type: no S3_Label column in this metadata
+
+## F. Photographer concentration (3481 photographers)
+10 largest  n= 135  ret@25  11.9%  VLM@25   8.9%  frozen@25  12.6%
+all others  n=4401  ret@25  17.3%  VLM@25  12.2%  frozen@25  15.2%
+photos whose exact true coordinates match another test photo: 191 (  4.2%)
+
+## G. Most reused VLM answers
+distinct VLM coordinates: 2405 for 4536 photos
+    792 x (40.7128, -74.006): 41 correct within 25 km
+    318 x (37.7749, -122.419): 13 correct within 25 km
+    194 x (0, 0): 0 correct within 25 km
+     36 x (34.0522, -118.244): 5 correct within 25 km
+     35 x (-23.5505, -46.6333): 5 correct within 25 km
+
+## H. Rule: retrieval if agreement >= t, else VLM (t = 1 is the exploratory rule)
+t         1     25    100    200    750   1500   2500  VLM calls  wrong kept retrieval
+ 0      374    777    989   1241   2151   2715   3028          0  3759 of 4536
+ 1      349    842   1116   1391   2279   2751   3005       2892  958 of 1644
+ 2      317    823   1091   1381   2257   2699   2962       3453  461 of 1083
+ 3      298    805   1077   1363   2232   2674   2931       3701  257 of 835
+ 4      281    765   1044   1329   2204   2647   2909       3869  154 of 667
+ 5      267    743   1022   1308   2190   2634   2900       3969  101 of 567
+ 6      250    712    992   1286   2175   2618   2888       4065  62 of 471
+ 7      240    688    971   1271   2163   2612   2883       4145  31 of 391
+ 8      217    659    949   1254   2154   2607   2878       4212  16 of 324
+ 9      195    623    924   1237   2142   2599   2873       4311  4 of 225
+10      131    548    874   1199   2119   2585   2860       4536  0 of 0
+t chosen on this run's own labels (in-sample): 1

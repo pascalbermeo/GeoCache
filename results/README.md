@@ -17,6 +17,8 @@ Inherited Task 2/3 artifacts remain the frozen dependencies of the current audit
 | 5: GPU exact-search addendum | [task5/gpu-addendum/README.md](task5/gpu-addendum/README.md) | Full-index GPU exact/parallel embedding, numerical reconciliation, fixed-policy replay and matched modeled costs |
 | 6: Evaluation and analysis | [task6/README.md](task6/README.md) | Local CPU reaggregation, synthetic mixtures, signal comparisons and diagnosis |
 | 6: GPU follow-up | [task6/gpu-addendum/README.md](task6/gpu-addendum/README.md) | Fresh paired accuracy/oracle, CPU/GPU coverage versus h*, photographer resampling and modeled benchmark-window mixtures |
+| End-to-end cascade (draft, exploratory) | [cascade/README.md](cascade/README.md) | Four staged one-A40 runs with the agreement ≥ 1 rule: measured accuracy and GPU time against always-VLM |
+| Router and index-density analysis (exploratory) | [router-analysis/README.md](router-analysis/README.md) | Descriptive breakdowns of two Task 4 runs by route, agreement score, scene, photographer and index density; uses test labels |
 
 For consolidated frozen Task 4 accuracy, use [Task 6 accuracy.csv](task6/accuracy.csv):
 four methods × four workloads × seven distance thresholds. It preserves Task 4's
