@@ -4798,3 +4798,173 @@ wrote this entry and the seven before it in a separate worktree, on branch
 - **Strategy:**
 - **Critique:**
 - **Learning rating, 1–5:**
+
+## 2026-12-08: finishing the log backfill, committing the evidence (PR #21), and building the final-report deck
+
+*Written 2026-12-08 at the end of the session, from the saved Claude Code transcript.* The prompts
+are word for word. The replies are summaries. This is the same background session as the previous
+entry, continued.
+
+- **Task:** the final report (Task 7): AI-log upkeep, the evidence branch, the final-report deck,
+  and this entry
+- **Tool:** Claude (Opus 5.5, `claude-opus-5-5`) in Claude Code, <https://claude.com/claude-code>
+- **Context:** `main` at `a265a60`. Claude worked in a separate worktree, first on
+  `ai-log-joseph-2026-11-29-to-12-07`, then on a new evidence branch, then back on the log branch
+  for this entry. Claude read:
+  - `docs/ai-log/README.md` and this log
+  - the draft `results/cascade/` page and `results/README.md` in the main checkout
+  - Jay's local router-breakdown script, which was outside the repository
+  - `data/mp16pro/metadata/MP16_Pro_filtered.csv` and the frozen Task 4 records
+  - the cascade job files and package versions copied from PACE on Dec 7
+  - the demo deck, read only; the ten example photos were copied from it
+  - Natural Earth land and border outlines (public domain), downloaded for the maps
+  - the proposal's decision record, for the GeoRouter comparison
+  - its memory notes, and for Round 7 this session's saved transcript
+
+### Round 1
+
+> resume
+
+The backfill (task 2), started on Dec 7, was not yet committed. Claude searched the new text for
+private identifiers and found none. It then appended the eight entries for Nov 29 – Dec 7 and
+committed them as `638e919` on `ai-log-joseph-2026-11-29-to-12-07`, branched from `main` at
+`a265a60`. It pushed the branch and did not open a pull request.
+
+### Round 2
+
+> delete the 1-5 draft entry ratings sections in the AI log. Ignore the missing slides session.
+
+- **Removed:** all 14 rating sections Claude had drafted. 8 were in the new entries; the other 6
+  were in entries from earlier backfills that are already on `main`.
+- **Commit:** `8f76f2a`, deletions only (141 lines), pushed. Still no pull request.
+- **Offered:** to restore the 6 older sections if Jay meant only the new ones.
+- **Saved:** the instruction, in Claude's memory notes for later sessions.
+
+### Round 3
+
+> begin task 3
+
+Claude made branch `evidence-final-report-2026-12-08` from `main` at `a265a60` and committed the
+evidence the deck would cite (`f671eea`, 11 files, additions only):
+- **`analysis/index_density.py`:** a rewrite of the lost density script. For each test photo it
+  counts the distinct other photographers with an MP16-Pro index photo within 1 km and 25 km of
+  the true location, leaving out the photo's own photographer. Only totals are saved.
+- **`analysis/router_breakdown.py`:** Jay's local breakdown script, moved into the repository. It
+  splits the results by route, agreement score, scene and photographer, and covers the VLM's
+  default answers, the agreement ≥ t sweep and the cross-fit on the frozen photographer halves.
+- **`results/router-analysis/`:** both scripts' outputs, plus a README that marks the analysis as
+  exploratory.
+- **`results/cascade/`:** the Dec 2 draft of the measured cascade page, unchanged, plus its row in
+  `results/README.md`.
+- **Tests:** `tests/test_index_density.py` and `tests/test_router_breakdown.py`, 12 tests, all
+  passing.
+
+Claude pushed the branch and opened PR #21, which is not merged. The scripts reproduced the
+figures the novelties and limitations cite:
+- retrieval's lead from places with 50–999 other photographers nearby: +146 of +178 on
+  Im2GPS3k, +167 of +229 on YFCC4k
+- in the busiest places (1,000+), retrieval 56.3% against the VLM's 54.5% on Im2GPS3k
+- the cross-fit picks agreement ≥ 1 on both halves, for 1,142 correct
+- a router median of 32 µs per photo
+- 1,722 Im2GPS3k photos wrong for both methods
+- Tikal (110 photographers nearby) and Yerevan (63), matching the demo deck
+
+Claude also gave the density for the ten example photos. Its caution: the clouds and pier photos
+were taken in busy places, so only the dashboard photo shows "sparse means both fail".
+
+### Round 4
+
+> delete the untracked draft copies in results/cascade/
+
+Claude checked with `cmp` that the three draft files in the main checkout were byte-identical to
+the PR #21 versions, and that the folder held nothing else. It then deleted them and the empty
+folder. It asked whether to restore `results/README.md` too, because its uncommitted cascade row
+would block pulling `main` once PR #21 merges.
+
+### Round 5
+
+> yes, restore results/README.md
+
+Claude confirmed with `diff` that the cascade row was the only local change. It then restored the
+file to the version committed on the main checkout's branch (`cascade-e2e-2026-11-29`, `d2c5f05`)
+and checked that the result was byte-identical. Nothing was committed in Rounds 4 and 5.
+
+### Round 6
+
+> begin task 4
+
+Claude built the new final-report deck as a private Claude Slides artifact (link omitted). The
+demo deck was not changed. The deck has 22 slides:
+1. cover, architecture, an open-source table (13 components with the versions run and download
+   links; our repository listed as private) and the code map
+2. a gallery of the ten example photos with their ground truth, split 3 easy / 4 average / 3 hard
+3. a table of each photo's error and time under four methods: always-retrieval, always-VLM, the
+   7/8 router and the agreement ≥ 1 rule
+4. maps for one easy photo (Seoul) and one hard photo (the clouds), drawn from Natural Earth
+   outlines and the real neighbor coordinates
+5. novelties N1–N3 and limitations L1–L3, each illustrated with the example photos
+6. the graphs, reused from the demo deck (Figures 1, 2 and 4 and Table 3) plus two new figures
+   (5, the measured cascade; 6, index density), each marking where the example photos fall
+7. takeaways and credits
+
+**Data:** each photo's truth, predictions, routes and top-10 neighbors came from the copied
+cascade job files, the Task 4 records and the MP16-Pro metadata. The times per photo:
+- always-retrieval: the measured retrieval time
+- always-VLM: the measured always-VLM call
+- agreement ≥ 1: retrieval plus the measured cascade VLM call when it escalates
+- 7/8 router: retrieval plus the always-VLM call when it escalates. This is composed from measured
+  stages; that router was never timed end to end, and a footnote says so.
+
+**Ten-photo totals:**
+
+| Method | Right within 25 km (of 10) | Total time |
+|---|---|---|
+| Always-retrieval | 5 | 1.3 s |
+| Always-VLM | 5 | 11.9 s |
+| 7/8 router (GeoCache) | 5 | 9.4 s |
+| Agreement ≥ 1 (exploratory) | 6 | 5.9 s |
+
+### Round 7
+
+> add today's tasks to my AI log
+
+Claude read this session's transcript for today's prompts and replies, switched the worktree back
+to `ai-log-joseph-2026-11-29-to-12-07`, and appended this entry.
+
+### Checked and corrected
+
+- **Claude's errors, fixed before the final version:**
+  - The hard-photo map title said the neighbors were on four continents; it is three.
+  - An unverified claim about a default point near Seoul was removed.
+  - The new slides used British spelling and the reused demo slides American; the deck now uses
+    American throughout.
+  - The local slide preview failed at first because of a Chrome flag; once it worked, it showed an
+    overlapping map label and two wrapped labels, all fixed.
+- **Checked:**
+  - Round 3: the 12 tests, a privacy search of the new files before committing, and the
+    reproduced figures listed above. No Im2GPS3k photographer is in the index; on YFCC4k, 2,437
+    of 3,481 photographers (3,111 photos) are, and the search filter excludes them.
+  - Rounds 4 and 5: `cmp` and `diff` before deleting or overwriting anything.
+  - Round 6: the per-photo data matched across the Task 4 records, the cascade records and the
+    recomputed agreement scores. The chart colors passed the colorblind and normal-vision
+    separation checks but not the lightness and chroma checks, so every bar carries its value as
+    a label. All 22 slides were rendered locally in headless Chrome and checked for overflow.
+  - Before committing this entry, Claude searched it for usernames, hosts, node names, job IDs,
+    artifact links and home paths.
+- **Not checked:**
+  - The repository has no CI, and no teammate has reviewed PR #21.
+  - The live deck was not opened in a browser; the local render blocked the network, so the
+    photos showed as placeholders.
+  - The GeoRouter comparison is taken from the proposal's decision record. Claude could not open
+    the paper's PDF, so the claim and a full citation were not checked against the paper.
+- **Still to do:** the deck cites `results/router-analysis/` and `results/cascade/`, which are only
+  in PR #21 until it merges.
+- **Repository:** Rounds 1–2 and 7 changed only this log (on its branch). Round 3 added the PR #21
+  branch. Rounds 4–5 deleted the three untracked draft files and reverted one uncommitted edit in
+  the main checkout, with no commit. Round 6 changed nothing in the repository.
+
+### In your own words (not written by the AI)
+
+- **Strategy:**
+- **Critique:**
+- **Learning rating, 1–5:**
