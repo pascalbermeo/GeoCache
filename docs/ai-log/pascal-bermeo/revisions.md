@@ -1903,3 +1903,20 @@ Appended the exact question, visible replies and explanation. Qualified “keeps
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md).
+
+## 2026-12-11 — PB-2026-12-11-AUDIT
+
+[Interactions](../pascal-bermeo.md) · [Checklist and evidence](work-conversation-audit-2026-12-11.md) · [Code contributions](code-contributions.md)
+
+ChatGPT Work / Codex, GPT-6 family, [tool](https://chatgpt.com/). Baseline `main` at `e16de0e988976da3bbbf4bfcd0025d7008674392`. Documentation branch `docs/pascal-ai-log-audit-2026-12-11`. This revision appends to the three Pascal records and adds two linked appendices. The containing Git commit records the actual file changes.
+
+| Previous record | December 11 addition and reason |
+| --- | --- |
+| S, P · Nov 9–10 | Added partial setup context and the branch-cleanup handoff following R9. No retrospective claim of branch deletion. |
+| T4 · Nov 17 | Added summaries of the two read-only questions skipped between rounds 75 and 78. Original numbering and incomplete replies remain visible. |
+| T5A, T5B · Nov 18, 20 and 24 | Linked handoff and follow-up questions to the pilot, GPU and workshop records. Preserved the absence of a documented rationale for exactly 256. No technical setting changed. |
+| PB-2026-11-18-01 and -02 | Added [cross-references](work-conversation-audit-2026-12-11.md#companion-record-check) for inventory rounds 4, 6, 9, 10, 13, 15 and measurement rounds 5–11, 13–17, 20, 23–25, 27–28. No new implementation revision inferred from an interaction-only entry. |
+| PRIV, REPORT · Dec 8–9 | Recorded the scope of the publication discussion and the revised presentation advice after reported instructor feedback. No retrospective edit to slides or repository settings. |
+| PB-2026-12-11-CODE-PACKAGE-ASSESSMENT | Added a [redacted copy](code-package-conversation-2026-12-11.md) of the three separately saved rounds. The original and submitted materials remain unchanged. |
+
+Checks for this revision cover record identity, round sequences, matching excerpts, duplicate handoffs, cross-references, redaction and preservation of earlier content. No scientific checks were repeated. Draft audit helpfulness 4/5. The audit identifies known gaps and keeps prior wording intact. It lacks a full project export. Historical dates, tool details, task ratings and limitations are in the linked checklist. Pascal’s own assessment remains open.

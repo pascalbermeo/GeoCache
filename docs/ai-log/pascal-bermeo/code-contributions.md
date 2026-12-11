@@ -1528,3 +1528,23 @@ No implementation contribution. Explained ANN, index, exact neighbors, IVF-PQ an
 November 24, 2026 (America/New_York), continuing session PB-2026-11-23-01; ChatGPT Work / Codex (GPT-6 family, exact variant unavailable), GitHub connector, read-only local slide/PDF extraction, official FAISS documentation lookup, arithmetic and independent delegated evidence review. Draft helpfulness 4/5: defines the index methods and decodes the slide's figures with dataset/metric/storage qualifications; no new ANN calibration or end-to-end accuracy experiment. Pascal's own-word assessment remains blank.
 
 [Interactions](../pascal-bermeo.md) · [Revisions](revisions.md).
+
+## 2026-12-11 — PB-2026-12-11-AUDIT
+
+[Interactions](../pascal-bermeo.md) · [Round-level evidence and assessments](work-conversation-audit-2026-12-11.md) · [Revisions](revisions.md)
+
+ChatGPT Work / Codex, GPT-6 family, [tool](https://chatgpt.com/). Retrospective entries use the historical tool and date information in the linked sections. Status refers to incorporation in GeoCache.
+
+| Task and date in 2026 | Code contribution and incorporation status |
+| --- | --- |
+| S, Nov 9 and P, Nov 10 | Guidance on setup and a branch-cleanup handoff. No additional project code, merge or deletion attributed to these exchanges. |
+| T4.76–77, Nov 17 | Two read-only cleanup discussions. No implementation or file removal. Round 27 and handoff limitations preserved. |
+| T5A1–3, Nov 18 and T5B1–3, Nov 20 | Explanations of evidence handling, privacy, branch comparison and replay. The existing scripts and results retain their own records. No fresh implementation or experiment. |
+| T5A4 and T5B4–5, Nov 24 | Sampling explanations. No change to sample size, calibration or accuracy runs. |
+| PRIV1–8, Dec 8–9 and REPORT1–5, Dec 9 | Read-only review and presentation advice. No additional implementation contribution or history operation. |
+| PB-2026-12-11-CODE-PACKAGE-ASSESSMENT, Dec 11 | [Rounds 1–3](code-package-conversation-2026-12-11.md) produced advice and a separate Word document. Temporary authoring tools were not added as GeoCache code. |
+| PB-2026-12-11-AUDIT, Dec 11 | Personal log documentation only on `docs/pascal-ai-log-audit-2026-12-11`. Commit and publication evidence is the containing Git commit and branch. No merge or implementation change requested. |
+
+[Additional no-change rounds](work-conversation-audit-2026-12-11.md#companion-record-check) in PB-2026-11-18-01 (4, 6, 9, 10, 13, 15) and PB-2026-11-18-02 (5–11, 13–17, 20, 23–25, 27–28) retain their historical assessments. The round 10 notification snippet was suggested for local use. No verified incorporation, commit or push of that suggestion is claimed.
+
+Draft audit helpfulness 4/5. The audit distinguishes delivered documents and suggestions from incorporated code. It cannot establish unseen local edits. Historical draft ratings are linked above. Pascal’s own assessment remains open.
