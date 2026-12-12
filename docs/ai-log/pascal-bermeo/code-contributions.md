@@ -1705,3 +1705,13 @@ Pascal supplied the closing rating and reflection. The assistant edited the word
 Pascal authorized merging the AI documentation branch into `main`. The branch comparison covered 13 personal Markdown files. The merge request adds only the three linked log entries. No application code, experimental result or teammate record changed.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft helpfulness 4/5 for Pascal to review. The branch comparison confirmed the scope and the nine recorded assessments. These repository checks do not verify the contents of a separately prepared submission archive.
+
+
+## Final code-package reference and ZIP check
+
+**December 11, 2026 (America/New_York) · PB-2026-12-11-PACKAGE-FINAL**
+[Interactions](../pascal-bermeo.md#final-code-package-reference-and-zip-check) · [Revisions](revisions.md#final-code-package-reference-and-zip-check)
+
+No application code was generated, modified or incorporated. The repository contribution is documentation-only: append this request to Pascal’s interactions, code-contribution and revision records directly on `main`, as explicitly authorized. A separate Word refresh changes only the submission commit references and the 36 GeoCache hyperlink targets after the log commit is known. The rest of the team-approved content and all prior attribution remain unchanged. Publication is identified by this containing commit and its presence in main; final checks and the exact delivered hash are reported to Pascal.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft helpfulness 4/5 for Pascal to review: the review distinguishes a documentation-only revision from changes to the experiment and checks both visible and embedded commit references. Limits: the reviewed Word file is the version previously prepared in this conversation; any separately edited teammate copy was not supplied. No experiment was rerun and no independently downloaded submission ZIP was inspected. Pascal’s own-word strategy, critique and learning rating are not supplied by the assistant.

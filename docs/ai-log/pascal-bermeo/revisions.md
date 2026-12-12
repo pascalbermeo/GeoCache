@@ -2079,3 +2079,19 @@ At `ff98ab0c938f2f8a4e13e717e4c8910ee129b593` the first eight personal assessmen
 Pascal authorized integrating `docs/pascal-ai-log-audit-2026-12-11` into `main`. The previous main tip `e16de0e988976da3bbbf4bfcd0025d7008674392` was an ancestor of the audited tip `cb84888d66b60825c1d3a9f5772022f7eeab7546`. The three appended records document this request. The integration uses a fast-forward with an expected-head check so all audited commits are retained. Final verification covers both branch references, the paths changed since the previous main tip and the nine assessments. No application tests were required for the Markdown-only change.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft helpfulness 4/5 for Pascal to review. The branch comparison confirmed the scope and the nine recorded assessments. These repository checks do not verify the contents of a separately prepared submission archive.
+
+
+## Final code-package reference and ZIP check
+
+**December 11, 2026 (America/New_York) · PB-2026-12-11-PACKAGE-FINAL**
+[Interactions](../pascal-bermeo.md#final-code-package-reference-and-zip-check) · [Code contributions](code-contributions.md#final-code-package-reference-and-zip-check)
+
+**Previous state.** The Word package guide pointed to `e16de0e988976da3bbbf4bfcd0025d7008674392`. Before this request, main had advanced to `eff7e1795b271df10580237cda73b167795192de`, with only Pascal’s AI records changed.
+
+**Required revision.** The source-code, executable-code and README links, package descriptions/languages/source-size counts, datasets, measurement tools, hosting and two-year availability statement cover the course instructions. Only submission snapshot references need refreshing. The original Word document contains 36 distinct GeoCache hyperlink targets pinned to `e16de0e988976da3bbbf4bfcd0025d7008674392`; those targets must change together with the visible short and full commit references. External upstream/model/dataset references, measured code sizes and the December 11 measurement date remain unchanged.
+
+**Repository change.** Append this one request to the three personal logs on main. Preserve all earlier text. This request includes log maintenance and publication verification without recursively adding another entry. No branch, merge, application change or experiment is required.
+
+**Verification.** Read the course instructions, Word text/hyperlink relationships, repository instructions/READMEs and three current personal records. Compared the old and current main snapshots and checked the complete current tree. Confirmed 36 internal targets, 19 GitHub external/home targets and four HTTP-200 Hugging Face pages. Reviewed saved source-size evidence and GitHub ZIP documentation. Before delivery, the final published head and changed paths will be checked and the reference-only Word edit will be rendered and inspected; these are pending at the moment this record is assembled. No rerun of code-size measurement, tests or experiments was needed. The document preparation date and recorded measurement date stay December 11, 2026.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft helpfulness 4/5 for Pascal to review: the review distinguishes a documentation-only revision from changes to the experiment and checks both visible and embedded commit references. Limits: the reviewed Word file is the version previously prepared in this conversation; any separately edited teammate copy was not supplied. No experiment was rerun and no independently downloaded submission ZIP was inspected. Pascal’s own-word strategy, critique and learning rating are not supplied by the assistant.

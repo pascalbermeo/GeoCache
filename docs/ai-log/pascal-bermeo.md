@@ -5729,3 +5729,47 @@ Reviewed the instructions, project and AI log READMEs, syllabus slide 25, three 
 > Merged the audit branch into main and verified all nine assessments. The audit branch remains available.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft helpfulness 4/5 for Pascal to review. The branch comparison confirmed the scope and the nine recorded assessments. These repository checks do not verify the contents of a separately prepared submission archive.
+
+
+## Final code-package reference and ZIP check
+
+**December 11, 2026 (America/New_York) · PB-2026-12-11-PACKAGE-FINAL**
+[Code contributions](pascal-bermeo/code-contributions.md#final-code-package-reference-and-zip-check) · [Revisions](pascal-bermeo/revisions.md#final-code-package-reference-and-zip-check)
+
+**Pascal — exact prompt**
+
+> Okay, I have asked my teammates about their thoughts on the document. I have checked it myself and it seems to contain all what is needed, and my teammates checked it, revised it, and also confirmed it was good for submission and that the information there was accurate.
+> 
+> 
+> 
+> I have changed and finalized my AI logs in the repository and therefore there were some last commits and a merge into the main branch after the document was created. Therefore, is there any information from the Group11.Code.docx file that needs to change to reflect this? I assume the 'Submission reference' and the 'Full commit' will need to be changed, right? If so, what should I replace those with?
+> 
+> 
+> 
+> Here are the tasks you need to do:
+> 
+> - Log this AI interaction in my AI logs directly in main, no need for a branch as this will probably change the 'Submission reference' and the 'Full commit'
+> - Please check one last time that all information required is there and that all the information (links, etc.) is accurate. If everything is correct, then no need to change anything.
+> - Provide instructions on how I can get the zip file of the directory as we have discussed (be simple and clear in your steps).
+
+**Visible assistant updates — exact text**
+
+> I’ll check the document against the latest `main`, record this interaction directly in your AI logs, and then give you the final commit reference and simple ZIP-download steps.
+
+> The changes since the document was prepared are confined to your AI logs; the code, results, and run guides are unchanged. The document also has links pinned to the old commit, so those should move to the final commit along with the two visible reference fields. I’ll refresh those references in the Word copy I prepared.
+
+> The final check found no missing requirements or substantive corrections. All linked repository paths exist, and the external source and model links were verified. I’m adding this interaction to your three linked AI records on `main`; that commit will be the reference for the Word document and ZIP.
+
+**Context and reads.** Pascal reported that he and his teammates reviewed the Word document and considered it accurate and ready for submission. This statement is recorded as his report of team approval. The assistant read the one-page Code Package Instructions, the previously prepared `Group11.Code.docx`, repository `AGENTS.md`, project README, AI-log README and the three personal records. Initial `main`: `eff7e1795b271df10580237cda73b167795192de`. Comparison with the document's `e16de0e988976da3bbbf4bfcd0025d7008674392` snapshot found 17 newer commits and changes confined to 13 files in Pascal's AI records; source, results and operational guides were unchanged. The complete recursive tree contained 354 entries and was not truncated.
+
+**Checks completed before publication.** All 36 distinct GeoCache hyperlink targets exist in the latest tree. Nineteen external/home GitHub targets were verified through repository, commit/tag or directory reads; the four Hugging Face landing pages returned HTTP 200. An independent read-only review checked the instructions and all 15 recorded code-size totals against the saved counting evidence and sampled repository environment/data facts. GitHub's official source-archive documentation was read for commit-specific ZIP URLs. No application tests or PACE jobs were run for this documentation-only task.
+
+**Assessment.** The source-code, executable-code and README links, package descriptions/languages/source-size counts, datasets, measurement tools, hosting and two-year availability statement cover the course instructions. Only submission snapshot references need refreshing. The original Word document contains 36 distinct GeoCache hyperlink targets pinned to `e16de0e988976da3bbbf4bfcd0025d7008674392`; those targets must change together with the visible short and full commit references. External upstream/model/dataset references, measured code sizes and the December 11 measurement date remain unchanged.
+
+**Write scope and delivery plan.** Pascal explicitly authorized writing this interaction directly to `main`, overriding the usual separate-branch workflow for this request. Append only these three linked personal-record entries in a single commit with the inspected main head as parent, and update main with an expected-head check. Verify the published head and three changed paths. Use the resulting commit as the final reference in the Word copy and its 36 internal hyperlink targets, then verify the scoped document diff and render. The repository's application code and scientific results are unchanged. The final delivery message will supply the resulting short/full SHA, the refreshed Word copy and a commit-specific archive URL. The containing commit identifies this log update; it cannot embed its own hash without changing that hash.
+
+**ZIP instructions prepared for delivery — summary.** Download GitHub's ZIP for the final commit, rename the downloaded archive `Group11.Code.zip`, open it to confirm the expected project files and latest AI entry are present, and upload the ZIP alongside the Word document. Cloning is unnecessary for this file snapshot. External data/model prerequisites remain described in the Word document and the repository guides.
+
+**References.** [Project README](../../README.md) for the repository context; the separately supplied Code Package Instructions, p. 1, govern the deliverable. [GitHub source-archive documentation](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives).
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft helpfulness 4/5 for Pascal to review: the review distinguishes a documentation-only revision from changes to the experiment and checks both visible and embedded commit references. Limits: the reviewed Word file is the version previously prepared in this conversation; any separately edited teammate copy was not supplied. No experiment was rerun and no independently downloaded submission ZIP was inspected. Pascal’s own-word strategy, critique and learning rating are not supplied by the assistant.
