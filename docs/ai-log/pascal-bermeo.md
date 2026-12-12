@@ -5521,3 +5521,61 @@ In *Confirm Repository Scan*, you asked for a read-only review before making the
 Reviewed the instructions, project and AI log READMEs, three linked records, original and follow-up Task 6 reports, result guides and paired-difference tables at `56462e7f1612c99c0d10a12d6c199ac321d845cc` on `docs/pascal-ai-log-audit-2026-12-11`. Checked the [cleanup](tasks4-6-clean-snapshot-2026-11-19/interactions.md), [publication review](pascal-bermeo/december-reviews-2026-12-11.md#confirm-repository-scan) and [later audit](pascal-bermeo/transcript-review-2026-12-11.md#checks-and-privacy) to prepare Round 7. No new statistical test, experiment or privacy scan was performed. Only the three linked records were appended.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for Task 6 is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. Checking the paired results clarified the size and scope of the observed gain. The records reviewed do not establish which comparison Pascal had in mind when he mentioned significance.
+
+## Round 7 reflection
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Repository cleanup, consolidation and privacy**
+
+[Interview questions](#geocache-learning-interview) · [Cleanup](tasks4-6-clean-snapshot-2026-11-19/interactions.md) · [Publication review](pascal-bermeo/december-reviews-2026-12-11.md#confirm-repository-scan) · [Code contributions](pascal-bermeo/code-contributions.md#round-7-reflection) · [Revisions](pascal-bermeo/revisions.md#round-7-reflection)
+
+### Pascal’s assessment
+
+Pascal supplied the rating and observations. The assistant edited the wording for clarity.
+
+**Learning rating — 5/5.** I created the repository, organized the initial work and invited my teammates to contribute. Version control was new to me. As I managed our branches, the AI helped me understand how commits tracked each person’s changes and how to organize a large volume of code, documentation and results.
+
+**Critique.** I was very satisfied with the cleanup and consolidation. My confidence in the privacy review declined when I learned that the AI had included personal details in the logs and missed some during earlier checks. I considered the practical risk low and valued the later audit because it caught details I might also have overlooked. We corrected the reviewed files on the audit branch.
+
+**Prompting strategy.** I asked the AI to preserve experimental results because the credibility of our research depended on being able to verify them. Limiting edits kept the review focused and respected my teammates’ work. I requested read-only inspections so I could check the evidence before merging changes. In future projects, I would ask the AI to exclude private details from logs from the outset and save dated versions of experimental results in the project directory so teammates can compare them without searching through Git history.
+
+**Scope of the correction.** The [December audit](pascal-bermeo/transcript-review-2026-12-11.md#checks-and-privacy) redacted details in the reviewed copies. Previous commits retain the original values. Keeping dated results in the project directory is Pascal’s recommendation for future work.
+
+### Interaction record
+
+**Previous questions as delivered** (formatting normalized). The preceding response reviewed consolidation, reproducibility, version control and the limits of the earlier privacy checks.
+
+> 1. Rating (1–5): How helpful was the AI in teaching you about repository organization, reproducibility, version control and protecting sensitive information?
+> 2. Critique: How satisfied were you with the cleanup and consolidation? How did the fact that the AI had previously included unnecessary personal information, and subsequently missed some of it during reviews, influence your confidence in its work?
+> 3. Prompting strategy: Why did you emphasize preserving experimental results, restricting repository modifications and conducting read-only inspections before publication? Based on this experience, what instructions would you give an LLM from the beginning of a future project?
+
+**Pascal’s original response, verbatim**
+
+```text
+Round 7 - 9 Responses:
+
+1. Rating: 5. DAI whiskey in teaching me about repository organization, reproducibility, version control, and protecting sensitive information at the end of the day, I was the one that created the repository and then maintained it by pushing branches from my teammates as well as organizing the initial work and inviting my teammates to work in the repository. Version control was something I had never had to deal with before and the LLM helped me understand about it with the different branches and everything that was committed. At the end of the day, the LLM was capable of assisting me in refining all of the information that needed to be refined in large amounts. And that was the purpose of the LLM for this task, which it accomplished easily.
+2. I was very satisfied with the climate and consolidation. I was capable of pushing all the code needed and everything was hygienic in terms of information. The AI did previously include some personal information, although that information is not malicious. And subsequently missed some of it during reviews. And it did influence my confidence in the work, but at the same time, given that the information is not detrimental and the LLM was able to catch this mistake, something that I would have probably committed myself. And the fact that it got resolved is what matters.
+3. I emphasize preserving experimental results because that is the most important factor of credibility in research and to maintain the high standards and quality of our projects. I also prompted restricting repository modifications at certain times to first make the process faster but also respect the work from my teammates. And then I conducted read-only inspections before publication to validate all of the data myself with the assistance of an LLM before merging it. Based on my experience, the instructions I would give with an LLM from the beginning in a future project would be to maintain an AI log that is clean at all times. But also keeps a history of the results, not necessarily in the AI logs, but in other parts of the project such that we can come back and there needs to be different versions, not only in the history of the repository, in the history of commitments, but in the actual directory.
+```
+
+**Visible update**
+
+> I’ll record your 5/5 and your recommendation to keep dated results in the project directory alongside Git history. I’ll also distinguish the privacy fixes in the reviewed files from what remains in earlier commits.
+
+**Prepared reply.** The edited assessment and scope note above, followed by the next interview questions.
+
+### Round 8 of 9 — Presenting the findings and preparing the submission
+
+- **Workshop.** You asked about individual slides. The AI explained why you excluded photos by the same photographer, how to interpret the cost comparisons and why HNSW’s 99.8% referred to matching exact-search neighbors rather than predicting locations correctly.
+- **Final report.** The AI compared the workshop, demo and final slides with the assignment instructions. It revised its recommendations after you explained that the professor had accepted the code snippets and advised focusing on Im2GPS3k.
+- **Code package.** You asked for a simple, editable Word guide. The AI prepared Group11.Code.docx with links to source code, runnable programs and the README, plus tables covering software, datasets and measurement tools.
+
+1. **Rating (1–5).** How much did the AI help you explain the project and prepare the submission? You can give separate ratings if the three activities felt different.
+2. **Critique.** Which explanation helped you present a result in your own words? Which suggestion, if any, did you question or reject, and why?
+3. **Prompting strategy.** Why did you focus on specific slides, give the AI your professor’s feedback and request a simple editable guide? What were you trying to make easier for your audience or graders?
+
+### Scope and verification
+
+Reviewed the repository instructions, project and AI log READMEs, three personal records, cleanup, publication review and transcript audit on `docs/pascal-ai-log-audit-2026-12-11` at `d89725aea00efe3be430ffa3ab8923b86c862b87`. Cross-checked the [workshop](pascal-bermeo/workshop-and-task6-2026-12-11.md#workshop-presentation-preparation), [final report review](pascal-bermeo/december-reviews-2026-12-11.md#compare-presentations-and-compliance) and [code package](pascal-bermeo/code-package-conversation-2026-12-11.md) records to prepare Round 8. No code, experimental files, presentation, submission guide or history changed in this documentation update. Only the three linked AI records were appended.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for repository management is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The revision conveys both his positive learning experience and his concerns about missed details. His judgment of practical risk is personal. No new privacy assessment was conducted.
