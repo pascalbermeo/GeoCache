@@ -1597,3 +1597,11 @@ Pascal asked how the AI records differ and whether to keep them. The response de
 Pascal requested clarification about the final AI documentation. No implementation, assessment on his behalf, experiment or merge was performed.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The guidance separates the course requirement from the team’s template. The review covers the supplied records and cannot assess personal reflections written elsewhere.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · Preparing a learning interview
+
+[Interactions and interview](../pascal-bermeo.md#geocache-learning-interview) · [Revisions](revisions.md)
+
+Pascal requested a guided interview to organize personal AI-use reflections. The assistant prepared questions using examples from the logs. No project code, model, data, benchmark or personal assessment was changed. The questions refer to earlier work under its original attribution.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for organizing the interview, subject to Pascal’s review. The plan connects questions to documented examples. Grouping is a suggestion, and the answers and scores depend on Pascal’s recollection.

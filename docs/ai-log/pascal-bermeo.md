@@ -5061,3 +5061,122 @@ Read the repository instructions, project and log READMEs, the three linked reco
 Reviewed the syllabus, slide 25, code package and final report instructions, the earlier proposal AI record, repository instructions and READMEs, all three personal records and the transcript checklist. Checked `docs/pascal-ai-log-audit-2026-12-11` at `c973a02397d3903b0eb11174270090f78d0ae755` and the main reference. The checklist leaves Pascal’s strategy, critique and final ratings open. No personal evaluation was supplied on his behalf. Only the three linked entries were appended.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The guidance separates the course requirement from the team’s template. The review covers the supplied records and cannot assess personal reflections written elsewhere.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · Preparing a learning interview
+
+**Previous clarification, as delivered** (formatting normalized)
+
+> Almost. For each itemized task, you still need to finalize:
+>
+> - Rating (1–5) of how helpful AI was.
+> - Critique explaining its strengths and weaknesses.
+> - Prompting strategy in your own words, following your team’s template.
+>
+> The interaction records are complete for the supplied conversations. Once you finalize these assessments and merge the audit branch, your AI logs should be ready.
+
+**Pascal**
+
+> How do you think I should approach this rating-critique-prompting strategy for each itemized task? I worked on too many individual tasks, is there a way I can group them together? If so could you please quiz me for each task: ask questions such that you can then put together the answers for these three elements (rating, critique, prompting) and refine my responses. When asking questions, please be explicit about what the LLM helped with and what it did, that way I can remember what you are referring to because it has been a while since having worked in some of these tasks, but if you provide such information I will be able to remember. Can you help with this?
+
+**Visible updates**
+
+> I’ll check how the course and your proposal define an itemized task, then group the work by what you were trying to accomplish. I’ll start the quiz with one group and use examples from your logs to jog your memory.
+
+The first question appears under round 1 below.
+
+> Your proposal grouped several prompts under one task, including two rounds on router calibration. I’ll use that approach for nine proposed groups and keep the individual exchanges linked. If two parts taught you different things or deserve different scores, we’ll split them.
+
+> I’ve prepared all nine rounds and checked the links to the original work. Each round includes a specific example and asks what you learned, what needed your judgment, and why you prompted that way. Short notes are enough.
+
+**Review and response summary**
+
+Reviewed the project instructions, READMEs, personal records, transcript checklist, relevant session records, syllabus slide 25 and proposal AI record pp. 1–2. A title search for a separate rubric did not locate a standalone copy. Checked main and the audit branch `docs/pascal-ai-log-audit-2026-12-11` at `8ba6f0df359fe7374571de4613e8c94dfab93ed9`. Verified 20 links to 16 records and their cited headings. The response proposes grouping by learning objective and refining Pascal’s answers one round at a time. The quiz is reproduced below. Earlier draft scores, the submitted group proposal and historical shared sessions remain separate. No personal ratings were assigned.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for organizing the interview, subject to Pascal’s review. The plan connects questions to documented examples. Grouping is a suggestion, and the answers and scores depend on Pascal’s recollection.
+
+## GeoCache learning interview
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Proposed questions for Pascal**
+
+[Conversation checklist](pascal-bermeo/transcript-review-2026-12-11.md) · [Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md)
+
+Syllabus slide 25 calls for a stepwise account of the AI interactions and a 1–5 learning critique with strengths and weaknesses for each itemized task. The proposal AI record (pp. 1–2) grouped rounds 5–6 as T5 and 7–9 as T6. The [team template](README.md) asks for the student's prompting strategy and critique. These nine suggested topics organize the interview. They leave the original prompts, per-task distinctions, shared attribution and historical draft assessments in place.
+
+**How to answer.** For each topic give a learning score from 1 to 5, describe something you can now explain or do, identify a useful part and a limitation, and say why you prompted the way you did. A few short notes suffice. Split a topic if the answers differ across its parts. Flag uncertain memories. The examples describe the earlier work and leave the assessment to you.
+
+### 1. Setting up the project and using GitHub
+
+[Set-Up Guide](pascal-bermeo/setup-conversation-2026-11-09.md) · [Progress Checker](pascal-bermeo/early-transcripts-2026-12-11.md#progress-checker)
+
+**Question sent in chat**
+
+> Round 1 of 9 — Getting started with ChatGPT Work and GitHub. In Set-Up Guide and Progress Checker, the AI helped organize course files and project instructions, explained Work versus Codex, and clarified why GitHub kept showing “Compare & pull request.” It had created separate branches, then explained that one branch could hold several changes.
+>
+> Please answer in rough notes.
+> 1. Learning rating (1–5) — How much did this help you understand the workflow? What could you do on your own afterward?
+> 2. Critique — What explanation helped most? What, if anything, was confusing or needed correcting?
+> 3. Prompting strategy — You asked for a simpler explanation and then a concrete first task. What were you trying to get out of that change?
+
+### 2. Debugging the router and checking for data leakage
+
+In Progress Checker, the assistant found that the cutoff search could stop too early. It changed the search and added regression tests. In Debugging Chat, it walked through the offline comparison and the script checking for shared images between the index and test set. You asked it to distinguish calculation errors from input checks. [Early sessions](pascal-bermeo/early-transcripts-2026-12-11.md)
+
+- **Rating.** How much did this help you decide whether a bug could change a reported result?
+- **Critique.** Which diagnostic or test was useful? Where did you still have to judge whether the proposed change was warranted?
+- **Strategy.** Why ask for function-by-function explanations and review notes before deciding what to change?
+
+### 3. Building and understanding the pipeline
+
+In [Draft Framework Components](pascal-bermeo/framework-draft-conversation-2026-11-11.md), the assistant drafted code connecting retrieval, routing, model fallback, measurement and evaluation. It ran tests with synthetic inputs. In [Project Status Framework](pascal-bermeo/project-review-conversation-2026-11-13.md), it mapped the components and checked what had actually run.
+
+- **Rating.** How well could you trace one photo from retrieval to a final location afterward?
+- **Critique.** What part of the draft or pipeline explanation helped? What did you still need real data or a teammate to verify?
+- **Strategy.** Why request a separate draft first and a diagram and status review later? Did the coding and explanation deserve different scores?
+
+### 4. Running the Task 4 evaluation on PACE
+
+In [Task 4 Parts I and II](pascal-bermeo/task4-review-conversation-2026-11-17.md#task-4-parts-i-and-ii), the assistant reviewed the handoff and calibration, supplied commands, diagnosed a startup failure linked to a long path, and checked the saved outputs. You ran the cluster commands. The evaluation combined saved retrieval with live vision-language model calls across 16,605 evaluation records.
+
+- **Rating.** Which part of running or checking a cluster job could you repeat independently?
+- **Critique.** Which diagnosis or check helped most? What advice needed adjustment once you saw the actual terminal output?
+- **Strategy.** Why send outputs step by step, try a small run and check the archives before moving on?
+
+### 5. Measuring performance in Task 5
+
+In [Task 5 Parts I and II](pascal-bermeo/task5-transcript-2026-12-11.md), the assistant helped plan pilots, prepare scripts, verify timing files and compare exact search, HNSW, IVF-PQ and model inference. You later investigated GPU exact search and asked why the timing sample used 256 photos per dataset. The record could establish the sample's use but could not confirm the original reason for choosing exactly 256.
+
+- **Rating.** How much did this help you design or interpret a fair timing comparison?
+- **Critique.** What did a pilot or the GPU comparison clarify? Did any explanation sound more certain than the evidence allowed?
+- **Strategy.** Why ask for pilot checks, matched inputs or a separate GPU follow-up? Separate those assessments if they differed.
+
+### 6. Testing the GeoCache hypothesis in Task 6
+
+In [Task 6 evaluation](task6-evaluation-2026-11-19/interactions.md), the assistant reused saved results, verified 112 accuracy fractions and analyzed costs under different assumptions. It compared the fraction of queries answered by retrieval with the fraction needed to break even. The [later GPU analysis](tasks4-6-clean-snapshot-2026-11-19/interactions.md) added a different hardware scenario.
+
+- **Rating.** How much did this help you explain why skipping some model calls might still cost more overall?
+- **Critique.** Which comparison changed or confirmed your interpretation? Which assumptions or results did you need to check yourself?
+- **Strategy.** Why specify which evidence to reuse and keep the accuracy evaluation separate from the new timing measurements?
+
+### 7. Preparing the repository for publication
+
+During [cleanup and consolidation](tasks4-6-clean-snapshot-2026-11-19/interactions.md) and [Confirm Repository Scan](pascal-bermeo/december-reviews-2026-12-11.md#confirm-repository-scan), the assistant helped separate public results from private runtime details and explained how older commits can preserve earlier text.
+
+- **Rating.** How much did you learn about sharing reproducible results while protecting private information?
+- **Critique.** Which finding helped your decision? Where did you need a better sense of the practical risk?
+- **Strategy.** Why request a read-only scan and ask about the consequences of different publication options before making changes?
+
+### 8. Explaining and submitting the results
+
+For [Workshop Presentation Preparation](pascal-bermeo/workshop-and-task6-2026-12-11.md#workshop-presentation-preparation), the assistant explained photographer exclusions, timing and index tradeoffs. It [compared report drafts](pascal-bermeo/december-reviews-2026-12-11.md#compare-presentations-and-compliance) with the instructions, reconsidered advice after you supplied instructor feedback and [prepared an editable code-package guide](pascal-bermeo/code-package-conversation-2026-12-11.md).
+
+- **Rating.** How much did this help you explain a result to classmates or show a reviewer how to run the project? Give separate scores if needed.
+- **Critique.** Which explanation could you use in your own words? Which review suggestion did you accept, question or reject, and why?
+- **Strategy.** Why ask about particular slides, provide instructor feedback and request a simple editable guide?
+
+### 9. Auditing and documenting AI use
+
+In this conversation, the assistant checked the logs against 14 PDFs, restored omitted exchanges, labeled gaps in the exports and removed identifying details from current records. It then proposed this interview. [Initial audit](pascal-bermeo/work-conversation-audit-2026-12-11.md) · [Transcript review](pascal-bermeo/transcript-review-2026-12-11.md)
+
+- **Rating.** How much did the audit teach you about documenting AI use accurately?
+- **Critique.** What did it catch that mattered? What still required your judgment or made the process cumbersome?
+- **Strategy.** Why provide the original PDFs, ask for targeted additions and request an interview before finalizing the assessments?
