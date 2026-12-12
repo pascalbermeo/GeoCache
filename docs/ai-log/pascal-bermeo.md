@@ -5579,3 +5579,59 @@ Round 7 - 9 Responses:
 Reviewed the repository instructions, project and AI log READMEs, three personal records, cleanup, publication review and transcript audit on `docs/pascal-ai-log-audit-2026-12-11` at `d89725aea00efe3be430ffa3ab8923b86c862b87`. Cross-checked the [workshop](pascal-bermeo/workshop-and-task6-2026-12-11.md#workshop-presentation-preparation), [final report review](pascal-bermeo/december-reviews-2026-12-11.md#compare-presentations-and-compliance) and [code package](pascal-bermeo/code-package-conversation-2026-12-11.md) records to prepare Round 8. No code, experimental files, presentation, submission guide or history changed in this documentation update. Only the three linked AI records were appended.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for repository management is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The revision conveys both his positive learning experience and his concerns about missed details. His judgment of practical risk is personal. No new privacy assessment was conducted.
+
+## Round 8 reflection
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Presentations, final report and code package**
+
+[Interview questions](#geocache-learning-interview) · [Workshop](pascal-bermeo/workshop-and-task6-2026-12-11.md#workshop-presentation-preparation) · [Report review](pascal-bermeo/december-reviews-2026-12-11.md#compare-presentations-and-compliance) · [Code package](pascal-bermeo/code-package-conversation-2026-12-11.md) · [Code contributions](pascal-bermeo/code-contributions.md#round-8-reflection) · [Revisions](pascal-bermeo/revisions.md#round-8-reflection)
+
+### Pascal’s assessment
+
+Pascal supplied one rating for the three related activities and described his experience. The assistant edited the wording for clarity.
+
+**Learning rating — 5/5.** The AI helped me revisit technical details I had forgotten, identify gaps in my understanding and explain complex findings to my classmates in under 15 minutes. It also helped me check the submission requirements and organize the code package.
+
+**Critique.** The AI was particularly useful when I needed to explain a technical result in plain language. It sometimes recommended unnecessary revisions because the written instructions I had shared did not include the professor’s more recent feedback in class. For the code package, the AI saved me time by gathering repository links and organizing them in an editable guide. I revised the guide myself, asked my teammates to review it and discussed it with Zixuan.
+
+**Prompting strategy.** I questioned the AI’s interpretation of individual slides to test both my own understanding and the reliability of its explanations. I asked it to prioritize what my classmates could grasp quickly and what the instructor required. For the submission guide, I asked for precise links and details I might otherwise overlook.
+
+### Interaction record
+
+**Previous questions as delivered** (formatting normalized). The preceding response discussed slide explanations, the final report comparison, instructor feedback and the Word submission guide.
+
+> 1. Rating (1–5): How helpful was the AI in preparing you to communicate your findings, assess compliance with the instructor's requirements and organize the final submission? You may provide separate ratings if appropriate.
+> 2. Critique: How effective was the AI at explaining complicated technical concepts in preparation for your presentation? Did it sometimes recommend unnecessary improvements or interpret the requirements too strictly? How satisfied were you with its assistance preparing the code package?
+> 3. Prompting strategy: Why did you request explanations of individual slides and progressively challenge the AI's interpretations? Why did you emphasize practical compliance, simplicity and avoiding endless improvements when reviewing the final report and preparing the code package?
+
+**Pascal’s original response, verbatim**
+
+```text
+Round 8 - 9 Responses:
+
+1. Rating: 5. The LLM was very helpful in filling voids on my understanding of the project but also prepare me to communicate the findings and also assess compliance with the instructor's requirements to organize the final submission. This is very important and very useful because the LLM is capable of retaining more detailed information than I can myself as time goes. Therefore it can provide good suggestions and comments on how things were approached. Also given that the LLM was used throughout the project and knew exactly the context of the project, it was very helpful to discuss with the LLM to understand the best way of putting the topics that the research covered that were pretty complex in the most simple and intuitive way for my peers throughout all the presentations that I gave about this project.
+2. The AI was very good at explaining complicated technical concepts in preparation for my presentation. It helped me feel knowledge gaps but also helped me prepare my speech in such a way that it would be simple, intuitive and easy to communicate within the time frames. Sometimes the LLM did interpret the requirements of the submissions and provided unnecessary improvements because of this idea of everlasting improvement but never progressing. In terms of the requirements, it was more the LLM not being able to go to class and so I had more updated information than the files that I provided initially. I am very satisfied with the assistance preparing the code package. I revised it myself and also asked Jay and my other teammates to revise it. I just came from a call with Zixhuan and got his point of view. So the LLM is capable of also gathering all of the information needed, save time and do it in an appropriate manner that can be revised. Something that is emphasized by the class and asked to be done for leveraging good use of AI.
+3. I requested explanations of individual slides and progressively challenged the AI's interpretations in order for myself to see where I standed in understanding the project and also challenge my ideas. I also wanted to test the AI whether I could trust it in figuring things out so it was a double purpose prompting strategy. I emphasized practical compliance, simplicity, and avoiding endless improvements when reviewing the final report and preparing the code package, first as well as the presentation because people get simple ideas intuitively and use their intuition during presentations that are supposed to be very short, less than 15 minutes. And also at the same time an LLM is much more efficient than me to communicating punctual and precise details such as links in the repository, etc. That I would maybe overlook or forget. And that is why I prompted it to provide me with those details. I revised it and then I asked my teammates to revise it as well.
+```
+
+**Visible update**
+
+> I’ll record your 5/5 and how you used the slide questions to test both your own understanding and the AI’s reliability. I’ll also distinguish the review you completed from the feedback you requested from teammates.
+
+**Prepared reply.** The edited assessment above and the final interview questions below.
+
+### Round 9 of 9 — Auditing and documenting AI use
+
+This final round covers the audit and interview we’ve been doing together. You supplied 14 conversation PDFs because some exchanges had been summarized or missed. The AI matched all 273 visible user messages to the records, restored 13 opening setup exchanges and flagged two messages without separate printed replies. It also checked the logs for private details.
+
+You then asked to group the work by learning objective. You supplied the ratings and reflections, and the AI edited them while preserving your original responses.
+
+1. **Rating (1–5).** How much did this process help you understand and document your own use of AI? Did revisiting a particular exchange change how you viewed your learning?
+2. **Critique.** What did the audit or interview capture well? Where did you still need to correct the AI, supply context or exercise your own judgment?
+3. **Prompting strategy.** Why did you supply the original PDFs, request targeted corrections and choose a guided interview? What would you keep or change about this process in your next project?
+
+### Scope and verification
+
+Checked the project instructions, project and AI log READMEs, three personal logs, workshop, report and code-package entries on `docs/pascal-ai-log-audit-2026-12-11` at `5771a4dc95860e4f7c8f0e3159d768e1f4c9c810`. Verified the interview examples against the [first audit](pascal-bermeo/work-conversation-audit-2026-12-11.md) and [PDF checklist](pascal-bermeo/transcript-review-2026-12-11.md). The earlier audit supplies the message counts. No new transcript audit or review of the submitted files was performed. Only the three linked records were appended.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for presentation and submission preparation is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The edit distinguishes the checks Pascal performed from the feedback he requested. It relies on his account of the discussion with his teammate.

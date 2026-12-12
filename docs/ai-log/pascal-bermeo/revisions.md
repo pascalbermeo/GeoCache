@@ -2049,3 +2049,13 @@ Appended Pascal’s original 5/5 response and an edited reflection. The original
 Appended the original reply and edited 5/5 reflection. Interpreted the opening transcription errors using the context of the setup and cleanup discussion. Distinguished privacy redactions in the reviewed copies from historical commits and recorded Pascal’s proposed approach to preserving versions of results. Checked the workshop, final report and package entries at `d89725aea00efe3be430ffa3ab8923b86c862b87` for Round 8. The containing commit identifies these additions.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for repository management is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The revision conveys both his positive learning experience and his concerns about missed details. His judgment of practical risk is personal. No new privacy assessment was conducted.
+
+## Round 8 reflection
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Presentations, final report and code package**
+
+[Interactions and assessment](../pascal-bermeo.md#round-8-reflection) · [Code contributions](code-contributions.md#round-8-reflection)
+
+Appended the original reply and edited 5/5 assessment. Retained Pascal’s two reasons for discussing individual slides and preserved the distinction between written requirements and in-class updates. Used the teammate’s name as spelled in the README in the edited version. Recorded Pascal’s own review, his request for feedback and his discussion with Zixuan without implying approval from the entire team. Checked the interview plan and the two audit records at `5771a4dc95860e4f7c8f0e3159d768e1f4c9c810` for the final round. Earlier records remain intact.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for presentation and submission preparation is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The edit distinguishes the checks Pascal performed from the feedback he requested. It relies on his account of the discussion with his teammate.

@@ -1675,3 +1675,13 @@ Pascal reflected on evaluating the hypothesis and reusing experimental evidence.
 Pascal described his experience maintaining the repository. The assistant edited the reflection and prepared the presentation and submission questions. This exchange did not implement a new versioning workflow, modify code or results, or rewrite history. The original cleanup remains documented in its own records.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for repository management is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The revision conveys both his positive learning experience and his concerns about missed details. His judgment of practical risk is personal. No new privacy assessment was conducted.
+
+## Round 8 reflection
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Presentations, final report and code package**
+
+[Interactions and assessment](../pascal-bermeo.md#round-8-reflection) · [Revisions](revisions.md#round-8-reflection)
+
+Pascal reflected on using AI to prepare his presentations and review his submission materials. The assistant refined his response and prepared the final interview questions. The Word guide was produced in the earlier package session. This exchange made no changes to project code, results, slides or submission materials.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for presentation and submission preparation is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The edit distinguishes the checks Pascal performed from the feedback he requested. It relies on his account of the discussion with his teammate.
