@@ -750,3 +750,842 @@ The records are published on a separate branch, and [pull request #4](https://gi
 
 See revision R7 for verified publication and documentation checks. The final chat reply follows
 the save and is not represented here as already captured.
+
+## December 11, 2026 — Set-Up Guide transcript supplement
+
+[Transcript checklist](transcript-review-2026-12-11.md) · **PB-2026-11-09-04** · [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md) · [Revisions](revisions.md)
+
+Pascal provided the 42-page *Set-Up Guide.pdf* for the follow-up audit. The PDF contains 30 visible user prompts and 30 corresponding assistant responses. The table reconciles the PDF order with the original archive, which began with the lecture-list clarification. Earlier statements about missing messages describe what was available when that archive was prepared.
+
+| PDF exchanges | PDF pages | Relationship to the earlier record |
+| --- | --- | --- |
+| 1–13 | 1–21 | The opening exchanges below supply the wording previously unavailable for the setup discussion, including the attribution correction. |
+| 14–29 | 21–42 | Correspond to archive rounds 1–16 in order. The file badges in PDF exchanges 15 and 16 omit extensions that appear in the earlier prompts. The existing records retain the fuller filenames and links. |
+| 30 | 42 | Corresponds to archive round 17. Its prompt and progress updates are already logged. The delivered closing response appears below. |
+
+**Date and tool.** The existing record dates the archive to November 9, 2026, America/New_York. The PDF supplies no per-message dates or times. The earlier record identifies [ChatGPT Work](https://chatgpt.com/) and a GPT-6-based Codex assistant for the archive step. The model for the opening exchanges is unspecified.
+
+**Reading the transcript.** The numbered headings refer to PDF order. Text blocks preserve the visible wording and spelling. Spacing, page breaks and table alignment have been normalized. The export’s repeated headers, footers and elapsed-time labels have been omitted. Truncated attachment labels and source badges are reproduced as displayed. The instruction previews on pages 13 and 15 are incomplete. No hidden text, account details or private link destinations have been added. The statements about product features and source selection are historical advice. Later corrections remain in the existing archive.
+
+**Scope and checks.** The opening sequence covers orientation, a proposed recording method, project setup and source selection. It establishes no GeoCache code change, assignment of responsibilities, test, experiment or repository publication. The mention of earlier joint work records Pascal’s clarification of attribution. It does not add anyone else’s session to his record. The reported status of pull request 4 below is historical. The original publication checks are in revision R7.
+
+### Draft helpfulness for Pascal to review
+
+| PDF exchanges | Task | Draft | Strength | Limitation |
+| --- | --- | --- | --- | --- |
+| 1–2 | Tool orientation and AI documentation | 4/5 | Proposed portable, linked interaction, contribution and revision records. | The overview was lengthy and did not verify that the workflow could capture each exchange. |
+| 3–5 | Project setup and memory choices | 3/5 | Distinguished setup, repository access and team decisions. | The advice changed as the role of Work became clearer. |
+| 6–7 | Project instructions and attribution | 4/5 | Incorporated updated materials and acknowledged joint proposal development. | The initial framing required correction. The exported previews do not show the complete drafts. |
+| 8–13 | Source selection and naming | 4/5 | Connected six lectures to the project and identified the syllabus guidance. | The first list of additional filenames exceeded the intended scope, clarified in archive round 1. |
+
+The original assessment of the archive task remains with PB-2026-11-09-04. Pascal’s own strategy, critique and final ratings remain for him to complete.
+
+### PDF exchange 1 — Available tools and example tasks (pages 1–4)
+
+**Pascal**
+
+````text
+I will need your help to run me down on how I can make good use of you, given that I have
+upgraded to the pro version. I have been using LLMs and more specifically ChatGPT for the
+last couple of years (when it was only a chat interface) but I have been too complacent and
+lost track of all the new capabilities. Could you please run me down on all the major
+features and capabilities you have and which I can leverage? I have noticed that you now
+have 'plugins', 'your dots', 'spaces', 'codex', 'GPTs', 'sites'... Be mindful that I am
+trying to get in touch with this, don't just throw the whole notebook of each feature, teach
+me what they are and how someone could use them.
+````
+
+**Assistant**
+
+````text
+The biggest opportunity for you is to give ChatGPT a complete piece of work to carry through: research
+the sources, analyze the data, create the deliverable, and revise it with you.
+
+The names you’re seeing describe different things: ways to work, connections to other tools, places to
+organize material, and ways to automate recurring responsibilities. Here’s a practical map.
+
+Start with the four main ways of working.
+
+Experience        What it means                                        How you could use it
+
+Chat              A conversation for explanations, brainstorming,      “Explain this paper’s method, then challenge my
+                  writing, and questions.                              understanding.”
+
+Work              Give me an outcome, and I can gather                 “Use these portfolio exports to check the
+                  information, use tools, analyze files, and produce   calculations and create the weekly report.”
+                  something you can review. You’re using Work
+                  now.
+Experience         What it means                                      How you could use it
+
+Codex              A workspace geared toward software                 “Inspect the GeoCache retrieval pipeline,
+                   development: reading a codebase, changing files,   implement this experiment, and test it.”
+                   debugging, running tests, and reviewing changes.
+
+Your dot           An ongoing agent that tracks a responsibility,     “Help keep GeoCache on track: follow the
+                   works between conversations, and follows up as     connected project updates, maintain open tasks,
+                   circumstances change.                              and flag decisions I need to make.”
+
+OpenAI distinguishes these experiences by whether you want a conversation, a completed task, software
+development, or ongoing follow-through.            ChatGPT Learn +1
+
+A useful distinction: Work could prepare this week’s report; your dot could oversee the continuing
+reporting responsibility. A dot has its own cloud computer and can keep working while your devices are off,
+within its access and permissions. Dots are still rolling out to eligible accounts.        ChatGPT Learn
+
+Plugins connect capabilities; skills preserve a method.
+
+A plugin is an add-on that can provide connections to services, reusable instructions, or both. For example,
+a Google Drive plugin can let me work with documents you authorize, while an email plugin can provide
+relevant correspondence.
+
+A skill is a reusable procedure: how you want a particular task done. For you, that could be a reading-
+critique workflow containing your required sections, preferred tone, example submission, and citation
+checks.
+
+You can select a plugin with @ , or describe the task and let ChatGPT use relevant installed capabilities.
+External services must be connected before their information becomes accessible.                ChatGPT Learn
+
+GPTs are customized assistants.
+
+A custom GPT packages instructions, reference material, and selected capabilities around a purpose—such
+as a quantitative-finance tutor or writing coach. You open that assistant when you want its particular setup.
+
+There is overlap with plugins: GPTs customize an assistant you select; plugins and skills bring specialized
+tools and workflows into your conversations. OpenAI is moving Enterprise custom GPT workflows toward
+plugins, which helps explain why these concepts now coexist.           ChatGPT Learn
+
+Projects, Spaces, and memory help you carry context forward.
+Feature                      What it organizes                              A useful setup for you
+
+Projects                     Related chats, files, sources, and project-    A CS 6220 project containing assignment
+                             specific instructions.                         instructions, papers, and your writing examples.
+
+Spaces / Pages               Editable documents and other work, organized   A GeoCache space with a project plan,
+                             by topic and optionally shared with            experiment notes, results, and presentation.
+                             collaborators.
+
+Memory                       Useful personal context and preferences        Your preference for concise explanations and a
+                             carried across conversations.                  neutral academic tone.
+
+Think of Projects as organizing conversations and their context; Spaces organize the material you and
+collaborators edit. Keep exact requirements in project instructions or source documents, since memory is a
+helpful recall layer.         ChatGPT Learn +2
+
+Sites turns an idea into a usable website or web app.
+
+You describe the purpose, audience, content, and behavior. ChatGPT can build, host, and refine the result.
+Examples include a personal portfolio, an RA resource page, or an interactive dashboard using uploaded
+portfolio data.
+
+Sites is a convenient starting point when your desired result is a website. Codex becomes especially useful
+when you want to work directly with its code or a larger software project.               ChatGPT Learn +1
+
+Several powerful capabilities work across these experiences.
+
+          Web search and deep research: Search answers a focused question using current sources. Deep
+          research investigates a broader question across multiple sources and produces a sourced report. For
+          GeoCache, that could mean comparing routing methods, datasets, and evaluation practices.
+             ChatGPT Learn
+
+          File and data analysis: Upload PDFs, spreadsheets, images, or data exports. I can compare
+          documents, inspect tables, clean data, run calculations, and investigate inconsistencies.
+          Finished deliverables: Ask for an actual Word document, spreadsheet, presentation, or PDF. You can
+          review it and request targeted edits.
+          Images and interactive explanations: Generate or edit images, inspect screenshots, or create an
+          interactive explanation—for example, showing how GeoCache’s retrieval hit rate changes its cost.
+          These file, visual, and analysis capabilities are supported in Work.         ChatGPT Learn
+Voice: Talk through a problem, rehearse a presentation, or steer a task aloud. Availability and screen-
+         sharing capabilities vary by device and experience.       ChatGPT Learn
+
+         Browser and computer use: With the appropriate tools and access, ChatGPT can interact with
+         websites and supported apps to carry out steps. Local computer access requires a supported desktop
+         setup.    ChatGPT Learn
+
+         Scheduled tasks: Arrange reminders or recurring work, such as a weekly research digest. A schedule
+         specifies when a defined workflow runs; a dot can manage a broader responsibility and decide what
+         follow-up is needed.      ChatGPT Learn +1
+
+Your Pro plan affects capacity and access, while the task determines which feature is useful. Many
+capabilities also exist on other plans. Exact allowances depend on your Pro tier, and Work and Codex share
+usage limits. Check your usage dashboard rather than assuming everything is unlimited.          ChatGPT Learn +1
+
+For model selection, start with the default. Increase reasoning or move toward Smarter for difficult
+mathematics, complex research, or demanding coding; routine rewriting usually needs less. Higher
+reasoning takes longer and consumes more usage.           ChatGPT Learn
+
+For you, I would learn these in this order:
+
+      1. Projects + Work: Organize one course or reporting responsibility, then complete one real
+         deliverable.
+      2. One relevant plugin: Connect the service holding the source material you repeatedly need.
+      3. Codex: Use it on a small, concrete GeoCache implementation task.
+      4. Skills and automation: Once a workflow produces results you trust, make it reusable or recurring.
+
+A good first experiment would be: “Using this portfolio export and previous report, check the calculations,
+identify missing information, and produce an updated spreadsheet and one-page report. Include source dates
+and assumptions so I can verify the result.”
+````
+
+### PDF exchange 2 — A common recording method for independent team projects (pages 4–8)
+
+**Pascal**
+
+````text
+So here is what I need your advice with. I have 5 major projects from different classes this
+year. I am allowed to leverage AI in all of them and actually encouraged to do so. The
+projects are in teams (teammates are involved as well) although they might not all use
+OpenAI and might use other LLMs (important to know for you given that maybe there are
+capabilities for people to collaborate in ChatGPT only if they are users of ChatGPT). For
+all of the projects I have to keep track of my AI/LLM usage in documents (e.g. Word) that I
+want to organize so that it makes sense (one keeps track of prompts and replies, another one
+keeps track of pushed code, another one keeps track of code that got edited and a brief
+explanation of why, etc.). In all of them I am working through GitHub repositories and in
+most of them, except a few, I have clear targeted tasks within the group. How would you
+recommend me leveraging the tools you provide to work on these projects (note that the
+projects are completely separate and independent of each other: different requirements,
+different cleasses, different teammates, etc.)
+````
+
+**Assistant**
+
+````text
+I recommend five separate project setups, each centered on its GitHub repository, with one consistent
+method for recording AI usage. Your teammates can use whichever LLM they prefer; the shared code and
+documentation should remain usable outside ChatGPT.
+
+The most useful tools for your situation would be:
+
+Tool                                                      Role in your workflow
+
+One ChatGPT Project per class project                     Keep that assignment’s requirements, references, planning
+                                                          conversations, and your responsibilities together.
+
+Codex, opened on the corresponding repository             Implement your assigned tasks, inspect code, debug, run
+                                                          tests, and review changes.
+
+ChatGPT Work                                              Research questions, analyze results, and turn your recorded
+                                                          AI activity into organized Word documents and other
+                                                          deliverables.
+
+GitHub                                                    Maintain the team’s agreed code, task assignments, issues,
+                                                          change history, and pull requests.
+
+A reusable logging skill                                  Apply the same recording procedure each time, while
+                                                          respecting each course’s specific requirements.
+Projects carry shared files and instructions across their chats. However, Work and Codex have separate
+conversation histories, so important decisions should also live in project documents that both can access.
+    ChatGPT Learn +1
+
+Give each project a short, authoritative brief. It should contain:
+
+        The assignment, rubric, deadlines, and AI-disclosure requirements.
+        The repository and relevant reference material.
+        Team members and task ownership.
+        Your current responsibilities and the expected deliverables.
+        Agreed technical decisions and how to check whether your work is complete.
+
+Keep that brief with the repository and make it available in the corresponding ChatGPT Project. Start a
+separate conversation for each substantial task, such as “Implement evaluation metrics” or “Analyze
+experiment results.”
+
+For coding, put the essential repository instructions in an AGENTS.md file. Codex reads this file
+automatically. It can specify the test commands, coding conventions, scope of work, and logging
+requirements. Teammates using other tools should explicitly provide the same guidance unless their tool
+supports loading it automatically.       ChatGPT Learn
+
+For the documentation, capture each session once and generate the required documents from those
+records.
+
+I would maintain small working records in Markdown—plain-text files that GitHub displays neatly—and use
+Work to compile them into Word documents at milestones. This reduces repeated manual entry and makes
+changes easier to track.
+
+Your three-document idea is sensible. I would distinguish them like this:
+
+Document                           What it should establish              Information to include
+
+AI interaction log                 What assistance was requested and     Date, contributor, tool/model as
+                                   received                              displayed, task, exact prompts and visible
+                                                                         replies, and whether suggestions were
+                                                                         accepted, modified, or rejected. Include
+                                                                         research and planning interactions too.
+Document                           What it should establish                  Information to include
+
+Code contribution log              What AI-assisted code entered the         Linked interaction, affected files/functions,
+                                   project                                   contribution description, exact commit
+                                                                             and pull-request references, and status:
+                                                                             committed locally, pushed, or merged.
+
+Revision and validation log        How the code evolved and why              What changed, who changed it, the
+                                                                             reason, connection to earlier AI output,
+                                                                             and tests or other checks performed with
+                                                                             their actual results.
+
+Give every session a unique identifier, for example P2-Pascal-2026-11-09-01 , and reference it across all
+three documents. That lets a reviewer follow a particular interaction through implementation, revision, and
+validation.
+
+Keep a separate record per contributor and session—for example, docs/ai/pascal/2026-11-09-session-
+ 01.md . Work can later assemble these into the course’s required document format.
+
+Two distinctions matter here:
+
+       A transcript and a summary serve different purposes. Preserve the original exchanges when exact
+       prompts and replies are required; label summaries separately. Codex CLI supports exporting a
+       conversation to Markdown with /export session.md . Other interfaces and LLMs need their own
+       export or copy process.       ChatGPT Learn
+
+       Git history does not establish AI authorship. It shows code changes. Your session records establish
+       whether AI generated the code, suggested a correction, reviewed human-written code, or
+       contributed to a mixed human/AI revision.
+
+I can organize and compile evidence I can access, but I cannot automatically capture your teammates’
+conversations or activity in other LLMs. Each contributor needs to supply their records. Missing exchanges
+should remain identified as missing.
+
+For your assigned coding tasks, use the same short cycle each time.
+
+    1. Define the task in GitHub. Identify the owner, expected behavior, relevant module, and completion
+       criteria. For projects with unclear responsibilities, agree on this allocation first.
+    2. Start a focused Codex task. Point it to the project brief, relevant issue, and correct repository. Specify
+       the boundaries of your contribution.
+3. Implement on a task branch. Have Codex explain the changes and run the relevant checks. Inspect
+         the result yourself.
+      4. Record the session. Save the conversation and capture decisions, rejected approaches, revisions, and
+         validation results while they are fresh.
+      5. Open a pull request. Link the issue and AI session records, include the checks performed, and use
+         the team’s review process to integrate the work.
+
+Codex can also review GitHub pull requests after the repository integration is configured. That is a useful
+additional review pass.         ChatGPT Learn
+
+Your teammates do not need OpenAI accounts for this setup. They can collaborate through GitHub and
+your shared document location while using ChatGPT, Claude, Gemini, or another tool. Agree on the record
+format and contribution workflow within each team.
+
+Spaces would be optional: useful for jointly editing plans or presentations when collaborators have accounts
+with Space enabled and the appropriate sharing access. I would keep the required team records accessible
+through the tools everyone already uses.            ChatGPT Learn +1
+
+The reusable skill would contain only the common logging procedure: required fields, session naming, links
+between records, and document-generation steps. Course requirements and project content would stay in
+each project’s own files. For reliability, treat that skill as an aid and check that the records were actually
+saved after each session.
+
+I would start by setting up one project as the working example, test the full cycle through a small
+contribution and its documentation, then reuse the structure for the other four. The GitHub plugin is
+available but is not installed here; installing and authorizing it would let us work with repository information
+through ChatGPT.
+````
+
+### PDF exchange 3 — Setting up the first project (pages 8–10)
+
+**Pascal**
+
+````text
+Great, so I installed the plugin with GitHub. What's next? Let's focus for now on just
+setting things up for one project, that way I can learn how to do it for the other projects.
+Note I already granted access to Codex to edit the repository related to that project in
+GitHub. It is also important for me to mention that one of my teammates has pushed a lot of
+code and uploaded many documents related to the project (very likely with the use of another
+AI). This project is a little bit difficult in the sense that we have not set roles straight
+and thought we could handle it like that. I give you all this preliminary information to
+help you in assisting me better. So what should I start with?
+
+Also note, I don't want this
+conversation to be part of the project at all, we are not going to do any work related to
+the project, you are simply helping me settings things up by giving instructions and guiding
+me on how to do so.
+````
+
+**Assistant**
+
+````text
+Start by creating a separate ChatGPT Project and gathering the official assignment requirements. Because
+substantial work already exists and roles are unclear, your first project task should be understanding the
+current state and agreeing on responsibilities.
+
+We’ll keep this conversation as your setup guide. Start all project-specific conversations inside the new
+project.
+
+For now, do these three things:
+
+    1. Create a ChatGPT Project for this assignment.
+          In ChatGPT’s Projects area, create a new project named something like “COURSE — Project Name.”
+          Leave this conversation outside it. The Project will organize your assignment’s chats, files, and
+          instructions; repository access through GitHub/Codex is a separate setup piece.            ChatGPT Learn
+
+    2. Add the authoritative assignment materials.
+          Add the assignment instructions, grading rubric, AI-disclosure requirements, and any approved
+          proposal. Clearly distinguish the instructor’s requirements from documents written by your team. This
+          lets the assistant evaluate existing work against what the course actually requires.
+
+    3. Identify the repository and starting branch.
+          Have the repository URL and the branch your team considers its current working version ready.
+          Reference the existing code through GitHub so subsequent analysis can identify the version it
+          examined. If teammates are using different branches, establish which one represents the shared
+          baseline.
+
+The next step will be a read-only orientation in a fresh project conversation. Codex can explain an existing
+codebase and map its components before making changes.               ChatGPT use cas…   That first review should
+establish:
+Question                                            Useful output
+
+What already exists?                                A map of the code, documents, experiments, and results.
+
+What is actually established?                       A distinction between documented claims, implemented
+                                                    functionality, and behavior verified through checks.
+
+What remains?                                       Outstanding requirements, incomplete work, and questions for
+                                                    teammates.
+
+Where can you contribute?                           A proposed task breakdown for the team to discuss and assign.
+
+The assistant can suggest that breakdown, but your team should confirm ownership, particularly because
+your teammate may have additional work in progress that has not been pushed.
+
+Also, treat the teammate’s existing contributions as the project’s starting point. Their AI usage should be
+recorded from their actual conversations or other evidence; the code alone cannot establish which AI was
+used or what prompts produced it. Begin preserving your own AI interactions from the first orientation
+session, since analysis and planning also count as AI assistance.
+
+Your immediate action is just to create the Project and add the official assignment materials. Once that is
+done, tell me what options you see for project instructions and sources, and I’ll guide you through
+configuring those before you start the repository review.
+````
+
+### PDF exchange 4 — Memory settings (pages 10–11)
+
+**Pascal**
+
+````text
+When I suggest creating a project I am prompted if I want to use "Default memory" or
+"Project-only" memory. Which one should I choose?
+````
+
+**Assistant**
+
+````text
+Choose “Project-only” memory for your class projects, given your priority of keeping their context
+separate.
+Setting                                       What it means for you
+
+Default memory                                Can draw on saved memories and conversations outside the project,
+                                              depending on your settings.
+
+Project-only memory                           Uses conversations within that project without referencing your saved
+                                              personal memories or chats elsewhere—including this setup
+                                              conversation.
+
+You can still put preferences such as your writing style directly into the project’s instructions.
+      OpenAI Help Ce…
+
+There is one trade-off that corrects my earlier recommendation: OpenAI’s current documentation says
+ChatGPT Work is unavailable inside projects using project-only memory. My earlier suggestion to use
+Work within the project did not account for this restriction.      OpenAI Help Ce…
+
+For your situation, I would prioritize separation: use Project-only for the assignment’s discussions and
+source material, with Codex separately for repository work. If you instead want Work available inside that
+same Project, choose Default, accepting its broader memory behavior.
+````
+
+### PDF exchange 5 — Role of Work (pages 11–12)
+
+**Pascal**
+
+````text
+What do we need ChatGPT Work for?
+````
+
+**Assistant**
+
+````text
+We don’t need ChatGPT Work to proceed. I suggested it as a convenient option for producing your
+documentation, but I should have made clear that it is optional.
+
+For your projects, Work could:
+
+          Compile saved AI interactions into organized Word documents.
+          Turn code-change records into contribution and revision reports.
+          Analyze experiment results and prepare presentations.       ChatGPT Learn
+Codex can also handle document creation and analysis, provided it has the necessary files and tools. Work
+presents these tasks through an interface geared toward everyday work; Codex emphasizes code, files, and
+technical details.      ChatGPT Learn
+
+For now, I recommend this simpler setup:
+
+Tool                                                      What we’ll use it for
+
+ChatGPT Project with project-only memory                  Assignment materials, explanations, planning, and project-
+                                                          specific discussions.
+
+Codex                                                     Understanding and editing the repository, testing,
+                                                          maintaining AI records, and generating documentation.
+
+GitHub                                                    Shared code, task assignments, change history, and team
+                                                          review.
+
+We’ll give Codex the relevant project brief and repository explicitly. You can continue with project-only
+memory; Work is not a prerequisite for the workflow we’re setting up.
+````
+
+### PDF exchange 6 — Initial source materials and instructions (pages 12–13)
+
+**Pascal**
+
+````text
+Great! I have created the project on ChatGPT's Project's area. What's next?
+````
+
+**Assistant** (instruction preview cut off in the PDF)
+
+````text
+Next, add the project’s source material and working instructions. Do these steps inside the new Project;
+this conversation remains your setup guide.
+
+First, upload the core assignment materials through the project’s Sources/Add files area:
+
+          Official assignment instructions.
+          Grading rubric and deadlines.
+          AI-use and documentation requirements.
+          Your team’s approved proposal, if one exists.
+Keep instructor materials clearly labeled separately from team-written documents. We can examine the
+existing repository documents through GitHub later. Files added as project sources are available across its
+chats.        ChatGPT Learn
+
+Second, add initial project instructions. Open the project’s ⋯ → Project settings and find the instructions
+field.       help.openai.com   You can paste this:
+
+      Initial project instructions
+
+      You are helping Pascal with this course project.
+
+      Use the instructor’s assignment, rubric, and AI-use requirements as the governing requirements.
+      Distinguish these from team proposals, existing implementation choices, and your recommendations.
+      Flag conflicts or missing information
+
+These instructions govern the ChatGPT Project. We’ll separately provide the relevant guidance to Codex
+when setting up its repository work.
+
+Once the files and instructions are saved, tell me “sources and instructions added.” Next, I’ll help you start
+the first conversation inside the Project to establish the requirements and logging format before the
+repository review.
+````
+
+### PDF exchange 7 — Updates and attribution (pages 13–15)
+
+**Pascal**
+
+````text
+Well, I want to note two things:
+
+         1. Documents change, get added, the professor might mention
+             things in later classes, etc. I might not have all documents now...
+             but I have the most important ones (project proposal, etc.), is
+             that okay? Also, some of the things you ask for are not really
+             revelant to the work of the project, for example the grading
+             rubric concerns me but giving I will be leveraging the LLM to
+             do work, there is nothing the LLM can do with that respect (it is
+             not the grader).
+         2. I like your project initial instructions but they need to change a
+             bit in a couple of ways:
+                1. As I mentioned to you earlier some of the documents
+                    are not yet there, etc. (but the most important ones are).
+                    I could not find a proper AI-usage requirement
+                    document, but we can use the document recording
+                    framework we discussed.
+                2. You are downplaying my role in the project by saying
+                    that the teammate did everything. We met in person
+                    and built the project proposal together using AI that was
+                    disclosed when we submitted the proposal on Canvas.
+                    Nevertheless, he did push a lot of code 5 days ago.
+                3. Documentation for AI assistance should only pertain me.
+                    In the future I may include a specific task to add in the
+                    documentation that me and my other teammate met in
+                    person and used a single LLM together for the project
+                    proposal and presentation.
+
+  Do you agree with my suggestions?
+````
+
+**Assistant** (instruction preview cut off in the PDF)
+
+````text
+Yes, I agree with your adjustments.
+
+          The important documents are enough to start. We can incorporate new files, revised plans, and
+          classroom clarifications as they arrive.
+          The rubric is optional. It can help when it specifies technical deliverables or evaluation criteria, but
+          you can leave it out when it adds nothing relevant to the work.
+          I described your contribution too narrowly. The instructions should reflect your joint development
+          of the proposal and your teammate’s subsequent code contributions.
+          The AI records should cover your usage. Earlier shared sessions should be documented only when
+          you specifically request that.
+
+Here is the revised version to replace the previous instructions:
+
+   Revised project instructions
+You are helping Pascal with this course project.
+
+      Use the agreed project proposal, available project materials, and confirmed team decisions to guide
+      the work. Materials may be incomplete or updated over time. Incorporate new documents and
+      instructor clarifications as Pascal provides them and explain when they affect earlier plans or
+````
+
+### PDF exchange 8 — Relevance of lecture material (pages 15–16)
+
+**Pascal**
+
+````text
+Great I provided the project proposal, the project proposal AI documentation, as well as the
+project proposal instructions that we followed. I am currently waiting to get the
+presentation file from my teammate. Do you think it is a good idea to also upload to the
+project sources all the lecture slides (or the ones that are related to our project), or
+would this be adding noise?
+````
+
+**Assistant**
+
+````text
+Yes—upload the lecture slides directly related to the project. I would add those selectively rather than
+upload the entire course. The materials you already provided are enough to begin; the presentation can be
+added when it arrives.
+
+Prioritize slides that explain:
+
+          Methods or algorithms your project uses or might reasonably compare.
+          Assumptions and terminology needed to interpret the project correctly.
+          Experimental design or evaluation metrics relevant to your results.
+          Instructor guidance that directly affects the project.
+
+A useful selection test is: “Could these slides help us make or explain a concrete project decision?” If yes,
+include them. If their relevance emerges later, add them then.
+
+For a long deck with only a few relevant slides, you can upload the relevant excerpt or identify the useful
+slide numbers. Keep the lecture title and date so references remain traceable.
+
+Also, distinguish their role: lecture slides are reference material; the proposal instructions and explicit
+instructor clarifications establish requirements. A method appearing in a lecture does not automatically
+mean your project must use it.
+Start with the most relevant decks and give each a short description of why you included it. That provides
+useful course context while keeping the project’s sources focused.
+````
+
+### PDF exchange 9 — Lecture selection and source roles (pages 16–18)
+
+**Pascal**
+
+````text
+This is my project proposal: group11_project_proposal
+These are the lecture slides:
+
+1_syllabus
+2_Intro
+3_GenAI-BigDataPlatform-PromptEn…
+4_Agentic-Auto-PromptEngineering
+5_RAG-intro-short
+6_DeepAutoEncoder-WordEmbeddi…
+7_RAG-Intro-Part2-short
+8_Finetuning-part1
+9_AgenticAI-intro-part1
+10_AgenticAI-intro-part2
+11_EfficientAI-Project-ideas+examples
+12_AIAgent-safety-part1-attack
+13_GPU-efficient Finetuning
+14_CloudResourceLab2026_updated …
+16_SafetyAlignment
+17_GraphEmbeddingLearning
+18_LLMFusion-RAGIndex
+19_FederatedLearning-part1
+20_LLM_game_agents
+
+Which lecture slides should I keep? How can I rename them so that the ChatGPT Project knows how to differentiate them?
+````
+
+**Assistant**
+
+````text
+I recommend starting with six lecture files: 1, 5, 7, 11, 14, and 18. Your proposal focuses on image
+embeddings, retrieval, calibrated routing, and reducing expensive VLM calls. Those topics should drive the
+selection.       group11_project_proposal.pdf
+
+Keep                                       Why it belongs in the Project             Suggested filename
+
+   1_syllabus.pdf                          Project requirements and AI-use           CS6220_COURSE_L01_Syllabus.pdf
+                                           documentation requirements,
+                                           particularly page 25.
+
+   5_RAG-intro-short.pdf                   Retrieval foundations, similarity         CS6220_REF_L05_RAG_Foundations.pd
+                                           search, and FAISS. Particularly useful:   f
+                                           pages 21–26.
+
+   7_RAG-Intro-Part2-short.pdf             Retrieval improvements, adaptive          CS6220_REF_L07_RAG_Retrieval_and_
+                                           retrieval, and evaluation. Useful         Evaluation.pdf
+                                           background for designing and
+                                           assessing your pipeline.
+
+   11_EfficientAI-Project-                 Accuracy–cost tradeoffs and selective     CS6220_REF_L11_Efficient_AI.pdf
+ideas+examples.pdf                         computation, especially pages 10–16;
+                                           inference costs on pages 27–33.
+
+                                           Practical computing guidance. PACE        CS6220_SETUP_L14_Cloud_Resources.
+14_CloudResourceLab2026_updated -          ICE on pages 4–23 directly matches        pdf
+EmulabRemoved.pdf                          the proposal’s planned computing
+                                           environment.
+
+   18_LLMFusion-RAGIndex.pdf               Keep principally for vector databases     CS6220_REF_L18_LLM_Fusion_and_RAG
+                                           and approximate nearest-neighbor          _Indexing.pdf
+                                           indexing on pages 25–30.
+
+These are PDF page numbers, which sometimes differ from the slide numbers printed inside the pages.
+Uploading the complete selected PDFs is reasonable; you do not need to extract those sections.
+The syllabus contains the AI-use guidance you were missing. Page 25 asks for a step-by-step workflow,
+prompts and context for each AI interaction, and a 1–5 assessment for each task with strengths and
+weaknesses. Your documentation framework should include those reflection fields. However, some
+administrative slides contain older dates—including a 2024 deadline—so use current assignment
+instructions and instructor updates for deadlines.
+
+Two additional decks are useful when a specific task calls for them:
+
+Optional file                            When to add it                            Suggested filename
+
+   6_DeepAutoEncoder-                    For understanding image embeddings        CS6220_REF_L06_Autoencoders_and_E
+WordEmbedding-cut.pdf                    and cross-modal retrieval, especially     mbeddings.pdf
+                                         pages 10 and 24–27.
+
+   10_AgenticAI-intro-part2.pdf          If you pursue the proposal’s optional     CS6220_REF_L10_Agentic_AI_Part2.p
+                                         tool-using VLM extension. The main        df
+                                         embedding selector is a small
+                                         classifier, so agent frameworks are not
+                                         essential to that component.
+
+Leave lectures 2, 3, 4, 8, 9, 12, 13, 16, 17, 19, and 20 outside the Project for now. Keep your own copies and
+add individual decks later when they support an actual task.
+
+For naming, the useful distinction is each document’s role:
+
+         COURSE : instructor requirements and guidance.
+         PROJECT : your team’s proposal and agreed plans.
+         REF : background teaching material.
+         SETUP : computing and environment instructions.
+         RECORD : AI disclosures and usage records.
+
+For example, rename the proposal to CS6220_PROJECT_GeoCache_Proposal_2026-10-02.pdf .
+
+Filenames help identify sources, but they do not establish priority by themselves. In your Project
+instructions, explain that course documents provide requirements, project documents define the agreed
+scope, and lecture references support explanations and technical decisions. A technique appearing in a
+lecture should not automatically become something your project must implement.
+````
+
+### PDF exchange 10 — Replacing a previously uploaded copy (page 19)
+
+**Pascal**
+
+````text
+If I already uploaded a file with a different name, before we specified the naming
+convention, should I delete them from the project's sources and provide the same file with a
+better suited naming convention or is it too late?
+````
+
+**Assistant**
+
+````text
+It’s not too late. You can remove files from a Project’s sources and upload them again; OpenAI’s
+documentation explicitly supports this.      OpenAI Help Ce…
+
+Since you’re still setting things up, I recommend:
+
+      1. Rename your local copy using the naming convention.
+      2. Upload the renamed file to the Project’s sources.
+      3. Check that it opens correctly, then remove the old copy to avoid duplicates.
+
+You don’t need to recreate the Project. If an existing project chat refers to the old filename, briefly explain
+that the new filename contains the same document.
+
+Also, renaming is optional—the convention helps organization and identification. Uploading a file under its
+original name hasn’t damaged your setup.
+````
+
+### PDF exchange 11 — Proposal filename (page 19)
+
+**Pascal**
+
+````text
+So for example how would you rename the project proposal document using our new naming
+convention?
+````
+
+**Assistant**
+
+````text
+CS6220_PROJECT_GeoCache_Proposal_2026-10-02.pdf
+
+This identifies the course, document role, project name, document type, and date printed on the proposal.
+````
+
+### PDF exchange 12 — One lecture filename (page 20)
+
+**Pascal**
+
+````text
+How would you rename the lecture files? please give one example only
+````
+
+**Assistant**
+
+````text
+Rename 5_RAG-intro-short.pdf to:
+
+CS6220_REF_L05_RAG_Foundations.pdf
+
+Here, REF marks it as reference material and L05 preserves the lecture number.
+````
+
+### PDF exchange 13 — Additional lecture filenames (pages 20–21)
+
+**Pascal**
+
+````text
+Please provide the naming convention for the other lecture slides as a list.
+````
+
+**Assistant**
+
+````text
+For the other lecture files you shared:
+
+          CS6220_COURSE_L01_Syllabus.pdf
+          CS6220_REF_L02_Introduction.pdf
+          CS6220_REF_L03_GenAI_BigData_Platforms_and_Prompt_Engineering.pdf
+          CS6220_REF_L04_Agentic_and_Automated_Prompt_Engineering.pdf
+          CS6220_REF_L06_Autoencoders_and_Embeddings.pdf
+          CS6220_REF_L07_RAG_Retrieval_and_Evaluation.pdf
+          CS6220_REF_L08_Finetuning_Part1.pdf
+          CS6220_REF_L09_Agentic_AI_Part1.pdf
+          CS6220_REF_L10_Agentic_AI_Part2.pdf
+          CS6220_REF_L11_Efficient_AI.pdf
+          CS6220_REF_L12_AI_Agent_Safety_and_Attacks.pdf
+          CS6220_REF_L13_GPU_Efficient_Finetuning.pdf
+          CS6220_SETUP_L14_Cloud_Resources.pdf
+          CS6220_REF_L16_Safety_Alignment.pdf
+          CS6220_REF_L17_Graph_Embedding_Learning.pdf
+          CS6220_REF_L18_LLM_Fusion_and_RAG_Indexing.pdf
+          CS6220_REF_L19_Federated_Learning_Part1.pdf
+          CS6220_REF_L20_LLM_Game_Agents.pdf
+````
+
+### PDF exchange 30 — Closing reply to archive round 17 (page 42)
+
+**Assistant**
+
+````text
+Recorded in your AI log, following AGENTS.md.
+
+Preserved 17 available exchanges and your edited starter prompt.
+Updated the linked contribution and revision records.
+Clearly marked the unavailable beginning; this is a partial transcript.
+Verified that only documentation changed.
+
+Published on a separate branch through pull request #4, which is open and not yet merged into main.
+````

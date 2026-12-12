@@ -1,12 +1,14 @@
 # GeoCache Work conversations and Pascal’s AI records
 
+> **Follow-up on December 11.** Pascal subsequently supplied the 14 PDFs. The [transcript review](transcript-review-2026-12-11.md) supersedes the coverage estimates and summaries below wherever the printed evidence differs. The earlier record is retained for chronology.
+
 **December 11, 2026** · PB-2026-12-11-AUDIT · [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md) · [Revisions](revisions.md)
 
 **Coverage is partial.** The audit identified 14 earlier GeoCache-related conversation titles, including a setup discussion that began separately. The available history did not supply an authoritative list of project chats or complete transcripts. A matched title means that the indicated work is documented. It does not establish that every prompt and reply is present.
 
 ## Conversation checklist
 
-The middle column describes [main at e16de0e](https://github.com/pascalbermeo/GeoCache/tree/e16de0e988976da3bbbf4bfcd0025d7008674392/docs/ai-log). The last column describes this review copy. Prior entries retain their original wording and sequence.
+The middle column describes `main` at `e16de0e` [REDACTED_HISTORICAL_LOG_LINK]. The last column describes this review copy. Prior entries retain their original wording and sequence.
 
 | Earlier conversation | Evidence on main | What this audit adds or leaves open |
 | --- | --- | --- |

@@ -318,3 +318,77 @@ Prepared the editable Word document with simple tables, verified links, and meas
 Group11.Code.docx [REDACTED_PRIVATE_ARTIFACT_LINK]
 
 Separate AI-use record [REDACTED_PRIVATE_ARTIFACT_LINK]
+
+## December 11, 2026 — Printed package replies
+
+**PB-2026-12-11-CODE-PACKAGE-ASSESSMENT · PDF verification**
+[Transcript checklist](transcript-review-2026-12-11.md) · [Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md) · [Revisions](revisions.md)
+
+The seven-page *Final Project Code Package* export contains three user prompts and three replies. All three prompts were already preserved above. Round 1 on pages 1–4 supports the prepared response. Round 3 on pages 6–7 confirms the short response and artifact labels, with private link destinations withheld. The previously summarized round 2 starts on page 4. Its answer on pages 5–6 follows with the visible wording, table spacing and line breaks normalized. The review is historical. It did not change the package, the repository version quoted in the Word document or the division of work.
+
+
+````text
+Yes—the submitted presentation is useful, and Professor Liu’s clarification lets us keep this focused on
+documenting and preserving the completed work. Your plan to submit a Word document with links plus
+a ZIP of the current repository files fits that purpose.
+
+The presentation already supplies much of the information we need:
+
+Slides                 Material we can reuse
+
+4                      Open-source components, their roles, versions, and URLs
+
+5                      Dataset descriptions, sizes, and uses
+
+6                      Which components are your team’s code and how they connect to reused software
+
+26                     The existing README’s contents
+
+28–30                  Optional supporting references for the code walkthrough
+
+We can use these descriptions to keep the submission consistent with your final report. There is no need to
+rewrite the presentation or the repository README.
+
+Regarding cloning and ZIP files: I gave that point more weight than this bookkeeping submission needs.
+
+A ZIP contains the current files. A Git clone contains the files plus Git metadata and history. Some
+existing runners inspect that metadata when someone executes them, which is why I mentioned cloning.
+
+That does not mean there is something wrong with your code, commit history, or ZIP. For preserving the
+submitted code, a normal repository ZIP is appropriate. The GitHub repository remains available separately
+for anyone who needs the Git-based execution workflow. We do not need to modify the runners or
+include Git history in your ZIP for the plan we are discussing.
+
+I suggest proceeding as follows:
+
+     1. Identify the repository snapshot being submitted.
+          Record its commit identifier so the Word document and ZIP refer to the same version. This is simply
+          a reference for the submitted work.
+
+      2. Prepare the Word document around the three main requirements.
+          Include clearly labeled links to:
+
+                 Source code: the implementation, analysis, and scripts directories.
+                 Executable code: specific runnable Python programs and job scripts, alongside their existing
+                 execution guides.
+                 README: the existing root README.
+
+      3. Add concise supplementary tables using the presentation.
+          Reuse slides 4–6 for open-source components, datasets, and measurement tools. To cover the
+          conditional second set of instructions, fill in missing programming-language and line-count
+          information for the relevant software packages. Model checkpoints, indexes, and datasets do not
+          have meaningful source-code line counts.
+
+      4. Perform a bookkeeping check.
+          Confirm that links work, referenced files exist, descriptions match the submitted work, and the Word
+          document corresponds to the ZIP. This does not call for new GPU experiments or benchmark reruns.
+
+      5. You assemble and upload the two files.
+          Use the requested group-based ZIP naming, such as Group11.Code.zip, and keep the linked
+          repository accessible for the required two years.
+
+The expected work is preparing the submission document and checking its references. The existing
+repository can remain unchanged. Nothing was edited or created during this assessment.
+````
+
+The original draft assessment remains 4/5. The response distinguished preservation from execution and identified the relevant slide references. It proposed checks and could not establish the contents of a ZIP that Pascal had yet to prepare.

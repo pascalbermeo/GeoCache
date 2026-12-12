@@ -1920,3 +1920,22 @@ ChatGPT Work / Codex, GPT-6 family, [tool](https://chatgpt.com/). Baseline `main
 | PB-2026-12-11-CODE-PACKAGE-ASSESSMENT | Added a [redacted copy](code-package-conversation-2026-12-11.md) of the three separately saved rounds. The original and submitted materials remain unchanged. |
 
 Checks for this revision cover record identity, round sequences, matching excerpts, duplicate handoffs, cross-references, redaction and preservation of earlier content. No scientific checks were repeated. Draft audit helpfulness 4/5. The audit identifies known gaps and keeps prior wording intact. It lacks a full project export. Historical dates, tool details, task ratings and limitations are in the linked checklist. Pascal’s own assessment remains open.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · PDF follow-up
+
+[Interactions](../pascal-bermeo.md) · [Transcript checklist](transcript-review-2026-12-11.md) · [Code contributions](code-contributions.md)
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Reviewed `docs/pascal-ai-log-audit-2026-12-11` at `e7034b13384fb2202db1e4b5131021771398c769`. The earlier audit relied on partial retrieval. Pascal supplied the 14 PDFs and requested that only missing information and privacy issues be addressed on the existing branch.
+
+| Previous evidence | Revision and reason |
+| --- | --- |
+| The setup archive began at source message 38. Several early replies were summaries. | Appended the 13 opening exchanges and closing answer. Added the [early discussion map](early-transcripts-2026-12-11.md) and printed Progress Checker answers. |
+| Two Task 4 questions were only summarized. | Appended their printed prompts and replies to the Task 4 archive. Identified the stopped turn and the email handoff without inventing replies. |
+| The earlier Task 5 review grouped two distinct questions. | Added [Part I turn 18](task5-transcript-2026-12-11.md#part-i-follow-ups), clarified the follow-up sequence and supplied previously incomplete wording. The separate request had no implementation effect. |
+| Task 6 responses included delivery summaries. Workshop questions were already logged. | Recovered [17 Task 6 responses](workshop-and-task6-2026-12-11.md#task-6--cleanup-and-consolidation) and confirmed the workshop mapping. |
+| December review prompts or replies were incomplete. | Added the [printed reviews](december-reviews-2026-12-11.md), including the publication acknowledgment and instructor-feedback context. Appended the printed package round 2 reply to the existing package record. |
+| Historical terminal material still exposed account and system details. | Masked the Unix account number in the Task 4 cancellation and Task 5 inventory, the administrative name, storage figures, shared filesystem diagnostics and a compute-node identifier. Removed a direct link to the earlier log snapshot. Historical commits were not rewritten. |
+
+Checks covered PDF role counts and page order, record matching, duplicate handoffs, Git blob identities, Markdown links, privacy patterns and the changed paths. The earlier text is preserved outside the labeled omissions and dated navigation notes. The containing commit records the revision. No project code, submission, experiment, teammate log or main-branch change is included.
+
+Draft 4/5 for each review task. Transcript evidence improved accuracy and exposed private details missed earlier. The exports cannot restore clipped source previews or prove the absence of sensitive data in prior copies. Pascal’s own evaluation remains open.

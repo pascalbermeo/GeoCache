@@ -1548,3 +1548,20 @@ ChatGPT Work / Codex, GPT-6 family, [tool](https://chatgpt.com/). Retrospective 
 [Additional no-change rounds](work-conversation-audit-2026-12-11.md#companion-record-check) in PB-2026-11-18-01 (4, 6, 9, 10, 13, 15) and PB-2026-11-18-02 (5–11, 13–17, 20, 23–25, 27–28) retain their historical assessments. The round 10 notification snippet was suggested for local use. No verified incorporation, commit or push of that suggestion is claimed.
 
 Draft audit helpfulness 4/5. The audit distinguishes delivered documents and suggestions from incorporated code. It cannot establish unseen local edits. Historical draft ratings are linked above. Pascal’s own assessment remains open.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · PDF follow-up
+
+[Interactions](../pascal-bermeo.md) · [Checklist and dated supplements](transcript-review-2026-12-11.md) · [Revisions](revisions.md)
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Baseline `e7034b13384fb2202db1e4b5131021771398c769` on `docs/pascal-ai-log-audit-2026-12-11`. The follow-up concerned AI documentation only.
+
+| Linked discussions | Contribution status |
+| --- | --- |
+| PB-2026-11-09-04, setup exchanges 1–13 and 30 | Orientation, recording guidance, source selection and archive status. No new project implementation or change in attribution. |
+| Progress Checker, Debugging Chat and framework discussions | Printed replies clarify the existing contribution records. Earlier implementation and checks remain attributed to their original tasks. |
+| PB-2026-11-17-01, rounds 76–77 and the handoff | Cleanup advice, read-only review and notification guidance. No additional code, job or deletion established. |
+| PB-2026-11-18-01 and -02, including Part I turn 18 | The additional question concerned an interruption. The assistant requested more context. No implementation, command execution or publication resulted from that clarification. |
+| Task 5 GPU, Task 6, workshop, PRIV, REPORT and PACKAGE | Delivery details and clarifications supplement the existing records. No additional implementation or experiment was identified. The Word guide remains a separate deliverable. |
+| Transcript and privacy review | Only Pascal’s Markdown records changed. Local extraction and checking scripts were temporary and did not enter the project. No code or new execution result was incorporated. |
+
+The containing commit identifies the documentation change. No merge is claimed. Draft 4/5 for both review tasks. The comparison preserves earlier implementation status and distinguishes proposed actions from completed work. The PDFs cannot establish unreported changes outside the repository. Original task ratings and Pascal’s own assessments remain separate.

@@ -271,8 +271,8 @@ Gathering storage and job accounting information for user: [REDACTED_ACCOUNT]
 ================================================================================================================
                                           Welcome to the ICE Cluster!                                           
 ================================================================================================================
- * Your Name (as PACE knows it)          :   Pascal Bermeo Neumann         
- * UserID                                :   1115888                       
+ * Your Name (as PACE knows it)          :   [REDACTED_ACCOUNT_NAME]
+ * UserID                                :   [REDACTED_UNIX_UID]
  * Username                              :   [REDACTED_ACCOUNT]                      
  * Your Email (for PACE contact)         :   [REDACTED_EMAIL]           
 
@@ -280,16 +280,16 @@ Gathering storage and job accounting information for user: [REDACTED_ACCOUNT]
                                                   ICE Storage                                                   
 ================================================================================================================
 Filesystem                                             Usage (GB)    Limit      %   File Count      Limit      %
-Home:[REDACTED_PRIVATE_PATH]                                     2.4     30.0   7.9%   
-Scratch:[REDACTED_PRIVATE_PATH]                           30.8    300.0  10.3%       101950    1000000  10.2%   
+Home:[REDACTED_PRIVATE_PATH] [REDACTED_PERSONAL_QUOTA]
+Scratch:[REDACTED_PRIVATE_PATH] [REDACTED_PERSONAL_QUOTA]
 
 $ df -h [REDACTED_PRIVATE_PATH]
 Filesystem                                                                     Size  Used Avail Use% Mounted on
-[REDACTED_NETWORK_ENDPOINT]@o2ib,[REDACTED_NETWORK_ENDPOINT]@o2ib:[REDACTED_NETWORK_ENDPOINT]@o2ib,[REDACTED_NETWORK_ENDPOINT]@o2ib:/ice1  4.3P  249T  3.8P   7% [REDACTED_PRIVATE_PATH]
+[REDACTED_SHARED_FILESYSTEM_DIAGNOSTICS]
 
 $ df -i [REDACTED_PRIVATE_PATH]
 Filesystem                                                                        Inodes     IUsed     IFree IUse% Mounted on
-[REDACTED_NETWORK_ENDPOINT]@o2ib,[REDACTED_NETWORK_ENDPOINT]@o2ib:[REDACTED_NETWORK_ENDPOINT]@o2ib,[REDACTED_NETWORK_ENDPOINT]@o2ib:/ice1 1546025408 605739728 940285680   40% [REDACTED_PRIVATE_PATH]
+[REDACTED_SHARED_FILESYSTEM_DIAGNOSTICS]
 
 === Your current jobs (does not reveal Jay's private jobs) ===
 
@@ -407,7 +407,7 @@ INVENTORY FINISHED (availability may be incomplete; not a benchmark or readiness
 
 #### Progress 1
 
-The inventory ran successfully. Your Task #4 images and retrieval results are present, and quota shows about 269 GB remaining. The G3 index, checkpoint, environment, and query embeddings were not found in the checked locations. I’ll prepare the next step around those missing prerequisites.
+The inventory ran successfully. Your Task #4 images and retrieval results are present, and quota shows about [REDACTED_PERSONAL_QUOTA]. The G3 index, checkpoint, environment, and query embeddings were not found in the checked locations. I’ll prepare the next step around those missing prerequisites.
 
 #### Progress 2
 
@@ -421,7 +421,7 @@ The setup script is ready. It uses the repository’s pinned G3 requirements and
 
 ### Work/verification — summary, not transcript
 
-Pascal supplied the complete inventory stdout at 09:26:09 EST on [REDACTED_HOST]. PACE checkout is detached at e491aaf5a466e613f0843c33d5b276bd1029dbb8, with no tracked changes reported; the empty branch name is expected. Scratch usage is 30.8/300.0 GB (approximately 269.2 GB remaining) and 101950/1000000 files, not host RAM. No current jobs were listed. Metadata/manifests are readable with 2997/4536 unique query names; handoff D/I headers have expected (N,20) shapes. Task4 staged image folders have expected direct-file counts. Canonical G3 image folders are missing, which does not mean the staged images are absent. G3 environment/source, g3.index/g3.pth, canonical E arrays and CLIP cache were not found in checked paths. Existing Task4 environment metadata is consistent with separate CPU/client/VLM roles, with no faiss-cpu. These observations are user-run inventory evidence, not direct assistant PACE access, full hash/alignment validation or GPU checks.
+Pascal supplied the complete inventory stdout at 09:26:09 EST on [REDACTED_HOST]. PACE checkout is detached at e491aaf5a466e613f0843c33d5b276bd1029dbb8, with no tracked changes reported; the empty branch name is expected. Scratch usage is [REDACTED_PERSONAL_QUOTA], not host RAM. No current jobs were listed. Metadata/manifests are readable with 2997/4536 unique query names; handoff D/I headers have expected (N,20) shapes. Task4 staged image folders have expected direct-file counts. Canonical G3 image folders are missing, which does not mean the staged images are absent. G3 environment/source, g3.index/g3.pth, canonical E arrays and CLIP cache were not found in checked paths. Existing Task4 environment metadata is consistent with separate CPU/client/VLM roles, with no faiss-cpu. These observations are user-run inventory evidence, not direct assistant PACE access, full hash/alignment validation or GPU checks.
 
 Root refreshed GitHub at 9c2a72f6386e1b7c326cb2f242abfb82e9a528a1, read AGENTS.md again, reused previously inspected README/log conventions/progress code, and inspected original G3 setup/requirements/search/download and Task4 CPU/full wrappers. Fetched the Task4 CPU setup wrapper, the pinned e491 requirements (same blob as current), and upstream G3 utils/G3.py at b4e3acf7c0ac51221f21b7877fefb4826715c9e2. Its model downloads occur in the G3 constructor, so importing the class alone is appropriate for the CPU check. No archive, full index, checkpoint or user images were accessed. A local read of client_setup initially found no snapshot copy, so the file was retrieved via GitHub; no inaccessible content was represented as read.
 
@@ -441,7 +441,7 @@ Draft helpfulness: inventory interpretation 5/5 (distinguishes missing canonical
 
 - **Available:** metadata, query manifests, retrieval handoffs, and the staged Task #4 image folders with the expected file counts.
 - **Missing from checked locations:** G3 environment/source, index, checkpoint, CLIP cache, and query embeddings.
-- **Storage:** approximately **269 GB remaining**. This is disk quota, not RAM.
+- **Storage:** approximately **[REDACTED_PERSONAL_QUOTA]**. This is disk quota, not RAM.
 - **Checkout:** clean for tracked files and pinned to `e491aaf`. The blank branch name is expected in this detached state.
 
 Download task5_g3_setup.sbatch [REDACTED_PRIVATE_ARTIFACT_LINK] and upload it to `[REDACTED_PRIVATE_PATH]`. Then run these commands individually:
@@ -684,7 +684,7 @@ QOS:       [REDACTED_ACCOUNT_OR_SYSTEM_FIELD]
 ---------------------------------------
 Outputs: [REDACTED_PRIVATE_PATH]
 Filesystem                                                                     Size  Used Avail Use% Mounted on
-[REDACTED_NETWORK_ENDPOINT]@o2ib,[REDACTED_NETWORK_ENDPOINT]@o2ib:[REDACTED_NETWORK_ENDPOINT]@o2ib,[REDACTED_NETWORK_ENDPOINT]@o2ib:/ice1  4.3P  249T  3.8P   7% [REDACTED_PRIVATE_PATH]
+[REDACTED_SHARED_FILESYSTEM_DIAGNOSTICS]
 Checking Jia-py/G3-checkpoint / g3.index
 VERIFIED g3.index bytes=37989448749 sha256=e93b979c68091d1820b3713cc0d6bc842524def6841de7621dea7464258e8861
 Checking Jia-py/G3-checkpoint / g3.pth
@@ -1081,7 +1081,7 @@ Two file attachments with those names. Their contents were read from provided lo
 
 I’ll verify the archive and checksums, audit the saved results and resource records, then use that evidence to prepare the next benchmark step.
 
-The archive checksum and all 110 manifest-listed file hashes match. Slurm confirms all four jobs completed successfully, and scratch usage is 77.1 of 300 GB. The detailed result checks are still running. I’m preparing a 200,000-vector scaling run to measure build growth and memory before attempting the full index.
+The archive checksum and all 110 manifest-listed file hashes match. Slurm confirms all four jobs completed successfully, and scratch usage is [REDACTED_PERSONAL_QUOTA]. The detailed result checks are still running. I’m preparing a 200,000-vector scaling run to measure build growth and memory before attempting the full index.
 
 The saved results passed the audit: all 42 search-result files reproduce the reported recall, and the timing summaries match the batch records. The next run will also measure ANN memory in a separate process, so the large source index won’t inflate the serving-memory measurement. No earlier job needs to be repeated.
 
@@ -1095,7 +1095,7 @@ Pascal supplied task5-pilots-7159137-7159594.tar.gz and its .sha256 file. Read t
 
 A read-only delegate independently audited arrays/timing/provenance (2,484 checks, zero remaining errors): all 42 NPZ files, 2,688 query-result rows and 53,760 neighbor slots; all 30 ANN recall computations; 14 search conditions/1,512 batch records; repeated scores/IDs and matched batch IDs; six embedding conditions/216 batch records; identical finite float32 (64,2304) embeddings/query copy with matching hash/64 selection identities and three unit blocks; 15 included provenance hash references and 10 archived G3 Python members. Parent reviewed the audit script and checked accounting, quota, source/package receipt chains and archived source snapshots against pinned GitHub commit e491aaf5a466e613f0843c33d5b276bd1029dbb8. No archived code was executed during this audit. Numerical audit used local NumPy 2.3.5, not a model/FAISS rerun.
 
-All 12 sacct rows for the four parent/batch/extern jobs are COMPLETED/0:0. Scratch was 77.1/300 GB. Model-load receipt is 16.5067 s with its named boundary. Recorded allocated CPU-core-hours and A40-hours are reported separately, not active usage or dollars. Source/index/model/image payloads and the Task 4 image-verification receipt are excluded; their payloads were not independently rehashed/reloaded. Only reference embeddings were saved, so other batch tensors cannot be independently compared. The actual ANN submitted script differs only by Pascal's mail directives; delivery is not inferred.
+All 12 sacct rows for the four parent/batch/extern jobs are COMPLETED/0:0. Scratch was [REDACTED_PERSONAL_QUOTA]. Model-load receipt is 16.5067 s with its named boundary. Recorded allocated CPU-core-hours and A40-hours are reported separately, not active usage or dollars. Source/index/model/image payloads and the Task 4 image-verification receipt are excluded; their payloads were not independently rehashed/reloaded. Only reference embeddings were saved, so other batch tensors cannot be independently compared. The actual ANN submitted script differs only by Pascal's mail directives; delivery is not inferred.
 
 One temporary parent audit assertion initially assumed every hub ETag equaled SHA256. This failed for seven 40-character ETags, an audit-assumption error rather than asset corruption. Corrected the comparison to the three 64-character ETags and retained shorter ETags as distinct identifiers. Existing staging code already handled these separately; no result or staging code was changed.
 
