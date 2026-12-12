@@ -1573,3 +1573,11 @@ The containing commit identifies the documentation change. No merge is claimed. 
 Pascal requested a one-sentence confirmation about the editorial tone of the audit. No project code was proposed, generated or changed. The containing commit records the documentation update.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The answer clarifies which text was edited. It does not assess the tone of each original speaker.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · Quotation and privacy clarification
+
+[Interactions](../pascal-bermeo.md) · [Revisions](revisions.md)
+
+Clarified how the earlier review handled direct quotations and personal data. No project code was proposed, generated or changed.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The example explains the treatment of private details in quotations. The check covered one example.

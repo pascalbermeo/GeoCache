@@ -4975,3 +4975,27 @@ The additions include 13 opening setup exchanges, the separately identifiable in
 Checked the checklist and all three linked records at `fb31652746495cfa4edf248508a691165c53e8dd` on `docs/pascal-ai-log-audit-2026-12-11` against the reviewed copies. All four matched. This follow-up adds only the three linked log entries. The preceding audit’s GitHub readback confirmed all 13 files matched their reviewed copies. Its delivered answer included a privacy heading and a link to the branch comparison in addition to the text recorded in the checklist.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The answer clarifies which text was edited. It does not assess the tone of each original speaker.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · Quotation and privacy clarification
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md)
+
+**Selected text from the previous answer**
+
+> while preserving the original wording of quoted exchanges where privacy allowed.
+
+**Pascal**
+
+> What do ypou mean through this?
+
+**Visible update**
+
+> I’ll check one example from your logs so I can show exactly what changed without repeating any private details.
+
+**Reply prepared for delivery**
+
+> I wrote the summaries and notes in an academic tone. When quoting you or the AI, I kept the original wording, including informal language and typos. For example, in the Task 5 terminal output you shared, I replaced your numeric account ID with `[REDACTED_UNIX_UID]`.
+
+Reviewed the repository guidance, the three linked records and the [Task 5 inventory](pascal-bermeo/task5-inventory-conversation-2026-11-18.md) on `docs/pascal-ai-log-audit-2026-12-11` at `a4f9f98fef117ba8f3cca3e72152d577790bb16c`. The local and branch copies both show the placeholder in the UserID field. This follow-up appends only the three linked entries.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The example explains the treatment of private details in quotations. The check covered one example.

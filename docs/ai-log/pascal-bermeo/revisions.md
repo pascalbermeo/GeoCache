@@ -1947,3 +1947,11 @@ Draft 4/5 for each review task. Transcript evidence improved accuracy and expose
 Confirmed the distinction between editorial notes and historical quotations in the [checklist](transcript-review-2026-12-11.md) at `fb31652746495cfa4edf248508a691165c53e8dd`. Appended the confirmation to the three records without revising earlier text. No application tests were needed for this documentation entry.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The answer clarifies which text was edited. It does not assess the tone of each original speaker.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · Quotation and privacy clarification
+
+[Interactions](../pascal-bermeo.md) · [Code contributions](code-contributions.md)
+
+Verified the redaction label in the [Task 5 inventory](task5-inventory-conversation-2026-11-18.md) at `a4f9f98fef117ba8f3cca3e72152d577790bb16c`. The containing commit records this explanation in the three linked logs. Existing quotations and redactions remain unchanged. No application tests were needed.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The example explains the treatment of private details in quotations. The check covered one example.
