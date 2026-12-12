@@ -1,5 +1,27 @@
 # AI-use log: Pascal Bermeo
 
+## Learning assessments
+
+**December 11, 2026 · Pascal’s reflections on nine project tasks**
+
+Select a task to read my rating, critique and prompting strategy. I supplied the ratings and reflections. The AI edited my responses for clarity. Each entry includes my original response. Earlier AI-generated draft scores remain in the historical records.
+
+| Round | Task | Learning rating |
+| ---: | --- | :---: |
+| 1 | [Project setup and GitHub](#round-1-reflection) | 5/5 |
+| 2 | [Debugging and data leakage](#round-2-reflection) | 3/5 |
+| 3 | [Designing the GeoCache pipeline](#round-3-reflection) | 5/5 |
+| 4 | [Running evaluations on PACE ICE](#round-4-reflection) | 4/5 |
+| 5 | [Benchmarking and computing costs](#round-5-reflection) | 5/5 |
+| 6 | [Evaluating the GeoCache hypothesis](#round-6-reflection) | 5/5 |
+| 7 | [Repository management and privacy](#round-7-reflection) | 5/5 |
+| 8 | [Presentations, report and code package](#round-8-reflection) | 5/5 |
+| 9 | [Documenting and reviewing AI use](#round-9-reflection) | 5/5 |
+
+The [conversation checklist](pascal-bermeo/transcript-review-2026-12-11.md#conversation-checklist) maps the 14 earlier transcripts to the detailed records. The [interview questions](#geocache-learning-interview) explain the grouping.
+
+## Guide to the interaction records
+
 > **December 11 update.** See the [14-conversation transcript checklist](pascal-bermeo/transcript-review-2026-12-11.md) for the latest coverage, privacy omissions and links to the supplements.
 
 > Clean-snapshot redaction notice — November 19, 2026: This is a sanitized copy of the historical AI-use record. Explicit `[REDACTED_…]` placeholders replace personal contact, account, host, private path, private artifact-link, and raw-query details. Affected terminal excerpts are labeled; omitted repetitive download output is identified as a summary. Historical interaction headings, attribution, contributions, revisions, checks, limitations, and assessments are retained. An “exact” label applies to the remaining nonsensitive text; it does not make a redacted excerpt a verbatim transcript. Unmodified originals remain in the prior source history and the private original snapshot. Historical command excerpts are evidence, not current setup instructions.
@@ -5635,3 +5657,51 @@ You then asked to group the work by learning objective. You supplied the ratings
 Checked the project instructions, project and AI log READMEs, three personal logs, workshop, report and code-package entries on `docs/pascal-ai-log-audit-2026-12-11` at `5771a4dc95860e4f7c8f0e3159d768e1f4c9c810`. Verified the interview examples against the [first audit](pascal-bermeo/work-conversation-audit-2026-12-11.md) and [PDF checklist](pascal-bermeo/transcript-review-2026-12-11.md). The earlier audit supplies the message counts. No new transcript audit or review of the submitted files was performed. Only the three linked records were appended.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for presentation and submission preparation is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The edit distinguishes the checks Pascal performed from the feedback he requested. It relies on his account of the discussion with his teammate.
+
+## Round 9 reflection
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Documenting and reviewing AI use**
+
+[Learning assessments](#learning-assessments) · [Initial audit](pascal-bermeo/work-conversation-audit-2026-12-11.md) · [Transcript review](pascal-bermeo/transcript-review-2026-12-11.md) · [Code contributions](pascal-bermeo/code-contributions.md#round-9-reflection) · [Revisions](pascal-bermeo/revisions.md#round-9-reflection)
+
+### Pascal’s assessment
+
+Pascal supplied the rating and observations. The assistant edited the wording for clarity.
+
+**Learning rating — 5/5.** Revisiting my AI logs helped me retrace my reasoning, understand why we made certain assumptions and recognize skills I can apply to future projects.
+
+**Critique.** The AI organized a large number of exchanges and helped recover missing entries from the transcripts. It sometimes overlooked logging instructions. I also asked it to postpone some entries to keep the project moving, then forgot to return to them. The AI never reminded me. The interview helped me turn lengthy notes into clear reflections, although I wish the AI had suggested a simpler system earlier.
+
+**Prompting strategy.** After discussing the submission with my instructor, I supplied the original transcripts and requested targeted corrections. I then asked the AI to interview me so I could explain what I had learned in my own words. For future projects, I would keep a shorter log that makes the key decisions, assumptions and reasons easy to find, with links to detailed evidence when needed.
+
+### Interaction record
+
+**Previous questions as delivered** (formatting normalized). The preceding response summarized the transcript review, privacy corrections and interview.
+
+> 1. Rating (1–5): How helpful was the AI in documenting your use of LLMs throughout the project and encouraging you to reflect on your own learning? Did revisiting these conversations help you recognize skills or knowledge you had acquired?
+> 2. Critique: How satisfied were you with the AI's ability to maintain, recover and organize your interactions? What shortcomings did you identify regarding its memory, completeness, privacy and documentation practices? How useful was this interview-based approach?
+> 3. Prompting strategy: Why did you decide to provide the original conversation transcripts, request targeted corrections and subsequently ask the AI to interview you? Based on your experience throughout this project, how would you approach documenting AI assistance in future academic or professional projects?
+
+**Pascal’s original response, verbatim**
+
+```text
+Round 9 - 9 Responses:
+
+1. Rating: 5. Documenting the use of AI using the LLM throughout the project was very enriching because it not only provided a record of my train of thought as well as all the assistance I received from this source, but it also provided material I could always come back and understand why certain decisions were taken, why certain assumptions were made, etc. The AI was great at keeping things organized better than I would keep them myself. And revisiting those conversations helped me recognize skills and knowledge that I have acquired and that I will apply in the future. I will now think about maintaining an AI log for many of the projects that I will do in the future and try to learn from the weaknesses and the strengths that I've acquired through this project.
+2. I was very satisfied with the AI's ability to maintain, recover and organize my interactions. It did it in a very intuitive, simple and all-encompassing way such that anyone revisiting this project could understand where to start, especially if using an LLM to gather all of my thoughts. The shortcomings that I identified regarding its memory, completeness, privacy and documentation practices is that sometimes the LLM is too verbose and forgets certain aspects and guidelines that it was asked to follow. And other times it just is not consistent on the way it performs its task. For example, at some points the LLM did not record the conversations and I had to go back. Despite it having instructions to record them. And sometimes I did ask it not to record it, but then I forgot and the LLM never suggested again, something it should have caught. And the reason I asked it not to get recorded is because I wanted to be faster in getting the work done and I would revisit it back, which I did. And this was also a very big strength of the LLM because when I provided the scripts to the LLM of the past conversations, it was able to infer and connect the dots and the gaps that were missing. Additionally, this interview-based approach was great because I am also myself verbose and I have weak communication in writing. But the LLM is capable of refining and making my ideas clearer and more concise and clustered.
+3. I decided to provide the original conversation transcript, request targeted corrections and subsequently ask the AI to interview me because I wanted my AI logs to be completed before submission of the project. And my prompting was focused on this wrapping up project after having discussed with how this should be done with my instructor. In a future academic or professional project, I would document AI assistance in a very similar way as I did here. However, I think I went a little bit overboard in terms of complexity. And the LLM also did not correct me in that aspect. But it was my first time using this system and I've never worked with the LLM before in a similar system. So it probably was confused. But now that there is a lot of context of this interaction and recording this interaction with the LLM, I understand that I need to be more concise and precise in the ideas and not so much regarding the details because at the end of the day that takes a lot of space in the repository. But also might confuse people. Despite them sometimes bringing good insight on past assumptions and ideas. But it is a trade-off that someone has to learn.
+```
+
+**Visible updates**
+
+> I’ll record your final 5/5, including the trade-off you described between preserving useful context and keeping the logs easy to navigate. I’ll also add a compact index to your existing log and verify all nine reflections.
+
+> The first eight ratings match your original responses. I also found an earlier checklist that still described your reflections as pending, so I’ll add a dated link there to the completed assessments and preserve the original audit text.
+
+**Closing response summary.** The response presents the edited reflection above, links to the index and reports the verification and branch status. The nine personal assessments complete the interview.
+
+### Scope and verification
+
+Reviewed the instructions, project and AI log READMEs, syllabus slide 25, three personal logs and both audit records on `docs/pascal-ai-log-audit-2026-12-11` at `ff98ab0c938f2f8a4e13e717e4c8910ee129b593`. Checked the index scores against all nine original responses and edited assessments. Checked each reflection for a critique, prompting strategy and matching contribution and revision entries. Added navigation in this file and a status update to the earlier transcript review. No application tests or experiments were required for these documentation changes.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for documentation is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The index makes the nine reflections accessible from one place. The interview summarizes learning by task and cannot independently establish the content of interactions outside the supplied evidence.
