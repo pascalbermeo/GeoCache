@@ -4999,3 +4999,37 @@ Checked the checklist and all three linked records at `fb31652746495cfa4edf24850
 Reviewed the repository guidance, the three linked records and the [Task 5 inventory](pascal-bermeo/task5-inventory-conversation-2026-11-18.md) on `docs/pascal-ai-log-audit-2026-12-11` at `a4f9f98fef117ba8f3cca3e72152d577790bb16c`. The local and branch copies both show the placeholder in the UserID field. This follow-up appends only the three linked entries.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The example explains the treatment of private details in quotations. The check covered one example.
+
+## 2026-12-11 — PB-2026-12-11-AUDIT · File organization and retention
+
+[Code contributions](pascal-bermeo/code-contributions.md) · [Revisions](pascal-bermeo/revisions.md) · [Conversation checklist](pascal-bermeo/transcript-review-2026-12-11.md)
+
+**Pascal**
+
+> What is the difference between all of my related AI logs files? There are so many: pascal-bermeo.md, pascal-bermeo folder, etc. I am a bit confused and I wonder if I should keep all of them or not... What are your thoughts?
+
+**Visible updates**
+
+> I’ll check how your files link together and which ones contain unique material, then give you a short guide to what to open and what to keep.
+
+> I found 28 files, with no exact duplicates. The repeated filenames can be misleading. For example, one Task 5 interactions file covers rounds 2–35, and another picks up at round 36. I’ll record this explanation in your existing logs and leave the file structure unchanged.
+
+**Reply prepared for delivery** (links and emphasis omitted)
+
+I’d keep all 28 files and use the 14-conversation checklist as your starting point. It links each conversation to the relevant records, so you don’t need to read all 28.
+
+| File or folder | What it contains |
+| --- | --- |
+| pascal-bermeo.md | Your main chronological log of questions, AI replies and links to longer exchanges. |
+| pascal-bermeo/ | 18 files, including code-contributions.md for what AI helped implement, revisions.md for what changed and how it was checked, and detailed conversation and audit records. |
+| Three task folders alongside pascal-bermeo/ | Nine files covering Task 5 completion, Task 6 evaluation and Tasks 4–6 cleanup. Each folder has its own interactions, code contributions and revisions. |
+
+Some context repeats because the three records describe the same work from different angles. I found no identical files. For example, one Task 5 interactions file covers rounds 2–35 and the next covers rounds 36–43. Deleting either would leave a gap.
+
+For the final submission, I’d keep the existing links intact. The course asks you to document your AI use and assess it. The 28-file layout is your team’s way of organizing that evidence.
+
+**Checks and scope**
+
+Read the repository instructions, project and log READMEs, the three linked records, transcript checklist and Task 5 continuations. Inspected the file tree on `docs/pascal-ai-log-audit-2026-12-11` at `5f259940d1a344e313efb9a62a7bd61aec48c705` and checked the main reference. Excluding the shared README and the other members’ records, 28 paths had 28 distinct Git blob hashes. The [measurement record](pascal-bermeo/task5-full-measurements-2026-11-18/interactions.md) and [completion record](task5-completion-2026-11-19/interactions.md) confirmed the round ranges. Reviewed CS 6220 syllabus slide 25 and the code package instructions, page 1. This advice did not authorize reorganization. Only this exchange and its two companion entries were appended.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Draft 4/5 for Pascal’s review. The file counts and Task 5 example clarify which records to consult. The comparison checks for identical files and cannot rule out overlapping passages.
