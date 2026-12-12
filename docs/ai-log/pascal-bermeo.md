@@ -5403,3 +5403,61 @@ In *Task 5 Parts I and II*, you moved from running the pipeline to asking whethe
 Reviewed the repository instructions, README, AI log guidelines and Pascal’s three records on `docs/pascal-ai-log-audit-2026-12-11` at `a02ea7b3594eee442577aa1881d183002ae65a72`. Checked the Task 4 record, [Task 5 exchanges](pascal-bermeo/task5-transcript-2026-12-11.md#coverage), [measurement review](task5-completion-2026-11-19/interactions.md) and [Task 5 findings](../findings/task5-full-study-2026-11-19.md). The recall example uses Im2GPS3k filtered recall at 20 neighbors with HNSW efSearch 512 and IVF-PQ nprobe 64. The 256-photo example refers to the model timing comparison. This documentation update introduced no new measurements or privacy audit. The three linked entries are the only additions.
 
 [ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s PACE learning rating is 4/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The edit links hands-on checks to independent use and preserves the privacy concern without repeating private values. It relies on Pascal’s account of later projects.
+
+## Round 5 reflection
+
+**December 11, 2026 · PB-2026-12-11-AUDIT · Performance benchmarking and computational costs**
+
+[Interview questions](#geocache-learning-interview) · [Task 5 record](pascal-bermeo/task5-transcript-2026-12-11.md#coverage) · [Code contributions](pascal-bermeo/code-contributions.md#round-5-reflection) · [Revisions](pascal-bermeo/revisions.md#round-5-reflection)
+
+### Pascal’s assessment
+
+Pascal supplied the rating and observations. The assistant edited the wording for clarity.
+
+**Learning rating — 5/5.** The AI helped me design performance experiments, interpret benchmark results and understand the trade-offs among accuracy, speed, memory and cost. It started with the fundamentals and gradually increased the pace, giving me time to check each step.
+
+**Critique.** I initially thought pilot runs were unnecessary. Once I ran experiments that took more than three hours on PACE, I understood how a small trial could prevent wasted computing time and energy. I was very satisfied with the scripts and analysis, although some assumptions needed clarification. Discussing how many CPU cores to request and why to use the same GPU helped me understand what makes a comparison fair. Sometimes I revised my thinking, and sometimes the AI revised its recommendation.
+
+**Prompting strategy.** My experience in Task 4 made it easier to balance learning with making progress. I focused my questions on decisions that could affect the results and checked intermediate outputs before scaling up. When the initial results fell short of our expectations, I used the AI to explore whether moving retrieval to the GPU could improve performance.
+
+### Interaction record
+
+**Previous questions as delivered** (formatting normalized). The preceding response reviewed pilot runs, timing scripts, approximate search, cost analysis, GPU retrieval and the timing sample.
+
+> 1. Rating (1–5): How helpful was the AI in teaching you how to design performance experiments, benchmark computational systems and understand the trade-offs between accuracy, speed, memory and cost?
+> 2. Critique: How satisfied were you with the AI's experimental design, generated scripts and interpretation of results? Did you encounter questionable assumptions, unnecessary experiments or difficulties understanding why particular methodological decisions were made?
+> 3. Prompting strategy: What motivated your approach to conducting pilot experiments, validating intermediate results and subsequently investigating GPU-based retrieval? How did your experience completing Task 4 influence the way you interacted with the AI during Task 5?
+
+**Pascal’s original response, verbatim**
+
+```text
+Round 5 - 9 Responses:
+
+1. Rating: 5. The LLM was great at teaching me how to design performance experiments, banchmark computational systems and understand trade-offs between accuracy, speed, memory, and cost. The way it always did this was to start from the base and in slow pace, accelerating little-by-little and making sure that I was able to revise and check all of the work done and understand all of the components.
+2. I was very satisfied with the AI's experimental design, generated scripts, and interpretation results. The LLM helped me not only compute them but also understanding them and where they stoo in the spectrum. I was very motivated in checking what the results were (even if it took 3+ hours to run in PACE). I also really appreciated the LLM's assistance in teaching me good practice, for example with pilot experiments. At first, I taught these were unnecessary until I had to run the experiments for our in very costly computing systems (that although are not mine I feel bad wasting such energy and power). This is just an example of many. I did encounter quastionable assumptions and difficulties understanding particular decisions but the LLM and I always discussed to find what was best... sometimes the LLM was right and sometimes I was right. This also helped me learn and grasp the concepts I needed (why we are using a certain amount of CPU cores, why a are we using the same GPU, etc.)
+3. My approach to conducting pilot experiments, validating intermediate results and subsequently investigating GPU-based retrieval was motivated by the crossing of two objectives of mine: learning and progressing the project. Of course I could stop and challenge the LLM for every single decision but this would be a very poor usage of resources, plus why challenge a system in a subject I don't even master (which is the reason why I chose this subject and project). Additionally, some of the results were not as good as my team had hoped so I had to decide with the LLM where the research could progress and perhaps find an edge (pivot, just like happens for a lot of research projects). Completing Task 4 gave me all of the foundations I needed and completing Task 5 developed in a smoother way because of that.
+```
+
+**Visible update**
+
+> I’ll record your 5/5 and how the long PACE runs changed your view of pilot experiments. I’ll also check the Task 6 findings so the next questions reflect what the team learned from the CPU and GPU comparisons.
+
+**Prepared reply.** The edited assessment above and the next interview question below.
+
+### Round 6 of 9 — Evaluating the GeoCache hypothesis
+
+In Task 6, you asked the AI to use the results from Tasks 4 and 5 to answer a research question. Could GeoCache reduce costs while preserving geolocation accuracy?
+
+- **Accuracy.** The AI rechecked 112 accuracy results and compared GeoCache with always using retrieval, always calling the vision-language model (VLM), and an idealized method that could choose the better answer after seeing the true location.
+- **Cost.** It calculated how often retrieval had to answer a query without calling the VLM to break even. Exact CPU search showed no modeled savings at the positive CPU prices tested. With GPU search, 77 of 168 comparable scenarios showed savings over always calling the VLM.
+- **Interpretation.** The AI helped explain why the answer depended on the dataset, the number of queries processed together and the cost assumptions. These were modeled costs, not PACE charges.
+
+1. **Rating (1–5).** How much did the AI help you judge whether the evidence supported the original hypothesis?
+2. **Critique.** What explanation helped you understand the results? Was there a conclusion you felt needed more evidence or a clearer qualification?
+3. **Prompting strategy.** You asked the AI to reuse existing results and investigate where the hypothesis held or failed. What shaped those instructions, especially after the CPU results fell short of expectations?
+
+### Scope and verification
+
+Reviewed the repository instructions, README, AI log guidelines and three personal records on `docs/pascal-ai-log-audit-2026-12-11` at `b3ce92558866b53525ad73d50344ed71b59182c1`. Checked the Task 5 transcript, [Task 6 interactions](task6-evaluation-2026-11-19/interactions.md), [follow-up](tasks4-6-clean-snapshot-2026-11-19/interactions.md), [original evaluation](../findings/task6-evaluation-2026-11-19.md) and [GPU addendum](../findings/task6-gpu-addendum-2026-11-20.md). The count of 77 covers the primary GPU scenarios with positive CPU-core/GPU-slot price ratios. It is a count over the tested scenarios, not a probability. No new experiments or cost calculations were performed. The three linked records contain the only additions.
+
+[ChatGPT Work / Codex](https://chatgpt.com/), GPT-6 family. Pascal’s learning rating for benchmarking is 5/5. Separate draft assessment of the editing assistance for Pascal to review — 4/5. The edit preserves how pilot runs changed his perspective and how he questioned hardware choices. It does not establish an original rationale for every benchmark parameter.
